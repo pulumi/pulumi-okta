@@ -111,6 +111,7 @@ namespace Pulumi.Okta
         /// Force IsDefault on the create and delete by deleting all email customizations. Comma separated string with values of 'create' or 'destroy' or both `create,destroy'.
         /// </summary>
         [Output("forceIsDefault")]
+        [Obsolete(@"force_is_default is deprecated and now is a no-op in behavior. Rely upon the DependsOn meta argument to force dependency of secondary templates to the default template")]
         public Output<string?> ForceIsDefault { get; private set; } = null!;
 
         /// <summary>
@@ -205,6 +206,7 @@ namespace Pulumi.Okta
         /// Force IsDefault on the create and delete by deleting all email customizations. Comma separated string with values of 'create' or 'destroy' or both `create,destroy'.
         /// </summary>
         [Input("forceIsDefault")]
+        [Obsolete(@"force_is_default is deprecated and now is a no-op in behavior. Rely upon the DependsOn meta argument to force dependency of secondary templates to the default template")]
         public Input<string>? ForceIsDefault { get; set; }
 
         /// <summary>
@@ -255,6 +257,7 @@ namespace Pulumi.Okta
         /// Force IsDefault on the create and delete by deleting all email customizations. Comma separated string with values of 'create' or 'destroy' or both `create,destroy'.
         /// </summary>
         [Input("forceIsDefault")]
+        [Obsolete(@"force_is_default is deprecated and now is a no-op in behavior. Rely upon the DependsOn meta argument to force dependency of secondary templates to the default template")]
         public Input<string>? ForceIsDefault { get; set; }
 
         /// <summary>

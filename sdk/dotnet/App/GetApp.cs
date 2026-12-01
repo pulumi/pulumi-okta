@@ -122,12 +122,14 @@ namespace Pulumi.Okta.App
         /// Ignore groups sync. This is a temporary solution until 'groups' field is supported in all the app-like resources
         /// </summary>
         [Input("skipGroups")]
+        [Obsolete(@"Because groups has been removed, this attribute is a no op and will be removed")]
         public bool? SkipGroups { get; set; }
 
         /// <summary>
         /// Ignore users sync. This is a temporary solution until 'users' field is supported in all the app-like resources
         /// </summary>
         [Input("skipUsers")]
+        [Obsolete(@"Because users has been removed, this attribute is a no op and will be removed")]
         public bool? SkipUsers { get; set; }
 
         public GetAppArgs()
@@ -173,12 +175,14 @@ namespace Pulumi.Okta.App
         /// Ignore groups sync. This is a temporary solution until 'groups' field is supported in all the app-like resources
         /// </summary>
         [Input("skipGroups")]
+        [Obsolete(@"Because groups has been removed, this attribute is a no op and will be removed")]
         public Input<bool>? SkipGroups { get; set; }
 
         /// <summary>
         /// Ignore users sync. This is a temporary solution until 'users' field is supported in all the app-like resources
         /// </summary>
         [Input("skipUsers")]
+        [Obsolete(@"Because users has been removed, this attribute is a no op and will be removed")]
         public Input<bool>? SkipUsers { get; set; }
 
         public GetAppInvokeArgs()
@@ -198,6 +202,7 @@ namespace Pulumi.Okta.App
         /// <summary>
         /// Groups associated with the application
         /// </summary>
+        [Obsolete(@"The `Groups` field is now deprecated for the data source `okta.app.getApp`, please replace all uses of this with: `okta.AppGroupAssignments`")]
         public readonly ImmutableArray<string> Groups;
         /// <summary>
         /// Id of application to retrieve, conflicts with label and label_prefix.
@@ -229,10 +234,12 @@ namespace Pulumi.Okta.App
         /// <summary>
         /// Ignore groups sync. This is a temporary solution until 'groups' field is supported in all the app-like resources
         /// </summary>
+        [Obsolete(@"Because groups has been removed, this attribute is a no op and will be removed")]
         public readonly bool? SkipGroups;
         /// <summary>
         /// Ignore users sync. This is a temporary solution until 'users' field is supported in all the app-like resources
         /// </summary>
+        [Obsolete(@"Because users has been removed, this attribute is a no op and will be removed")]
         public readonly bool? SkipUsers;
         /// <summary>
         /// Status of application.
@@ -241,6 +248,7 @@ namespace Pulumi.Okta.App
         /// <summary>
         /// Users associated with the application
         /// </summary>
+        [Obsolete(@"The `Users` field is now deprecated for the data source `okta.app.getApp`, please replace all uses of this with: `okta.getAppUserAssignments`")]
         public readonly ImmutableArray<string> Users;
 
         [OutputConstructor]
@@ -268,16 +276,24 @@ namespace Pulumi.Okta.App
             ImmutableArray<string> users)
         {
             ActiveOnly = activeOnly;
+#pragma warning disable CS0618
             Groups = groups;
+#pragma warning restore CS0618
             Id = id;
             Label = label;
             LabelPrefix = labelPrefix;
             Links = links;
             Name = name;
+#pragma warning disable CS0618
             SkipGroups = skipGroups;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             SkipUsers = skipUsers;
+#pragma warning restore CS0618
             Status = status;
+#pragma warning disable CS0618
             Users = users;
+#pragma warning restore CS0618
         }
     }
 }

@@ -310,6 +310,7 @@ namespace Pulumi.Okta.App
         /// **DEPRECATED.** Groups claim for an OpenID Connect client application. **Requires SSWS API token authentication** — when the provider is configured with OAuth 2.0 credentials (`PrivateKey` or `AccessToken`), this block is silently skipped and the claim is never written to the app. A Terraform-visible warning is emitted in this case. Not supported when `PreconfiguredApp` is set. Use `okta.auth.ServerClaim` (requires Custom Authorization Server / API Access Management subscription) instead.
         /// </summary>
         [Output("groupsClaim")]
+        [Obsolete(@"The GroupsClaim field is deprecated and will be removed in a future version. NOTE: This field requires SSWS API token authentication and is silently skipped when the provider is configured with OAuth 2.0 credentials (private_key or access_token). Use Authorization Server Claims (okta_auth_server_claim) instead.")]
         public Output<Outputs.OAuthGroupsClaim?> GroupsClaim { get; private set; } = null!;
 
         /// <summary>
@@ -747,6 +748,7 @@ namespace Pulumi.Okta.App
         /// **DEPRECATED.** Groups claim for an OpenID Connect client application. **Requires SSWS API token authentication** — when the provider is configured with OAuth 2.0 credentials (`PrivateKey` or `AccessToken`), this block is silently skipped and the claim is never written to the app. A Terraform-visible warning is emitted in this case. Not supported when `PreconfiguredApp` is set. Use `okta.auth.ServerClaim` (requires Custom Authorization Server / API Access Management subscription) instead.
         /// </summary>
         [Input("groupsClaim")]
+        [Obsolete(@"The GroupsClaim field is deprecated and will be removed in a future version. NOTE: This field requires SSWS API token authentication and is silently skipped when the provider is configured with OAuth 2.0 credentials (private_key or access_token). Use Authorization Server Claims (okta_auth_server_claim) instead.")]
         public Input<Inputs.OAuthGroupsClaimArgs>? GroupsClaim { get; set; }
 
         /// <summary>
@@ -1168,6 +1170,7 @@ namespace Pulumi.Okta.App
         /// **DEPRECATED.** Groups claim for an OpenID Connect client application. **Requires SSWS API token authentication** — when the provider is configured with OAuth 2.0 credentials (`PrivateKey` or `AccessToken`), this block is silently skipped and the claim is never written to the app. A Terraform-visible warning is emitted in this case. Not supported when `PreconfiguredApp` is set. Use `okta.auth.ServerClaim` (requires Custom Authorization Server / API Access Management subscription) instead.
         /// </summary>
         [Input("groupsClaim")]
+        [Obsolete(@"The GroupsClaim field is deprecated and will be removed in a future version. NOTE: This field requires SSWS API token authentication and is silently skipped when the provider is configured with OAuth 2.0 credentials (private_key or access_token). Use Authorization Server Claims (okta_auth_server_claim) instead.")]
         public Input<Inputs.OAuthGroupsClaimGetArgs>? GroupsClaim { get; set; }
 
         /// <summary>

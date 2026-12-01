@@ -122,12 +122,14 @@ namespace Pulumi.Okta.App
         /// Ignore groups sync. This is a temporary solution until 'groups' field is supported in all the app-like resources
         /// </summary>
         [Input("skipGroups")]
+        [Obsolete(@"Because groups has been removed, this attribute is a no op and will be removed")]
         public bool? SkipGroups { get; set; }
 
         /// <summary>
         /// Ignore users sync. This is a temporary solution until 'users' field is supported in all the app-like resources
         /// </summary>
         [Input("skipUsers")]
+        [Obsolete(@"Because users has been removed, this attribute is a no op and will be removed")]
         public bool? SkipUsers { get; set; }
 
         public GetOauthArgs()
@@ -173,12 +175,14 @@ namespace Pulumi.Okta.App
         /// Ignore groups sync. This is a temporary solution until 'groups' field is supported in all the app-like resources
         /// </summary>
         [Input("skipGroups")]
+        [Obsolete(@"Because groups has been removed, this attribute is a no op and will be removed")]
         public Input<bool>? SkipGroups { get; set; }
 
         /// <summary>
         /// Ignore users sync. This is a temporary solution until 'users' field is supported in all the app-like resources
         /// </summary>
         [Input("skipUsers")]
+        [Obsolete(@"Because users has been removed, this attribute is a no op and will be removed")]
         public Input<bool>? SkipUsers { get; set; }
 
         public GetOauthInvokeArgs()
@@ -293,10 +297,12 @@ namespace Pulumi.Okta.App
         /// <summary>
         /// Ignore groups sync. This is a temporary solution until 'groups' field is supported in all the app-like resources
         /// </summary>
+        [Obsolete(@"Because groups has been removed, this attribute is a no op and will be removed")]
         public readonly bool? SkipGroups;
         /// <summary>
         /// Ignore users sync. This is a temporary solution until 'users' field is supported in all the app-like resources
         /// </summary>
+        [Obsolete(@"Because users has been removed, this attribute is a no op and will be removed")]
         public readonly bool? SkipUsers;
         /// <summary>
         /// Status of application.
@@ -392,8 +398,12 @@ namespace Pulumi.Okta.App
             PostLogoutRedirectUris = postLogoutRedirectUris;
             RedirectUris = redirectUris;
             ResponseTypes = responseTypes;
+#pragma warning disable CS0618
             SkipGroups = skipGroups;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             SkipUsers = skipUsers;
+#pragma warning restore CS0618
             Status = status;
             Type = type;
             WildcardRedirect = wildcardRedirect;

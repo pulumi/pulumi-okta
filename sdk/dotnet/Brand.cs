@@ -51,6 +51,7 @@ namespace Pulumi.Okta
         /// Brand ID - Note: Okta API for brands only reads and updates therefore the okta*brand resource needs to act as a quasi data source. Do this by setting brand*id. `DEPRECATED`: Okta has fully support brand creation, this attribute is a no op and will be removed
         /// </summary>
         [Output("brandId")]
+        [Obsolete(@"Okta has fully support brand creation, this attribute is a no op and will be removed")]
         public Output<string> BrandId { get; private set; } = null!;
 
         /// <summary>
@@ -169,6 +170,7 @@ namespace Pulumi.Okta
         /// Brand ID - Note: Okta API for brands only reads and updates therefore the okta*brand resource needs to act as a quasi data source. Do this by setting brand*id. `DEPRECATED`: Okta has fully support brand creation, this attribute is a no op and will be removed
         /// </summary>
         [Input("brandId")]
+        [Obsolete(@"Okta has fully support brand creation, this attribute is a no op and will be removed")]
         public Input<string>? BrandId { get; set; }
 
         /// <summary>
@@ -231,6 +233,7 @@ namespace Pulumi.Okta
         /// Brand ID - Note: Okta API for brands only reads and updates therefore the okta*brand resource needs to act as a quasi data source. Do this by setting brand*id. `DEPRECATED`: Okta has fully support brand creation, this attribute is a no op and will be removed
         /// </summary>
         [Input("brandId")]
+        [Obsolete(@"Okta has fully support brand creation, this attribute is a no op and will be removed")]
         public Input<string>? BrandId { get; set; }
 
         /// <summary>

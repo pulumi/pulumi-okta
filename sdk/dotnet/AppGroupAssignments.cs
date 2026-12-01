@@ -68,8 +68,7 @@ namespace Pulumi.Okta
     /// {
     ///     var @this = new Okta.AppGroupAssignments("this", new()
     ///     {
-    ///         Groups = .Select(entry =&gt; 
-    ///         {
+    ///         Groups = .Select(entry =&gt; {
     ///             return new Okta.Inputs.AppGroupAssignmentsGroupArgs
     ///             {
     ///                 Id = entry.Value,

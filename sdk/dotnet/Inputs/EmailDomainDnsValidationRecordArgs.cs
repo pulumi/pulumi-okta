@@ -16,6 +16,7 @@ namespace Pulumi.Okta.Inputs
         /// DNS TXT record expiration
         /// </summary>
         [Input("expiration")]
+        [Obsolete(@"This field has been removed in the newest go sdk version and has become noop")]
         public Input<string>? Expiration { get; set; }
 
         /// <summary>
