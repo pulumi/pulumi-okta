@@ -330,6 +330,7 @@ namespace Pulumi.Okta.User
         /// Do not populate user roles information (prevents additional API call)
         /// </summary>
         [Output("skipRoles")]
+        [Obsolete(@"Because AdminRoles has been removed, this attribute is a no op and will be removed")]
         public Output<bool?> SkipRoles { get; private set; } = null!;
 
         /// <summary>
@@ -688,6 +689,7 @@ namespace Pulumi.Okta.User
         /// Do not populate user roles information (prevents additional API call)
         /// </summary>
         [Input("skipRoles")]
+        [Obsolete(@"Because AdminRoles has been removed, this attribute is a no op and will be removed")]
         public Input<bool>? SkipRoles { get; set; }
 
         /// <summary>
@@ -1032,6 +1034,7 @@ namespace Pulumi.Okta.User
         /// Do not populate user roles information (prevents additional API call)
         /// </summary>
         [Input("skipRoles")]
+        [Obsolete(@"Because AdminRoles has been removed, this attribute is a no op and will be removed")]
         public Input<bool>? SkipRoles { get; set; }
 
         /// <summary>

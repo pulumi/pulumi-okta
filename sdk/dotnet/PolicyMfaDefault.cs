@@ -85,6 +85,7 @@ namespace Pulumi.Okta
         public Output<ImmutableDictionary<string, string>?> Duo { get; private set; } = null!;
 
         [Output("externalIdp")]
+        [Obsolete(@"Since okta now support multiple external_idps, this will be deprecated. Please use `ExternalIdps` instead")]
         public Output<ImmutableDictionary<string, string>?> ExternalIdp { get; private set; } = null!;
 
         [Output("externalIdps")]

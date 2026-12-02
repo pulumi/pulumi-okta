@@ -16,6 +16,7 @@ namespace Pulumi.Okta.Outputs
         /// <summary>
         /// DNS TXT record expiration
         /// </summary>
+        [Obsolete(@"This field has been removed in the newest go sdk version and has become noop")]
         public readonly string? Expiration;
         /// <summary>
         /// DNS record name
@@ -40,7 +41,9 @@ namespace Pulumi.Okta.Outputs
 
             string? value)
         {
+#pragma warning disable CS0618
             Expiration = expiration;
+#pragma warning restore CS0618
             Fqdn = fqdn;
             RecordType = recordType;
             Value = value;

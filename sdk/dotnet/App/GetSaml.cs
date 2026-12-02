@@ -124,12 +124,14 @@ namespace Pulumi.Okta.App
         /// Ignore groups sync. This is a temporary solution until 'groups' field is supported in all the app-like resources
         /// </summary>
         [Input("skipGroups")]
+        [Obsolete(@"Because groups has been removed, this attribute is a no op and will be removed")]
         public bool? SkipGroups { get; set; }
 
         /// <summary>
         /// Ignore users sync. This is a temporary solution until 'users' field is supported in all the app-like resources
         /// </summary>
         [Input("skipUsers")]
+        [Obsolete(@"Because users has been removed, this attribute is a no op and will be removed")]
         public bool? SkipUsers { get; set; }
 
         public GetSamlArgs()
@@ -177,12 +179,14 @@ namespace Pulumi.Okta.App
         /// Ignore groups sync. This is a temporary solution until 'groups' field is supported in all the app-like resources
         /// </summary>
         [Input("skipGroups")]
+        [Obsolete(@"Because groups has been removed, this attribute is a no op and will be removed")]
         public Input<bool>? SkipGroups { get; set; }
 
         /// <summary>
         /// Ignore users sync. This is a temporary solution until 'users' field is supported in all the app-like resources
         /// </summary>
         [Input("skipUsers")]
+        [Obsolete(@"Because users has been removed, this attribute is a no op and will be removed")]
         public Input<bool>? SkipUsers { get; set; }
 
         public GetSamlInvokeArgs()
@@ -255,6 +259,7 @@ namespace Pulumi.Okta.App
         /// <summary>
         /// Groups associated with the application
         /// </summary>
+        [Obsolete(@"The `Groups` field is now deprecated for the data source `okta.app.Saml`, please replace all uses of this with: `okta.AppGroupAssignments`")]
         public readonly ImmutableArray<string> Groups;
         /// <summary>
         /// Do not display application icon on mobile app
@@ -338,10 +343,12 @@ namespace Pulumi.Okta.App
         /// <summary>
         /// Ignore groups sync. This is a temporary solution until 'groups' field is supported in all the app-like resources
         /// </summary>
+        [Obsolete(@"Because groups has been removed, this attribute is a no op and will be removed")]
         public readonly bool? SkipGroups;
         /// <summary>
         /// Ignore users sync. This is a temporary solution until 'users' field is supported in all the app-like resources
         /// </summary>
+        [Obsolete(@"Because users has been removed, this attribute is a no op and will be removed")]
         public readonly bool? SkipUsers;
         /// <summary>
         /// SAML SP issuer ID
@@ -382,6 +389,7 @@ namespace Pulumi.Okta.App
         /// <summary>
         /// Users associated with the application
         /// </summary>
+        [Obsolete(@"The `Users` field is now deprecated for the data source `okta.app.Saml`, please replace all uses of this with: `okta.getAppUserAssignments`")]
         public readonly ImmutableArray<string> Users;
 
         [OutputConstructor]
@@ -495,7 +503,9 @@ namespace Pulumi.Okta.App
             Destination = destination;
             DigestAlgorithm = digestAlgorithm;
             Features = features;
+#pragma warning disable CS0618
             Groups = groups;
+#pragma warning restore CS0618
             HideIos = hideIos;
             HideWeb = hideWeb;
             HonorForceAuthn = honorForceAuthn;
@@ -515,8 +525,12 @@ namespace Pulumi.Okta.App
             SingleLogoutCertificate = singleLogoutCertificate;
             SingleLogoutIssuer = singleLogoutIssuer;
             SingleLogoutUrl = singleLogoutUrl;
+#pragma warning disable CS0618
             SkipGroups = skipGroups;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             SkipUsers = skipUsers;
+#pragma warning restore CS0618
             SpIssuer = spIssuer;
             SsoUrl = ssoUrl;
             Status = status;
@@ -526,7 +540,9 @@ namespace Pulumi.Okta.App
             UserNameTemplatePushStatus = userNameTemplatePushStatus;
             UserNameTemplateSuffix = userNameTemplateSuffix;
             UserNameTemplateType = userNameTemplateType;
+#pragma warning disable CS0618
             Users = users;
+#pragma warning restore CS0618
         }
     }
 }

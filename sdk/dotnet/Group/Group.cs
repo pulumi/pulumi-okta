@@ -43,6 +43,7 @@ namespace Pulumi.Okta.Group
         /// Ignore users sync. This is a temporary solution until 'users' field is supported in all the app-like resources
         /// </summary>
         [Output("skipUsers")]
+        [Obsolete(@"Because users has been removed, this attribute is a no op and will be removed")]
         public Output<bool?> SkipUsers { get; private set; } = null!;
 
 
@@ -113,6 +114,7 @@ namespace Pulumi.Okta.Group
         /// Ignore users sync. This is a temporary solution until 'users' field is supported in all the app-like resources
         /// </summary>
         [Input("skipUsers")]
+        [Obsolete(@"Because users has been removed, this attribute is a no op and will be removed")]
         public Input<bool>? SkipUsers { get; set; }
 
         public GroupArgs()
@@ -145,6 +147,7 @@ namespace Pulumi.Okta.Group
         /// Ignore users sync. This is a temporary solution until 'users' field is supported in all the app-like resources
         /// </summary>
         [Input("skipUsers")]
+        [Obsolete(@"Because users has been removed, this attribute is a no op and will be removed")]
         public Input<bool>? SkipUsers { get; set; }
 
         public GroupState()

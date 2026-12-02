@@ -247,6 +247,7 @@ namespace Pulumi.Okta.Policy
         /// Risc level: ANY, LOW, MEDIUM or HIGH. Default: `ANY`
         /// </summary>
         [Output("riscLevel")]
+        [Obsolete(@"Attribute typo, switch to RiskLevel instead. Default: `ANY`")]
         public Output<string?> RiscLevel { get; private set; } = null!;
 
         /// <summary>
@@ -478,6 +479,7 @@ namespace Pulumi.Okta.Policy
         /// Risc level: ANY, LOW, MEDIUM or HIGH. Default: `ANY`
         /// </summary>
         [Input("riscLevel")]
+        [Obsolete(@"Attribute typo, switch to RiskLevel instead. Default: `ANY`")]
         public Input<string>? RiscLevel { get; set; }
 
         /// <summary>
@@ -671,6 +673,7 @@ namespace Pulumi.Okta.Policy
         /// Risc level: ANY, LOW, MEDIUM or HIGH. Default: `ANY`
         /// </summary>
         [Input("riscLevel")]
+        [Obsolete(@"Attribute typo, switch to RiskLevel instead. Default: `ANY`")]
         public Input<string>? RiscLevel { get; set; }
 
         /// <summary>

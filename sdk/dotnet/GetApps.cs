@@ -46,6 +46,7 @@ namespace Pulumi.Okta
         /// Searches for applications whose label or name property begins with this value. **Warning:** This might not work as intended and will be removed in the future release. Use `Q` instead.
         /// </summary>
         [Input("labelPrefix")]
+        [Obsolete(@"Use `Q` instead. This attribute will be removed in a future version.")]
         public string? LabelPrefix { get; set; }
 
         /// <summary>
@@ -90,6 +91,7 @@ namespace Pulumi.Okta
         /// Searches for applications whose label or name property begins with this value. **Warning:** This might not work as intended and will be removed in the future release. Use `Q` instead.
         /// </summary>
         [Input("labelPrefix")]
+        [Obsolete(@"Use `Q` instead. This attribute will be removed in a future version.")]
         public Input<string>? LabelPrefix { get; set; }
 
         /// <summary>
@@ -133,6 +135,7 @@ namespace Pulumi.Okta
         /// <summary>
         /// Searches for applications whose label or name property begins with this value. **Warning:** This might not work as intended and will be removed in the future release. Use `Q` instead.
         /// </summary>
+        [Obsolete(@"Use `Q` instead. This attribute will be removed in a future version.")]
         public readonly string? LabelPrefix;
         /// <summary>
         /// Searches for apps with name or label properties that starts with the `Q` value.
@@ -163,7 +166,9 @@ namespace Pulumi.Okta
             Apps = apps;
             IncludeNonDeleted = includeNonDeleted;
             Label = label;
+#pragma warning disable CS0618
             LabelPrefix = labelPrefix;
+#pragma warning restore CS0618
             Q = q;
             UseOptimization = useOptimization;
         }
