@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -20,6 +20,13 @@ import (
 // > `app.OAuthRedirectUri` has been marked deprecated and will be removed
 // in the v5 release of the provider. Operators should manage the redirect URIs for
 // an oauth app directly on that resource.
+//
+// > Some Okta catalog applications have no `applicationType`. When importing
+// one of these with `preconfiguredApp` set, `type` can be omitted. If reading
+// an application returns `403 Forbidden`, the provider credentials are not
+// permitted to read it: check the admin role assigned to the API token or OAuth
+// service app, and that OAuth 2.0 credentials are granted the `okta.apps.read`
+// scope.
 //
 // ### DPoP (Demonstrating Proof-of-Possession)
 //
@@ -37,7 +44,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/app"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/app"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -95,7 +102,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-jwks/sdk/go/jwks"
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/app"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/app"
 //	"github.com/pulumi/pulumi-std/sdk/go/std"
 //	"github.com/pulumi/pulumi-tls/sdk/go/tls"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
@@ -148,6 +155,7 @@ import (
 //					&app.OAuthJwkArgs{
 //						Kty: pulumi.Any(jwks2.(map[string]interface{})["kty"]),
 //						Kid: pulumi.Any(jwks2.(map[string]interface{})["kid"]),
+//						Use: pulumi.String("sig"),
 //						E:   pulumi.Any(jwks2.(map[string]interface{})["e"]),
 //						N:   pulumi.Any(jwks2.(map[string]interface{})["n"]),
 //					},
@@ -231,7 +239,7 @@ type OAuth struct {
 	ImplicitAssignment pulumi.BoolPtrOutput `pulumi:"implicitAssignment"`
 	// *Early Access Property*. Indicates whether the Okta Authorization Server uses the original Okta org domain URL or a custom domain URL as the issuer of ID token for this client.
 	IssuerMode pulumi.StringPtrOutput `pulumi:"issuerMode"`
-	// JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+	// JSON Web Key Set (JWKS) for application.
 	Jwks OAuthJwkArrayOutput `pulumi:"jwks"`
 	// URL reference to JWKS
 	JwksUri pulumi.StringPtrOutput `pulumi:"jwksUri"`
@@ -285,7 +293,7 @@ type OAuth struct {
 	TokenEndpointAuthMethod pulumi.StringPtrOutput `pulumi:"tokenEndpointAuthMethod"`
 	// URI to web page providing client tos (terms of service).
 	TosUri pulumi.StringPtrOutput `pulumi:"tosUri"`
-	// The type of client application.
+	// The type of client application. Required unless `preconfiguredApp` is set; some catalog applications have no type.
 	Type pulumi.StringOutput `pulumi:"type"`
 	// Username template. Default: `${source.login}`
 	UserNameTemplate pulumi.StringPtrOutput `pulumi:"userNameTemplate"`
@@ -308,9 +316,6 @@ func NewOAuth(ctx *pulumi.Context,
 
 	if args.Label == nil {
 		return nil, errors.New("invalid value for required argument 'Label'")
-	}
-	if args.Type == nil {
-		return nil, errors.New("invalid value for required argument 'Type'")
 	}
 	if args.ClientBasicSecret != nil {
 		args.ClientBasicSecret = pulumi.ToSecret(args.ClientBasicSecret).(pulumi.StringPtrInput)
@@ -408,7 +413,7 @@ type oauthState struct {
 	ImplicitAssignment *bool `pulumi:"implicitAssignment"`
 	// *Early Access Property*. Indicates whether the Okta Authorization Server uses the original Okta org domain URL or a custom domain URL as the issuer of ID token for this client.
 	IssuerMode *string `pulumi:"issuerMode"`
-	// JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+	// JSON Web Key Set (JWKS) for application.
 	Jwks []OAuthJwk `pulumi:"jwks"`
 	// URL reference to JWKS
 	JwksUri *string `pulumi:"jwksUri"`
@@ -462,7 +467,7 @@ type oauthState struct {
 	TokenEndpointAuthMethod *string `pulumi:"tokenEndpointAuthMethod"`
 	// URI to web page providing client tos (terms of service).
 	TosUri *string `pulumi:"tosUri"`
-	// The type of client application.
+	// The type of client application. Required unless `preconfiguredApp` is set; some catalog applications have no type.
 	Type *string `pulumi:"type"`
 	// Username template. Default: `${source.login}`
 	UserNameTemplate *string `pulumi:"userNameTemplate"`
@@ -538,7 +543,7 @@ type OAuthState struct {
 	ImplicitAssignment pulumi.BoolPtrInput
 	// *Early Access Property*. Indicates whether the Okta Authorization Server uses the original Okta org domain URL or a custom domain URL as the issuer of ID token for this client.
 	IssuerMode pulumi.StringPtrInput
-	// JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+	// JSON Web Key Set (JWKS) for application.
 	Jwks OAuthJwkArrayInput
 	// URL reference to JWKS
 	JwksUri pulumi.StringPtrInput
@@ -592,7 +597,7 @@ type OAuthState struct {
 	TokenEndpointAuthMethod pulumi.StringPtrInput
 	// URI to web page providing client tos (terms of service).
 	TosUri pulumi.StringPtrInput
-	// The type of client application.
+	// The type of client application. Required unless `preconfiguredApp` is set; some catalog applications have no type.
 	Type pulumi.StringPtrInput
 	// Username template. Default: `${source.login}`
 	UserNameTemplate pulumi.StringPtrInput
@@ -676,7 +681,7 @@ type oauthArgs struct {
 	ImplicitAssignment *bool `pulumi:"implicitAssignment"`
 	// *Early Access Property*. Indicates whether the Okta Authorization Server uses the original Okta org domain URL or a custom domain URL as the issuer of ID token for this client.
 	IssuerMode *string `pulumi:"issuerMode"`
-	// JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+	// JSON Web Key Set (JWKS) for application.
 	Jwks []OAuthJwk `pulumi:"jwks"`
 	// URL reference to JWKS
 	JwksUri *string `pulumi:"jwksUri"`
@@ -724,8 +729,8 @@ type oauthArgs struct {
 	TokenEndpointAuthMethod *string `pulumi:"tokenEndpointAuthMethod"`
 	// URI to web page providing client tos (terms of service).
 	TosUri *string `pulumi:"tosUri"`
-	// The type of client application.
-	Type string `pulumi:"type"`
+	// The type of client application. Required unless `preconfiguredApp` is set; some catalog applications have no type.
+	Type *string `pulumi:"type"`
 	// Username template. Default: `${source.login}`
 	UserNameTemplate *string `pulumi:"userNameTemplate"`
 	// Push username on update. Valid values: `PUSH` and `DONT_PUSH`
@@ -799,7 +804,7 @@ type OAuthArgs struct {
 	ImplicitAssignment pulumi.BoolPtrInput
 	// *Early Access Property*. Indicates whether the Okta Authorization Server uses the original Okta org domain URL or a custom domain URL as the issuer of ID token for this client.
 	IssuerMode pulumi.StringPtrInput
-	// JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+	// JSON Web Key Set (JWKS) for application.
 	Jwks OAuthJwkArrayInput
 	// URL reference to JWKS
 	JwksUri pulumi.StringPtrInput
@@ -847,8 +852,8 @@ type OAuthArgs struct {
 	TokenEndpointAuthMethod pulumi.StringPtrInput
 	// URI to web page providing client tos (terms of service).
 	TosUri pulumi.StringPtrInput
-	// The type of client application.
-	Type pulumi.StringInput
+	// The type of client application. Required unless `preconfiguredApp` is set; some catalog applications have no type.
+	Type pulumi.StringPtrInput
 	// Username template. Default: `${source.login}`
 	UserNameTemplate pulumi.StringPtrInput
 	// Push username on update. Valid values: `PUSH` and `DONT_PUSH`
@@ -1091,7 +1096,7 @@ func (o OAuthOutput) IssuerMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OAuth) pulumi.StringPtrOutput { return v.IssuerMode }).(pulumi.StringPtrOutput)
 }
 
-// JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+// JSON Web Key Set (JWKS) for application.
 func (o OAuthOutput) Jwks() OAuthJwkArrayOutput {
 	return o.ApplyT(func(v *OAuth) OAuthJwkArrayOutput { return v.Jwks }).(OAuthJwkArrayOutput)
 }
@@ -1226,7 +1231,7 @@ func (o OAuthOutput) TosUri() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OAuth) pulumi.StringPtrOutput { return v.TosUri }).(pulumi.StringPtrOutput)
 }
 
-// The type of client application.
+// The type of client application. Required unless `preconfiguredApp` is set; some catalog applications have no type.
 func (o OAuthOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *OAuth) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

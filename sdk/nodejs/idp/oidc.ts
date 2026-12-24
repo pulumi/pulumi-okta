@@ -190,7 +190,7 @@ export class Oidc extends pulumi.CustomResource {
      */
     declare public readonly scopes: pulumi.Output<string[]>;
     /**
-     * OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true.
+     * OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
      */
     declare public readonly sloUrl: pulumi.Output<string | undefined>;
     /**
@@ -489,7 +489,7 @@ export interface OidcState {
      */
     scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true.
+     * OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
      */
     sloUrl?: pulumi.Input<string | undefined>;
     /**
@@ -657,7 +657,7 @@ export interface OidcArgs {
      */
     scopes: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true.
+     * OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
      */
     sloUrl?: pulumi.Input<string | undefined>;
     /**

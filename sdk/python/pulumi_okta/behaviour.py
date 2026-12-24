@@ -274,6 +274,13 @@ class Behaviour(pulumi.CustomResource):
         """
         This resource allows you to create and configure a behavior.
 
+        > **DEPRECATION WARNING: The `Behaviour` resource is deprecated and will be removed in a future release. Users of this resource should consider migrating to the following resources:**
+
+        - `BehaviorAnomalousDevice`
+        - `BehaviorAnomalousIp`
+        - `BehaviorAnomalousLocation`
+        - `BehaviorVelocity`
+
         ## Example Usage
 
         ```python
@@ -330,6 +337,13 @@ class Behaviour(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         This resource allows you to create and configure a behavior.
+
+        > **DEPRECATION WARNING: The `Behaviour` resource is deprecated and will be removed in a future release. Users of this resource should consider migrating to the following resources:**
+
+        - `BehaviorAnomalousDevice`
+        - `BehaviorAnomalousIp`
+        - `BehaviorAnomalousLocation`
+        - `BehaviorVelocity`
 
         ## Example Usage
 

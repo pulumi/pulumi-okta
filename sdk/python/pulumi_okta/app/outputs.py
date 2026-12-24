@@ -956,38 +956,35 @@ class OAuthGroupsClaim(dict):
 @pulumi.output_type
 class OAuthJwk(dict):
     def __init__(__self__, *,
-                 kid: _builtins.str,
                  kty: _builtins.str,
                  e: Optional[_builtins.str] = None,
+                 kid: Optional[_builtins.str] = None,
                  n: Optional[_builtins.str] = None,
+                 use: Optional[_builtins.str] = None,
                  x: Optional[_builtins.str] = None,
                  y: Optional[_builtins.str] = None):
         """
-        :param _builtins.str kid: Key ID
         :param _builtins.str kty: Key type
         :param _builtins.str e: RSA Exponent
+        :param _builtins.str kid: Key ID. May be omitted, as Okta accepts keys without a key ID.
         :param _builtins.str n: RSA Modulus
+        :param _builtins.str use: Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = "sig"` explicitly to change an encryption key into a signing key.
         :param _builtins.str x: X coordinate of the elliptic curve point
         :param _builtins.str y: Y coordinate of the elliptic curve point
         """
-        pulumi.set(__self__, "kid", kid)
         pulumi.set(__self__, "kty", kty)
         if e is not None:
             pulumi.set(__self__, "e", e)
+        if kid is not None:
+            pulumi.set(__self__, "kid", kid)
         if n is not None:
             pulumi.set(__self__, "n", n)
+        if use is not None:
+            pulumi.set(__self__, "use", use)
         if x is not None:
             pulumi.set(__self__, "x", x)
         if y is not None:
             pulumi.set(__self__, "y", y)
-
-    @_builtins.property
-    @pulumi.getter
-    def kid(self) -> _builtins.str:
-        """
-        Key ID
-        """
-        return pulumi.get(self, "kid")
 
     @_builtins.property
     @pulumi.getter
@@ -1007,11 +1004,27 @@ class OAuthJwk(dict):
 
     @_builtins.property
     @pulumi.getter
+    def kid(self) -> Optional[_builtins.str]:
+        """
+        Key ID. May be omitted, as Okta accepts keys without a key ID.
+        """
+        return pulumi.get(self, "kid")
+
+    @_builtins.property
+    @pulumi.getter
     def n(self) -> Optional[_builtins.str]:
         """
         RSA Modulus
         """
         return pulumi.get(self, "n")
+
+    @_builtins.property
+    @pulumi.getter
+    def use(self) -> Optional[_builtins.str]:
+        """
+        Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = "sig"` explicitly to change an encryption key into a signing key.
+        """
+        return pulumi.get(self, "use")
 
     @_builtins.property
     @pulumi.getter
@@ -1425,7 +1438,7 @@ class SignonPolicyRulesRule(dict):
         :param Sequence[_builtins.str] device_assurances_included: Set of device assurance policy IDs to include.
         :param _builtins.bool device_is_managed: Require device to be managed by a device management system.
         :param _builtins.bool device_is_registered: Require device to be registered with Okta Verify.
-        :param _builtins.str factor_mode: Number of factors required: 1FA or 2FA.
+        :param _builtins.str factor_mode: Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
         :param Sequence[_builtins.str] groups_excluded: Set of group IDs to exclude from this rule.
         :param Sequence[_builtins.str] groups_included: Set of group IDs to include in this rule.
         :param _builtins.str id: (String) - The ID of this resource (same as `policy_id`).
@@ -1570,7 +1583,7 @@ class SignonPolicyRulesRule(dict):
     @pulumi.getter(name="factorMode")
     def factor_mode(self) -> Optional[_builtins.str]:
         """
-        Number of factors required: 1FA or 2FA.
+        Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
         """
         return pulumi.get(self, "factor_mode")
 

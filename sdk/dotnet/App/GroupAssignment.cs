@@ -20,6 +20,8 @@ namespace Pulumi.Okta.App
     /// assigned in multiple places in order to prevent a single
     /// destruction removing all of them.
     /// 
+    /// When AppReadBatching is enabled, refresh reads share a complete paginated app collection for up to 30 seconds across distinct resources in one provider configuration. Repeated reads and reads after management writes use fresh data; missing list entries are checked individually. Resource ownership is unchanged.
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp

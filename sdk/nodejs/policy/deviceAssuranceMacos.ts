@@ -2,52 +2,80 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "../types/input";
+import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * Manages a device assurance policy for macos.
+ * This resource allows you to create and configure a macOS Device Assurance Policy.
+ *
+ * > **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+ *
+ * ## Breaking Changes
+ *
+ * ### 1. Resource Name Unchanged
+ * The resource type remains `okta.policy.DeviceAssuranceMacos`. No changes are required to your resource addressing (`resource "okta.policy.DeviceAssuranceMacos" "example" { ... }`).
+ *
+ * ### 2. Schema Changes
+ * The resource now uses an updated API schema with the following changes:
+ * - `platform` is now a **required** attribute and must be set to `"MACOS"` (previously computed automatically)
+ * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute (previously a list of strings)
+ * - `diskEncryptionType` is now a nested block with an `include` attribute (previously a list of strings)
+ * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block (previously a plain string)
+ * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspOsFirewall`, `tpspBrowserVersion`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+ * - `createdDate` and `lastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+ * - New optional attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
  *
  * ## Example Usage
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as okta from "@pulumi/okta";
- * import * as std from "@pulumi/std";
  *
  * const example = new okta.policy.DeviceAssuranceMacos("example", {
- *     name: "example",
- *     osVersion: "12.4.6",
- *     diskEncryptionTypes: std.toset({
- *         input: ["ALL_INTERNAL_VOLUMES"],
- *     }).result,
+ *     name: "My macOS Policy",
+ *     platform: "MACOS",
  *     secureHardwarePresent: true,
- *     screenlockTypes: std.toset({
- *         input: [
- *             "BIOMETRIC",
- *             "PASSCODE",
- *         ],
- *     }).result,
- *     thirdPartySignalProviders: true,
- *     tpspBrowserVersion: "15393.27.0",
- *     tpspBuiltinDnsClientEnabled: true,
- *     tpspChromeRemoteDesktopAppBlocked: true,
- *     tpspDeviceEnrollmentDomain: "exampleDomain",
- *     tpspDiskEncrypted: true,
- *     tpspKeyTrustLevel: "CHROME_BROWSER_HW_KEY",
- *     tpspOsFirewall: true,
- *     tpspOsVersion: "10.0.19041",
- *     tpspPasswordProctectionWarningTrigger: "PASSWORD_PROTECTION_OFF",
- *     tpspRealtimeUrlCheckMode: true,
- *     tpspSafeBrowsingProtectionLevel: "ENHANCED_PROTECTION",
- *     tpspScreenLockSecured: true,
- *     tpspSiteIsolationEnabled: true,
+ * });
+ * const exampleWithProviders = new okta.policy.DeviceAssuranceMacos("example_with_providers", {
+ *     name: "My macOS Policy with Providers",
+ *     platform: "MACOS",
+ *     displayRemediationMode: "HIDE",
+ *     thirdPartySignalProviders: {
+ *         devicePostureIdP: {
+ *             compliant: true,
+ *             managed: true,
+ *         },
+ *         dtc: {
+ *             builtInDnsClientEnabled: true,
+ *             diskEncrypted: true,
+ *             osFirewall: true,
+ *             screenLockSecured: true,
+ *             siteIsolationEnabled: true,
+ *             realtimeUrlCheckMode: true,
+ *             safeBrowsingProtectionLevel: "ENHANCED_PROTECTION",
+ *             passwordProtectionWarningTrigger: "PASSWORD_PROTECTION_OFF",
+ *             deviceEnrollmentDomain: "example.com",
+ *             keyTrustLevel: "CHROME_BROWSER_HW_KEY",
+ *             osVersion: {
+ *                 minimum: "13",
+ *             },
+ *             browserVersion: {
+ *                 minimum: "110",
+ *             },
+ *         },
+ *     },
+ *     gracePeriod: {
+ *         type: "BY_DURATION",
+ *         expiry: "P30D",
+ *     },
  * });
  * ```
  *
  * ## Import
  *
  * ```sh
- * $ pulumi import okta:policy/deviceAssuranceMacos:DeviceAssuranceMacos example <device_assurance_id>
+ * $ pulumi import okta:policy/deviceAssuranceMacos:DeviceAssuranceMacos example <policy-id>
  * ```
  */
 export class DeviceAssuranceMacos extends pulumi.CustomResource {
@@ -90,101 +118,49 @@ export class DeviceAssuranceMacos extends pulumi.CustomResource {
     }
 
     /**
-     * Created by
+     * CreatedBy
      */
     declare public /*out*/ readonly createdBy: pulumi.Output<string>;
     /**
-     * Created date
+     * List of disk encryption type, can be `FULL`, `USER`
      */
-    declare public /*out*/ readonly createdDate: pulumi.Output<string>;
+    declare public readonly diskEncryptionType: pulumi.Output<outputs.policy.DeviceAssuranceMacosDiskEncryptionType | undefined>;
     /**
-     * List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
      */
-    declare public readonly diskEncryptionTypes: pulumi.Output<string[] | undefined>;
+    declare public readonly displayRemediationMode: pulumi.Output<string>;
     /**
-     * Last update
+     * Represents the Grace Period configuration for the device assurance policy
      */
-    declare public /*out*/ readonly lastUpdate: pulumi.Output<string>;
+    declare public readonly gracePeriod: pulumi.Output<outputs.policy.DeviceAssuranceMacosGracePeriod | undefined>;
     /**
-     * Last updated by
+     * LastUpdatedBy
      */
     declare public /*out*/ readonly lastUpdatedBy: pulumi.Output<string>;
     /**
-     * Name of the device assurance policy.
+     * Display name of the device assurance policy
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Minimum os version of the device in the device assurance policy.
+     * Specifies the OS version requirement.
      */
-    declare public readonly osVersion: pulumi.Output<string | undefined>;
+    declare public readonly osVersion: pulumi.Output<outputs.policy.DeviceAssuranceMacosOsVersion | undefined>;
     /**
-     * Policy device assurance platform
+     * Discriminator field identifying the variant type. Must be set to `"MACOS"`.
      */
-    declare public /*out*/ readonly platform: pulumi.Output<string>;
+    declare public readonly platform: pulumi.Output<string>;
     /**
      * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      */
-    declare public readonly screenlockTypes: pulumi.Output<string[] | undefined>;
+    declare public readonly screenLockType: pulumi.Output<outputs.policy.DeviceAssuranceMacosScreenLockType | undefined>;
     /**
-     * Is the device secure with hardware in the device assurance policy.
+     * Indicates if the device contains a secure hardware functionality
      */
     declare public readonly secureHardwarePresent: pulumi.Output<boolean | undefined>;
     /**
-     * Check to include third party signal provider
+     * Settings for third-party signal providers (based on the `MACOS` platform)
      */
-    declare public readonly thirdPartySignalProviders: pulumi.Output<boolean | undefined>;
-    /**
-     * Third party signal provider minimum browser version
-     */
-    declare public readonly tpspBrowserVersion: pulumi.Output<string | undefined>;
-    /**
-     * Third party signal provider builtin dns client enable
-     */
-    declare public readonly tpspBuiltinDnsClientEnabled: pulumi.Output<boolean | undefined>;
-    /**
-     * Third party signal provider chrome remote desktop app blocked
-     */
-    declare public readonly tpspChromeRemoteDesktopAppBlocked: pulumi.Output<boolean | undefined>;
-    /**
-     * Third party signal provider device enrollment domain
-     */
-    declare public readonly tpspDeviceEnrollmentDomain: pulumi.Output<string | undefined>;
-    /**
-     * Third party signal provider disk encrypted
-     */
-    declare public readonly tpspDiskEncrypted: pulumi.Output<boolean | undefined>;
-    /**
-     * Third party signal provider key trust level
-     */
-    declare public readonly tpspKeyTrustLevel: pulumi.Output<string | undefined>;
-    /**
-     * Third party signal provider os firewall
-     */
-    declare public readonly tpspOsFirewall: pulumi.Output<boolean | undefined>;
-    /**
-     * Third party signal provider minimum os version
-     */
-    declare public readonly tpspOsVersion: pulumi.Output<string | undefined>;
-    /**
-     * Third party signal provider password protection warning trigger
-     */
-    declare public readonly tpspPasswordProctectionWarningTrigger: pulumi.Output<string | undefined>;
-    /**
-     * Third party signal provider realtime url check mode
-     */
-    declare public readonly tpspRealtimeUrlCheckMode: pulumi.Output<boolean | undefined>;
-    /**
-     * Third party signal provider safe browsing protection level
-     */
-    declare public readonly tpspSafeBrowsingProtectionLevel: pulumi.Output<string | undefined>;
-    /**
-     * Third party signal provider screen lock secure
-     */
-    declare public readonly tpspScreenLockSecured: pulumi.Output<boolean | undefined>;
-    /**
-     * Third party signal provider site isolation enabled
-     */
-    declare public readonly tpspSiteIsolationEnabled: pulumi.Output<boolean | undefined>;
+    declare public readonly thirdPartySignalProviders: pulumi.Output<outputs.policy.DeviceAssuranceMacosThirdPartySignalProviders | undefined>;
 
     /**
      * Create a DeviceAssuranceMacos resource with the given unique name, arguments, and options.
@@ -193,62 +169,39 @@ export class DeviceAssuranceMacos extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    constructor(name: string, args?: DeviceAssuranceMacosArgs, opts?: pulumi.CustomResourceOptions)
+    constructor(name: string, args: DeviceAssuranceMacosArgs, opts?: pulumi.CustomResourceOptions)
     constructor(name: string, argsOrState?: DeviceAssuranceMacosArgs | DeviceAssuranceMacosState, opts?: pulumi.CustomResourceOptions) {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DeviceAssuranceMacosState | undefined;
             resourceInputs["createdBy"] = state?.createdBy;
-            resourceInputs["createdDate"] = state?.createdDate;
-            resourceInputs["diskEncryptionTypes"] = state?.diskEncryptionTypes;
-            resourceInputs["lastUpdate"] = state?.lastUpdate;
+            resourceInputs["diskEncryptionType"] = state?.diskEncryptionType;
+            resourceInputs["displayRemediationMode"] = state?.displayRemediationMode;
+            resourceInputs["gracePeriod"] = state?.gracePeriod;
             resourceInputs["lastUpdatedBy"] = state?.lastUpdatedBy;
             resourceInputs["name"] = state?.name;
             resourceInputs["osVersion"] = state?.osVersion;
             resourceInputs["platform"] = state?.platform;
-            resourceInputs["screenlockTypes"] = state?.screenlockTypes;
+            resourceInputs["screenLockType"] = state?.screenLockType;
             resourceInputs["secureHardwarePresent"] = state?.secureHardwarePresent;
             resourceInputs["thirdPartySignalProviders"] = state?.thirdPartySignalProviders;
-            resourceInputs["tpspBrowserVersion"] = state?.tpspBrowserVersion;
-            resourceInputs["tpspBuiltinDnsClientEnabled"] = state?.tpspBuiltinDnsClientEnabled;
-            resourceInputs["tpspChromeRemoteDesktopAppBlocked"] = state?.tpspChromeRemoteDesktopAppBlocked;
-            resourceInputs["tpspDeviceEnrollmentDomain"] = state?.tpspDeviceEnrollmentDomain;
-            resourceInputs["tpspDiskEncrypted"] = state?.tpspDiskEncrypted;
-            resourceInputs["tpspKeyTrustLevel"] = state?.tpspKeyTrustLevel;
-            resourceInputs["tpspOsFirewall"] = state?.tpspOsFirewall;
-            resourceInputs["tpspOsVersion"] = state?.tpspOsVersion;
-            resourceInputs["tpspPasswordProctectionWarningTrigger"] = state?.tpspPasswordProctectionWarningTrigger;
-            resourceInputs["tpspRealtimeUrlCheckMode"] = state?.tpspRealtimeUrlCheckMode;
-            resourceInputs["tpspSafeBrowsingProtectionLevel"] = state?.tpspSafeBrowsingProtectionLevel;
-            resourceInputs["tpspScreenLockSecured"] = state?.tpspScreenLockSecured;
-            resourceInputs["tpspSiteIsolationEnabled"] = state?.tpspSiteIsolationEnabled;
         } else {
             const args = argsOrState as DeviceAssuranceMacosArgs | undefined;
-            resourceInputs["diskEncryptionTypes"] = args?.diskEncryptionTypes;
+            if (args?.platform === undefined && !opts.urn) {
+                throw new Error("Missing required property 'platform'");
+            }
+            resourceInputs["diskEncryptionType"] = args?.diskEncryptionType;
+            resourceInputs["displayRemediationMode"] = args?.displayRemediationMode;
+            resourceInputs["gracePeriod"] = args?.gracePeriod;
             resourceInputs["name"] = args?.name;
             resourceInputs["osVersion"] = args?.osVersion;
-            resourceInputs["screenlockTypes"] = args?.screenlockTypes;
+            resourceInputs["platform"] = args?.platform;
+            resourceInputs["screenLockType"] = args?.screenLockType;
             resourceInputs["secureHardwarePresent"] = args?.secureHardwarePresent;
             resourceInputs["thirdPartySignalProviders"] = args?.thirdPartySignalProviders;
-            resourceInputs["tpspBrowserVersion"] = args?.tpspBrowserVersion;
-            resourceInputs["tpspBuiltinDnsClientEnabled"] = args?.tpspBuiltinDnsClientEnabled;
-            resourceInputs["tpspChromeRemoteDesktopAppBlocked"] = args?.tpspChromeRemoteDesktopAppBlocked;
-            resourceInputs["tpspDeviceEnrollmentDomain"] = args?.tpspDeviceEnrollmentDomain;
-            resourceInputs["tpspDiskEncrypted"] = args?.tpspDiskEncrypted;
-            resourceInputs["tpspKeyTrustLevel"] = args?.tpspKeyTrustLevel;
-            resourceInputs["tpspOsFirewall"] = args?.tpspOsFirewall;
-            resourceInputs["tpspOsVersion"] = args?.tpspOsVersion;
-            resourceInputs["tpspPasswordProctectionWarningTrigger"] = args?.tpspPasswordProctectionWarningTrigger;
-            resourceInputs["tpspRealtimeUrlCheckMode"] = args?.tpspRealtimeUrlCheckMode;
-            resourceInputs["tpspSafeBrowsingProtectionLevel"] = args?.tpspSafeBrowsingProtectionLevel;
-            resourceInputs["tpspScreenLockSecured"] = args?.tpspScreenLockSecured;
-            resourceInputs["tpspSiteIsolationEnabled"] = args?.tpspSiteIsolationEnabled;
             resourceInputs["createdBy"] = undefined /*out*/;
-            resourceInputs["createdDate"] = undefined /*out*/;
-            resourceInputs["lastUpdate"] = undefined /*out*/;
             resourceInputs["lastUpdatedBy"] = undefined /*out*/;
-            resourceInputs["platform"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(DeviceAssuranceMacos.__pulumiType, name, resourceInputs, opts);
@@ -260,101 +213,49 @@ export class DeviceAssuranceMacos extends pulumi.CustomResource {
  */
 export interface DeviceAssuranceMacosState {
     /**
-     * Created by
+     * CreatedBy
      */
     createdBy?: pulumi.Input<string | undefined>;
     /**
-     * Created date
+     * List of disk encryption type, can be `FULL`, `USER`
      */
-    createdDate?: pulumi.Input<string | undefined>;
+    diskEncryptionType?: pulumi.Input<inputs.policy.DeviceAssuranceMacosDiskEncryptionType | undefined>;
     /**
-     * List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
      */
-    diskEncryptionTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    displayRemediationMode?: pulumi.Input<string | undefined>;
     /**
-     * Last update
+     * Represents the Grace Period configuration for the device assurance policy
      */
-    lastUpdate?: pulumi.Input<string | undefined>;
+    gracePeriod?: pulumi.Input<inputs.policy.DeviceAssuranceMacosGracePeriod | undefined>;
     /**
-     * Last updated by
+     * LastUpdatedBy
      */
     lastUpdatedBy?: pulumi.Input<string | undefined>;
     /**
-     * Name of the device assurance policy.
+     * Display name of the device assurance policy
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Minimum os version of the device in the device assurance policy.
+     * Specifies the OS version requirement.
      */
-    osVersion?: pulumi.Input<string | undefined>;
+    osVersion?: pulumi.Input<inputs.policy.DeviceAssuranceMacosOsVersion | undefined>;
     /**
-     * Policy device assurance platform
+     * Discriminator field identifying the variant type. Must be set to `"MACOS"`.
      */
     platform?: pulumi.Input<string | undefined>;
     /**
      * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      */
-    screenlockTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    screenLockType?: pulumi.Input<inputs.policy.DeviceAssuranceMacosScreenLockType | undefined>;
     /**
-     * Is the device secure with hardware in the device assurance policy.
+     * Indicates if the device contains a secure hardware functionality
      */
     secureHardwarePresent?: pulumi.Input<boolean | undefined>;
     /**
-     * Check to include third party signal provider
+     * Settings for third-party signal providers (based on the `MACOS` platform)
      */
-    thirdPartySignalProviders?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider minimum browser version
-     */
-    tpspBrowserVersion?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider builtin dns client enable
-     */
-    tpspBuiltinDnsClientEnabled?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider chrome remote desktop app blocked
-     */
-    tpspChromeRemoteDesktopAppBlocked?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider device enrollment domain
-     */
-    tpspDeviceEnrollmentDomain?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider disk encrypted
-     */
-    tpspDiskEncrypted?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider key trust level
-     */
-    tpspKeyTrustLevel?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider os firewall
-     */
-    tpspOsFirewall?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider minimum os version
-     */
-    tpspOsVersion?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider password protection warning trigger
-     */
-    tpspPasswordProctectionWarningTrigger?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider realtime url check mode
-     */
-    tpspRealtimeUrlCheckMode?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider safe browsing protection level
-     */
-    tpspSafeBrowsingProtectionLevel?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider screen lock secure
-     */
-    tpspScreenLockSecured?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider site isolation enabled
-     */
-    tpspSiteIsolationEnabled?: pulumi.Input<boolean | undefined>;
+    thirdPartySignalProviders?: pulumi.Input<inputs.policy.DeviceAssuranceMacosThirdPartySignalProviders | undefined>;
 }
 
 /**
@@ -362,79 +263,39 @@ export interface DeviceAssuranceMacosState {
  */
 export interface DeviceAssuranceMacosArgs {
     /**
-     * List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
+     * List of disk encryption type, can be `FULL`, `USER`
      */
-    diskEncryptionTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    diskEncryptionType?: pulumi.Input<inputs.policy.DeviceAssuranceMacosDiskEncryptionType | undefined>;
     /**
-     * Name of the device assurance policy.
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+     */
+    displayRemediationMode?: pulumi.Input<string | undefined>;
+    /**
+     * Represents the Grace Period configuration for the device assurance policy
+     */
+    gracePeriod?: pulumi.Input<inputs.policy.DeviceAssuranceMacosGracePeriod | undefined>;
+    /**
+     * Display name of the device assurance policy
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Minimum os version of the device in the device assurance policy.
+     * Specifies the OS version requirement.
      */
-    osVersion?: pulumi.Input<string | undefined>;
+    osVersion?: pulumi.Input<inputs.policy.DeviceAssuranceMacosOsVersion | undefined>;
+    /**
+     * Discriminator field identifying the variant type. Must be set to `"MACOS"`.
+     */
+    platform: pulumi.Input<string>;
     /**
      * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      */
-    screenlockTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    screenLockType?: pulumi.Input<inputs.policy.DeviceAssuranceMacosScreenLockType | undefined>;
     /**
-     * Is the device secure with hardware in the device assurance policy.
+     * Indicates if the device contains a secure hardware functionality
      */
     secureHardwarePresent?: pulumi.Input<boolean | undefined>;
     /**
-     * Check to include third party signal provider
+     * Settings for third-party signal providers (based on the `MACOS` platform)
      */
-    thirdPartySignalProviders?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider minimum browser version
-     */
-    tpspBrowserVersion?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider builtin dns client enable
-     */
-    tpspBuiltinDnsClientEnabled?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider chrome remote desktop app blocked
-     */
-    tpspChromeRemoteDesktopAppBlocked?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider device enrollment domain
-     */
-    tpspDeviceEnrollmentDomain?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider disk encrypted
-     */
-    tpspDiskEncrypted?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider key trust level
-     */
-    tpspKeyTrustLevel?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider os firewall
-     */
-    tpspOsFirewall?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider minimum os version
-     */
-    tpspOsVersion?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider password protection warning trigger
-     */
-    tpspPasswordProctectionWarningTrigger?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider realtime url check mode
-     */
-    tpspRealtimeUrlCheckMode?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider safe browsing protection level
-     */
-    tpspSafeBrowsingProtectionLevel?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider screen lock secure
-     */
-    tpspScreenLockSecured?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider site isolation enabled
-     */
-    tpspSiteIsolationEnabled?: pulumi.Input<boolean | undefined>;
+    thirdPartySignalProviders?: pulumi.Input<inputs.policy.DeviceAssuranceMacosThirdPartySignalProviders | undefined>;
 }

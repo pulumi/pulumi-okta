@@ -38,7 +38,7 @@ class SessionViolationPolicyRuleArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_excludes: List of network zone IDs to exclude. Required when `network_connection` is set to `ZONE`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_includes: List of network zone IDs to include. Required when `network_connection` is set to `ZONE`.
         :param pulumi.Input[_builtins.bool] policy_evaluation_enabled: When `true`, the sign-on policies of the session are evaluated when a session violation is detected. Default is `true`.
-        :param pulumi.Input[_builtins.int] priority: Priority of the rule. Rules are evaluated in priority order.
+        :param pulumi.Input[_builtins.int] priority: Priority of the rule. If not set, the rule keeps its current priority.
         :param pulumi.Input[_builtins.str] status: Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
         """
         pulumi.set(__self__, "min_risk_level", min_risk_level)
@@ -146,7 +146,7 @@ class SessionViolationPolicyRuleArgs:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Priority of the rule. Rules are evaluated in priority order.
+        Priority of the rule. If not set, the rule keeps its current priority.
         """
         return pulumi.get(self, "priority")
 
@@ -189,7 +189,7 @@ class _SessionViolationPolicyRuleState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_includes: List of network zone IDs to include. Required when `network_connection` is set to `ZONE`.
         :param pulumi.Input[_builtins.bool] policy_evaluation_enabled: When `true`, the sign-on policies of the session are evaluated when a session violation is detected. Default is `true`.
         :param pulumi.Input[_builtins.str] policy_id: ID of the Session Violation Detection Policy. Use the `get_session_violation_policy` data source to get this ID.
-        :param pulumi.Input[_builtins.int] priority: Priority of the rule. Rules are evaluated in priority order.
+        :param pulumi.Input[_builtins.int] priority: Priority of the rule. If not set, the rule keeps its current priority.
         :param pulumi.Input[_builtins.str] status: Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
         """
         if min_risk_level is not None:
@@ -299,7 +299,7 @@ class _SessionViolationPolicyRuleState:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Priority of the rule. Rules are evaluated in priority order.
+        Priority of the rule. If not set, the rule keeps its current priority.
         """
         return pulumi.get(self, "priority")
 
@@ -379,7 +379,7 @@ class SessionViolationPolicyRule(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_includes: List of network zone IDs to include. Required when `network_connection` is set to `ZONE`.
         :param pulumi.Input[_builtins.bool] policy_evaluation_enabled: When `true`, the sign-on policies of the session are evaluated when a session violation is detected. Default is `true`.
         :param pulumi.Input[_builtins.str] policy_id: ID of the Session Violation Detection Policy. Use the `get_session_violation_policy` data source to get this ID.
-        :param pulumi.Input[_builtins.int] priority: Priority of the rule. Rules are evaluated in priority order.
+        :param pulumi.Input[_builtins.int] priority: Priority of the rule. If not set, the rule keeps its current priority.
         :param pulumi.Input[_builtins.str] status: Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
         """
         ...
@@ -501,7 +501,7 @@ class SessionViolationPolicyRule(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] network_includes: List of network zone IDs to include. Required when `network_connection` is set to `ZONE`.
         :param pulumi.Input[_builtins.bool] policy_evaluation_enabled: When `true`, the sign-on policies of the session are evaluated when a session violation is detected. Default is `true`.
         :param pulumi.Input[_builtins.str] policy_id: ID of the Session Violation Detection Policy. Use the `get_session_violation_policy` data source to get this ID.
-        :param pulumi.Input[_builtins.int] priority: Priority of the rule. Rules are evaluated in priority order.
+        :param pulumi.Input[_builtins.int] priority: Priority of the rule. If not set, the rule keeps its current priority.
         :param pulumi.Input[_builtins.str] status: Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -603,7 +603,7 @@ class SessionViolationPolicyRule(pulumi.CustomResource):
     @pulumi.getter
     def priority(self) -> pulumi.Output[_builtins.int]:
         """
-        Priority of the rule. Rules are evaluated in priority order.
+        Priority of the rule. If not set, the rule keeps its current priority.
         """
         return pulumi.get(self, "priority")
 

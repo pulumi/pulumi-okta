@@ -2,10 +2,26 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "../types/input";
+import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * Manages a device assurance policy for chromeos.
+ * This resource allows you to create and configure a ChromeOS Device Assurance Policy.
+ *
+ * > **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+ *
+ * ## Breaking Changes
+ *
+ * ### 1. Resource Name Unchanged
+ * The resource type remains `okta.policy.DeviceAssuranceChromeos`. No changes are required to your resource addressing (`resource "okta.policy.DeviceAssuranceChromeos" "example" { ... }`).
+ *
+ * ### 2. Schema Changes
+ * The resource now uses an updated API schema with the following changes:
+ * - `platform` is now a **required** attribute and must be set to `"CHROMEOS"` (previously computed automatically)
+ * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspOsFirewall`, `tpspBrowserVersion`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix (for example `diskEncrypted`, `osFirewall`, `browserVersion { minimum = ... }`)
+ * - `createdDate` and `lastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+ * - New optional attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
  *
  * ## Example Usage
  *
@@ -14,28 +30,54 @@ import * as utilities from "../utilities";
  * import * as okta from "@pulumi/okta";
  *
  * const example = new okta.policy.DeviceAssuranceChromeos("example", {
- *     name: "example",
- *     tpspAllowScreenLock: true,
- *     tpspBrowserVersion: "15393.27.0",
- *     tpspBuiltinDnsClientEnabled: true,
- *     tpspChromeRemoteDesktopAppBlocked: true,
- *     tpspDeviceEnrollmentDomain: "exampleDomain",
- *     tpspDiskEncrypted: true,
- *     tpspKeyTrustLevel: "CHROME_OS_VERIFIED_MODE",
- *     tpspOsFirewall: true,
- *     tpspOsVersion: "10.0.19041.1110",
- *     tpspPasswordProctectionWarningTrigger: "PASSWORD_PROTECTION_OFF",
- *     tpspRealtimeUrlCheckMode: true,
- *     tpspSafeBrowsingProtectionLevel: "ENHANCED_PROTECTION",
- *     tpspScreenLockSecured: true,
- *     tpspSiteIsolationEnabled: true,
+ *     name: "My ChromeOS Policy",
+ *     platform: "CHROMEOS",
+ *     thirdPartySignalProviders: {
+ *         devicePostureIdP: {
+ *             compliant: true,
+ *         },
+ *     },
+ * });
+ * const exampleWithProviders = new okta.policy.DeviceAssuranceChromeos("example_with_providers", {
+ *     name: "My ChromeOS Policy with Providers",
+ *     platform: "CHROMEOS",
+ *     displayRemediationMode: "HIDE",
+ *     thirdPartySignalProviders: {
+ *         devicePostureIdP: {
+ *             compliant: true,
+ *             managed: true,
+ *         },
+ *         dtc: {
+ *             allowScreenLock: true,
+ *             diskEncrypted: true,
+ *             managedDevice: true,
+ *             osFirewall: true,
+ *             screenLockSecured: true,
+ *             siteIsolationEnabled: true,
+ *             realtimeUrlCheckMode: true,
+ *             safeBrowsingProtectionLevel: "ENHANCED_PROTECTION",
+ *             passwordProtectionWarningTrigger: "PASSWORD_PROTECTION_OFF",
+ *             deviceEnrollmentDomain: "example.com",
+ *             keyTrustLevel: "CHROME_BROWSER_HW_KEY",
+ *             osVersion: {
+ *                 minimum: "110",
+ *             },
+ *             browserVersion: {
+ *                 minimum: "110",
+ *             },
+ *         },
+ *     },
+ *     gracePeriod: {
+ *         type: "BY_DURATION",
+ *         expiry: "P30D",
+ *     },
  * });
  * ```
  *
  * ## Import
  *
  * ```sh
- * $ pulumi import okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos example <device_assurance_id>
+ * $ pulumi import okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos example <policy-id>
  * ```
  */
 export class DeviceAssuranceChromeos extends pulumi.CustomResource {
@@ -78,85 +120,33 @@ export class DeviceAssuranceChromeos extends pulumi.CustomResource {
     }
 
     /**
-     * Created by
+     * CreatedBy
      */
     declare public /*out*/ readonly createdBy: pulumi.Output<string>;
     /**
-     * Created date
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
      */
-    declare public /*out*/ readonly createdDate: pulumi.Output<string>;
+    declare public readonly displayRemediationMode: pulumi.Output<string>;
     /**
-     * Last update
+     * Represents the Grace Period configuration for the device assurance policy
      */
-    declare public /*out*/ readonly lastUpdate: pulumi.Output<string>;
+    declare public readonly gracePeriod: pulumi.Output<outputs.policy.DeviceAssuranceChromeosGracePeriod | undefined>;
     /**
-     * Last updated by
+     * LastUpdatedBy
      */
     declare public /*out*/ readonly lastUpdatedBy: pulumi.Output<string>;
     /**
-     * Name of the device assurance policy.
+     * Display name of the device assurance policy
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Policy device assurance platform
+     * Discriminator field identifying the variant type. Must be set to "CHROMEOS".
      */
-    declare public /*out*/ readonly platform: pulumi.Output<string>;
+    declare public readonly platform: pulumi.Output<string>;
     /**
-     * Third party signal provider allow screen lock
+     * Settings for third-party signal providers (based on the `CHROMEOS` platform)
      */
-    declare public readonly tpspAllowScreenLock: pulumi.Output<boolean | undefined>;
-    /**
-     * Third party signal provider minimum browser version
-     */
-    declare public readonly tpspBrowserVersion: pulumi.Output<string | undefined>;
-    /**
-     * Third party signal provider builtin dns client enabled
-     */
-    declare public readonly tpspBuiltinDnsClientEnabled: pulumi.Output<boolean | undefined>;
-    /**
-     * Third party signal provider chrome remote desktop app blocked
-     */
-    declare public readonly tpspChromeRemoteDesktopAppBlocked: pulumi.Output<boolean | undefined>;
-    /**
-     * Third party signal provider device enrollment domain
-     */
-    declare public readonly tpspDeviceEnrollmentDomain: pulumi.Output<string | undefined>;
-    /**
-     * Third party signal provider disk encrypted
-     */
-    declare public readonly tpspDiskEncrypted: pulumi.Output<boolean | undefined>;
-    /**
-     * Third party signal provider key trust level
-     */
-    declare public readonly tpspKeyTrustLevel: pulumi.Output<string | undefined>;
-    /**
-     * Third party signal provider os firewall
-     */
-    declare public readonly tpspOsFirewall: pulumi.Output<boolean | undefined>;
-    /**
-     * Third party signal provider minimum os version
-     */
-    declare public readonly tpspOsVersion: pulumi.Output<string | undefined>;
-    /**
-     * Third party signal provider password protection warning trigger
-     */
-    declare public readonly tpspPasswordProctectionWarningTrigger: pulumi.Output<string | undefined>;
-    /**
-     * Third party signal provider realtime url check mode
-     */
-    declare public readonly tpspRealtimeUrlCheckMode: pulumi.Output<boolean | undefined>;
-    /**
-     * Third party signal provider safe browsing protection level
-     */
-    declare public readonly tpspSafeBrowsingProtectionLevel: pulumi.Output<string | undefined>;
-    /**
-     * Third party signal provider screen lock secure
-     */
-    declare public readonly tpspScreenLockSecured: pulumi.Output<boolean | undefined>;
-    /**
-     * Third party signal provider site isolation enabled
-     */
-    declare public readonly tpspSiteIsolationEnabled: pulumi.Output<boolean | undefined>;
+    declare public readonly thirdPartySignalProviders: pulumi.Output<outputs.policy.DeviceAssuranceChromeosThirdPartySignalProviders | undefined>;
 
     /**
      * Create a DeviceAssuranceChromeos resource with the given unique name, arguments, and options.
@@ -165,54 +155,31 @@ export class DeviceAssuranceChromeos extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    constructor(name: string, args?: DeviceAssuranceChromeosArgs, opts?: pulumi.CustomResourceOptions)
+    constructor(name: string, args: DeviceAssuranceChromeosArgs, opts?: pulumi.CustomResourceOptions)
     constructor(name: string, argsOrState?: DeviceAssuranceChromeosArgs | DeviceAssuranceChromeosState, opts?: pulumi.CustomResourceOptions) {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DeviceAssuranceChromeosState | undefined;
             resourceInputs["createdBy"] = state?.createdBy;
-            resourceInputs["createdDate"] = state?.createdDate;
-            resourceInputs["lastUpdate"] = state?.lastUpdate;
+            resourceInputs["displayRemediationMode"] = state?.displayRemediationMode;
+            resourceInputs["gracePeriod"] = state?.gracePeriod;
             resourceInputs["lastUpdatedBy"] = state?.lastUpdatedBy;
             resourceInputs["name"] = state?.name;
             resourceInputs["platform"] = state?.platform;
-            resourceInputs["tpspAllowScreenLock"] = state?.tpspAllowScreenLock;
-            resourceInputs["tpspBrowserVersion"] = state?.tpspBrowserVersion;
-            resourceInputs["tpspBuiltinDnsClientEnabled"] = state?.tpspBuiltinDnsClientEnabled;
-            resourceInputs["tpspChromeRemoteDesktopAppBlocked"] = state?.tpspChromeRemoteDesktopAppBlocked;
-            resourceInputs["tpspDeviceEnrollmentDomain"] = state?.tpspDeviceEnrollmentDomain;
-            resourceInputs["tpspDiskEncrypted"] = state?.tpspDiskEncrypted;
-            resourceInputs["tpspKeyTrustLevel"] = state?.tpspKeyTrustLevel;
-            resourceInputs["tpspOsFirewall"] = state?.tpspOsFirewall;
-            resourceInputs["tpspOsVersion"] = state?.tpspOsVersion;
-            resourceInputs["tpspPasswordProctectionWarningTrigger"] = state?.tpspPasswordProctectionWarningTrigger;
-            resourceInputs["tpspRealtimeUrlCheckMode"] = state?.tpspRealtimeUrlCheckMode;
-            resourceInputs["tpspSafeBrowsingProtectionLevel"] = state?.tpspSafeBrowsingProtectionLevel;
-            resourceInputs["tpspScreenLockSecured"] = state?.tpspScreenLockSecured;
-            resourceInputs["tpspSiteIsolationEnabled"] = state?.tpspSiteIsolationEnabled;
+            resourceInputs["thirdPartySignalProviders"] = state?.thirdPartySignalProviders;
         } else {
             const args = argsOrState as DeviceAssuranceChromeosArgs | undefined;
+            if (args?.platform === undefined && !opts.urn) {
+                throw new Error("Missing required property 'platform'");
+            }
+            resourceInputs["displayRemediationMode"] = args?.displayRemediationMode;
+            resourceInputs["gracePeriod"] = args?.gracePeriod;
             resourceInputs["name"] = args?.name;
-            resourceInputs["tpspAllowScreenLock"] = args?.tpspAllowScreenLock;
-            resourceInputs["tpspBrowserVersion"] = args?.tpspBrowserVersion;
-            resourceInputs["tpspBuiltinDnsClientEnabled"] = args?.tpspBuiltinDnsClientEnabled;
-            resourceInputs["tpspChromeRemoteDesktopAppBlocked"] = args?.tpspChromeRemoteDesktopAppBlocked;
-            resourceInputs["tpspDeviceEnrollmentDomain"] = args?.tpspDeviceEnrollmentDomain;
-            resourceInputs["tpspDiskEncrypted"] = args?.tpspDiskEncrypted;
-            resourceInputs["tpspKeyTrustLevel"] = args?.tpspKeyTrustLevel;
-            resourceInputs["tpspOsFirewall"] = args?.tpspOsFirewall;
-            resourceInputs["tpspOsVersion"] = args?.tpspOsVersion;
-            resourceInputs["tpspPasswordProctectionWarningTrigger"] = args?.tpspPasswordProctectionWarningTrigger;
-            resourceInputs["tpspRealtimeUrlCheckMode"] = args?.tpspRealtimeUrlCheckMode;
-            resourceInputs["tpspSafeBrowsingProtectionLevel"] = args?.tpspSafeBrowsingProtectionLevel;
-            resourceInputs["tpspScreenLockSecured"] = args?.tpspScreenLockSecured;
-            resourceInputs["tpspSiteIsolationEnabled"] = args?.tpspSiteIsolationEnabled;
+            resourceInputs["platform"] = args?.platform;
+            resourceInputs["thirdPartySignalProviders"] = args?.thirdPartySignalProviders;
             resourceInputs["createdBy"] = undefined /*out*/;
-            resourceInputs["createdDate"] = undefined /*out*/;
-            resourceInputs["lastUpdate"] = undefined /*out*/;
             resourceInputs["lastUpdatedBy"] = undefined /*out*/;
-            resourceInputs["platform"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(DeviceAssuranceChromeos.__pulumiType, name, resourceInputs, opts);
@@ -224,85 +191,33 @@ export class DeviceAssuranceChromeos extends pulumi.CustomResource {
  */
 export interface DeviceAssuranceChromeosState {
     /**
-     * Created by
+     * CreatedBy
      */
     createdBy?: pulumi.Input<string | undefined>;
     /**
-     * Created date
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
      */
-    createdDate?: pulumi.Input<string | undefined>;
+    displayRemediationMode?: pulumi.Input<string | undefined>;
     /**
-     * Last update
+     * Represents the Grace Period configuration for the device assurance policy
      */
-    lastUpdate?: pulumi.Input<string | undefined>;
+    gracePeriod?: pulumi.Input<inputs.policy.DeviceAssuranceChromeosGracePeriod | undefined>;
     /**
-     * Last updated by
+     * LastUpdatedBy
      */
     lastUpdatedBy?: pulumi.Input<string | undefined>;
     /**
-     * Name of the device assurance policy.
+     * Display name of the device assurance policy
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Policy device assurance platform
+     * Discriminator field identifying the variant type. Must be set to "CHROMEOS".
      */
     platform?: pulumi.Input<string | undefined>;
     /**
-     * Third party signal provider allow screen lock
+     * Settings for third-party signal providers (based on the `CHROMEOS` platform)
      */
-    tpspAllowScreenLock?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider minimum browser version
-     */
-    tpspBrowserVersion?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider builtin dns client enabled
-     */
-    tpspBuiltinDnsClientEnabled?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider chrome remote desktop app blocked
-     */
-    tpspChromeRemoteDesktopAppBlocked?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider device enrollment domain
-     */
-    tpspDeviceEnrollmentDomain?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider disk encrypted
-     */
-    tpspDiskEncrypted?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider key trust level
-     */
-    tpspKeyTrustLevel?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider os firewall
-     */
-    tpspOsFirewall?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider minimum os version
-     */
-    tpspOsVersion?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider password protection warning trigger
-     */
-    tpspPasswordProctectionWarningTrigger?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider realtime url check mode
-     */
-    tpspRealtimeUrlCheckMode?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider safe browsing protection level
-     */
-    tpspSafeBrowsingProtectionLevel?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider screen lock secure
-     */
-    tpspScreenLockSecured?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider site isolation enabled
-     */
-    tpspSiteIsolationEnabled?: pulumi.Input<boolean | undefined>;
+    thirdPartySignalProviders?: pulumi.Input<inputs.policy.DeviceAssuranceChromeosThirdPartySignalProviders | undefined>;
 }
 
 /**
@@ -310,63 +225,23 @@ export interface DeviceAssuranceChromeosState {
  */
 export interface DeviceAssuranceChromeosArgs {
     /**
-     * Name of the device assurance policy.
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+     */
+    displayRemediationMode?: pulumi.Input<string | undefined>;
+    /**
+     * Represents the Grace Period configuration for the device assurance policy
+     */
+    gracePeriod?: pulumi.Input<inputs.policy.DeviceAssuranceChromeosGracePeriod | undefined>;
+    /**
+     * Display name of the device assurance policy
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Third party signal provider allow screen lock
+     * Discriminator field identifying the variant type. Must be set to "CHROMEOS".
      */
-    tpspAllowScreenLock?: pulumi.Input<boolean | undefined>;
+    platform: pulumi.Input<string>;
     /**
-     * Third party signal provider minimum browser version
+     * Settings for third-party signal providers (based on the `CHROMEOS` platform)
      */
-    tpspBrowserVersion?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider builtin dns client enabled
-     */
-    tpspBuiltinDnsClientEnabled?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider chrome remote desktop app blocked
-     */
-    tpspChromeRemoteDesktopAppBlocked?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider device enrollment domain
-     */
-    tpspDeviceEnrollmentDomain?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider disk encrypted
-     */
-    tpspDiskEncrypted?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider key trust level
-     */
-    tpspKeyTrustLevel?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider os firewall
-     */
-    tpspOsFirewall?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider minimum os version
-     */
-    tpspOsVersion?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider password protection warning trigger
-     */
-    tpspPasswordProctectionWarningTrigger?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider realtime url check mode
-     */
-    tpspRealtimeUrlCheckMode?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider safe browsing protection level
-     */
-    tpspSafeBrowsingProtectionLevel?: pulumi.Input<string | undefined>;
-    /**
-     * Third party signal provider screen lock secure
-     */
-    tpspScreenLockSecured?: pulumi.Input<boolean | undefined>;
-    /**
-     * Third party signal provider site isolation enabled
-     */
-    tpspSiteIsolationEnabled?: pulumi.Input<boolean | undefined>;
+    thirdPartySignalProviders?: pulumi.Input<inputs.policy.DeviceAssuranceChromeosThirdPartySignalProviders | undefined>;
 }

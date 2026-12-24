@@ -429,14 +429,14 @@ public final class OAuthArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+     * JSON Web Key Set (JWKS) for application.
      * 
      */
     @Import(name="jwks")
     private @Nullable Output<List<OAuthJwkArgs>> jwks;
 
     /**
-     * @return JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+     * @return JSON Web Key Set (JWKS) for application.
      * 
      */
     public Optional<Output<List<OAuthJwkArgs>>> jwks() {
@@ -789,18 +789,18 @@ public final class OAuthArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of client application.
+     * The type of client application. Required unless `preconfiguredApp` is set; some catalog applications have no type.
      * 
      */
-    @Import(name="type", required=true)
-    private Output<String> type;
+    @Import(name="type")
+    private @Nullable Output<String> type;
 
     /**
-     * @return The type of client application.
+     * @return The type of client application. Required unless `preconfiguredApp` is set; some catalog applications have no type.
      * 
      */
-    public Output<String> type() {
-        return this.type;
+    public Optional<Output<String>> type() {
+        return Optional.ofNullable(this.type);
     }
 
     /**
@@ -1530,7 +1530,7 @@ public final class OAuthArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jwks JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+         * @param jwks JSON Web Key Set (JWKS) for application.
          * 
          * @return builder
          * 
@@ -1541,7 +1541,7 @@ public final class OAuthArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jwks JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+         * @param jwks JSON Web Key Set (JWKS) for application.
          * 
          * @return builder
          * 
@@ -1551,7 +1551,7 @@ public final class OAuthArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jwks JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+         * @param jwks JSON Web Key Set (JWKS) for application.
          * 
          * @return builder
          * 
@@ -2084,18 +2084,18 @@ public final class OAuthArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The type of client application.
+         * @param type The type of client application. Required unless `preconfiguredApp` is set; some catalog applications have no type.
          * 
          * @return builder
          * 
          */
-        public Builder type(Output<String> type) {
+        public Builder type(@Nullable Output<String> type) {
             $.type = type;
             return this;
         }
 
         /**
-         * @param type The type of client application.
+         * @param type The type of client application. Required unless `preconfiguredApp` is set; some catalog applications have no type.
          * 
          * @return builder
          * 
@@ -2212,9 +2212,6 @@ public final class OAuthArgs extends com.pulumi.resources.ResourceArgs {
         public OAuthArgs build() {
             if ($.label == null) {
                 throw new MissingRequiredPropertyException("OAuthArgs", "label");
-            }
-            if ($.type == null) {
-                throw new MissingRequiredPropertyException("OAuthArgs", "type");
             }
             return $;
         }

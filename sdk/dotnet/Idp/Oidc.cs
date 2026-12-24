@@ -225,7 +225,7 @@ namespace Pulumi.Okta.Idp
         public Output<ImmutableArray<string>> Scopes { get; private set; } = null!;
 
         /// <summary>
-        /// OIDC IdP logout endpoint. Must be specified when `ParticipateSlo` is set to true.
+        /// OIDC IdP logout endpoint. Must be specified when `ParticipateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
         /// </summary>
         [Output("sloUrl")]
         public Output<string?> SloUrl { get; private set; } = null!;
@@ -564,7 +564,7 @@ namespace Pulumi.Okta.Idp
         }
 
         /// <summary>
-        /// OIDC IdP logout endpoint. Must be specified when `ParticipateSlo` is set to true.
+        /// OIDC IdP logout endpoint. Must be specified when `ParticipateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
         /// </summary>
         [Input("sloUrl")]
         public Input<string>? SloUrl { get; set; }
@@ -848,7 +848,7 @@ namespace Pulumi.Okta.Idp
         }
 
         /// <summary>
-        /// OIDC IdP logout endpoint. Must be specified when `ParticipateSlo` is set to true.
+        /// OIDC IdP logout endpoint. Must be specified when `ParticipateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
         /// </summary>
         [Input("sloUrl")]
         public Input<string>? SloUrl { get; set; }

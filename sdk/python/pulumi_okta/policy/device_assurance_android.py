@@ -13,52 +13,105 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['DeviceAssuranceAndroidArgs', 'DeviceAssuranceAndroid']
 
 @pulumi.input_type
 class DeviceAssuranceAndroidArgs:
     def __init__(__self__, *,
-                 disk_encryption_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 platform: pulumi.Input[_builtins.str],
+                 disk_encryption_type: pulumi.Input[Optional['DeviceAssuranceAndroidDiskEncryptionTypeArgs']] = None,
+                 display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 grace_period: pulumi.Input[Optional['DeviceAssuranceAndroidGracePeriodArgs']] = None,
                  jailbreak: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 os_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 screenlock_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None):
+                 os_version: pulumi.Input[Optional['DeviceAssuranceAndroidOsVersionArgs']] = None,
+                 screen_lock_type: pulumi.Input[Optional['DeviceAssuranceAndroidScreenLockTypeArgs']] = None,
+                 secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None,
+                 third_party_signal_providers: pulumi.Input[Optional['DeviceAssuranceAndroidThirdPartySignalProvidersArgs']] = None):
         """
         The set of arguments for constructing a DeviceAssuranceAndroid resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_encryption_types: List of disk encryption type, can be `FULL`, `USER`
+        :param pulumi.Input[_builtins.str] platform: Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
+        :param pulumi.Input['DeviceAssuranceAndroidDiskEncryptionTypeArgs'] disk_encryption_type: List of disk encryption type, can be `FULL`, `USER`
+        :param pulumi.Input[_builtins.str] display_remediation_mode: Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+        :param pulumi.Input['DeviceAssuranceAndroidGracePeriodArgs'] grace_period: Represents the Grace Period configuration for the device assurance policy
         :param pulumi.Input[_builtins.bool] jailbreak: Is the device jailbroken in the device assurance policy.
-        :param pulumi.Input[_builtins.str] name: Policy device assurance name
-        :param pulumi.Input[_builtins.str] os_version: Minimum os version of the device in the device assurance policy.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] screenlock_types: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-        :param pulumi.Input[_builtins.bool] secure_hardware_present: Indicates if the device contains a secure hardware functionality
+        :param pulumi.Input[_builtins.str] name: Display name of the device assurance policy.
+        :param pulumi.Input['DeviceAssuranceAndroidOsVersionArgs'] os_version: Specifies the OS version requirement.
+        :param pulumi.Input['DeviceAssuranceAndroidScreenLockTypeArgs'] screen_lock_type: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+        :param pulumi.Input[_builtins.bool] secure_hardware_present: Indicates if the device contains a secure hardware functionality.
+        :param pulumi.Input['DeviceAssuranceAndroidThirdPartySignalProvidersArgs'] third_party_signal_providers: Settings for third-party signal providers (based on the `ANDROID` platform)
         """
-        if disk_encryption_types is not None:
-            pulumi.set(__self__, "disk_encryption_types", disk_encryption_types)
+        pulumi.set(__self__, "platform", platform)
+        if disk_encryption_type is not None:
+            pulumi.set(__self__, "disk_encryption_type", disk_encryption_type)
+        if display_remediation_mode is not None:
+            pulumi.set(__self__, "display_remediation_mode", display_remediation_mode)
+        if grace_period is not None:
+            pulumi.set(__self__, "grace_period", grace_period)
         if jailbreak is not None:
             pulumi.set(__self__, "jailbreak", jailbreak)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if os_version is not None:
             pulumi.set(__self__, "os_version", os_version)
-        if screenlock_types is not None:
-            pulumi.set(__self__, "screenlock_types", screenlock_types)
+        if screen_lock_type is not None:
+            pulumi.set(__self__, "screen_lock_type", screen_lock_type)
         if secure_hardware_present is not None:
             pulumi.set(__self__, "secure_hardware_present", secure_hardware_present)
+        if third_party_signal_providers is not None:
+            pulumi.set(__self__, "third_party_signal_providers", third_party_signal_providers)
 
     @_builtins.property
-    @pulumi.getter(name="diskEncryptionTypes")
-    def disk_encryption_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    @pulumi.getter
+    def platform(self) -> pulumi.Input[_builtins.str]:
+        """
+        Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
+        """
+        return pulumi.get(self, "platform")
+
+    @platform.setter
+    def platform(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "platform", value)
+
+    @_builtins.property
+    @pulumi.getter(name="diskEncryptionType")
+    def disk_encryption_type(self) -> pulumi.Input[Optional['DeviceAssuranceAndroidDiskEncryptionTypeArgs']]:
         """
         List of disk encryption type, can be `FULL`, `USER`
         """
-        return pulumi.get(self, "disk_encryption_types")
+        return pulumi.get(self, "disk_encryption_type")
 
-    @disk_encryption_types.setter
-    def disk_encryption_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "disk_encryption_types", value)
+    @disk_encryption_type.setter
+    def disk_encryption_type(self, value: pulumi.Input[Optional['DeviceAssuranceAndroidDiskEncryptionTypeArgs']]):
+        pulumi.set(self, "disk_encryption_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayRemediationMode")
+    def display_remediation_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+        """
+        return pulumi.get(self, "display_remediation_mode")
+
+    @display_remediation_mode.setter
+    def display_remediation_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "display_remediation_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gracePeriod")
+    def grace_period(self) -> pulumi.Input[Optional['DeviceAssuranceAndroidGracePeriodArgs']]:
+        """
+        Represents the Grace Period configuration for the device assurance policy
+        """
+        return pulumi.get(self, "grace_period")
+
+    @grace_period.setter
+    def grace_period(self, value: pulumi.Input[Optional['DeviceAssuranceAndroidGracePeriodArgs']]):
+        pulumi.set(self, "grace_period", value)
 
     @_builtins.property
     @pulumi.getter
@@ -76,7 +129,7 @@ class DeviceAssuranceAndroidArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy device assurance name
+        Display name of the device assurance policy.
         """
         return pulumi.get(self, "name")
 
@@ -86,33 +139,33 @@ class DeviceAssuranceAndroidArgs:
 
     @_builtins.property
     @pulumi.getter(name="osVersion")
-    def os_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def os_version(self) -> pulumi.Input[Optional['DeviceAssuranceAndroidOsVersionArgs']]:
         """
-        Minimum os version of the device in the device assurance policy.
+        Specifies the OS version requirement.
         """
         return pulumi.get(self, "os_version")
 
     @os_version.setter
-    def os_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def os_version(self, value: pulumi.Input[Optional['DeviceAssuranceAndroidOsVersionArgs']]):
         pulumi.set(self, "os_version", value)
 
     @_builtins.property
-    @pulumi.getter(name="screenlockTypes")
-    def screenlock_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    @pulumi.getter(name="screenLockType")
+    def screen_lock_type(self) -> pulumi.Input[Optional['DeviceAssuranceAndroidScreenLockTypeArgs']]:
         """
         List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
         """
-        return pulumi.get(self, "screenlock_types")
+        return pulumi.get(self, "screen_lock_type")
 
-    @screenlock_types.setter
-    def screenlock_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "screenlock_types", value)
+    @screen_lock_type.setter
+    def screen_lock_type(self, value: pulumi.Input[Optional['DeviceAssuranceAndroidScreenLockTypeArgs']]):
+        pulumi.set(self, "screen_lock_type", value)
 
     @_builtins.property
     @pulumi.getter(name="secureHardwarePresent")
     def secure_hardware_present(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates if the device contains a secure hardware functionality
+        Indicates if the device contains a secure hardware functionality.
         """
         return pulumi.get(self, "secure_hardware_present")
 
@@ -120,46 +173,60 @@ class DeviceAssuranceAndroidArgs:
     def secure_hardware_present(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "secure_hardware_present", value)
 
+    @_builtins.property
+    @pulumi.getter(name="thirdPartySignalProviders")
+    def third_party_signal_providers(self) -> pulumi.Input[Optional['DeviceAssuranceAndroidThirdPartySignalProvidersArgs']]:
+        """
+        Settings for third-party signal providers (based on the `ANDROID` platform)
+        """
+        return pulumi.get(self, "third_party_signal_providers")
+
+    @third_party_signal_providers.setter
+    def third_party_signal_providers(self, value: pulumi.Input[Optional['DeviceAssuranceAndroidThirdPartySignalProvidersArgs']]):
+        pulumi.set(self, "third_party_signal_providers", value)
+
 
 @pulumi.input_type
 class _DeviceAssuranceAndroidState:
     def __init__(__self__, *,
                  created_by: pulumi.Input[Optional[_builtins.str]] = None,
-                 created_date: pulumi.Input[Optional[_builtins.str]] = None,
-                 disk_encryption_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 disk_encryption_type: pulumi.Input[Optional['DeviceAssuranceAndroidDiskEncryptionTypeArgs']] = None,
+                 display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 grace_period: pulumi.Input[Optional['DeviceAssuranceAndroidGracePeriodArgs']] = None,
                  jailbreak: pulumi.Input[Optional[_builtins.bool]] = None,
-                 last_update: pulumi.Input[Optional[_builtins.str]] = None,
                  last_updated_by: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 os_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 os_version: pulumi.Input[Optional['DeviceAssuranceAndroidOsVersionArgs']] = None,
                  platform: pulumi.Input[Optional[_builtins.str]] = None,
-                 screenlock_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None):
+                 screen_lock_type: pulumi.Input[Optional['DeviceAssuranceAndroidScreenLockTypeArgs']] = None,
+                 secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None,
+                 third_party_signal_providers: pulumi.Input[Optional['DeviceAssuranceAndroidThirdPartySignalProvidersArgs']] = None):
         """
         Input properties used for looking up and filtering DeviceAssuranceAndroid resources.
 
-        :param pulumi.Input[_builtins.str] created_by: Created by
-        :param pulumi.Input[_builtins.str] created_date: Created date
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_encryption_types: List of disk encryption type, can be `FULL`, `USER`
+        :param pulumi.Input[_builtins.str] created_by: CreatedBy
+        :param pulumi.Input['DeviceAssuranceAndroidDiskEncryptionTypeArgs'] disk_encryption_type: List of disk encryption type, can be `FULL`, `USER`
+        :param pulumi.Input[_builtins.str] display_remediation_mode: Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+        :param pulumi.Input['DeviceAssuranceAndroidGracePeriodArgs'] grace_period: Represents the Grace Period configuration for the device assurance policy
         :param pulumi.Input[_builtins.bool] jailbreak: Is the device jailbroken in the device assurance policy.
-        :param pulumi.Input[_builtins.str] last_update: Last update
-        :param pulumi.Input[_builtins.str] last_updated_by: Last updated by
-        :param pulumi.Input[_builtins.str] name: Policy device assurance name
-        :param pulumi.Input[_builtins.str] os_version: Minimum os version of the device in the device assurance policy.
-        :param pulumi.Input[_builtins.str] platform: Policy device assurance platform
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] screenlock_types: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-        :param pulumi.Input[_builtins.bool] secure_hardware_present: Indicates if the device contains a secure hardware functionality
+        :param pulumi.Input[_builtins.str] last_updated_by: LastUpdatedBy
+        :param pulumi.Input[_builtins.str] name: Display name of the device assurance policy.
+        :param pulumi.Input['DeviceAssuranceAndroidOsVersionArgs'] os_version: Specifies the OS version requirement.
+        :param pulumi.Input[_builtins.str] platform: Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
+        :param pulumi.Input['DeviceAssuranceAndroidScreenLockTypeArgs'] screen_lock_type: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+        :param pulumi.Input[_builtins.bool] secure_hardware_present: Indicates if the device contains a secure hardware functionality.
+        :param pulumi.Input['DeviceAssuranceAndroidThirdPartySignalProvidersArgs'] third_party_signal_providers: Settings for third-party signal providers (based on the `ANDROID` platform)
         """
         if created_by is not None:
             pulumi.set(__self__, "created_by", created_by)
-        if created_date is not None:
-            pulumi.set(__self__, "created_date", created_date)
-        if disk_encryption_types is not None:
-            pulumi.set(__self__, "disk_encryption_types", disk_encryption_types)
+        if disk_encryption_type is not None:
+            pulumi.set(__self__, "disk_encryption_type", disk_encryption_type)
+        if display_remediation_mode is not None:
+            pulumi.set(__self__, "display_remediation_mode", display_remediation_mode)
+        if grace_period is not None:
+            pulumi.set(__self__, "grace_period", grace_period)
         if jailbreak is not None:
             pulumi.set(__self__, "jailbreak", jailbreak)
-        if last_update is not None:
-            pulumi.set(__self__, "last_update", last_update)
         if last_updated_by is not None:
             pulumi.set(__self__, "last_updated_by", last_updated_by)
         if name is not None:
@@ -168,16 +235,18 @@ class _DeviceAssuranceAndroidState:
             pulumi.set(__self__, "os_version", os_version)
         if platform is not None:
             pulumi.set(__self__, "platform", platform)
-        if screenlock_types is not None:
-            pulumi.set(__self__, "screenlock_types", screenlock_types)
+        if screen_lock_type is not None:
+            pulumi.set(__self__, "screen_lock_type", screen_lock_type)
         if secure_hardware_present is not None:
             pulumi.set(__self__, "secure_hardware_present", secure_hardware_present)
+        if third_party_signal_providers is not None:
+            pulumi.set(__self__, "third_party_signal_providers", third_party_signal_providers)
 
     @_builtins.property
     @pulumi.getter(name="createdBy")
     def created_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Created by
+        CreatedBy
         """
         return pulumi.get(self, "created_by")
 
@@ -186,28 +255,40 @@ class _DeviceAssuranceAndroidState:
         pulumi.set(self, "created_by", value)
 
     @_builtins.property
-    @pulumi.getter(name="createdDate")
-    def created_date(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Created date
-        """
-        return pulumi.get(self, "created_date")
-
-    @created_date.setter
-    def created_date(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "created_date", value)
-
-    @_builtins.property
-    @pulumi.getter(name="diskEncryptionTypes")
-    def disk_encryption_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    @pulumi.getter(name="diskEncryptionType")
+    def disk_encryption_type(self) -> pulumi.Input[Optional['DeviceAssuranceAndroidDiskEncryptionTypeArgs']]:
         """
         List of disk encryption type, can be `FULL`, `USER`
         """
-        return pulumi.get(self, "disk_encryption_types")
+        return pulumi.get(self, "disk_encryption_type")
 
-    @disk_encryption_types.setter
-    def disk_encryption_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "disk_encryption_types", value)
+    @disk_encryption_type.setter
+    def disk_encryption_type(self, value: pulumi.Input[Optional['DeviceAssuranceAndroidDiskEncryptionTypeArgs']]):
+        pulumi.set(self, "disk_encryption_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayRemediationMode")
+    def display_remediation_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+        """
+        return pulumi.get(self, "display_remediation_mode")
+
+    @display_remediation_mode.setter
+    def display_remediation_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "display_remediation_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gracePeriod")
+    def grace_period(self) -> pulumi.Input[Optional['DeviceAssuranceAndroidGracePeriodArgs']]:
+        """
+        Represents the Grace Period configuration for the device assurance policy
+        """
+        return pulumi.get(self, "grace_period")
+
+    @grace_period.setter
+    def grace_period(self, value: pulumi.Input[Optional['DeviceAssuranceAndroidGracePeriodArgs']]):
+        pulumi.set(self, "grace_period", value)
 
     @_builtins.property
     @pulumi.getter
@@ -222,22 +303,10 @@ class _DeviceAssuranceAndroidState:
         pulumi.set(self, "jailbreak", value)
 
     @_builtins.property
-    @pulumi.getter(name="lastUpdate")
-    def last_update(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Last update
-        """
-        return pulumi.get(self, "last_update")
-
-    @last_update.setter
-    def last_update(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "last_update", value)
-
-    @_builtins.property
     @pulumi.getter(name="lastUpdatedBy")
     def last_updated_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last updated by
+        LastUpdatedBy
         """
         return pulumi.get(self, "last_updated_by")
 
@@ -249,7 +318,7 @@ class _DeviceAssuranceAndroidState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy device assurance name
+        Display name of the device assurance policy.
         """
         return pulumi.get(self, "name")
 
@@ -259,21 +328,21 @@ class _DeviceAssuranceAndroidState:
 
     @_builtins.property
     @pulumi.getter(name="osVersion")
-    def os_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def os_version(self) -> pulumi.Input[Optional['DeviceAssuranceAndroidOsVersionArgs']]:
         """
-        Minimum os version of the device in the device assurance policy.
+        Specifies the OS version requirement.
         """
         return pulumi.get(self, "os_version")
 
     @os_version.setter
-    def os_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def os_version(self, value: pulumi.Input[Optional['DeviceAssuranceAndroidOsVersionArgs']]):
         pulumi.set(self, "os_version", value)
 
     @_builtins.property
     @pulumi.getter
     def platform(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy device assurance platform
+        Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
         """
         return pulumi.get(self, "platform")
 
@@ -282,28 +351,40 @@ class _DeviceAssuranceAndroidState:
         pulumi.set(self, "platform", value)
 
     @_builtins.property
-    @pulumi.getter(name="screenlockTypes")
-    def screenlock_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    @pulumi.getter(name="screenLockType")
+    def screen_lock_type(self) -> pulumi.Input[Optional['DeviceAssuranceAndroidScreenLockTypeArgs']]:
         """
         List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
         """
-        return pulumi.get(self, "screenlock_types")
+        return pulumi.get(self, "screen_lock_type")
 
-    @screenlock_types.setter
-    def screenlock_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "screenlock_types", value)
+    @screen_lock_type.setter
+    def screen_lock_type(self, value: pulumi.Input[Optional['DeviceAssuranceAndroidScreenLockTypeArgs']]):
+        pulumi.set(self, "screen_lock_type", value)
 
     @_builtins.property
     @pulumi.getter(name="secureHardwarePresent")
     def secure_hardware_present(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates if the device contains a secure hardware functionality
+        Indicates if the device contains a secure hardware functionality.
         """
         return pulumi.get(self, "secure_hardware_present")
 
     @secure_hardware_present.setter
     def secure_hardware_present(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "secure_hardware_present", value)
+
+    @_builtins.property
+    @pulumi.getter(name="thirdPartySignalProviders")
+    def third_party_signal_providers(self) -> pulumi.Input[Optional['DeviceAssuranceAndroidThirdPartySignalProvidersArgs']]:
+        """
+        Settings for third-party signal providers (based on the `ANDROID` platform)
+        """
+        return pulumi.get(self, "third_party_signal_providers")
+
+    @third_party_signal_providers.setter
+    def third_party_signal_providers(self, value: pulumi.Input[Optional['DeviceAssuranceAndroidThirdPartySignalProvidersArgs']]):
+        pulumi.set(self, "third_party_signal_providers", value)
 
 
 @pulumi.type_token("okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid")
@@ -312,83 +393,137 @@ class DeviceAssuranceAndroid(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 disk_encryption_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 disk_encryption_type: pulumi.Input[Optional[Union['DeviceAssuranceAndroidDiskEncryptionTypeArgs', 'DeviceAssuranceAndroidDiskEncryptionTypeArgsDict', 'outputs.DeviceAssuranceAndroidDiskEncryptionType']]] = None,
+                 display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 grace_period: pulumi.Input[Optional[Union['DeviceAssuranceAndroidGracePeriodArgs', 'DeviceAssuranceAndroidGracePeriodArgsDict', 'outputs.DeviceAssuranceAndroidGracePeriod']]] = None,
                  jailbreak: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 os_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 screenlock_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 os_version: pulumi.Input[Optional[Union['DeviceAssuranceAndroidOsVersionArgs', 'DeviceAssuranceAndroidOsVersionArgsDict', 'outputs.DeviceAssuranceAndroidOsVersion']]] = None,
+                 platform: pulumi.Input[Optional[_builtins.str]] = None,
+                 screen_lock_type: pulumi.Input[Optional[Union['DeviceAssuranceAndroidScreenLockTypeArgs', 'DeviceAssuranceAndroidScreenLockTypeArgsDict', 'outputs.DeviceAssuranceAndroidScreenLockType']]] = None,
                  secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None,
+                 third_party_signal_providers: pulumi.Input[Optional[Union['DeviceAssuranceAndroidThirdPartySignalProvidersArgs', 'DeviceAssuranceAndroidThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceAndroidThirdPartySignalProviders']]] = None,
                  __props__=None):
         """
-        Manages a device assurance policy for android.
+        This resource allows you to create and configure an Android Device Assurance Policy.
+
+        > **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+
+        ## Breaking Changes
+
+        ### 1. Resource Name Unchanged
+        The resource type remains `policy.DeviceAssuranceAndroid`. No changes are required to your resource addressing (`resource "policy.DeviceAssuranceAndroid" "example" { ... }`).
+
+        ### 2. Schema Changes
+        The resource now uses an updated API schema with the following changes:
+        - `platform` is now a **required** attribute and must be set to `"ANDROID"` (previously computed automatically)
+        - `screenlock_type` has been renamed to `screen_lock_type` and is now a nested block with an `include` attribute (previously a list of strings)
+        - `disk_encryption_type` is now a nested block with an `include` attribute (previously a list of strings)
+        - `os_version` is now a nested block with a `minimum` attribute and an optional `dynamic_version_requirement` sub-block (previously a plain string)
+        - `created_date` and `last_update` are no longer exposed on the resource (still available on the corresponding data source)
+        - New optional attributes: `display_remediation_mode`, `grace_period` (`type`, `expiry`), and `third_party_signal_providers` (`android_device_trust`, `device_posture_id_p`)
 
         ## Example Usage
 
         ```python
         import pulumi
         import pulumi_okta as okta
-        import pulumi_std as std
 
         example = okta.policy.DeviceAssuranceAndroid("example",
-            name="example",
-            os_version="12",
-            disk_encryption_types=std.toset(input=[
-                "FULL",
-                "USER",
-            ])["result"],
-            jailbreak=False,
-            secure_hardware_present=True,
-            screenlock_types=std.toset(input=["BIOMETRIC"])["result"])
+            name="My Android Policy",
+            platform="ANDROID",
+            secure_hardware_present=True)
+        example_with_remediation = okta.policy.DeviceAssuranceAndroid("example_with_remediation",
+            name="My Android Policy with Remediation",
+            platform="ANDROID",
+            display_remediation_mode="HIDE",
+            third_party_signal_providers={
+                "device_posture_id_p": {
+                    "compliant": True,
+                    "managed": True,
+                },
+            },
+            grace_period={
+                "type": "BY_DURATION",
+                "expiry": "P30D",
+            })
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid example <device_assurance_id>
+        $ pulumi import okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid example <policy_id>
         ```
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_encryption_types: List of disk encryption type, can be `FULL`, `USER`
+        :param pulumi.Input[Union['DeviceAssuranceAndroidDiskEncryptionTypeArgs', 'DeviceAssuranceAndroidDiskEncryptionTypeArgsDict', 'outputs.DeviceAssuranceAndroidDiskEncryptionType']] disk_encryption_type: List of disk encryption type, can be `FULL`, `USER`
+        :param pulumi.Input[_builtins.str] display_remediation_mode: Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+        :param pulumi.Input[Union['DeviceAssuranceAndroidGracePeriodArgs', 'DeviceAssuranceAndroidGracePeriodArgsDict', 'outputs.DeviceAssuranceAndroidGracePeriod']] grace_period: Represents the Grace Period configuration for the device assurance policy
         :param pulumi.Input[_builtins.bool] jailbreak: Is the device jailbroken in the device assurance policy.
-        :param pulumi.Input[_builtins.str] name: Policy device assurance name
-        :param pulumi.Input[_builtins.str] os_version: Minimum os version of the device in the device assurance policy.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] screenlock_types: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-        :param pulumi.Input[_builtins.bool] secure_hardware_present: Indicates if the device contains a secure hardware functionality
+        :param pulumi.Input[_builtins.str] name: Display name of the device assurance policy.
+        :param pulumi.Input[Union['DeviceAssuranceAndroidOsVersionArgs', 'DeviceAssuranceAndroidOsVersionArgsDict', 'outputs.DeviceAssuranceAndroidOsVersion']] os_version: Specifies the OS version requirement.
+        :param pulumi.Input[_builtins.str] platform: Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
+        :param pulumi.Input[Union['DeviceAssuranceAndroidScreenLockTypeArgs', 'DeviceAssuranceAndroidScreenLockTypeArgsDict', 'outputs.DeviceAssuranceAndroidScreenLockType']] screen_lock_type: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+        :param pulumi.Input[_builtins.bool] secure_hardware_present: Indicates if the device contains a secure hardware functionality.
+        :param pulumi.Input[Union['DeviceAssuranceAndroidThirdPartySignalProvidersArgs', 'DeviceAssuranceAndroidThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceAndroidThirdPartySignalProviders']] third_party_signal_providers: Settings for third-party signal providers (based on the `ANDROID` platform)
         """
         ...
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: Optional[DeviceAssuranceAndroidArgs] = None,
+                 args: DeviceAssuranceAndroidArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages a device assurance policy for android.
+        This resource allows you to create and configure an Android Device Assurance Policy.
+
+        > **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+
+        ## Breaking Changes
+
+        ### 1. Resource Name Unchanged
+        The resource type remains `policy.DeviceAssuranceAndroid`. No changes are required to your resource addressing (`resource "policy.DeviceAssuranceAndroid" "example" { ... }`).
+
+        ### 2. Schema Changes
+        The resource now uses an updated API schema with the following changes:
+        - `platform` is now a **required** attribute and must be set to `"ANDROID"` (previously computed automatically)
+        - `screenlock_type` has been renamed to `screen_lock_type` and is now a nested block with an `include` attribute (previously a list of strings)
+        - `disk_encryption_type` is now a nested block with an `include` attribute (previously a list of strings)
+        - `os_version` is now a nested block with a `minimum` attribute and an optional `dynamic_version_requirement` sub-block (previously a plain string)
+        - `created_date` and `last_update` are no longer exposed on the resource (still available on the corresponding data source)
+        - New optional attributes: `display_remediation_mode`, `grace_period` (`type`, `expiry`), and `third_party_signal_providers` (`android_device_trust`, `device_posture_id_p`)
 
         ## Example Usage
 
         ```python
         import pulumi
         import pulumi_okta as okta
-        import pulumi_std as std
 
         example = okta.policy.DeviceAssuranceAndroid("example",
-            name="example",
-            os_version="12",
-            disk_encryption_types=std.toset(input=[
-                "FULL",
-                "USER",
-            ])["result"],
-            jailbreak=False,
-            secure_hardware_present=True,
-            screenlock_types=std.toset(input=["BIOMETRIC"])["result"])
+            name="My Android Policy",
+            platform="ANDROID",
+            secure_hardware_present=True)
+        example_with_remediation = okta.policy.DeviceAssuranceAndroid("example_with_remediation",
+            name="My Android Policy with Remediation",
+            platform="ANDROID",
+            display_remediation_mode="HIDE",
+            third_party_signal_providers={
+                "device_posture_id_p": {
+                    "compliant": True,
+                    "managed": True,
+                },
+            },
+            grace_period={
+                "type": "BY_DURATION",
+                "expiry": "P30D",
+            })
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid example <device_assurance_id>
+        $ pulumi import okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid example <policy_id>
         ```
 
 
@@ -407,12 +542,16 @@ class DeviceAssuranceAndroid(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 disk_encryption_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 disk_encryption_type: pulumi.Input[Optional[Union['DeviceAssuranceAndroidDiskEncryptionTypeArgs', 'DeviceAssuranceAndroidDiskEncryptionTypeArgsDict', 'outputs.DeviceAssuranceAndroidDiskEncryptionType']]] = None,
+                 display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 grace_period: pulumi.Input[Optional[Union['DeviceAssuranceAndroidGracePeriodArgs', 'DeviceAssuranceAndroidGracePeriodArgsDict', 'outputs.DeviceAssuranceAndroidGracePeriod']]] = None,
                  jailbreak: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 os_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 screenlock_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 os_version: pulumi.Input[Optional[Union['DeviceAssuranceAndroidOsVersionArgs', 'DeviceAssuranceAndroidOsVersionArgsDict', 'outputs.DeviceAssuranceAndroidOsVersion']]] = None,
+                 platform: pulumi.Input[Optional[_builtins.str]] = None,
+                 screen_lock_type: pulumi.Input[Optional[Union['DeviceAssuranceAndroidScreenLockTypeArgs', 'DeviceAssuranceAndroidScreenLockTypeArgsDict', 'outputs.DeviceAssuranceAndroidScreenLockType']]] = None,
                  secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None,
+                 third_party_signal_providers: pulumi.Input[Optional[Union['DeviceAssuranceAndroidThirdPartySignalProvidersArgs', 'DeviceAssuranceAndroidThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceAndroidThirdPartySignalProviders']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -422,17 +561,20 @@ class DeviceAssuranceAndroid(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = DeviceAssuranceAndroidArgs.__new__(DeviceAssuranceAndroidArgs)
 
-            __props__.__dict__["disk_encryption_types"] = disk_encryption_types
+            __props__.__dict__["disk_encryption_type"] = disk_encryption_type
+            __props__.__dict__["display_remediation_mode"] = display_remediation_mode
+            __props__.__dict__["grace_period"] = grace_period
             __props__.__dict__["jailbreak"] = jailbreak
             __props__.__dict__["name"] = name
             __props__.__dict__["os_version"] = os_version
-            __props__.__dict__["screenlock_types"] = screenlock_types
+            if platform is None and not opts.urn:
+                raise TypeError("Missing required property 'platform'")
+            __props__.__dict__["platform"] = platform
+            __props__.__dict__["screen_lock_type"] = screen_lock_type
             __props__.__dict__["secure_hardware_present"] = secure_hardware_present
+            __props__.__dict__["third_party_signal_providers"] = third_party_signal_providers
             __props__.__dict__["created_by"] = None
-            __props__.__dict__["created_date"] = None
-            __props__.__dict__["last_update"] = None
             __props__.__dict__["last_updated_by"] = None
-            __props__.__dict__["platform"] = None
         super(DeviceAssuranceAndroid, __self__).__init__(
             'okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid',
             resource_name,
@@ -444,16 +586,17 @@ class DeviceAssuranceAndroid(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
-            created_date: pulumi.Input[Optional[_builtins.str]] = None,
-            disk_encryption_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            disk_encryption_type: pulumi.Input[Optional[Union['DeviceAssuranceAndroidDiskEncryptionTypeArgs', 'DeviceAssuranceAndroidDiskEncryptionTypeArgsDict', 'outputs.DeviceAssuranceAndroidDiskEncryptionType']]] = None,
+            display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            grace_period: pulumi.Input[Optional[Union['DeviceAssuranceAndroidGracePeriodArgs', 'DeviceAssuranceAndroidGracePeriodArgsDict', 'outputs.DeviceAssuranceAndroidGracePeriod']]] = None,
             jailbreak: pulumi.Input[Optional[_builtins.bool]] = None,
-            last_update: pulumi.Input[Optional[_builtins.str]] = None,
             last_updated_by: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            os_version: pulumi.Input[Optional[_builtins.str]] = None,
+            os_version: pulumi.Input[Optional[Union['DeviceAssuranceAndroidOsVersionArgs', 'DeviceAssuranceAndroidOsVersionArgsDict', 'outputs.DeviceAssuranceAndroidOsVersion']]] = None,
             platform: pulumi.Input[Optional[_builtins.str]] = None,
-            screenlock_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None) -> 'DeviceAssuranceAndroid':
+            screen_lock_type: pulumi.Input[Optional[Union['DeviceAssuranceAndroidScreenLockTypeArgs', 'DeviceAssuranceAndroidScreenLockTypeArgsDict', 'outputs.DeviceAssuranceAndroidScreenLockType']]] = None,
+            secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None,
+            third_party_signal_providers: pulumi.Input[Optional[Union['DeviceAssuranceAndroidThirdPartySignalProvidersArgs', 'DeviceAssuranceAndroidThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceAndroidThirdPartySignalProviders']]] = None) -> 'DeviceAssuranceAndroid':
         """
         Get an existing DeviceAssuranceAndroid resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -461,108 +604,112 @@ class DeviceAssuranceAndroid(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] created_by: Created by
-        :param pulumi.Input[_builtins.str] created_date: Created date
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_encryption_types: List of disk encryption type, can be `FULL`, `USER`
+        :param pulumi.Input[_builtins.str] created_by: CreatedBy
+        :param pulumi.Input[Union['DeviceAssuranceAndroidDiskEncryptionTypeArgs', 'DeviceAssuranceAndroidDiskEncryptionTypeArgsDict', 'outputs.DeviceAssuranceAndroidDiskEncryptionType']] disk_encryption_type: List of disk encryption type, can be `FULL`, `USER`
+        :param pulumi.Input[_builtins.str] display_remediation_mode: Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+        :param pulumi.Input[Union['DeviceAssuranceAndroidGracePeriodArgs', 'DeviceAssuranceAndroidGracePeriodArgsDict', 'outputs.DeviceAssuranceAndroidGracePeriod']] grace_period: Represents the Grace Period configuration for the device assurance policy
         :param pulumi.Input[_builtins.bool] jailbreak: Is the device jailbroken in the device assurance policy.
-        :param pulumi.Input[_builtins.str] last_update: Last update
-        :param pulumi.Input[_builtins.str] last_updated_by: Last updated by
-        :param pulumi.Input[_builtins.str] name: Policy device assurance name
-        :param pulumi.Input[_builtins.str] os_version: Minimum os version of the device in the device assurance policy.
-        :param pulumi.Input[_builtins.str] platform: Policy device assurance platform
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] screenlock_types: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-        :param pulumi.Input[_builtins.bool] secure_hardware_present: Indicates if the device contains a secure hardware functionality
+        :param pulumi.Input[_builtins.str] last_updated_by: LastUpdatedBy
+        :param pulumi.Input[_builtins.str] name: Display name of the device assurance policy.
+        :param pulumi.Input[Union['DeviceAssuranceAndroidOsVersionArgs', 'DeviceAssuranceAndroidOsVersionArgsDict', 'outputs.DeviceAssuranceAndroidOsVersion']] os_version: Specifies the OS version requirement.
+        :param pulumi.Input[_builtins.str] platform: Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
+        :param pulumi.Input[Union['DeviceAssuranceAndroidScreenLockTypeArgs', 'DeviceAssuranceAndroidScreenLockTypeArgsDict', 'outputs.DeviceAssuranceAndroidScreenLockType']] screen_lock_type: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+        :param pulumi.Input[_builtins.bool] secure_hardware_present: Indicates if the device contains a secure hardware functionality.
+        :param pulumi.Input[Union['DeviceAssuranceAndroidThirdPartySignalProvidersArgs', 'DeviceAssuranceAndroidThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceAndroidThirdPartySignalProviders']] third_party_signal_providers: Settings for third-party signal providers (based on the `ANDROID` platform)
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _DeviceAssuranceAndroidState.__new__(_DeviceAssuranceAndroidState)
 
         __props__.__dict__["created_by"] = created_by
-        __props__.__dict__["created_date"] = created_date
-        __props__.__dict__["disk_encryption_types"] = disk_encryption_types
+        __props__.__dict__["disk_encryption_type"] = disk_encryption_type
+        __props__.__dict__["display_remediation_mode"] = display_remediation_mode
+        __props__.__dict__["grace_period"] = grace_period
         __props__.__dict__["jailbreak"] = jailbreak
-        __props__.__dict__["last_update"] = last_update
         __props__.__dict__["last_updated_by"] = last_updated_by
         __props__.__dict__["name"] = name
         __props__.__dict__["os_version"] = os_version
         __props__.__dict__["platform"] = platform
-        __props__.__dict__["screenlock_types"] = screenlock_types
+        __props__.__dict__["screen_lock_type"] = screen_lock_type
         __props__.__dict__["secure_hardware_present"] = secure_hardware_present
+        __props__.__dict__["third_party_signal_providers"] = third_party_signal_providers
         return DeviceAssuranceAndroid(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
-            created_date: pulumi.Input[Optional[_builtins.str]] = None,
-            disk_encryption_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            disk_encryption_type: pulumi.Input[Optional[Union['DeviceAssuranceAndroidDiskEncryptionTypeArgs', 'DeviceAssuranceAndroidDiskEncryptionTypeArgsDict', 'outputs.DeviceAssuranceAndroidDiskEncryptionType']]] = None,
+            display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            grace_period: pulumi.Input[Optional[Union['DeviceAssuranceAndroidGracePeriodArgs', 'DeviceAssuranceAndroidGracePeriodArgsDict', 'outputs.DeviceAssuranceAndroidGracePeriod']]] = None,
             jailbreak: pulumi.Input[Optional[_builtins.bool]] = None,
-            last_update: pulumi.Input[Optional[_builtins.str]] = None,
             last_updated_by: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            os_version: pulumi.Input[Optional[_builtins.str]] = None,
+            os_version: pulumi.Input[Optional[Union['DeviceAssuranceAndroidOsVersionArgs', 'DeviceAssuranceAndroidOsVersionArgsDict', 'outputs.DeviceAssuranceAndroidOsVersion']]] = None,
             platform: pulumi.Input[Optional[_builtins.str]] = None,
-            screenlock_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+            screen_lock_type: pulumi.Input[Optional[Union['DeviceAssuranceAndroidScreenLockTypeArgs', 'DeviceAssuranceAndroidScreenLockTypeArgsDict', 'outputs.DeviceAssuranceAndroidScreenLockType']]] = None,
+            secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None,
+            third_party_signal_providers: pulumi.Input[Optional[Union['DeviceAssuranceAndroidThirdPartySignalProvidersArgs', 'DeviceAssuranceAndroidThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceAndroidThirdPartySignalProviders']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["createdBy"] = created_by
-        __props__["createdDate"] = created_date
-        __props__["diskEncryptionTypes"] = disk_encryption_types
+        __props__["diskEncryptionType"] = disk_encryption_type
+        __props__["displayRemediationMode"] = display_remediation_mode
+        __props__["gracePeriod"] = grace_period
         __props__["jailbreak"] = jailbreak
-        __props__["lastUpdate"] = last_update
         __props__["lastUpdatedBy"] = last_updated_by
         __props__["name"] = name
         __props__["osVersion"] = os_version
         __props__["platform"] = platform
-        __props__["screenlockTypes"] = screenlock_types
+        __props__["screenLockType"] = screen_lock_type
         __props__["secureHardwarePresent"] = secure_hardware_present
+        __props__["thirdPartySignalProviders"] = third_party_signal_providers
         return pulumi.runtime.exists_resource(None, 'okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="createdBy")
     def created_by(self) -> pulumi.Output[_builtins.str]:
         """
-        Created by
+        CreatedBy
         """
         return pulumi.get(self, "created_by")
 
     @_builtins.property
-    @pulumi.getter(name="createdDate")
-    def created_date(self) -> pulumi.Output[_builtins.str]:
-        """
-        Created date
-        """
-        return pulumi.get(self, "created_date")
-
-    @_builtins.property
-    @pulumi.getter(name="diskEncryptionTypes")
-    def disk_encryption_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+    @pulumi.getter(name="diskEncryptionType")
+    def disk_encryption_type(self) -> pulumi.Output[Optional['outputs.DeviceAssuranceAndroidDiskEncryptionType']]:
         """
         List of disk encryption type, can be `FULL`, `USER`
         """
-        return pulumi.get(self, "disk_encryption_types")
+        return pulumi.get(self, "disk_encryption_type")
+
+    @_builtins.property
+    @pulumi.getter(name="displayRemediationMode")
+    def display_remediation_mode(self) -> pulumi.Output[_builtins.str]:
+        """
+        Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+        """
+        return pulumi.get(self, "display_remediation_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="gracePeriod")
+    def grace_period(self) -> pulumi.Output[Optional['outputs.DeviceAssuranceAndroidGracePeriod']]:
+        """
+        Represents the Grace Period configuration for the device assurance policy
+        """
+        return pulumi.get(self, "grace_period")
 
     @_builtins.property
     @pulumi.getter
-    def jailbreak(self) -> pulumi.Output[Optional[_builtins.bool]]:
+    def jailbreak(self) -> pulumi.Output[_builtins.bool]:
         """
         Is the device jailbroken in the device assurance policy.
         """
         return pulumi.get(self, "jailbreak")
 
     @_builtins.property
-    @pulumi.getter(name="lastUpdate")
-    def last_update(self) -> pulumi.Output[_builtins.str]:
-        """
-        Last update
-        """
-        return pulumi.get(self, "last_update")
-
-    @_builtins.property
     @pulumi.getter(name="lastUpdatedBy")
     def last_updated_by(self) -> pulumi.Output[_builtins.str]:
         """
-        Last updated by
+        LastUpdatedBy
         """
         return pulumi.get(self, "last_updated_by")
 
@@ -570,15 +717,15 @@ class DeviceAssuranceAndroid(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Policy device assurance name
+        Display name of the device assurance policy.
         """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="osVersion")
-    def os_version(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def os_version(self) -> pulumi.Output[Optional['outputs.DeviceAssuranceAndroidOsVersion']]:
         """
-        Minimum os version of the device in the device assurance policy.
+        Specifies the OS version requirement.
         """
         return pulumi.get(self, "os_version")
 
@@ -586,23 +733,31 @@ class DeviceAssuranceAndroid(pulumi.CustomResource):
     @pulumi.getter
     def platform(self) -> pulumi.Output[_builtins.str]:
         """
-        Policy device assurance platform
+        Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
         """
         return pulumi.get(self, "platform")
 
     @_builtins.property
-    @pulumi.getter(name="screenlockTypes")
-    def screenlock_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+    @pulumi.getter(name="screenLockType")
+    def screen_lock_type(self) -> pulumi.Output[Optional['outputs.DeviceAssuranceAndroidScreenLockType']]:
         """
         List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
         """
-        return pulumi.get(self, "screenlock_types")
+        return pulumi.get(self, "screen_lock_type")
 
     @_builtins.property
     @pulumi.getter(name="secureHardwarePresent")
     def secure_hardware_present(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Indicates if the device contains a secure hardware functionality
+        Indicates if the device contains a secure hardware functionality.
         """
         return pulumi.get(self, "secure_hardware_present")
+
+    @_builtins.property
+    @pulumi.getter(name="thirdPartySignalProviders")
+    def third_party_signal_providers(self) -> pulumi.Output[Optional['outputs.DeviceAssuranceAndroidThirdPartySignalProviders']]:
+        """
+        Settings for third-party signal providers (based on the `ANDROID` platform)
+        """
+        return pulumi.get(self, "third_party_signal_providers")
 

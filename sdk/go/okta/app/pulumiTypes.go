@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -3009,12 +3009,14 @@ func (o OAuthGroupsClaimPtrOutput) Value() pulumi.StringPtrOutput {
 type OAuthJwk struct {
 	// RSA Exponent
 	E *string `pulumi:"e"`
-	// Key ID
-	Kid string `pulumi:"kid"`
+	// Key ID. May be omitted, as Okta accepts keys without a key ID.
+	Kid *string `pulumi:"kid"`
 	// Key type
 	Kty string `pulumi:"kty"`
 	// RSA Modulus
 	N *string `pulumi:"n"`
+	// Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = "sig"` explicitly to change an encryption key into a signing key.
+	Use *string `pulumi:"use"`
 	// X coordinate of the elliptic curve point
 	X *string `pulumi:"x"`
 	// Y coordinate of the elliptic curve point
@@ -3035,12 +3037,14 @@ type OAuthJwkInput interface {
 type OAuthJwkArgs struct {
 	// RSA Exponent
 	E pulumi.StringPtrInput `pulumi:"e"`
-	// Key ID
-	Kid pulumi.StringInput `pulumi:"kid"`
+	// Key ID. May be omitted, as Okta accepts keys without a key ID.
+	Kid pulumi.StringPtrInput `pulumi:"kid"`
 	// Key type
 	Kty pulumi.StringInput `pulumi:"kty"`
 	// RSA Modulus
 	N pulumi.StringPtrInput `pulumi:"n"`
+	// Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = "sig"` explicitly to change an encryption key into a signing key.
+	Use pulumi.StringPtrInput `pulumi:"use"`
 	// X coordinate of the elliptic curve point
 	X pulumi.StringPtrInput `pulumi:"x"`
 	// Y coordinate of the elliptic curve point
@@ -3103,9 +3107,9 @@ func (o OAuthJwkOutput) E() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OAuthJwk) *string { return v.E }).(pulumi.StringPtrOutput)
 }
 
-// Key ID
-func (o OAuthJwkOutput) Kid() pulumi.StringOutput {
-	return o.ApplyT(func(v OAuthJwk) string { return v.Kid }).(pulumi.StringOutput)
+// Key ID. May be omitted, as Okta accepts keys without a key ID.
+func (o OAuthJwkOutput) Kid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OAuthJwk) *string { return v.Kid }).(pulumi.StringPtrOutput)
 }
 
 // Key type
@@ -3116,6 +3120,11 @@ func (o OAuthJwkOutput) Kty() pulumi.StringOutput {
 // RSA Modulus
 func (o OAuthJwkOutput) N() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OAuthJwk) *string { return v.N }).(pulumi.StringPtrOutput)
+}
+
+// Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = "sig"` explicitly to change an encryption key into a signing key.
+func (o OAuthJwkOutput) Use() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OAuthJwk) *string { return v.Use }).(pulumi.StringPtrOutput)
 }
 
 // X coordinate of the elliptic curve point
@@ -3755,7 +3764,7 @@ type SignonPolicyRulesRule struct {
 	DeviceIsManaged *bool `pulumi:"deviceIsManaged"`
 	// Require device to be registered with Okta Verify.
 	DeviceIsRegistered *bool `pulumi:"deviceIsRegistered"`
-	// Number of factors required: 1FA or 2FA.
+	// Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
 	FactorMode *string `pulumi:"factorMode"`
 	// Set of group IDs to exclude from this rule.
 	GroupsExcluded []string `pulumi:"groupsExcluded"`
@@ -3825,7 +3834,7 @@ type SignonPolicyRulesRuleArgs struct {
 	DeviceIsManaged pulumi.BoolPtrInput `pulumi:"deviceIsManaged"`
 	// Require device to be registered with Okta Verify.
 	DeviceIsRegistered pulumi.BoolPtrInput `pulumi:"deviceIsRegistered"`
-	// Number of factors required: 1FA or 2FA.
+	// Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
 	FactorMode pulumi.StringPtrInput `pulumi:"factorMode"`
 	// Set of group IDs to exclude from this rule.
 	GroupsExcluded pulumi.StringArrayInput `pulumi:"groupsExcluded"`
@@ -3955,7 +3964,7 @@ func (o SignonPolicyRulesRuleOutput) DeviceIsRegistered() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SignonPolicyRulesRule) *bool { return v.DeviceIsRegistered }).(pulumi.BoolPtrOutput)
 }
 
-// Number of factors required: 1FA or 2FA.
+// Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
 func (o SignonPolicyRulesRuleOutput) FactorMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SignonPolicyRulesRule) *string { return v.FactorMode }).(pulumi.StringPtrOutput)
 }

@@ -10,7 +10,23 @@ using Pulumi.Serialization;
 namespace Pulumi.Okta.Policy
 {
     /// <summary>
-    /// Manages a device assurance policy for android.
+    /// This resource allows you to create and configure an Android Device Assurance Policy.
+    /// 
+    /// &gt; **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+    /// 
+    /// ## Breaking Changes
+    /// 
+    /// ### 1. Resource Name Unchanged
+    /// The resource type remains `okta.policy.DeviceAssuranceAndroid`. No changes are required to your resource addressing (`resource "okta.policy.DeviceAssuranceAndroid" "example" { ... }`).
+    /// 
+    /// ### 2. Schema Changes
+    /// The resource now uses an updated API schema with the following changes:
+    /// - `Platform` is now a **required** attribute and must be set to `"ANDROID"` (previously computed automatically)
+    /// - `ScreenlockType` has been renamed to `ScreenLockType` and is now a nested block with an `Include` attribute (previously a list of strings)
+    /// - `DiskEncryptionType` is now a nested block with an `Include` attribute (previously a list of strings)
+    /// - `OsVersion` is now a nested block with a `Minimum` attribute and an optional `DynamicVersionRequirement` sub-block (previously a plain string)
+    /// - `CreatedDate` and `LastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+    /// - New optional attributes: `DisplayRemediationMode`, `GracePeriod` (`Type`, `Expiry`), and `ThirdPartySignalProviders` (`AndroidDeviceTrust`, `DevicePostureIdP`)
     /// 
     /// ## Example Usage
     /// 
@@ -19,31 +35,34 @@ namespace Pulumi.Okta.Policy
     /// using System.Linq;
     /// using Pulumi;
     /// using Okta = Pulumi.Okta;
-    /// using Std = Pulumi.Std;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var example = new Okta.Policy.DeviceAssuranceAndroid("example", new()
     ///     {
-    ///         Name = "example",
-    ///         OsVersion = "12",
-    ///         DiskEncryptionTypes = Std.Toset.Invoke(new()
-    ///         {
-    ///             Input = new[]
-    ///             {
-    ///                 "FULL",
-    ///                 "USER",
-    ///             },
-    ///         }).Result,
-    ///         Jailbreak = false,
+    ///         Name = "My Android Policy",
+    ///         Platform = "ANDROID",
     ///         SecureHardwarePresent = true,
-    ///         ScreenlockTypes = Std.Toset.Invoke(new()
+    ///     });
+    /// 
+    ///     var exampleWithRemediation = new Okta.Policy.DeviceAssuranceAndroid("example_with_remediation", new()
+    ///     {
+    ///         Name = "My Android Policy with Remediation",
+    ///         Platform = "ANDROID",
+    ///         DisplayRemediationMode = "HIDE",
+    ///         ThirdPartySignalProviders = new Okta.Policy.Inputs.DeviceAssuranceAndroidThirdPartySignalProvidersArgs
     ///         {
-    ///             Input = new[]
+    ///             DevicePostureIdP = new Okta.Policy.Inputs.DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs
     ///             {
-    ///                 "BIOMETRIC",
+    ///                 Compliant = true,
+    ///                 Managed = true,
     ///             },
-    ///         }).Result,
+    ///         },
+    ///         GracePeriod = new Okta.Policy.Inputs.DeviceAssuranceAndroidGracePeriodArgs
+    ///         {
+    ///             Type = "BY_DURATION",
+    ///             Expiry = "P30D",
+    ///         },
     ///     });
     /// 
     /// });
@@ -52,62 +71,62 @@ namespace Pulumi.Okta.Policy
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid example &lt;device_assurance_id&gt;
+    /// $ pulumi import okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid example &lt;policy_id&gt;
     /// ```
     /// </summary>
     [OktaResourceType("okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid")]
     public partial class DeviceAssuranceAndroid : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Created by
+        /// CreatedBy
         /// </summary>
         [Output("createdBy")]
         public Output<string> CreatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// Created date
-        /// </summary>
-        [Output("createdDate")]
-        public Output<string> CreatedDate { get; private set; } = null!;
-
-        /// <summary>
         /// List of disk encryption type, can be `FULL`, `USER`
         /// </summary>
-        [Output("diskEncryptionTypes")]
-        public Output<ImmutableArray<string>> DiskEncryptionTypes { get; private set; } = null!;
+        [Output("diskEncryptionType")]
+        public Output<Outputs.DeviceAssuranceAndroidDiskEncryptionType?> DiskEncryptionType { get; private set; } = null!;
+
+        /// <summary>
+        /// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+        /// </summary>
+        [Output("displayRemediationMode")]
+        public Output<string> DisplayRemediationMode { get; private set; } = null!;
+
+        /// <summary>
+        /// Represents the Grace Period configuration for the device assurance policy
+        /// </summary>
+        [Output("gracePeriod")]
+        public Output<Outputs.DeviceAssuranceAndroidGracePeriod?> GracePeriod { get; private set; } = null!;
 
         /// <summary>
         /// Is the device jailbroken in the device assurance policy.
         /// </summary>
         [Output("jailbreak")]
-        public Output<bool?> Jailbreak { get; private set; } = null!;
+        public Output<bool> Jailbreak { get; private set; } = null!;
 
         /// <summary>
-        /// Last update
-        /// </summary>
-        [Output("lastUpdate")]
-        public Output<string> LastUpdate { get; private set; } = null!;
-
-        /// <summary>
-        /// Last updated by
+        /// LastUpdatedBy
         /// </summary>
         [Output("lastUpdatedBy")]
         public Output<string> LastUpdatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// Policy device assurance name
+        /// Display name of the device assurance policy.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Minimum os version of the device in the device assurance policy.
+        /// Specifies the OS version requirement.
         /// </summary>
         [Output("osVersion")]
-        public Output<string?> OsVersion { get; private set; } = null!;
+        public Output<Outputs.DeviceAssuranceAndroidOsVersion?> OsVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Policy device assurance platform
+        /// Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
         /// </summary>
         [Output("platform")]
         public Output<string> Platform { get; private set; } = null!;
@@ -115,14 +134,20 @@ namespace Pulumi.Okta.Policy
         /// <summary>
         /// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
         /// </summary>
-        [Output("screenlockTypes")]
-        public Output<ImmutableArray<string>> ScreenlockTypes { get; private set; } = null!;
+        [Output("screenLockType")]
+        public Output<Outputs.DeviceAssuranceAndroidScreenLockType?> ScreenLockType { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates if the device contains a secure hardware functionality
+        /// Indicates if the device contains a secure hardware functionality.
         /// </summary>
         [Output("secureHardwarePresent")]
         public Output<bool?> SecureHardwarePresent { get; private set; } = null!;
+
+        /// <summary>
+        /// Settings for third-party signal providers (based on the `ANDROID` platform)
+        /// </summary>
+        [Output("thirdPartySignalProviders")]
+        public Output<Outputs.DeviceAssuranceAndroidThirdPartySignalProviders?> ThirdPartySignalProviders { get; private set; } = null!;
 
 
         /// <summary>
@@ -132,7 +157,7 @@ namespace Pulumi.Okta.Policy
         /// <param name="name">The unique name of the resource</param>
         /// <param name="args">The arguments used to populate this resource's properties</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
-        public DeviceAssuranceAndroid(string name, DeviceAssuranceAndroidArgs? args = null, CustomResourceOptions? options = null)
+        public DeviceAssuranceAndroid(string name, DeviceAssuranceAndroidArgs args, CustomResourceOptions? options = null)
             : base("okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid", name, args ?? new DeviceAssuranceAndroidArgs(), MakeResourceOptions(options, ""))
         {
         }
@@ -170,17 +195,23 @@ namespace Pulumi.Okta.Policy
 
     public sealed class DeviceAssuranceAndroidArgs : global::Pulumi.ResourceArgs
     {
-        [Input("diskEncryptionTypes")]
-        private InputList<string>? _diskEncryptionTypes;
-
         /// <summary>
         /// List of disk encryption type, can be `FULL`, `USER`
         /// </summary>
-        public InputList<string> DiskEncryptionTypes
-        {
-            get => _diskEncryptionTypes ?? (_diskEncryptionTypes = new InputList<string>());
-            set => _diskEncryptionTypes = value;
-        }
+        [Input("diskEncryptionType")]
+        public Input<Inputs.DeviceAssuranceAndroidDiskEncryptionTypeArgs>? DiskEncryptionType { get; set; }
+
+        /// <summary>
+        /// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+        /// </summary>
+        [Input("displayRemediationMode")]
+        public Input<string>? DisplayRemediationMode { get; set; }
+
+        /// <summary>
+        /// Represents the Grace Period configuration for the device assurance policy
+        /// </summary>
+        [Input("gracePeriod")]
+        public Input<Inputs.DeviceAssuranceAndroidGracePeriodArgs>? GracePeriod { get; set; }
 
         /// <summary>
         /// Is the device jailbroken in the device assurance policy.
@@ -189,34 +220,40 @@ namespace Pulumi.Okta.Policy
         public Input<bool>? Jailbreak { get; set; }
 
         /// <summary>
-        /// Policy device assurance name
+        /// Display name of the device assurance policy.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Minimum os version of the device in the device assurance policy.
+        /// Specifies the OS version requirement.
         /// </summary>
         [Input("osVersion")]
-        public Input<string>? OsVersion { get; set; }
+        public Input<Inputs.DeviceAssuranceAndroidOsVersionArgs>? OsVersion { get; set; }
 
-        [Input("screenlockTypes")]
-        private InputList<string>? _screenlockTypes;
+        /// <summary>
+        /// Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
+        /// </summary>
+        [Input("platform", required: true)]
+        public Input<string> Platform { get; set; } = null!;
 
         /// <summary>
         /// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
         /// </summary>
-        public InputList<string> ScreenlockTypes
-        {
-            get => _screenlockTypes ?? (_screenlockTypes = new InputList<string>());
-            set => _screenlockTypes = value;
-        }
+        [Input("screenLockType")]
+        public Input<Inputs.DeviceAssuranceAndroidScreenLockTypeArgs>? ScreenLockType { get; set; }
 
         /// <summary>
-        /// Indicates if the device contains a secure hardware functionality
+        /// Indicates if the device contains a secure hardware functionality.
         /// </summary>
         [Input("secureHardwarePresent")]
         public Input<bool>? SecureHardwarePresent { get; set; }
+
+        /// <summary>
+        /// Settings for third-party signal providers (based on the `ANDROID` platform)
+        /// </summary>
+        [Input("thirdPartySignalProviders")]
+        public Input<Inputs.DeviceAssuranceAndroidThirdPartySignalProvidersArgs>? ThirdPartySignalProviders { get; set; }
 
         public DeviceAssuranceAndroidArgs()
         {
@@ -227,28 +264,28 @@ namespace Pulumi.Okta.Policy
     public sealed class DeviceAssuranceAndroidState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Created by
+        /// CreatedBy
         /// </summary>
         [Input("createdBy")]
         public Input<string>? CreatedBy { get; set; }
 
         /// <summary>
-        /// Created date
-        /// </summary>
-        [Input("createdDate")]
-        public Input<string>? CreatedDate { get; set; }
-
-        [Input("diskEncryptionTypes")]
-        private InputList<string>? _diskEncryptionTypes;
-
-        /// <summary>
         /// List of disk encryption type, can be `FULL`, `USER`
         /// </summary>
-        public InputList<string> DiskEncryptionTypes
-        {
-            get => _diskEncryptionTypes ?? (_diskEncryptionTypes = new InputList<string>());
-            set => _diskEncryptionTypes = value;
-        }
+        [Input("diskEncryptionType")]
+        public Input<Inputs.DeviceAssuranceAndroidDiskEncryptionTypeGetArgs>? DiskEncryptionType { get; set; }
+
+        /// <summary>
+        /// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+        /// </summary>
+        [Input("displayRemediationMode")]
+        public Input<string>? DisplayRemediationMode { get; set; }
+
+        /// <summary>
+        /// Represents the Grace Period configuration for the device assurance policy
+        /// </summary>
+        [Input("gracePeriod")]
+        public Input<Inputs.DeviceAssuranceAndroidGracePeriodGetArgs>? GracePeriod { get; set; }
 
         /// <summary>
         /// Is the device jailbroken in the device assurance policy.
@@ -257,52 +294,46 @@ namespace Pulumi.Okta.Policy
         public Input<bool>? Jailbreak { get; set; }
 
         /// <summary>
-        /// Last update
-        /// </summary>
-        [Input("lastUpdate")]
-        public Input<string>? LastUpdate { get; set; }
-
-        /// <summary>
-        /// Last updated by
+        /// LastUpdatedBy
         /// </summary>
         [Input("lastUpdatedBy")]
         public Input<string>? LastUpdatedBy { get; set; }
 
         /// <summary>
-        /// Policy device assurance name
+        /// Display name of the device assurance policy.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Minimum os version of the device in the device assurance policy.
+        /// Specifies the OS version requirement.
         /// </summary>
         [Input("osVersion")]
-        public Input<string>? OsVersion { get; set; }
+        public Input<Inputs.DeviceAssuranceAndroidOsVersionGetArgs>? OsVersion { get; set; }
 
         /// <summary>
-        /// Policy device assurance platform
+        /// Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
         /// </summary>
         [Input("platform")]
         public Input<string>? Platform { get; set; }
 
-        [Input("screenlockTypes")]
-        private InputList<string>? _screenlockTypes;
-
         /// <summary>
         /// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
         /// </summary>
-        public InputList<string> ScreenlockTypes
-        {
-            get => _screenlockTypes ?? (_screenlockTypes = new InputList<string>());
-            set => _screenlockTypes = value;
-        }
+        [Input("screenLockType")]
+        public Input<Inputs.DeviceAssuranceAndroidScreenLockTypeGetArgs>? ScreenLockType { get; set; }
 
         /// <summary>
-        /// Indicates if the device contains a secure hardware functionality
+        /// Indicates if the device contains a secure hardware functionality.
         /// </summary>
         [Input("secureHardwarePresent")]
         public Input<bool>? SecureHardwarePresent { get; set; }
+
+        /// <summary>
+        /// Settings for third-party signal providers (based on the `ANDROID` platform)
+        /// </summary>
+        [Input("thirdPartySignalProviders")]
+        public Input<Inputs.DeviceAssuranceAndroidThirdPartySignalProvidersGetArgs>? ThirdPartySignalProviders { get; set; }
 
         public DeviceAssuranceAndroidState()
         {

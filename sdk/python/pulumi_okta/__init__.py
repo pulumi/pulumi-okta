@@ -6,10 +6,23 @@ import builtins as _builtins
 from . import _utilities
 import typing
 # Export this package's modules as members:
+from .a2a_servers_authorization_server import *
 from .admin_role_custom import *
 from .admin_role_custom_assignments import *
 from .admin_role_targets import *
+from .agent_gateway import *
 from .agent_pool_update import *
+from .agent_pools_updates_setting import *
+from .ai_agent import *
+from .ai_agent_provider import *
+from .ai_agents_credentials_jwk_ec import *
+from .ai_agents_credentials_jwk_rsa import *
+from .ai_agents_credentials_jwks_uri import *
+from .ai_agents_credentials_public_key_mode import *
+from .ai_agents_credentials_secret import *
+from .ai_agents_schema_default import *
+from .api_server import *
+from .api_servers_authorization_server import *
 from .api_service_integration import *
 from .api_token import *
 from .app_group_assignments import *
@@ -20,18 +33,37 @@ from .app_signon_policy import *
 from .app_signon_policy_rule import *
 from .app_user_base_schema_property import *
 from .app_user_schema_property import *
+from .attack_protection_authenticator_settings import *
 from .auth_server_claim_default import *
 from .auth_server_default import *
 from .authenticator import *
+from .authenticator_aaguid import *
 from .authenticator_method_webauthn import *
+from .authenticator_tac import *
 from .authenticator_webauthn_custom_aaguid import *
+from .behavior_anomalous_device import *
+from .behavior_anomalous_ip import *
+from .behavior_anomalous_location import *
+from .behavior_new_asn import *
+from .behavior_velocity import *
 from .behaviour import *
+from .bot_protection import *
 from .brand import *
+from .brand_sign_out_page import *
+from .breached_credential_protection import *
 from .campaign import *
 from .captcha import *
 from .captcha_org_wide_settings import *
+from .certificate_authority_mapping import *
+from .client_auth_setting import *
+from .collection import *
+from .collections_assignment import *
+from .collections_resource import *
+from .connection import *
 from .customized_signin_page import *
+from .delegation_link import *
 from .device import *
+from .device_posture_check import *
 from .domain import *
 from .domain_certificate import *
 from .domain_verification import *
@@ -50,31 +82,90 @@ from .event_hook import *
 from .event_hook_verification import *
 from .factor_totp import *
 from .feature import *
+from .first_party_app_settings import *
+from .get_a2a_servers import *
+from .get_a2a_servers_authorization_server import *
+from .get_a2a_servers_authorization_servers import *
 from .get_admin_role_custom import *
+from .get_agent_gateway import *
+from .get_agent_gateways import *
+from .get_agent_gateways_authorization_server import *
+from .get_agent_gateways_authorization_servers import *
+from .get_agent_gateways_tool import *
+from .get_agent_gateways_tools import *
+from .get_agent_pool import *
 from .get_agent_pool_update import *
+from .get_agent_pools_updates_setting import *
+from .get_ai_agent import *
+from .get_ai_agent_provider import *
+from .get_ai_agent_providers import *
+from .get_ai_agent_providers_profile_mapping import *
+from .get_ai_agent_providers_staging import *
+from .get_ai_agent_providers_staging_stat import *
+from .get_ai_agent_providers_stagings import *
+from .get_ai_agents import *
+from .get_ai_agents_credentials_jwk_ec import *
+from .get_ai_agents_credentials_jwk_rsa import *
+from .get_ai_agents_credentials_jwks import *
+from .get_ai_agents_credentials_jwks_uri import *
+from .get_ai_agents_credentials_public_key_mode import *
+from .get_ai_agents_credentials_secret import *
+from .get_ai_agents_schema_default import *
+from .get_api_server import *
+from .get_api_servers import *
+from .get_api_servers_authorization_servers import *
 from .get_api_service_integration import *
 from .get_api_token import *
+from .get_api_tokens import *
 from .get_app_group_assignments import *
 from .get_app_signon_policy import *
 from .get_app_user_assignments import *
 from .get_apps import *
+from .get_apps_interclient_allowed_app import *
+from .get_apps_interclient_target_app import *
 from .get_auth_server_claim import *
 from .get_auth_server_claims import *
 from .get_authenticator import *
+from .get_authenticator_aaguid import *
 from .get_authenticator_method_webauthn import *
+from .get_authenticator_setting import *
+from .get_authenticator_tac import *
 from .get_authenticator_webauthn_custom_aaguids import *
+from .get_authorization_server_credential_keys import *
+from .get_authorization_server_policy_rules import *
 from .get_authorization_servers_policies_rule import *
+from .get_behavior_anomalous_device import *
+from .get_behavior_anomalous_ip import *
+from .get_behavior_anomalous_location import *
+from .get_behavior_new_asn import *
+from .get_behavior_velocity import *
 from .get_behaviour import *
 from .get_behaviours import *
+from .get_bot_protection_configuration import *
 from .get_brand import *
 from .get_brands import *
+from .get_brands_pages_sign_out_customized import *
+from .get_breached_credential_protection_configuration import *
 from .get_campaign import *
 from .get_captcha import *
+from .get_captchas import *
 from .get_catalog_entry_default import *
 from .get_catalog_entry_user_access_request_fields import *
+from .get_client_auth_setting import *
+from .get_client_auth_settings import *
+from .get_collection import *
+from .get_collections import *
+from .get_collections_assignment import *
+from .get_collections_resource import *
+from .get_connection import *
+from .get_connections import *
 from .get_default_signin_page import *
+from .get_delegation_link import *
+from .get_delegation_links import *
 from .get_device import *
-from .get_device_assurance_policy import *
+from .get_device_posture_check import *
+from .get_device_posture_checks import *
+from .get_device_posture_checks_default import *
 from .get_domain import *
 from .get_email_customization import *
 from .get_email_customizations import *
@@ -84,6 +175,7 @@ from .get_entitlement import *
 from .get_entitlement_bundle import *
 from .get_entity_risk_policy import *
 from .get_features import *
+from .get_first_party_app_setting import *
 from .get_groups import *
 from .get_hook_key import *
 from .get_iam_assignees_user import *
@@ -94,8 +186,17 @@ from .get_identity_source_sessions import *
 from .get_identity_source_users import *
 from .get_label import *
 from .get_log_stream import *
+from .get_mcp_server import *
+from .get_mcp_servers import *
+from .get_mcp_servers_authorization_server import *
+from .get_mcp_servers_authorization_servers import *
+from .get_mcp_servers_metadata_discoveries import *
+from .get_mcp_servers_metadata_discovery import *
+from .get_mcp_servers_tool import *
+from .get_mcp_servers_tools import *
 from .get_network_zone import *
 from .get_oauth_authorization_server import *
+from .get_org import *
 from .get_org_captcha import *
 from .get_org_metadata import *
 from .get_post_auth_session_policy import *
@@ -104,6 +205,7 @@ from .get_principal_rate_limits import *
 from .get_push_group import *
 from .get_push_groups import *
 from .get_push_provider import *
+from .get_push_providers import *
 from .get_rate_limit_admin_notification_settings import *
 from .get_rate_limit_warning_threshold_percentage import *
 from .get_realm import *
@@ -140,6 +242,8 @@ from .label import *
 from .link_definition import *
 from .link_value import *
 from .log_stream import *
+from .mcp_server import *
+from .mcp_servers_authorization_server import *
 from .oauth2_v1_clients_role_access_certifications_admin import *
 from .oauth2_v1_clients_role_access_requests_admin import *
 from .oauth2_v1_clients_role_api_access_management_admin import *
@@ -303,6 +407,14 @@ _utilities.register(
   "fqn": "pulumi_okta.app",
   "classes": {
    "okta:app/groupAssignment:GroupAssignment": "GroupAssignment"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "app/interclientTrust",
+  "fqn": "pulumi_okta.app",
+  "classes": {
+   "okta:app/interclientTrust:InterclientTrust": "InterclientTrust"
   }
  },
  {
@@ -515,6 +627,14 @@ _utilities.register(
  },
  {
   "pkg": "okta",
+  "mod": "index/a2aServersAuthorizationServer",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/a2aServersAuthorizationServer:A2aServersAuthorizationServer": "A2aServersAuthorizationServer"
+  }
+ },
+ {
+  "pkg": "okta",
   "mod": "index/adminRoleCustom",
   "fqn": "pulumi_okta",
   "classes": {
@@ -539,10 +659,106 @@ _utilities.register(
  },
  {
   "pkg": "okta",
+  "mod": "index/agentGateway",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/agentGateway:AgentGateway": "AgentGateway"
+  }
+ },
+ {
+  "pkg": "okta",
   "mod": "index/agentPoolUpdate",
   "fqn": "pulumi_okta",
   "classes": {
    "okta:index/agentPoolUpdate:AgentPoolUpdate": "AgentPoolUpdate"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/agentPoolsUpdatesSetting",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/agentPoolsUpdatesSetting:AgentPoolsUpdatesSetting": "AgentPoolsUpdatesSetting"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/aiAgent",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/aiAgent:AiAgent": "AiAgent"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/aiAgentProvider",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/aiAgentProvider:AiAgentProvider": "AiAgentProvider"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/aiAgentsCredentialsJwkEc",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/aiAgentsCredentialsJwkEc:AiAgentsCredentialsJwkEc": "AiAgentsCredentialsJwkEc"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/aiAgentsCredentialsJwkRsa",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/aiAgentsCredentialsJwkRsa:AiAgentsCredentialsJwkRsa": "AiAgentsCredentialsJwkRsa"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/aiAgentsCredentialsJwksUri",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/aiAgentsCredentialsJwksUri:AiAgentsCredentialsJwksUri": "AiAgentsCredentialsJwksUri"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/aiAgentsCredentialsPublicKeyMode",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/aiAgentsCredentialsPublicKeyMode:AiAgentsCredentialsPublicKeyMode": "AiAgentsCredentialsPublicKeyMode"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/aiAgentsCredentialsSecret",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/aiAgentsCredentialsSecret:AiAgentsCredentialsSecret": "AiAgentsCredentialsSecret"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/aiAgentsSchemaDefault",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/aiAgentsSchemaDefault:AiAgentsSchemaDefault": "AiAgentsSchemaDefault"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/apiServer",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/apiServer:ApiServer": "ApiServer"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/apiServersAuthorizationServer",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/apiServersAuthorizationServer:ApiServersAuthorizationServer": "ApiServersAuthorizationServer"
   }
  },
  {
@@ -627,6 +843,14 @@ _utilities.register(
  },
  {
   "pkg": "okta",
+  "mod": "index/attackProtectionAuthenticatorSettings",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/attackProtectionAuthenticatorSettings:AttackProtectionAuthenticatorSettings": "AttackProtectionAuthenticatorSettings"
+  }
+ },
+ {
+  "pkg": "okta",
   "mod": "index/authServerClaimDefault",
   "fqn": "pulumi_okta",
   "classes": {
@@ -651,10 +875,26 @@ _utilities.register(
  },
  {
   "pkg": "okta",
+  "mod": "index/authenticatorAaguid",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/authenticatorAaguid:AuthenticatorAaguid": "AuthenticatorAaguid"
+  }
+ },
+ {
+  "pkg": "okta",
   "mod": "index/authenticatorMethodWebauthn",
   "fqn": "pulumi_okta",
   "classes": {
    "okta:index/authenticatorMethodWebauthn:AuthenticatorMethodWebauthn": "AuthenticatorMethodWebauthn"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/authenticatorTac",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/authenticatorTac:AuthenticatorTac": "AuthenticatorTac"
   }
  },
  {
@@ -667,6 +907,46 @@ _utilities.register(
  },
  {
   "pkg": "okta",
+  "mod": "index/behaviorAnomalousDevice",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/behaviorAnomalousDevice:BehaviorAnomalousDevice": "BehaviorAnomalousDevice"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/behaviorAnomalousIp",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/behaviorAnomalousIp:BehaviorAnomalousIp": "BehaviorAnomalousIp"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/behaviorAnomalousLocation",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/behaviorAnomalousLocation:BehaviorAnomalousLocation": "BehaviorAnomalousLocation"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/behaviorNewAsn",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/behaviorNewAsn:BehaviorNewAsn": "BehaviorNewAsn"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/behaviorVelocity",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/behaviorVelocity:BehaviorVelocity": "BehaviorVelocity"
+  }
+ },
+ {
+  "pkg": "okta",
   "mod": "index/behaviour",
   "fqn": "pulumi_okta",
   "classes": {
@@ -675,10 +955,34 @@ _utilities.register(
  },
  {
   "pkg": "okta",
+  "mod": "index/botProtection",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/botProtection:BotProtection": "BotProtection"
+  }
+ },
+ {
+  "pkg": "okta",
   "mod": "index/brand",
   "fqn": "pulumi_okta",
   "classes": {
    "okta:index/brand:Brand": "Brand"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/brandSignOutPage",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/brandSignOutPage:BrandSignOutPage": "BrandSignOutPage"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/breachedCredentialProtection",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/breachedCredentialProtection:BreachedCredentialProtection": "BreachedCredentialProtection"
   }
  },
  {
@@ -707,6 +1011,54 @@ _utilities.register(
  },
  {
   "pkg": "okta",
+  "mod": "index/certificateAuthorityMapping",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/certificateAuthorityMapping:CertificateAuthorityMapping": "CertificateAuthorityMapping"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/clientAuthSetting",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/clientAuthSetting:ClientAuthSetting": "ClientAuthSetting"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/collection",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/collection:Collection": "Collection"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/collectionsAssignment",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/collectionsAssignment:CollectionsAssignment": "CollectionsAssignment"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/collectionsResource",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/collectionsResource:CollectionsResource": "CollectionsResource"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/connection",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/connection:Connection": "Connection"
+  }
+ },
+ {
+  "pkg": "okta",
   "mod": "index/customizedSigninPage",
   "fqn": "pulumi_okta",
   "classes": {
@@ -715,10 +1067,26 @@ _utilities.register(
  },
  {
   "pkg": "okta",
+  "mod": "index/delegationLink",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/delegationLink:DelegationLink": "DelegationLink"
+  }
+ },
+ {
+  "pkg": "okta",
   "mod": "index/device",
   "fqn": "pulumi_okta",
   "classes": {
    "okta:index/device:Device": "Device"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/devicePostureCheck",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/devicePostureCheck:DevicePostureCheck": "DevicePostureCheck"
   }
  },
  {
@@ -867,6 +1235,14 @@ _utilities.register(
  },
  {
   "pkg": "okta",
+  "mod": "index/firstPartyAppSettings",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/firstPartyAppSettings:FirstPartyAppSettings": "FirstPartyAppSettings"
+  }
+ },
+ {
+  "pkg": "okta",
   "mod": "index/groupMemberships",
   "fqn": "pulumi_okta",
   "classes": {
@@ -951,6 +1327,22 @@ _utilities.register(
   "fqn": "pulumi_okta",
   "classes": {
    "okta:index/logStream:LogStream": "LogStream"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/mcpServer",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/mcpServer:McpServer": "McpServer"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "index/mcpServersAuthorizationServer",
+  "fqn": "pulumi_okta",
+  "classes": {
+   "okta:index/mcpServersAuthorizationServer:McpServersAuthorizationServer": "McpServersAuthorizationServer"
   }
  },
  {
@@ -1511,6 +1903,14 @@ _utilities.register(
   "fqn": "pulumi_okta.trustedorigin",
   "classes": {
    "okta:trustedorigin/origin:Origin": "Origin"
+  }
+ },
+ {
+  "pkg": "okta",
+  "mod": "user/lockoutSettings",
+  "fqn": "pulumi_okta.user",
+  "classes": {
+   "okta:user/lockoutSettings:LockoutSettings": "LockoutSettings"
   }
  },
  {

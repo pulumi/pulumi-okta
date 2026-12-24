@@ -1200,10 +1200,6 @@ class OAuthGroupsClaimArgs:
 
 
 class OAuthJwkArgsDict(TypedDict):
-    kid: pulumi.Input[_builtins.str]
-    """
-    Key ID
-    """
     kty: pulumi.Input[_builtins.str]
     """
     Key type
@@ -1212,9 +1208,17 @@ class OAuthJwkArgsDict(TypedDict):
     """
     RSA Exponent
     """
+    kid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Key ID. May be omitted, as Okta accepts keys without a key ID.
+    """
     n: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     RSA Modulus
+    """
+    use: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = "sig"` explicitly to change an encryption key into a signing key.
     """
     x: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1228,42 +1232,35 @@ class OAuthJwkArgsDict(TypedDict):
 @pulumi.input_type
 class OAuthJwkArgs:
     def __init__(__self__, *,
-                 kid: pulumi.Input[_builtins.str],
                  kty: pulumi.Input[_builtins.str],
                  e: pulumi.Input[Optional[_builtins.str]] = None,
+                 kid: pulumi.Input[Optional[_builtins.str]] = None,
                  n: pulumi.Input[Optional[_builtins.str]] = None,
+                 use: pulumi.Input[Optional[_builtins.str]] = None,
                  x: pulumi.Input[Optional[_builtins.str]] = None,
                  y: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] kid: Key ID
         :param pulumi.Input[_builtins.str] kty: Key type
         :param pulumi.Input[_builtins.str] e: RSA Exponent
+        :param pulumi.Input[_builtins.str] kid: Key ID. May be omitted, as Okta accepts keys without a key ID.
         :param pulumi.Input[_builtins.str] n: RSA Modulus
+        :param pulumi.Input[_builtins.str] use: Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = "sig"` explicitly to change an encryption key into a signing key.
         :param pulumi.Input[_builtins.str] x: X coordinate of the elliptic curve point
         :param pulumi.Input[_builtins.str] y: Y coordinate of the elliptic curve point
         """
-        pulumi.set(__self__, "kid", kid)
         pulumi.set(__self__, "kty", kty)
         if e is not None:
             pulumi.set(__self__, "e", e)
+        if kid is not None:
+            pulumi.set(__self__, "kid", kid)
         if n is not None:
             pulumi.set(__self__, "n", n)
+        if use is not None:
+            pulumi.set(__self__, "use", use)
         if x is not None:
             pulumi.set(__self__, "x", x)
         if y is not None:
             pulumi.set(__self__, "y", y)
-
-    @_builtins.property
-    @pulumi.getter
-    def kid(self) -> pulumi.Input[_builtins.str]:
-        """
-        Key ID
-        """
-        return pulumi.get(self, "kid")
-
-    @kid.setter
-    def kid(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "kid", value)
 
     @_builtins.property
     @pulumi.getter
@@ -1291,6 +1288,18 @@ class OAuthJwkArgs:
 
     @_builtins.property
     @pulumi.getter
+    def kid(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Key ID. May be omitted, as Okta accepts keys without a key ID.
+        """
+        return pulumi.get(self, "kid")
+
+    @kid.setter
+    def kid(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kid", value)
+
+    @_builtins.property
+    @pulumi.getter
     def n(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         RSA Modulus
@@ -1300,6 +1309,18 @@ class OAuthJwkArgs:
     @n.setter
     def n(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "n", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def use(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = "sig"` explicitly to change an encryption key into a signing key.
+        """
+        return pulumi.get(self, "use")
+
+    @use.setter
+    def use(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "use", value)
 
     @_builtins.property
     @pulumi.getter
@@ -1790,7 +1811,7 @@ class SignonPolicyRulesRuleArgsDict(TypedDict):
     """
     factor_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Number of factors required: 1FA or 2FA.
+    Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
     """
     groups_excluded: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -1909,7 +1930,7 @@ class SignonPolicyRulesRuleArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] device_assurances_included: Set of device assurance policy IDs to include.
         :param pulumi.Input[_builtins.bool] device_is_managed: Require device to be managed by a device management system.
         :param pulumi.Input[_builtins.bool] device_is_registered: Require device to be registered with Okta Verify.
-        :param pulumi.Input[_builtins.str] factor_mode: Number of factors required: 1FA or 2FA.
+        :param pulumi.Input[_builtins.str] factor_mode: Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] groups_excluded: Set of group IDs to exclude from this rule.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] groups_included: Set of group IDs to include in this rule.
         :param pulumi.Input[_builtins.str] id: (String) - The ID of this resource (same as `policy_id`).
@@ -2086,7 +2107,7 @@ class SignonPolicyRulesRuleArgs:
     @pulumi.getter(name="factorMode")
     def factor_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Number of factors required: 1FA or 2FA.
+        Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
         """
         return pulumi.get(self, "factor_mode")
 

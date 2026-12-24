@@ -71,6 +71,7 @@ export class Provider extends pulumi.ProviderResource {
         {
             resourceInputs["accessToken"] = args?.accessToken ? pulumi.secret(args.accessToken) : undefined;
             resourceInputs["apiToken"] = args?.apiToken ? pulumi.secret(args.apiToken) : undefined;
+            resourceInputs["appReadBatching"] = pulumi.output(args?.appReadBatching).apply(JSON.stringify);
             resourceInputs["backoff"] = pulumi.output(args?.backoff).apply(JSON.stringify);
             resourceInputs["baseUrl"] = args?.baseUrl;
             resourceInputs["clientId"] = args?.clientId;
@@ -115,6 +116,10 @@ export interface ProviderArgs {
      * API Token granting privileges to Okta API.
      */
     apiToken?: pulumi.Input<string | undefined>;
+    /**
+     * Share paginated app assignment and push-mapping reads during refresh. Enable for configurations managing many groups per app. Defaults to false; collection reads may cost more for apps with few managed groups. Cached collections expire after 30 seconds and are bypassed after management writes.
+     */
+    appReadBatching?: pulumi.Input<boolean | undefined>;
     /**
      * Use exponential back off strategy for rate limits.
      */

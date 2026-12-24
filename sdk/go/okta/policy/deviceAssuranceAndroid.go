@@ -7,11 +7,28 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"errors"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Manages a device assurance policy for android.
+// This resource allows you to create and configure an Android Device Assurance Policy.
+//
+// > **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+//
+// ## Breaking Changes
+//
+// ### 1. Resource Name Unchanged
+// The resource type remains `policy.DeviceAssuranceAndroid`. No changes are required to your resource addressing (`resource "policy.DeviceAssuranceAndroid" "example" { ... }`).
+//
+// ### 2. Schema Changes
+// The resource now uses an updated API schema with the following changes:
+// - `platform` is now a **required** attribute and must be set to `"ANDROID"` (previously computed automatically)
+// - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute (previously a list of strings)
+// - `diskEncryptionType` is now a nested block with an `include` attribute (previously a list of strings)
+// - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block (previously a plain string)
+// - `createdDate` and `lastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+// - New optional attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `thirdPartySignalProviders` (`androidDeviceTrust`, `devicePostureIdP`)
 //
 // ## Example Usage
 //
@@ -20,38 +37,35 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/policy"
-//	"github.com/pulumi/pulumi-std/sdk/go/std"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/policy"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			invokeToset, err := std.Toset(ctx, map[string][]string{
-//				"input": []string{
-//					"FULL",
-//					"USER",
-//				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			invokeToset1, err := std.Toset(ctx, map[string][]string{
-//				"input": []string{
-//					"BIOMETRIC",
-//				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = policy.NewDeviceAssuranceAndroid(ctx, "example", &policy.DeviceAssuranceAndroidArgs{
-//				Name:                  pulumi.String("example"),
-//				OsVersion:             pulumi.String("12"),
-//				DiskEncryptionTypes:   invokeToset.Result.(pulumi.StringArray),
-//				Jailbreak:             pulumi.Bool(false),
+//			_, err := policy.NewDeviceAssuranceAndroid(ctx, "example", &policy.DeviceAssuranceAndroidArgs{
+//				Name:                  pulumi.String("My Android Policy"),
+//				Platform:              pulumi.String("ANDROID"),
 //				SecureHardwarePresent: pulumi.Bool(true),
-//				ScreenlockTypes:       invokeToset1.Result.(pulumi.StringArray),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = policy.NewDeviceAssuranceAndroid(ctx, "example_with_remediation", &policy.DeviceAssuranceAndroidArgs{
+//				Name:                   pulumi.String("My Android Policy with Remediation"),
+//				Platform:               pulumi.String("ANDROID"),
+//				DisplayRemediationMode: pulumi.String("HIDE"),
+//				ThirdPartySignalProviders: &policy.DeviceAssuranceAndroidThirdPartySignalProvidersArgs{
+//					DevicePostureIdP: &policy.DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs{
+//						Compliant: pulumi.Bool(true),
+//						Managed:   pulumi.Bool(true),
+//					},
+//				},
+//				GracePeriod: &policy.DeviceAssuranceAndroidGracePeriodArgs{
+//					Type:   pulumi.String("BY_DURATION"),
+//					Expiry: pulumi.String("P30D"),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -65,42 +79,47 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid example <device_assurance_id>
+// $ pulumi import okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid example <policy_id>
 // ```
 type DeviceAssuranceAndroid struct {
 	pulumi.CustomResourceState
 
-	// Created by
+	// CreatedBy
 	CreatedBy pulumi.StringOutput `pulumi:"createdBy"`
-	// Created date
-	CreatedDate pulumi.StringOutput `pulumi:"createdDate"`
 	// List of disk encryption type, can be `FULL`, `USER`
-	DiskEncryptionTypes pulumi.StringArrayOutput `pulumi:"diskEncryptionTypes"`
+	DiskEncryptionType DeviceAssuranceAndroidDiskEncryptionTypePtrOutput `pulumi:"diskEncryptionType"`
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+	DisplayRemediationMode pulumi.StringOutput `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod DeviceAssuranceAndroidGracePeriodPtrOutput `pulumi:"gracePeriod"`
 	// Is the device jailbroken in the device assurance policy.
-	Jailbreak pulumi.BoolPtrOutput `pulumi:"jailbreak"`
-	// Last update
-	LastUpdate pulumi.StringOutput `pulumi:"lastUpdate"`
-	// Last updated by
+	Jailbreak pulumi.BoolOutput `pulumi:"jailbreak"`
+	// LastUpdatedBy
 	LastUpdatedBy pulumi.StringOutput `pulumi:"lastUpdatedBy"`
-	// Policy device assurance name
+	// Display name of the device assurance policy.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion pulumi.StringPtrOutput `pulumi:"osVersion"`
-	// Policy device assurance platform
+	// Specifies the OS version requirement.
+	OsVersion DeviceAssuranceAndroidOsVersionPtrOutput `pulumi:"osVersion"`
+	// Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
 	Platform pulumi.StringOutput `pulumi:"platform"`
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes pulumi.StringArrayOutput `pulumi:"screenlockTypes"`
-	// Indicates if the device contains a secure hardware functionality
+	ScreenLockType DeviceAssuranceAndroidScreenLockTypePtrOutput `pulumi:"screenLockType"`
+	// Indicates if the device contains a secure hardware functionality.
 	SecureHardwarePresent pulumi.BoolPtrOutput `pulumi:"secureHardwarePresent"`
+	// Settings for third-party signal providers (based on the `ANDROID` platform)
+	ThirdPartySignalProviders DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput `pulumi:"thirdPartySignalProviders"`
 }
 
 // NewDeviceAssuranceAndroid registers a new resource with the given unique name, arguments, and options.
 func NewDeviceAssuranceAndroid(ctx *pulumi.Context,
 	name string, args *DeviceAssuranceAndroidArgs, opts ...pulumi.ResourceOption) (*DeviceAssuranceAndroid, error) {
 	if args == nil {
-		args = &DeviceAssuranceAndroidArgs{}
+		return nil, errors.New("missing one or more required arguments")
 	}
 
+	if args.Platform == nil {
+		return nil, errors.New("invalid value for required argument 'Platform'")
+	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource DeviceAssuranceAndroid
 	err := ctx.RegisterResource("okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid", name, args, &resource, opts...)
@@ -124,53 +143,57 @@ func GetDeviceAssuranceAndroid(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DeviceAssuranceAndroid resources.
 type deviceAssuranceAndroidState struct {
-	// Created by
+	// CreatedBy
 	CreatedBy *string `pulumi:"createdBy"`
-	// Created date
-	CreatedDate *string `pulumi:"createdDate"`
 	// List of disk encryption type, can be `FULL`, `USER`
-	DiskEncryptionTypes []string `pulumi:"diskEncryptionTypes"`
+	DiskEncryptionType *DeviceAssuranceAndroidDiskEncryptionType `pulumi:"diskEncryptionType"`
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+	DisplayRemediationMode *string `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod *DeviceAssuranceAndroidGracePeriod `pulumi:"gracePeriod"`
 	// Is the device jailbroken in the device assurance policy.
 	Jailbreak *bool `pulumi:"jailbreak"`
-	// Last update
-	LastUpdate *string `pulumi:"lastUpdate"`
-	// Last updated by
+	// LastUpdatedBy
 	LastUpdatedBy *string `pulumi:"lastUpdatedBy"`
-	// Policy device assurance name
+	// Display name of the device assurance policy.
 	Name *string `pulumi:"name"`
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion *string `pulumi:"osVersion"`
-	// Policy device assurance platform
+	// Specifies the OS version requirement.
+	OsVersion *DeviceAssuranceAndroidOsVersion `pulumi:"osVersion"`
+	// Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
 	Platform *string `pulumi:"platform"`
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes []string `pulumi:"screenlockTypes"`
-	// Indicates if the device contains a secure hardware functionality
+	ScreenLockType *DeviceAssuranceAndroidScreenLockType `pulumi:"screenLockType"`
+	// Indicates if the device contains a secure hardware functionality.
 	SecureHardwarePresent *bool `pulumi:"secureHardwarePresent"`
+	// Settings for third-party signal providers (based on the `ANDROID` platform)
+	ThirdPartySignalProviders *DeviceAssuranceAndroidThirdPartySignalProviders `pulumi:"thirdPartySignalProviders"`
 }
 
 type DeviceAssuranceAndroidState struct {
-	// Created by
+	// CreatedBy
 	CreatedBy pulumi.StringPtrInput
-	// Created date
-	CreatedDate pulumi.StringPtrInput
 	// List of disk encryption type, can be `FULL`, `USER`
-	DiskEncryptionTypes pulumi.StringArrayInput
+	DiskEncryptionType DeviceAssuranceAndroidDiskEncryptionTypePtrInput
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+	DisplayRemediationMode pulumi.StringPtrInput
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod DeviceAssuranceAndroidGracePeriodPtrInput
 	// Is the device jailbroken in the device assurance policy.
 	Jailbreak pulumi.BoolPtrInput
-	// Last update
-	LastUpdate pulumi.StringPtrInput
-	// Last updated by
+	// LastUpdatedBy
 	LastUpdatedBy pulumi.StringPtrInput
-	// Policy device assurance name
+	// Display name of the device assurance policy.
 	Name pulumi.StringPtrInput
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion pulumi.StringPtrInput
-	// Policy device assurance platform
+	// Specifies the OS version requirement.
+	OsVersion DeviceAssuranceAndroidOsVersionPtrInput
+	// Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
 	Platform pulumi.StringPtrInput
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes pulumi.StringArrayInput
-	// Indicates if the device contains a secure hardware functionality
+	ScreenLockType DeviceAssuranceAndroidScreenLockTypePtrInput
+	// Indicates if the device contains a secure hardware functionality.
 	SecureHardwarePresent pulumi.BoolPtrInput
+	// Settings for third-party signal providers (based on the `ANDROID` platform)
+	ThirdPartySignalProviders DeviceAssuranceAndroidThirdPartySignalProvidersPtrInput
 }
 
 func (DeviceAssuranceAndroidState) ElementType() reflect.Type {
@@ -185,33 +208,49 @@ func DeviceAssuranceAndroidExists(ctx *pulumi.Context,
 
 type deviceAssuranceAndroidArgs struct {
 	// List of disk encryption type, can be `FULL`, `USER`
-	DiskEncryptionTypes []string `pulumi:"diskEncryptionTypes"`
+	DiskEncryptionType *DeviceAssuranceAndroidDiskEncryptionType `pulumi:"diskEncryptionType"`
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+	DisplayRemediationMode *string `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod *DeviceAssuranceAndroidGracePeriod `pulumi:"gracePeriod"`
 	// Is the device jailbroken in the device assurance policy.
 	Jailbreak *bool `pulumi:"jailbreak"`
-	// Policy device assurance name
+	// Display name of the device assurance policy.
 	Name *string `pulumi:"name"`
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion *string `pulumi:"osVersion"`
+	// Specifies the OS version requirement.
+	OsVersion *DeviceAssuranceAndroidOsVersion `pulumi:"osVersion"`
+	// Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
+	Platform string `pulumi:"platform"`
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes []string `pulumi:"screenlockTypes"`
-	// Indicates if the device contains a secure hardware functionality
+	ScreenLockType *DeviceAssuranceAndroidScreenLockType `pulumi:"screenLockType"`
+	// Indicates if the device contains a secure hardware functionality.
 	SecureHardwarePresent *bool `pulumi:"secureHardwarePresent"`
+	// Settings for third-party signal providers (based on the `ANDROID` platform)
+	ThirdPartySignalProviders *DeviceAssuranceAndroidThirdPartySignalProviders `pulumi:"thirdPartySignalProviders"`
 }
 
 // The set of arguments for constructing a DeviceAssuranceAndroid resource.
 type DeviceAssuranceAndroidArgs struct {
 	// List of disk encryption type, can be `FULL`, `USER`
-	DiskEncryptionTypes pulumi.StringArrayInput
+	DiskEncryptionType DeviceAssuranceAndroidDiskEncryptionTypePtrInput
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+	DisplayRemediationMode pulumi.StringPtrInput
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod DeviceAssuranceAndroidGracePeriodPtrInput
 	// Is the device jailbroken in the device assurance policy.
 	Jailbreak pulumi.BoolPtrInput
-	// Policy device assurance name
+	// Display name of the device assurance policy.
 	Name pulumi.StringPtrInput
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion pulumi.StringPtrInput
+	// Specifies the OS version requirement.
+	OsVersion DeviceAssuranceAndroidOsVersionPtrInput
+	// Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
+	Platform pulumi.StringInput
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes pulumi.StringArrayInput
-	// Indicates if the device contains a secure hardware functionality
+	ScreenLockType DeviceAssuranceAndroidScreenLockTypePtrInput
+	// Indicates if the device contains a secure hardware functionality.
 	SecureHardwarePresent pulumi.BoolPtrInput
+	// Settings for third-party signal providers (based on the `ANDROID` platform)
+	ThirdPartySignalProviders DeviceAssuranceAndroidThirdPartySignalProvidersPtrInput
 }
 
 func (DeviceAssuranceAndroidArgs) ElementType() reflect.Type {
@@ -301,59 +340,68 @@ func (o DeviceAssuranceAndroidOutput) ToDeviceAssuranceAndroidOutputWithContext(
 	return o
 }
 
-// Created by
+// CreatedBy
 func (o DeviceAssuranceAndroidOutput) CreatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceAndroid) pulumi.StringOutput { return v.CreatedBy }).(pulumi.StringOutput)
 }
 
-// Created date
-func (o DeviceAssuranceAndroidOutput) CreatedDate() pulumi.StringOutput {
-	return o.ApplyT(func(v *DeviceAssuranceAndroid) pulumi.StringOutput { return v.CreatedDate }).(pulumi.StringOutput)
+// List of disk encryption type, can be `FULL`, `USER`
+func (o DeviceAssuranceAndroidOutput) DiskEncryptionType() DeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroid) DeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+		return v.DiskEncryptionType
+	}).(DeviceAssuranceAndroidDiskEncryptionTypePtrOutput)
 }
 
-// List of disk encryption type, can be `FULL`, `USER`
-func (o DeviceAssuranceAndroidOutput) DiskEncryptionTypes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *DeviceAssuranceAndroid) pulumi.StringArrayOutput { return v.DiskEncryptionTypes }).(pulumi.StringArrayOutput)
+// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+func (o DeviceAssuranceAndroidOutput) DisplayRemediationMode() pulumi.StringOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroid) pulumi.StringOutput { return v.DisplayRemediationMode }).(pulumi.StringOutput)
+}
+
+// Represents the Grace Period configuration for the device assurance policy
+func (o DeviceAssuranceAndroidOutput) GracePeriod() DeviceAssuranceAndroidGracePeriodPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroid) DeviceAssuranceAndroidGracePeriodPtrOutput { return v.GracePeriod }).(DeviceAssuranceAndroidGracePeriodPtrOutput)
 }
 
 // Is the device jailbroken in the device assurance policy.
-func (o DeviceAssuranceAndroidOutput) Jailbreak() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceAndroid) pulumi.BoolPtrOutput { return v.Jailbreak }).(pulumi.BoolPtrOutput)
+func (o DeviceAssuranceAndroidOutput) Jailbreak() pulumi.BoolOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroid) pulumi.BoolOutput { return v.Jailbreak }).(pulumi.BoolOutput)
 }
 
-// Last update
-func (o DeviceAssuranceAndroidOutput) LastUpdate() pulumi.StringOutput {
-	return o.ApplyT(func(v *DeviceAssuranceAndroid) pulumi.StringOutput { return v.LastUpdate }).(pulumi.StringOutput)
-}
-
-// Last updated by
+// LastUpdatedBy
 func (o DeviceAssuranceAndroidOutput) LastUpdatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceAndroid) pulumi.StringOutput { return v.LastUpdatedBy }).(pulumi.StringOutput)
 }
 
-// Policy device assurance name
+// Display name of the device assurance policy.
 func (o DeviceAssuranceAndroidOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceAndroid) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Minimum os version of the device in the device assurance policy.
-func (o DeviceAssuranceAndroidOutput) OsVersion() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceAndroid) pulumi.StringPtrOutput { return v.OsVersion }).(pulumi.StringPtrOutput)
+// Specifies the OS version requirement.
+func (o DeviceAssuranceAndroidOutput) OsVersion() DeviceAssuranceAndroidOsVersionPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroid) DeviceAssuranceAndroidOsVersionPtrOutput { return v.OsVersion }).(DeviceAssuranceAndroidOsVersionPtrOutput)
 }
 
-// Policy device assurance platform
+// Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
 func (o DeviceAssuranceAndroidOutput) Platform() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceAndroid) pulumi.StringOutput { return v.Platform }).(pulumi.StringOutput)
 }
 
 // List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-func (o DeviceAssuranceAndroidOutput) ScreenlockTypes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *DeviceAssuranceAndroid) pulumi.StringArrayOutput { return v.ScreenlockTypes }).(pulumi.StringArrayOutput)
+func (o DeviceAssuranceAndroidOutput) ScreenLockType() DeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroid) DeviceAssuranceAndroidScreenLockTypePtrOutput { return v.ScreenLockType }).(DeviceAssuranceAndroidScreenLockTypePtrOutput)
 }
 
-// Indicates if the device contains a secure hardware functionality
+// Indicates if the device contains a secure hardware functionality.
 func (o DeviceAssuranceAndroidOutput) SecureHardwarePresent() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DeviceAssuranceAndroid) pulumi.BoolPtrOutput { return v.SecureHardwarePresent }).(pulumi.BoolPtrOutput)
+}
+
+// Settings for third-party signal providers (based on the `ANDROID` platform)
+func (o DeviceAssuranceAndroidOutput) ThirdPartySignalProviders() DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroid) DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+		return v.ThirdPartySignalProviders
+	}).(DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput)
 }
 
 type DeviceAssuranceAndroidArrayOutput struct{ *pulumi.OutputState }

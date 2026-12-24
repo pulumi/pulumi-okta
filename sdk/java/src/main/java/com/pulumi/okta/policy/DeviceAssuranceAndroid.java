@@ -10,14 +10,34 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.okta.Utilities;
 import com.pulumi.okta.policy.DeviceAssuranceAndroidArgs;
 import com.pulumi.okta.policy.inputs.DeviceAssuranceAndroidState;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceAndroidDiskEncryptionType;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceAndroidGracePeriod;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceAndroidOsVersion;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceAndroidScreenLockType;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceAndroidThirdPartySignalProviders;
 import java.lang.Boolean;
 import java.lang.String;
-import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Manages a device assurance policy for android.
+ * This resource allows you to create and configure an Android Device Assurance Policy.
+ * 
+ * &gt; **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+ * 
+ * ## Breaking Changes
+ * 
+ * ### 1. Resource Name Unchanged
+ * The resource type remains `okta.policy.DeviceAssuranceAndroid`. No changes are required to your resource addressing (`resource &#34;okta.policy.DeviceAssuranceAndroid&#34; &#34;example&#34; { ... }`).
+ * 
+ * ### 2. Schema Changes
+ * The resource now uses an updated API schema with the following changes:
+ * - `platform` is now a **required** attribute and must be set to `&#34;ANDROID&#34;` (previously computed automatically)
+ * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute (previously a list of strings)
+ * - `diskEncryptionType` is now a nested block with an `include` attribute (previously a list of strings)
+ * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block (previously a plain string)
+ * - `createdDate` and `lastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+ * - New optional attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `thirdPartySignalProviders` (`androidDeviceTrust`, `devicePostureIdP`)
  * 
  * ## Example Usage
  * 
@@ -30,7 +50,9 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.okta.policy.DeviceAssuranceAndroid;
  * import com.pulumi.okta.policy.DeviceAssuranceAndroidArgs;
- * import com.pulumi.std.StdFunctions;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceAndroidThirdPartySignalProvidersArgs;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceAndroidGracePeriodArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -45,14 +67,25 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new DeviceAssuranceAndroid("example", DeviceAssuranceAndroidArgs.builder()
- *             .name("example")
- *             .osVersion("12")
- *             .diskEncryptionTypes(StdFunctions.toset(Map.of("input", Arrays.asList(            
- *                 "FULL",
- *                 "USER"))).get("result"))
- *             .jailbreak(false)
+ *             .name("My Android Policy")
+ *             .platform("ANDROID")
  *             .secureHardwarePresent(true)
- *             .screenlockTypes(StdFunctions.toset(Map.of("input", Arrays.asList("BIOMETRIC"))).get("result"))
+ *             .build());
+ * 
+ *         var exampleWithRemediation = new DeviceAssuranceAndroid("exampleWithRemediation", DeviceAssuranceAndroidArgs.builder()
+ *             .name("My Android Policy with Remediation")
+ *             .platform("ANDROID")
+ *             .displayRemediationMode("HIDE")
+ *             .thirdPartySignalProviders(DeviceAssuranceAndroidThirdPartySignalProvidersArgs.builder()
+ *                 .devicePostureIdP(DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs.builder()
+ *                     .compliant(true)
+ *                     .managed(true)
+ *                     .build())
+ *                 .build())
+ *             .gracePeriod(DeviceAssuranceAndroidGracePeriodArgs.builder()
+ *                 .type("BY_DURATION")
+ *                 .expiry("P30D")
+ *                 .build())
  *             .build());
  * 
  *     }
@@ -63,133 +96,133 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid example &lt;device_assurance_id&gt;
+ * $ pulumi import okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid example &lt;policy_id&gt;
  * ```
  * 
  */
 @ResourceType(type="okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid")
 public class DeviceAssuranceAndroid extends com.pulumi.resources.CustomResource {
     /**
-     * Created by
+     * CreatedBy
      * 
      */
     @Export(name="createdBy", refs={String.class}, tree="[0]")
     private Output<String> createdBy;
 
     /**
-     * @return Created by
+     * @return CreatedBy
      * 
      */
     public Output<String> createdBy() {
         return this.createdBy;
     }
     /**
-     * Created date
-     * 
-     */
-    @Export(name="createdDate", refs={String.class}, tree="[0]")
-    private Output<String> createdDate;
-
-    /**
-     * @return Created date
-     * 
-     */
-    public Output<String> createdDate() {
-        return this.createdDate;
-    }
-    /**
      * List of disk encryption type, can be `FULL`, `USER`
      * 
      */
-    @Export(name="diskEncryptionTypes", refs={List.class,String.class}, tree="[0,1]")
-    private Output</* @Nullable */ List<String>> diskEncryptionTypes;
+    @Export(name="diskEncryptionType", refs={DeviceAssuranceAndroidDiskEncryptionType.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceAndroidDiskEncryptionType> diskEncryptionType;
 
     /**
      * @return List of disk encryption type, can be `FULL`, `USER`
      * 
      */
-    public Output<Optional<List<String>>> diskEncryptionTypes() {
-        return Codegen.optional(this.diskEncryptionTypes);
+    public Output<Optional<DeviceAssuranceAndroidDiskEncryptionType>> diskEncryptionType() {
+        return Codegen.optional(this.diskEncryptionType);
+    }
+    /**
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+     * 
+     */
+    @Export(name="displayRemediationMode", refs={String.class}, tree="[0]")
+    private Output<String> displayRemediationMode;
+
+    /**
+     * @return Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+     * 
+     */
+    public Output<String> displayRemediationMode() {
+        return this.displayRemediationMode;
+    }
+    /**
+     * Represents the Grace Period configuration for the device assurance policy
+     * 
+     */
+    @Export(name="gracePeriod", refs={DeviceAssuranceAndroidGracePeriod.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceAndroidGracePeriod> gracePeriod;
+
+    /**
+     * @return Represents the Grace Period configuration for the device assurance policy
+     * 
+     */
+    public Output<Optional<DeviceAssuranceAndroidGracePeriod>> gracePeriod() {
+        return Codegen.optional(this.gracePeriod);
     }
     /**
      * Is the device jailbroken in the device assurance policy.
      * 
      */
     @Export(name="jailbreak", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> jailbreak;
+    private Output<Boolean> jailbreak;
 
     /**
      * @return Is the device jailbroken in the device assurance policy.
      * 
      */
-    public Output<Optional<Boolean>> jailbreak() {
-        return Codegen.optional(this.jailbreak);
+    public Output<Boolean> jailbreak() {
+        return this.jailbreak;
     }
     /**
-     * Last update
-     * 
-     */
-    @Export(name="lastUpdate", refs={String.class}, tree="[0]")
-    private Output<String> lastUpdate;
-
-    /**
-     * @return Last update
-     * 
-     */
-    public Output<String> lastUpdate() {
-        return this.lastUpdate;
-    }
-    /**
-     * Last updated by
+     * LastUpdatedBy
      * 
      */
     @Export(name="lastUpdatedBy", refs={String.class}, tree="[0]")
     private Output<String> lastUpdatedBy;
 
     /**
-     * @return Last updated by
+     * @return LastUpdatedBy
      * 
      */
     public Output<String> lastUpdatedBy() {
         return this.lastUpdatedBy;
     }
     /**
-     * Policy device assurance name
+     * Display name of the device assurance policy.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return Policy device assurance name
+     * @return Display name of the device assurance policy.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * Minimum os version of the device in the device assurance policy.
+     * Specifies the OS version requirement.
      * 
      */
-    @Export(name="osVersion", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> osVersion;
+    @Export(name="osVersion", refs={DeviceAssuranceAndroidOsVersion.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceAndroidOsVersion> osVersion;
 
     /**
-     * @return Minimum os version of the device in the device assurance policy.
+     * @return Specifies the OS version requirement.
      * 
      */
-    public Output<Optional<String>> osVersion() {
+    public Output<Optional<DeviceAssuranceAndroidOsVersion>> osVersion() {
         return Codegen.optional(this.osVersion);
     }
     /**
-     * Policy device assurance platform
+     * Discriminator field identifying the variant type. Must be set to `&#34;ANDROID&#34;`.
      * 
      */
     @Export(name="platform", refs={String.class}, tree="[0]")
     private Output<String> platform;
 
     /**
-     * @return Policy device assurance platform
+     * @return Discriminator field identifying the variant type. Must be set to `&#34;ANDROID&#34;`.
      * 
      */
     public Output<String> platform() {
@@ -199,29 +232,43 @@ public class DeviceAssuranceAndroid extends com.pulumi.resources.CustomResource 
      * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      * 
      */
-    @Export(name="screenlockTypes", refs={List.class,String.class}, tree="[0,1]")
-    private Output</* @Nullable */ List<String>> screenlockTypes;
+    @Export(name="screenLockType", refs={DeviceAssuranceAndroidScreenLockType.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceAndroidScreenLockType> screenLockType;
 
     /**
      * @return List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      * 
      */
-    public Output<Optional<List<String>>> screenlockTypes() {
-        return Codegen.optional(this.screenlockTypes);
+    public Output<Optional<DeviceAssuranceAndroidScreenLockType>> screenLockType() {
+        return Codegen.optional(this.screenLockType);
     }
     /**
-     * Indicates if the device contains a secure hardware functionality
+     * Indicates if the device contains a secure hardware functionality.
      * 
      */
     @Export(name="secureHardwarePresent", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> secureHardwarePresent;
 
     /**
-     * @return Indicates if the device contains a secure hardware functionality
+     * @return Indicates if the device contains a secure hardware functionality.
      * 
      */
     public Output<Optional<Boolean>> secureHardwarePresent() {
         return Codegen.optional(this.secureHardwarePresent);
+    }
+    /**
+     * Settings for third-party signal providers (based on the `ANDROID` platform)
+     * 
+     */
+    @Export(name="thirdPartySignalProviders", refs={DeviceAssuranceAndroidThirdPartySignalProviders.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceAndroidThirdPartySignalProviders> thirdPartySignalProviders;
+
+    /**
+     * @return Settings for third-party signal providers (based on the `ANDROID` platform)
+     * 
+     */
+    public Output<Optional<DeviceAssuranceAndroidThirdPartySignalProviders>> thirdPartySignalProviders() {
+        return Codegen.optional(this.thirdPartySignalProviders);
     }
 
     /**
@@ -236,7 +283,7 @@ public class DeviceAssuranceAndroid extends com.pulumi.resources.CustomResource 
      * @param name The _unique_ name of the resulting resource.
      * @param args The arguments to use to populate this resource's properties.
      */
-    public DeviceAssuranceAndroid(java.lang.String name, @Nullable DeviceAssuranceAndroidArgs args) {
+    public DeviceAssuranceAndroid(java.lang.String name, DeviceAssuranceAndroidArgs args) {
         this(name, args, null);
     }
     /**
@@ -245,7 +292,7 @@ public class DeviceAssuranceAndroid extends com.pulumi.resources.CustomResource 
      * @param args The arguments to use to populate this resource's properties.
      * @param options A bag of options that control this resource's behavior.
      */
-    public DeviceAssuranceAndroid(java.lang.String name, @Nullable DeviceAssuranceAndroidArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    public DeviceAssuranceAndroid(java.lang.String name, DeviceAssuranceAndroidArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         super("okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid", name, makeArgs(args, options), makeResourceOptions(options, Codegen.empty()), false);
     }
 
@@ -253,7 +300,7 @@ public class DeviceAssuranceAndroid extends com.pulumi.resources.CustomResource 
         super("okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid", name, state, makeResourceOptions(options, id), false);
     }
 
-    private static DeviceAssuranceAndroidArgs makeArgs(@Nullable DeviceAssuranceAndroidArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    private static DeviceAssuranceAndroidArgs makeArgs(DeviceAssuranceAndroidArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         if (options != null && options.getUrn().isPresent()) {
             return null;
         }

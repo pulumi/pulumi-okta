@@ -90,6 +90,11 @@ export type GroupAssignment = import("./groupAssignment").GroupAssignment;
 export const GroupAssignment: typeof import("./groupAssignment").GroupAssignment = null as any;
 utilities.lazyLoad(exports, ["GroupAssignment"], () => require("./groupAssignment"));
 
+export { InterclientTrustArgs, InterclientTrustState } from "./interclientTrust";
+export type InterclientTrust = import("./interclientTrust").InterclientTrust;
+export const InterclientTrust: typeof import("./interclientTrust").InterclientTrust = null as any;
+utilities.lazyLoad(exports, ["InterclientTrust"], () => require("./interclientTrust"));
+
 export { OAuthArgs, OAuthState } from "./oauth";
 export type OAuth = import("./oauth").OAuth;
 export const OAuth: typeof import("./oauth").OAuth = null as any;
@@ -166,6 +171,8 @@ const _module = {
                 return new FederatedClaim(name, <any>undefined, { urn })
             case "okta:app/groupAssignment:GroupAssignment":
                 return new GroupAssignment(name, <any>undefined, { urn })
+            case "okta:app/interclientTrust:InterclientTrust":
+                return new InterclientTrust(name, <any>undefined, { urn })
             case "okta:app/oAuth:OAuth":
                 return new OAuth(name, <any>undefined, { urn })
             case "okta:app/oAuthPostLogoutRedirectUri:OAuthPostLogoutRedirectUri":
@@ -201,6 +208,7 @@ pulumi.runtime.registerResourceModule("okta", "app/connection", _module)
 pulumi.runtime.registerResourceModule("okta", "app/features", _module)
 pulumi.runtime.registerResourceModule("okta", "app/federatedClaim", _module)
 pulumi.runtime.registerResourceModule("okta", "app/groupAssignment", _module)
+pulumi.runtime.registerResourceModule("okta", "app/interclientTrust", _module)
 pulumi.runtime.registerResourceModule("okta", "app/oAuth", _module)
 pulumi.runtime.registerResourceModule("okta", "app/oAuthPostLogoutRedirectUri", _module)
 pulumi.runtime.registerResourceModule("okta", "app/oAuthRedirectUri", _module)

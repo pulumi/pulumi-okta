@@ -10,21 +10,25 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.okta.PolicyRuleProfileEnrollmentArgs;
 import com.pulumi.okta.Utilities;
 import com.pulumi.okta.inputs.PolicyRuleProfileEnrollmentState;
-import com.pulumi.okta.outputs.PolicyRuleProfileEnrollmentProfileAttribute;
+import com.pulumi.okta.outputs.PolicyRuleProfileEnrollmentActions;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
-import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates a Profile Enrollment Policy Rule.
+ * Manages a Profile Enrollment Policy Rule.
  * 
  * &gt; **WARNING:** This feature is only available as a part of the Identity Engine. Contact support for further information.
  * A [profile enrollment
  * policy](https://developer.okta.com/docs/reference/api/policy/#profile-enrollment-policy)
- * is limited to one default rule. This resource does not create a rule for an
- * enrollment policy, it allows the default policy rule to be updated.
+ * is limited to one default rule (the Catch-all Rule). Use this resource to manage that rule.
+ * 
+ * &gt; **BREAKING CHANGE:** This resource has been rewritten on the Terraform Plugin Framework and its schema now follows the
+ * [Okta Policy Rule API](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Policy/#tag/Policy/operation/createPolicyRule)
+ * object. Most rule settings moved from top-level attributes into an `actions { profileEnrollment { ... } }` block.
+ * Configurations written for earlier versions of this resource must be updated. See Migrating from the previous schema.
  * 
  * ## Example Usage
  * 
@@ -43,7 +47,11 @@ import javax.annotation.Nullable;
  * import com.pulumi.okta.group.GroupArgs;
  * import com.pulumi.okta.PolicyRuleProfileEnrollment;
  * import com.pulumi.okta.PolicyRuleProfileEnrollmentArgs;
- * import com.pulumi.okta.inputs.PolicyRuleProfileEnrollmentProfileAttributeArgs;
+ * import com.pulumi.okta.inputs.PolicyRuleProfileEnrollmentActionsArgs;
+ * import com.pulumi.okta.inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgs;
+ * import com.pulumi.okta.inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgs;
+ * import com.pulumi.okta.inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgs;
+ * import com.pulumi.okta.inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -59,6 +67,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var example = new PolicyProfileEnrollment("example", PolicyProfileEnrollmentArgs.builder()
  *             .name("My Enrollment Policy")
+ *             .status("ACTIVE")
  *             .build());
  * 
  *         var exampleHook = new Hook("exampleHook", HookArgs.builder()
@@ -81,33 +90,157 @@ import javax.annotation.Nullable;
  * 
  *         var examplePolicyRuleProfileEnrollment = new PolicyRuleProfileEnrollment("examplePolicyRuleProfileEnrollment", PolicyRuleProfileEnrollmentArgs.builder()
  *             .policyId(example.id())
- *             .inlineHookId(exampleHook.id())
- *             .targetGroupId(exampleGroup.id())
- *             .unknownUserAction("REGISTER")
- *             .emailVerification(true)
- *             .access("ALLOW")
- *             .profileAttributes(            
- *                 PolicyRuleProfileEnrollmentProfileAttributeArgs.builder()
- *                     .name("email")
- *                     .label("Email")
- *                     .required(true)
- *                     .build(),
- *                 PolicyRuleProfileEnrollmentProfileAttributeArgs.builder()
- *                     .name("name")
- *                     .label("Name")
- *                     .required(true)
- *                     .build(),
- *                 PolicyRuleProfileEnrollmentProfileAttributeArgs.builder()
- *                     .name("t-shirt")
- *                     .label("T-Shirt Size")
- *                     .required(false)
+ *             .type("PROFILE_ENROLLMENT")
+ *             .name("Catch-all Rule")
+ *             .status("ACTIVE")
+ *             .priority(99)
+ *             .system(true)
+ *             .actions(PolicyRuleProfileEnrollmentActionsArgs.builder()
+ *                 .profileEnrollment(PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgs.builder()
+ *                     .access("ALLOW")
+ *                     .allowedIdentifiers("login")
+ *                     .targetGroupIds(exampleGroup.id())
+ *                     .unknownUserAction("REGISTER")
+ *                     .progressiveProfilingAction("ENABLED")
+ *                     .uiSchemaId("<ui_schema_id>")
+ *                     .preRegistrationInlineHooks(PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgs.builder()
+ *                         .inlineHookId(exampleHook.id())
+ *                         .scopes(                        
+ *                             "SELF_SERVICE_REGISTRATION",
+ *                             "PROGRESSIVE_PROFILING")
+ *                         .build())
+ *                     .activationRequirements(PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgs.builder()
+ *                         .emailVerification(true)
+ *                         .build())
+ *                     .profileAttributes(                    
+ *                         PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs.builder()
+ *                             .name("email")
+ *                             .label("Email")
+ *                             .required(true)
+ *                             .build(),
+ *                         PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs.builder()
+ *                             .name("firstName")
+ *                             .label("First Name")
+ *                             .required(true)
+ *                             .build(),
+ *                         PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs.builder()
+ *                             .name("lastName")
+ *                             .label("Last Name")
+ *                             .required(false)
+ *                             .build())
  *                     .build())
+ *                 .build())
  *             .build());
  * 
  *     }
  * }
  * }
  * </pre>
+ * 
+ * ## Migrating from the previous schema
+ * 
+ * ### Attribute mapping
+ * 
+ * | Previous attribute | New location | Notes |
+ * |--------------------|--------------|-------|
+ * | `policyId` | `policyId` | Unchanged. |
+ * | `name` (Computed) | `name` | Now Optional. Set it to the rule&#39;s existing name (`Catch-all Rule`). |
+ * | `status` (Computed) | `status` | Now Optional. |
+ * | `inlineHookId` | `actions.profile_enrollment.pre_registration_inline_hooks[*].inline_hook_id` | Now a block. You can also set `scopes`. |
+ * | `targetGroupId` | `actions.profile_enrollment.target_group_ids` | Now a list with at most one entry: `[&lt;group_id&gt;]`. |
+ * | `unknownUserAction` | `actions.profile_enrollment.unknown_user_action` | Was Required; now Optional. |
+ * | `access` | `actions.profile_enrollment.access` | Previous default `ALLOW` is gone. |
+ * | `emailVerification` | `actions.profile_enrollment.activation_requirements.email_verification` | Now in a nested block. Previous default `true` is gone. |
+ * | `progressiveProfilingAction` | `actions.profile_enrollment.progressive_profiling_action` | Previous default `DISABLED` is gone. |
+ * | `uiSchemaId` | `actions.profile_enrollment.ui_schema_id` | Moved. |
+ * | `profileAttributes` | `actions.profile_enrollment.profile_attributes` | Moved. `label` and `name` are now Optional. `required` has no provider-side default. |
+ * | `enrollAuthenticatorTypes` (Set) | `actions.profile_enrollment.enroll_authenticator_types` (List) | Moved; now an ordered list. |
+ * | — | `type`, `priority`, `system`, `conditions`, `allowedIdentifiers`, `pre_registration_inline_hooks.scopes` | New. See Schema. |
+ * 
+ * ### Behavior changes
+ * 
+ * - **No provider-side defaults.** The old resource quietly sent `access = &#34;ALLOW&#34;`, `emailVerification = true`, `progressiveProfilingAction = &#34;DISABLED&#34;`, and `profile_attributes.required = false` when you left them out. The new resource sends only what you configure. Unset attributes stay `null` in state, so Terraform doesn&#39;t track drift on them. To keep managing a value, set it explicitly.
+ * - **Create calls the API&#39;s create endpoint.** The old resource never created a rule; it found the policy&#39;s single default rule and updated it in place. A profile enrollment policy allows only one rule, so bring the existing Catch-all Rule under management with `pulumi import` (shown below). Don&#39;t rely on `create`.
+ * - **Delete calls the API&#39;s delete endpoint.** The old `destroy` only removed the rule from state. The new one asks Okta to delete the rule. To stop managing the default rule without touching it, use `pulumi state rm` instead of `terraform destroy`.
+ * - **`policyId` and `type` force replacement** when changed.
+ * - **Inline hook scopes are now managed.** The old resource kept whatever scopes the hook already had. If you set `scopes` (for example only `PROGRESSIVE_PROFILING`), any other scopes on the rule are removed.
+ * 
+ * ### Migration Steps
+ * 
+ * 1. **Back up your state.**
+ * 
+ *    After:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.okta.PolicyRuleProfileEnrollment;
+ * import com.pulumi.okta.PolicyRuleProfileEnrollmentArgs;
+ * import com.pulumi.okta.inputs.PolicyRuleProfileEnrollmentActionsArgs;
+ * import com.pulumi.okta.inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgs;
+ * import com.pulumi.okta.inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgs;
+ * import com.pulumi.okta.inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgs;
+ * import com.pulumi.okta.inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *  public static void main(String[] args) {
+ *      Pulumi.run(App::stack);
+ *  }
+ * 
+ *  public static void stack(Context ctx) {
+ *      var example = new PolicyRuleProfileEnrollment("example", PolicyRuleProfileEnrollmentArgs.builder()
+ *          .policyId(exampleOktaPolicyProfileEnrollment.get("id"))
+ *          .type("PROFILE_ENROLLMENT")
+ *          .name("Catch-all Rule")
+ *          .status("ACTIVE")
+ *          .priority(99)
+ *          .system(true)
+ *          .actions(PolicyRuleProfileEnrollmentActionsArgs.builder()
+ *              .profileEnrollment(PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgs.builder()
+ *                  .access("ALLOW")
+ *                  .allowedIdentifiers("login")
+ *                  .targetGroupIds(exampleOktaGroup.get("id"))
+ *                  .unknownUserAction("REGISTER")
+ *                  .progressiveProfilingAction("ENABLED")
+ *                  .uiSchemaId("<ui_schema_id>")
+ *                  .preRegistrationInlineHooks(PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgs.builder()
+ *                      .inlineHookId(exampleOktaInlineHook.get("id"))
+ *                      .scopes(                        
+ *                          "SELF_SERVICE_REGISTRATION",
+ *                          "PROGRESSIVE_PROFILING")
+ *                      .build())
+ *                  .activationRequirements(PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgs.builder()
+ *                      .emailVerification(true)
+ *                      .build())
+ *                  .profileAttributes(PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs.builder()
+ *                      .label("Email")
+ *                      .name("email")
+ *                      .required(true)
+ *                      .build())
+ *                  .build())
+ *              .build())
+ *          .build());
+ * 
+ *  }
+ * }
+ * }
+ * </pre>
+ * 
+ * 4. **Remove the old state entry and re-import the rule** so that state is rebuilt in the new shape:
+ * 
+ *    Ideally you see `No changes`. If the plan proposes updates, adjust the configuration to match the values from step 2, unless the change is intended. Watch especially for `scopes`, `allowedIdentifiers`, and `uiSchemaId`. Make sure the plan doesn&#39;t replace or destroy the rule.
+ * 
+ * 6. **Apply** once the plan only shows changes you intend.
  * 
  * ## Import
  * 
@@ -119,178 +252,116 @@ import javax.annotation.Nullable;
 @ResourceType(type="okta:index/policyRuleProfileEnrollment:PolicyRuleProfileEnrollment")
 public class PolicyRuleProfileEnrollment extends com.pulumi.resources.CustomResource {
     /**
-     * Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
+     * Wraps the `profileEnrollment` block, which holds the rule&#39;s profile enrollment settings
      * 
      */
-    @Export(name="access", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> access;
+    @Export(name="actions", refs={PolicyRuleProfileEnrollmentActions.class}, tree="[0]")
+    private Output</* @Nullable */ PolicyRuleProfileEnrollmentActions> actions;
 
     /**
-     * @return Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
+     * @return Wraps the `profileEnrollment` block, which holds the rule&#39;s profile enrollment settings
      * 
      */
-    public Output<Optional<String>> access() {
-        return Codegen.optional(this.access);
+    public Output<Optional<PolicyRuleProfileEnrollmentActions>> actions() {
+        return Codegen.optional(this.actions);
     }
     /**
-     * Indicates whether email verification should occur before access is granted. Default: `true`.
+     * Policy rule conditions aren&#39;t supported for this policy type. Leave it unset.
      * 
      */
-    @Export(name="emailVerification", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> emailVerification;
+    @Export(name="conditions", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> conditions;
 
     /**
-     * @return Indicates whether email verification should occur before access is granted. Default: `true`.
+     * @return Policy rule conditions aren&#39;t supported for this policy type. Leave it unset.
      * 
      */
-    public Output<Optional<Boolean>> emailVerification() {
-        return Codegen.optional(this.emailVerification);
+    public Output<Optional<String>> conditions() {
+        return Codegen.optional(this.conditions);
     }
     /**
-     * Enrolls authenticator types
-     * 
-     */
-    @Export(name="enrollAuthenticatorTypes", refs={List.class,String.class}, tree="[0,1]")
-    private Output</* @Nullable */ List<String>> enrollAuthenticatorTypes;
-
-    /**
-     * @return Enrolls authenticator types
-     * 
-     */
-    public Output<Optional<List<String>>> enrollAuthenticatorTypes() {
-        return Codegen.optional(this.enrollAuthenticatorTypes);
-    }
-    /**
-     * ID of a Registration Inline Hook
-     * 
-     */
-    @Export(name="inlineHookId", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> inlineHookId;
-
-    /**
-     * @return ID of a Registration Inline Hook
-     * 
-     */
-    public Output<Optional<String>> inlineHookId() {
-        return Codegen.optional(this.inlineHookId);
-    }
-    /**
-     * Name of the rule
+     * Name of the rule. The default rule is named `Catch-all Rule`.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return Name of the rule
+     * @return Name of the rule. The default rule is named `Catch-all Rule`.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * ID of the policy
+     * `id` of the policy. Changing this forces a new resource.
      * 
      */
     @Export(name="policyId", refs={String.class}, tree="[0]")
     private Output<String> policyId;
 
     /**
-     * @return ID of the policy
+     * @return `id` of the policy. Changing this forces a new resource.
      * 
      */
     public Output<String> policyId() {
         return this.policyId;
     }
     /**
-     * A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren&#39;t persisted to the User&#39;s profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-     * 	- &#39;label&#39; - (Required) A display-friendly label for this property
-     * 	- &#39;name&#39; - (Required) The name of a User Profile property
-     * 	- &#39;required&#39; - (Required) Indicates if this property is required for enrollment. Default is &#39;false&#39;.
+     * Priority of the rule. The default Catch-all Rule reports `99`.
      * 
      */
-    @Export(name="profileAttributes", refs={List.class,PolicyRuleProfileEnrollmentProfileAttribute.class}, tree="[0,1]")
-    private Output</* @Nullable */ List<PolicyRuleProfileEnrollmentProfileAttribute>> profileAttributes;
+    @Export(name="priority", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> priority;
 
     /**
-     * @return A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren&#39;t persisted to the User&#39;s profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-     * 	- &#39;label&#39; - (Required) A display-friendly label for this property
-     * 	- &#39;name&#39; - (Required) The name of a User Profile property
-     * 	- &#39;required&#39; - (Required) Indicates if this property is required for enrollment. Default is &#39;false&#39;.
+     * @return Priority of the rule. The default Catch-all Rule reports `99`.
      * 
      */
-    public Output<Optional<List<PolicyRuleProfileEnrollmentProfileAttribute>>> profileAttributes() {
-        return Codegen.optional(this.profileAttributes);
+    public Output<Optional<Integer>> priority() {
+        return Codegen.optional(this.priority);
     }
     /**
-     * Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-     * 
-     */
-    @Export(name="progressiveProfilingAction", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> progressiveProfilingAction;
-
-    /**
-     * @return Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-     * 
-     */
-    public Output<Optional<String>> progressiveProfilingAction() {
-        return Codegen.optional(this.progressiveProfilingAction);
-    }
-    /**
-     * Status of the rule
+     * Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
-    private Output<String> status;
+    private Output</* @Nullable */ String> status;
 
     /**
-     * @return Status of the rule
+     * @return Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
      * 
      */
-    public Output<String> status() {
-        return this.status;
+    public Output<Optional<String>> status() {
+        return Codegen.optional(this.status);
     }
     /**
-     * The ID of a Group that this User should be added to
+     * Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
      * 
      */
-    @Export(name="targetGroupId", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> targetGroupId;
+    @Export(name="system", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> system;
 
     /**
-     * @return The ID of a Group that this User should be added to
+     * @return Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
      * 
      */
-    public Output<Optional<String>> targetGroupId() {
-        return Codegen.optional(this.targetGroupId);
+    public Output<Optional<Boolean>> system() {
+        return Codegen.optional(this.system);
     }
     /**
-     * Value created by the backend. If present all policy updates must include this attribute/value.
+     * Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
      * 
      */
-    @Export(name="uiSchemaId", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> uiSchemaId;
+    @Export(name="type", refs={String.class}, tree="[0]")
+    private Output<String> type;
 
     /**
-     * @return Value created by the backend. If present all policy updates must include this attribute/value.
+     * @return Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
      * 
      */
-    public Output<Optional<String>> uiSchemaId() {
-        return Codegen.optional(this.uiSchemaId);
-    }
-    /**
-     * Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-     * 
-     */
-    @Export(name="unknownUserAction", refs={String.class}, tree="[0]")
-    private Output<String> unknownUserAction;
-
-    /**
-     * @return Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-     * 
-     */
-    public Output<String> unknownUserAction() {
-        return this.unknownUserAction;
+    public Output<String> type() {
+        return this.type;
     }
 
     /**

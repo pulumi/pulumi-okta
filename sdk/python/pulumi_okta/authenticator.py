@@ -48,7 +48,7 @@ class AuthenticatorArgs:
         :param pulumi.Input[_builtins.str] provider_secret_key: (DUO specific) - The Duo Security secret key.  Conflicts with `provider_json` argument.
         :param pulumi.Input[_builtins.str] provider_shared_secret: An authentication key that must be defined when the RADIUS server is configured, and must be the same on both the RADIUS client and server. Used only for authenticators with type `security_key`. Conflicts with `provider_json` argument.
         :param pulumi.Input[_builtins.str] provider_user_name_template: Username template expected by the provider. Used only for authenticators with type `security_key`.  Conflicts with `provider_json` argument.
-        :param pulumi.Input[_builtins.str] settings: Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`
+        :param pulumi.Input[_builtins.str] settings: Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
         :param pulumi.Input[_builtins.str] status: Authenticator status: `ACTIVE` or `INACTIVE`. Default: `ACTIVE`
         """
         pulumi.set(__self__, "key", key)
@@ -227,7 +227,7 @@ class AuthenticatorArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`
+        Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
         """
         return pulumi.get(self, "settings")
 
@@ -285,7 +285,7 @@ class _AuthenticatorState:
         :param pulumi.Input[_builtins.str] provider_shared_secret: An authentication key that must be defined when the RADIUS server is configured, and must be the same on both the RADIUS client and server. Used only for authenticators with type `security_key`. Conflicts with `provider_json` argument.
         :param pulumi.Input[_builtins.str] provider_type: Provider type. Supported value for Duo: `DUO`. Supported value for Custom App: `PUSH`
         :param pulumi.Input[_builtins.str] provider_user_name_template: Username template expected by the provider. Used only for authenticators with type `security_key`.  Conflicts with `provider_json` argument.
-        :param pulumi.Input[_builtins.str] settings: Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`
+        :param pulumi.Input[_builtins.str] settings: Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
         :param pulumi.Input[_builtins.str] status: Authenticator status: `ACTIVE` or `INACTIVE`. Default: `ACTIVE`
         :param pulumi.Input[_builtins.str] type: he type of Authenticator. Values include: `password`, `security_question`, `phone`, `email`, `app`, `federated`, and `security_key`.
         """
@@ -496,7 +496,7 @@ class _AuthenticatorState:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`
+        Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
         """
         return pulumi.get(self, "settings")
 
@@ -616,6 +616,19 @@ class Authenticator(pulumi.CustomResource):
                     },
                 },
             }))
+        # Alphanumeric email OTP codes require the configurable email OTP feature.
+        email = okta.Authenticator("email",
+            name="Email",
+            key="okta_email",
+            status="ACTIVE",
+            settings=json.dumps({
+                "allowedFor": "any",
+                "tokenLifetimeInMinutes": 10,
+                "tokenSettings": {
+                    "characterSet": "ALPHANUMERIC",
+                    "codeLength": 8,
+                },
+            }))
         ```
 
         ## Import
@@ -639,7 +652,7 @@ class Authenticator(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] provider_secret_key: (DUO specific) - The Duo Security secret key.  Conflicts with `provider_json` argument.
         :param pulumi.Input[_builtins.str] provider_shared_secret: An authentication key that must be defined when the RADIUS server is configured, and must be the same on both the RADIUS client and server. Used only for authenticators with type `security_key`. Conflicts with `provider_json` argument.
         :param pulumi.Input[_builtins.str] provider_user_name_template: Username template expected by the provider. Used only for authenticators with type `security_key`.  Conflicts with `provider_json` argument.
-        :param pulumi.Input[_builtins.str] settings: Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`
+        :param pulumi.Input[_builtins.str] settings: Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
         :param pulumi.Input[_builtins.str] status: Authenticator status: `ACTIVE` or `INACTIVE`. Default: `ACTIVE`
         """
         ...
@@ -712,6 +725,19 @@ class Authenticator(pulumi.CustomResource):
                     "fcm": {
                         "id": "ppcrb12345678ABCDEF",
                     },
+                },
+            }))
+        # Alphanumeric email OTP codes require the configurable email OTP feature.
+        email = okta.Authenticator("email",
+            name="Email",
+            key="okta_email",
+            status="ACTIVE",
+            settings=json.dumps({
+                "allowedFor": "any",
+                "tokenLifetimeInMinutes": 10,
+                "tokenSettings": {
+                    "characterSet": "ALPHANUMERIC",
+                    "codeLength": 8,
                 },
             }))
         ```
@@ -830,7 +856,7 @@ class Authenticator(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] provider_shared_secret: An authentication key that must be defined when the RADIUS server is configured, and must be the same on both the RADIUS client and server. Used only for authenticators with type `security_key`. Conflicts with `provider_json` argument.
         :param pulumi.Input[_builtins.str] provider_type: Provider type. Supported value for Duo: `DUO`. Supported value for Custom App: `PUSH`
         :param pulumi.Input[_builtins.str] provider_user_name_template: Username template expected by the provider. Used only for authenticators with type `security_key`.  Conflicts with `provider_json` argument.
-        :param pulumi.Input[_builtins.str] settings: Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`
+        :param pulumi.Input[_builtins.str] settings: Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
         :param pulumi.Input[_builtins.str] status: Authenticator status: `ACTIVE` or `INACTIVE`. Default: `ACTIVE`
         :param pulumi.Input[_builtins.str] type: he type of Authenticator. Values include: `password`, `security_question`, `phone`, `email`, `app`, `federated`, and `security_key`.
         """
@@ -1013,7 +1039,7 @@ class Authenticator(pulumi.CustomResource):
     @pulumi.getter
     def settings(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`
+        Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `security_key`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
         """
         return pulumi.get(self, "settings")
 

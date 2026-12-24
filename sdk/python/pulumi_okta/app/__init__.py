@@ -23,6 +23,7 @@ from .get_saml import *
 from .get_sign_on_policy_rule import *
 from .get_token import *
 from .group_assignment import *
+from .interclient_trust import *
 from .o_auth import *
 from .o_auth_post_logout_redirect_uri import *
 from .o_auth_redirect_uri import *

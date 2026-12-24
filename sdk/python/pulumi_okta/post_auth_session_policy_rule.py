@@ -23,6 +23,7 @@ class PostAuthSessionPolicyRuleArgs:
                  groups_excluded: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  groups_included: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  terminate_session: pulumi.Input[Optional[_builtins.bool]] = None,
                  users_excluded: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -34,6 +35,7 @@ class PostAuthSessionPolicyRuleArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] groups_excluded: List of group IDs to exclude from this rule.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] groups_included: List of group IDs to include in this rule.
         :param pulumi.Input[_builtins.str] name: Name of the policy rule.
+        :param pulumi.Input[_builtins.int] priority: Priority of the rule. If not set, the rule keeps its current priority.
         :param pulumi.Input[_builtins.str] status: Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
         :param pulumi.Input[_builtins.bool] terminate_session: When true, terminates the user's session when a policy failure is detected. Default is `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users_excluded: List of user IDs to exclude from this rule.
@@ -46,6 +48,8 @@ class PostAuthSessionPolicyRuleArgs:
             pulumi.set(__self__, "groups_included", groups_included)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if priority is not None:
+            pulumi.set(__self__, "priority", priority)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if terminate_session is not None:
@@ -105,6 +109,18 @@ class PostAuthSessionPolicyRuleArgs:
 
     @_builtins.property
     @pulumi.getter
+    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Priority of the rule. If not set, the rule keeps its current priority.
+        """
+        return pulumi.get(self, "priority")
+
+    @priority.setter
+    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "priority", value)
+
+    @_builtins.property
+    @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
@@ -159,6 +175,7 @@ class _PostAuthSessionPolicyRuleState:
                  groups_included: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  terminate_session: pulumi.Input[Optional[_builtins.bool]] = None,
                  users_excluded: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -170,6 +187,7 @@ class _PostAuthSessionPolicyRuleState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] groups_included: List of group IDs to include in this rule.
         :param pulumi.Input[_builtins.str] name: Name of the policy rule.
         :param pulumi.Input[_builtins.str] policy_id: ID of the Post Auth Session Policy. Use the `get_post_auth_session_policy` data source to get this ID.
+        :param pulumi.Input[_builtins.int] priority: Priority of the rule. If not set, the rule keeps its current priority.
         :param pulumi.Input[_builtins.str] status: Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
         :param pulumi.Input[_builtins.bool] terminate_session: When true, terminates the user's session when a policy failure is detected. Default is `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users_excluded: List of user IDs to exclude from this rule.
@@ -183,6 +201,8 @@ class _PostAuthSessionPolicyRuleState:
             pulumi.set(__self__, "name", name)
         if policy_id is not None:
             pulumi.set(__self__, "policy_id", policy_id)
+        if priority is not None:
+            pulumi.set(__self__, "priority", priority)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if terminate_session is not None:
@@ -239,6 +259,18 @@ class _PostAuthSessionPolicyRuleState:
     @policy_id.setter
     def policy_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "policy_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Priority of the rule. If not set, the rule keeps its current priority.
+        """
+        return pulumi.get(self, "priority")
+
+    @priority.setter
+    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "priority", value)
 
     @_builtins.property
     @pulumi.getter
@@ -299,6 +331,7 @@ class PostAuthSessionPolicyRule(pulumi.CustomResource):
                  groups_included: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  terminate_session: pulumi.Input[Optional[_builtins.bool]] = None,
                  users_excluded: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -335,6 +368,7 @@ class PostAuthSessionPolicyRule(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] groups_included: List of group IDs to include in this rule.
         :param pulumi.Input[_builtins.str] name: Name of the policy rule.
         :param pulumi.Input[_builtins.str] policy_id: ID of the Post Auth Session Policy. Use the `get_post_auth_session_policy` data source to get this ID.
+        :param pulumi.Input[_builtins.int] priority: Priority of the rule. If not set, the rule keeps its current priority.
         :param pulumi.Input[_builtins.str] status: Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
         :param pulumi.Input[_builtins.bool] terminate_session: When true, terminates the user's session when a policy failure is detected. Default is `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users_excluded: List of user IDs to exclude from this rule.
@@ -390,6 +424,7 @@ class PostAuthSessionPolicyRule(pulumi.CustomResource):
                  groups_included: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  terminate_session: pulumi.Input[Optional[_builtins.bool]] = None,
                  users_excluded: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -409,6 +444,7 @@ class PostAuthSessionPolicyRule(pulumi.CustomResource):
             if policy_id is None and not opts.urn:
                 raise TypeError("Missing required property 'policy_id'")
             __props__.__dict__["policy_id"] = policy_id
+            __props__.__dict__["priority"] = priority
             __props__.__dict__["status"] = status
             __props__.__dict__["terminate_session"] = terminate_session
             __props__.__dict__["users_excluded"] = users_excluded
@@ -427,6 +463,7 @@ class PostAuthSessionPolicyRule(pulumi.CustomResource):
             groups_included: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+            priority: pulumi.Input[Optional[_builtins.int]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             terminate_session: pulumi.Input[Optional[_builtins.bool]] = None,
             users_excluded: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -442,6 +479,7 @@ class PostAuthSessionPolicyRule(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] groups_included: List of group IDs to include in this rule.
         :param pulumi.Input[_builtins.str] name: Name of the policy rule.
         :param pulumi.Input[_builtins.str] policy_id: ID of the Post Auth Session Policy. Use the `get_post_auth_session_policy` data source to get this ID.
+        :param pulumi.Input[_builtins.int] priority: Priority of the rule. If not set, the rule keeps its current priority.
         :param pulumi.Input[_builtins.str] status: Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
         :param pulumi.Input[_builtins.bool] terminate_session: When true, terminates the user's session when a policy failure is detected. Default is `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users_excluded: List of user IDs to exclude from this rule.
@@ -455,6 +493,7 @@ class PostAuthSessionPolicyRule(pulumi.CustomResource):
         __props__.__dict__["groups_included"] = groups_included
         __props__.__dict__["name"] = name
         __props__.__dict__["policy_id"] = policy_id
+        __props__.__dict__["priority"] = priority
         __props__.__dict__["status"] = status
         __props__.__dict__["terminate_session"] = terminate_session
         __props__.__dict__["users_excluded"] = users_excluded
@@ -468,6 +507,7 @@ class PostAuthSessionPolicyRule(pulumi.CustomResource):
             groups_included: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+            priority: pulumi.Input[Optional[_builtins.int]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             terminate_session: pulumi.Input[Optional[_builtins.bool]] = None,
             users_excluded: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -477,6 +517,7 @@ class PostAuthSessionPolicyRule(pulumi.CustomResource):
         __props__["groupsIncluded"] = groups_included
         __props__["name"] = name
         __props__["policyId"] = policy_id
+        __props__["priority"] = priority
         __props__["status"] = status
         __props__["terminateSession"] = terminate_session
         __props__["usersExcluded"] = users_excluded
@@ -514,6 +555,14 @@ class PostAuthSessionPolicyRule(pulumi.CustomResource):
         ID of the Post Auth Session Policy. Use the `get_post_auth_session_policy` data source to get this ID.
         """
         return pulumi.get(self, "policy_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def priority(self) -> pulumi.Output[_builtins.int]:
+        """
+        Priority of the rule. If not set, the rule keeps its current priority.
+        """
+        return pulumi.get(self, "priority")
 
     @_builtins.property
     @pulumi.getter

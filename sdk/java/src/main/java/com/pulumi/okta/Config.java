@@ -29,6 +29,13 @@ public final class Config {
         return Codegen.stringProp("apiToken").config(config).get();
     }
 /**
+ * Share paginated app assignment and push-mapping reads during refresh. Enable for configurations managing many groups per app. Defaults to false; collection reads may cost more for apps with few managed groups. Cached collections expire after 30 seconds and are bypassed after management writes.
+ * 
+ */
+    public Optional<Boolean> appReadBatching() {
+        return Codegen.booleanProp("appReadBatching").config(config).get();
+    }
+/**
  * Use exponential back off strategy for rate limits.
  * 
  */

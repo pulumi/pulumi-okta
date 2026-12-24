@@ -1,4 +1,4 @@
-module github.com/pulumi/pulumi-okta/sdk/v7
+module github.com/pulumi/pulumi-okta/sdk/v8
 
 go 1.26.6
 

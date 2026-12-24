@@ -72,6 +72,20 @@ import * as utilities from "./utilities";
  *         },
  *     }),
  * });
+ * // Alphanumeric email OTP codes require the configurable email OTP feature.
+ * const email = new okta.Authenticator("email", {
+ *     name: "Email",
+ *     key: "okta_email",
+ *     status: "ACTIVE",
+ *     settings: JSON.stringify({
+ *         allowedFor: "any",
+ *         tokenLifetimeInMinutes: 10,
+ *         tokenSettings: {
+ *             characterSet: "ALPHANUMERIC",
+ *             codeLength: 8,
+ *         },
+ *     }),
+ * });
  * ```
  *
  * ## Import
@@ -176,7 +190,7 @@ export class Authenticator extends pulumi.CustomResource {
      */
     declare public readonly providerUserNameTemplate: pulumi.Output<string | undefined>;
     /**
-     * Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`
+     * Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
      */
     declare public readonly settings: pulumi.Output<string | undefined>;
     /**
@@ -309,7 +323,7 @@ export interface AuthenticatorState {
      */
     providerUserNameTemplate?: pulumi.Input<string | undefined>;
     /**
-     * Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`
+     * Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
      */
     settings?: pulumi.Input<string | undefined>;
     /**
@@ -375,7 +389,7 @@ export interface AuthenticatorArgs {
      */
     providerUserNameTemplate?: pulumi.Input<string | undefined>;
     /**
-     * Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`
+     * Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
      */
     settings?: pulumi.Input<string | undefined>;
     /**

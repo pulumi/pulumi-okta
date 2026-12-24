@@ -18,9 +18,9 @@ namespace Pulumi.Okta.App.Outputs
         /// </summary>
         public readonly string? E;
         /// <summary>
-        /// Key ID
+        /// Key ID. May be omitted, as Okta accepts keys without a key ID.
         /// </summary>
-        public readonly string Kid;
+        public readonly string? Kid;
         /// <summary>
         /// Key type
         /// </summary>
@@ -29,6 +29,10 @@ namespace Pulumi.Okta.App.Outputs
         /// RSA Modulus
         /// </summary>
         public readonly string? N;
+        /// <summary>
+        /// Acceptable use of the key. Valid values are `Sig` (signing) and `Enc` (encryption, RSA keys only). Defaults to `Sig`. Removing `Use` from an existing key keeps its current value, so set `use = "sig"` explicitly to change an encryption key into a signing key.
+        /// </summary>
+        public readonly string? Use;
         /// <summary>
         /// X coordinate of the elliptic curve point
         /// </summary>
@@ -42,11 +46,13 @@ namespace Pulumi.Okta.App.Outputs
         private OAuthJwk(
             string? e,
 
-            string kid,
+            string? kid,
 
             string kty,
 
             string? n,
+
+            string? use,
 
             string? x,
 
@@ -56,6 +62,7 @@ namespace Pulumi.Okta.App.Outputs
             Kid = kid;
             Kty = kty;
             N = n;
+            Use = use;
             X = x;
             Y = y;
         }

@@ -7,7 +7,7 @@ import (
 	"fmt"
 
 	"github.com/blang/semver"
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -37,6 +37,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &FederatedClaim{}
 	case "okta:app/groupAssignment:GroupAssignment":
 		r = &GroupAssignment{}
+	case "okta:app/interclientTrust:InterclientTrust":
+		r = &InterclientTrust{}
 	case "okta:app/oAuth:OAuth":
 		r = &OAuth{}
 	case "okta:app/oAuthPostLogoutRedirectUri:OAuthPostLogoutRedirectUri":
@@ -110,6 +112,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"okta",
 		"app/groupAssignment",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"app/interclientTrust",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

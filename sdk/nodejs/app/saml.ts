@@ -248,6 +248,10 @@ export class Saml extends pulumi.CustomResource {
      */
     declare public readonly responseSigned: pulumi.Output<boolean | undefined>;
     /**
+     * Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
+     */
+    declare public readonly samlAssertionLifetimeSeconds: pulumi.Output<number>;
+    /**
      * SAML Signed Request enabled
      */
     declare public readonly samlSignedRequestEnabled: pulumi.Output<boolean | undefined>;
@@ -374,6 +378,7 @@ export class Saml extends pulumi.CustomResource {
             resourceInputs["recipient"] = state?.recipient;
             resourceInputs["requestCompressed"] = state?.requestCompressed;
             resourceInputs["responseSigned"] = state?.responseSigned;
+            resourceInputs["samlAssertionLifetimeSeconds"] = state?.samlAssertionLifetimeSeconds;
             resourceInputs["samlSignedRequestEnabled"] = state?.samlSignedRequestEnabled;
             resourceInputs["samlVersion"] = state?.samlVersion;
             resourceInputs["signOnMode"] = state?.signOnMode;
@@ -428,6 +433,7 @@ export class Saml extends pulumi.CustomResource {
             resourceInputs["recipient"] = args?.recipient;
             resourceInputs["requestCompressed"] = args?.requestCompressed;
             resourceInputs["responseSigned"] = args?.responseSigned;
+            resourceInputs["samlAssertionLifetimeSeconds"] = args?.samlAssertionLifetimeSeconds;
             resourceInputs["samlSignedRequestEnabled"] = args?.samlSignedRequestEnabled;
             resourceInputs["samlVersion"] = args?.samlVersion;
             resourceInputs["signatureAlgorithm"] = args?.signatureAlgorithm;
@@ -655,6 +661,10 @@ export interface SamlState {
      */
     responseSigned?: pulumi.Input<boolean | undefined>;
     /**
+     * Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
+     */
+    samlAssertionLifetimeSeconds?: pulumi.Input<number | undefined>;
+    /**
      * SAML Signed Request enabled
      */
     samlSignedRequestEnabled?: pulumi.Input<boolean | undefined>;
@@ -862,6 +872,10 @@ export interface SamlArgs {
      * Determines whether the SAML auth response message is digitally signed
      */
     responseSigned?: pulumi.Input<boolean | undefined>;
+    /**
+     * Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
+     */
+    samlAssertionLifetimeSeconds?: pulumi.Input<number | undefined>;
     /**
      * SAML Signed Request enabled
      */

@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -23,7 +23,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -64,6 +64,8 @@ type PostAuthSessionPolicyRule struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// ID of the Post Auth Session Policy. Use the `getPostAuthSessionPolicy` data source to get this ID.
 	PolicyId pulumi.StringOutput `pulumi:"policyId"`
+	// Priority of the rule. If not set, the rule keeps its current priority.
+	Priority pulumi.IntOutput `pulumi:"priority"`
 	// Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// When true, terminates the user's session when a policy failure is detected. Default is `false`.
@@ -115,6 +117,8 @@ type postAuthSessionPolicyRuleState struct {
 	Name *string `pulumi:"name"`
 	// ID of the Post Auth Session Policy. Use the `getPostAuthSessionPolicy` data source to get this ID.
 	PolicyId *string `pulumi:"policyId"`
+	// Priority of the rule. If not set, the rule keeps its current priority.
+	Priority *int `pulumi:"priority"`
 	// Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
 	Status *string `pulumi:"status"`
 	// When true, terminates the user's session when a policy failure is detected. Default is `false`.
@@ -134,6 +138,8 @@ type PostAuthSessionPolicyRuleState struct {
 	Name pulumi.StringPtrInput
 	// ID of the Post Auth Session Policy. Use the `getPostAuthSessionPolicy` data source to get this ID.
 	PolicyId pulumi.StringPtrInput
+	// Priority of the rule. If not set, the rule keeps its current priority.
+	Priority pulumi.IntPtrInput
 	// Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
 	Status pulumi.StringPtrInput
 	// When true, terminates the user's session when a policy failure is detected. Default is `false`.
@@ -163,6 +169,8 @@ type postAuthSessionPolicyRuleArgs struct {
 	Name *string `pulumi:"name"`
 	// ID of the Post Auth Session Policy. Use the `getPostAuthSessionPolicy` data source to get this ID.
 	PolicyId string `pulumi:"policyId"`
+	// Priority of the rule. If not set, the rule keeps its current priority.
+	Priority *int `pulumi:"priority"`
 	// Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
 	Status *string `pulumi:"status"`
 	// When true, terminates the user's session when a policy failure is detected. Default is `false`.
@@ -183,6 +191,8 @@ type PostAuthSessionPolicyRuleArgs struct {
 	Name pulumi.StringPtrInput
 	// ID of the Post Auth Session Policy. Use the `getPostAuthSessionPolicy` data source to get this ID.
 	PolicyId pulumi.StringInput
+	// Priority of the rule. If not set, the rule keeps its current priority.
+	Priority pulumi.IntPtrInput
 	// Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
 	Status pulumi.StringPtrInput
 	// When true, terminates the user's session when a policy failure is detected. Default is `false`.
@@ -298,6 +308,11 @@ func (o PostAuthSessionPolicyRuleOutput) Name() pulumi.StringOutput {
 // ID of the Post Auth Session Policy. Use the `getPostAuthSessionPolicy` data source to get this ID.
 func (o PostAuthSessionPolicyRuleOutput) PolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PostAuthSessionPolicyRule) pulumi.StringOutput { return v.PolicyId }).(pulumi.StringOutput)
+}
+
+// Priority of the rule. If not set, the rule keeps its current priority.
+func (o PostAuthSessionPolicyRuleOutput) Priority() pulumi.IntOutput {
+	return o.ApplyT(func(v *PostAuthSessionPolicyRule) pulumi.IntOutput { return v.Priority }).(pulumi.IntOutput)
 }
 
 // Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.

@@ -103,6 +103,13 @@ def get_behaviour(id: Optional[_builtins.str] = None,
     """
     Get a behavior by name or ID.
 
+    > **DEPRECATION WARNING: The `Behaviour` data source is deprecated and will be removed in a future release. Users of this data source should consider migrating to the following data sources:**
+
+    - `BehaviorAnomalousDevice`
+    - `BehaviorAnomalousIp`
+    - `BehaviorAnomalousLocation`
+    - `BehaviorVelocity`
+
     ## Example Usage
 
     ```python
@@ -133,6 +140,13 @@ def get_behaviour_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBehaviourResult]:
     """
     Get a behavior by name or ID.
+
+    > **DEPRECATION WARNING: The `Behaviour` data source is deprecated and will be removed in a future release. Users of this data source should consider migrating to the following data sources:**
+
+    - `BehaviorAnomalousDevice`
+    - `BehaviorAnomalousIp`
+    - `BehaviorAnomalousLocation`
+    - `BehaviorVelocity`
 
     ## Example Usage
 

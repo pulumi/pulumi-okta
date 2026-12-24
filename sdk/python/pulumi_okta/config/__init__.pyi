@@ -24,6 +24,11 @@ apiToken: Optional[str]
 API Token granting privileges to Okta API.
 """
 
+appReadBatching: Optional[bool]
+"""
+Share paginated app assignment and push-mapping reads during refresh. Enable for configurations managing many groups per app. Defaults to false; collection reads may cost more for apps with few managed groups. Cached collections expire after 30 seconds and are bypassed after management writes.
+"""
+
 backoff: Optional[bool]
 """
 Use exponential back off strategy for rate limits.

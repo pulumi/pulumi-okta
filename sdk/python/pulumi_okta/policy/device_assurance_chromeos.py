@@ -13,82 +13,79 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['DeviceAssuranceChromeosArgs', 'DeviceAssuranceChromeos']
 
 @pulumi.input_type
 class DeviceAssuranceChromeosArgs:
     def __init__(__self__, *,
+                 platform: pulumi.Input[_builtins.str],
+                 display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 grace_period: pulumi.Input[Optional['DeviceAssuranceChromeosGracePeriodArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_allow_screen_lock: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_browser_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_builtin_dns_client_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_chrome_remote_desktop_app_blocked: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_device_enrollment_domain: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_disk_encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_key_trust_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_os_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_os_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_password_proctection_warning_trigger: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_realtime_url_check_mode: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_safe_browsing_protection_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_screen_lock_secured: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_site_isolation_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+                 third_party_signal_providers: pulumi.Input[Optional['DeviceAssuranceChromeosThirdPartySignalProvidersArgs']] = None):
         """
         The set of arguments for constructing a DeviceAssuranceChromeos resource.
 
-        :param pulumi.Input[_builtins.str] name: Name of the device assurance policy.
-        :param pulumi.Input[_builtins.bool] tpsp_allow_screen_lock: Third party signal provider allow screen lock
-        :param pulumi.Input[_builtins.str] tpsp_browser_version: Third party signal provider minimum browser version
-        :param pulumi.Input[_builtins.bool] tpsp_builtin_dns_client_enabled: Third party signal provider builtin dns client enabled
-        :param pulumi.Input[_builtins.bool] tpsp_chrome_remote_desktop_app_blocked: Third party signal provider chrome remote desktop app blocked
-        :param pulumi.Input[_builtins.str] tpsp_device_enrollment_domain: Third party signal provider device enrollment domain
-        :param pulumi.Input[_builtins.bool] tpsp_disk_encrypted: Third party signal provider disk encrypted
-        :param pulumi.Input[_builtins.str] tpsp_key_trust_level: Third party signal provider key trust level
-        :param pulumi.Input[_builtins.bool] tpsp_os_firewall: Third party signal provider os firewall
-        :param pulumi.Input[_builtins.str] tpsp_os_version: Third party signal provider minimum os version
-        :param pulumi.Input[_builtins.str] tpsp_password_proctection_warning_trigger: Third party signal provider password protection warning trigger
-        :param pulumi.Input[_builtins.bool] tpsp_realtime_url_check_mode: Third party signal provider realtime url check mode
-        :param pulumi.Input[_builtins.str] tpsp_safe_browsing_protection_level: Third party signal provider safe browsing protection level
-        :param pulumi.Input[_builtins.bool] tpsp_screen_lock_secured: Third party signal provider screen lock secure
-        :param pulumi.Input[_builtins.bool] tpsp_site_isolation_enabled: Third party signal provider site isolation enabled
+        :param pulumi.Input[_builtins.str] platform: Discriminator field identifying the variant type. Must be set to "CHROMEOS".
+        :param pulumi.Input[_builtins.str] display_remediation_mode: Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+        :param pulumi.Input['DeviceAssuranceChromeosGracePeriodArgs'] grace_period: Represents the Grace Period configuration for the device assurance policy
+        :param pulumi.Input[_builtins.str] name: Display name of the device assurance policy
+        :param pulumi.Input['DeviceAssuranceChromeosThirdPartySignalProvidersArgs'] third_party_signal_providers: Settings for third-party signal providers (based on the `CHROMEOS` platform)
         """
+        pulumi.set(__self__, "platform", platform)
+        if display_remediation_mode is not None:
+            pulumi.set(__self__, "display_remediation_mode", display_remediation_mode)
+        if grace_period is not None:
+            pulumi.set(__self__, "grace_period", grace_period)
         if name is not None:
             pulumi.set(__self__, "name", name)
-        if tpsp_allow_screen_lock is not None:
-            pulumi.set(__self__, "tpsp_allow_screen_lock", tpsp_allow_screen_lock)
-        if tpsp_browser_version is not None:
-            pulumi.set(__self__, "tpsp_browser_version", tpsp_browser_version)
-        if tpsp_builtin_dns_client_enabled is not None:
-            pulumi.set(__self__, "tpsp_builtin_dns_client_enabled", tpsp_builtin_dns_client_enabled)
-        if tpsp_chrome_remote_desktop_app_blocked is not None:
-            pulumi.set(__self__, "tpsp_chrome_remote_desktop_app_blocked", tpsp_chrome_remote_desktop_app_blocked)
-        if tpsp_device_enrollment_domain is not None:
-            pulumi.set(__self__, "tpsp_device_enrollment_domain", tpsp_device_enrollment_domain)
-        if tpsp_disk_encrypted is not None:
-            pulumi.set(__self__, "tpsp_disk_encrypted", tpsp_disk_encrypted)
-        if tpsp_key_trust_level is not None:
-            pulumi.set(__self__, "tpsp_key_trust_level", tpsp_key_trust_level)
-        if tpsp_os_firewall is not None:
-            pulumi.set(__self__, "tpsp_os_firewall", tpsp_os_firewall)
-        if tpsp_os_version is not None:
-            pulumi.set(__self__, "tpsp_os_version", tpsp_os_version)
-        if tpsp_password_proctection_warning_trigger is not None:
-            pulumi.set(__self__, "tpsp_password_proctection_warning_trigger", tpsp_password_proctection_warning_trigger)
-        if tpsp_realtime_url_check_mode is not None:
-            pulumi.set(__self__, "tpsp_realtime_url_check_mode", tpsp_realtime_url_check_mode)
-        if tpsp_safe_browsing_protection_level is not None:
-            pulumi.set(__self__, "tpsp_safe_browsing_protection_level", tpsp_safe_browsing_protection_level)
-        if tpsp_screen_lock_secured is not None:
-            pulumi.set(__self__, "tpsp_screen_lock_secured", tpsp_screen_lock_secured)
-        if tpsp_site_isolation_enabled is not None:
-            pulumi.set(__self__, "tpsp_site_isolation_enabled", tpsp_site_isolation_enabled)
+        if third_party_signal_providers is not None:
+            pulumi.set(__self__, "third_party_signal_providers", third_party_signal_providers)
+
+    @_builtins.property
+    @pulumi.getter
+    def platform(self) -> pulumi.Input[_builtins.str]:
+        """
+        Discriminator field identifying the variant type. Must be set to "CHROMEOS".
+        """
+        return pulumi.get(self, "platform")
+
+    @platform.setter
+    def platform(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "platform", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayRemediationMode")
+    def display_remediation_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+        """
+        return pulumi.get(self, "display_remediation_mode")
+
+    @display_remediation_mode.setter
+    def display_remediation_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "display_remediation_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gracePeriod")
+    def grace_period(self) -> pulumi.Input[Optional['DeviceAssuranceChromeosGracePeriodArgs']]:
+        """
+        Represents the Grace Period configuration for the device assurance policy
+        """
+        return pulumi.get(self, "grace_period")
+
+    @grace_period.setter
+    def grace_period(self, value: pulumi.Input[Optional['DeviceAssuranceChromeosGracePeriodArgs']]):
+        pulumi.set(self, "grace_period", value)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the device assurance policy.
+        Display name of the device assurance policy
         """
         return pulumi.get(self, "name")
 
@@ -97,267 +94,59 @@ class DeviceAssuranceChromeosArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
-    @pulumi.getter(name="tpspAllowScreenLock")
-    def tpsp_allow_screen_lock(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    @pulumi.getter(name="thirdPartySignalProviders")
+    def third_party_signal_providers(self) -> pulumi.Input[Optional['DeviceAssuranceChromeosThirdPartySignalProvidersArgs']]:
         """
-        Third party signal provider allow screen lock
+        Settings for third-party signal providers (based on the `CHROMEOS` platform)
         """
-        return pulumi.get(self, "tpsp_allow_screen_lock")
+        return pulumi.get(self, "third_party_signal_providers")
 
-    @tpsp_allow_screen_lock.setter
-    def tpsp_allow_screen_lock(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_allow_screen_lock", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspBrowserVersion")
-    def tpsp_browser_version(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider minimum browser version
-        """
-        return pulumi.get(self, "tpsp_browser_version")
-
-    @tpsp_browser_version.setter
-    def tpsp_browser_version(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_browser_version", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspBuiltinDnsClientEnabled")
-    def tpsp_builtin_dns_client_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider builtin dns client enabled
-        """
-        return pulumi.get(self, "tpsp_builtin_dns_client_enabled")
-
-    @tpsp_builtin_dns_client_enabled.setter
-    def tpsp_builtin_dns_client_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_builtin_dns_client_enabled", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspChromeRemoteDesktopAppBlocked")
-    def tpsp_chrome_remote_desktop_app_blocked(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider chrome remote desktop app blocked
-        """
-        return pulumi.get(self, "tpsp_chrome_remote_desktop_app_blocked")
-
-    @tpsp_chrome_remote_desktop_app_blocked.setter
-    def tpsp_chrome_remote_desktop_app_blocked(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_chrome_remote_desktop_app_blocked", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspDeviceEnrollmentDomain")
-    def tpsp_device_enrollment_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider device enrollment domain
-        """
-        return pulumi.get(self, "tpsp_device_enrollment_domain")
-
-    @tpsp_device_enrollment_domain.setter
-    def tpsp_device_enrollment_domain(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_device_enrollment_domain", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspDiskEncrypted")
-    def tpsp_disk_encrypted(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider disk encrypted
-        """
-        return pulumi.get(self, "tpsp_disk_encrypted")
-
-    @tpsp_disk_encrypted.setter
-    def tpsp_disk_encrypted(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_disk_encrypted", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspKeyTrustLevel")
-    def tpsp_key_trust_level(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider key trust level
-        """
-        return pulumi.get(self, "tpsp_key_trust_level")
-
-    @tpsp_key_trust_level.setter
-    def tpsp_key_trust_level(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_key_trust_level", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspOsFirewall")
-    def tpsp_os_firewall(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider os firewall
-        """
-        return pulumi.get(self, "tpsp_os_firewall")
-
-    @tpsp_os_firewall.setter
-    def tpsp_os_firewall(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_os_firewall", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspOsVersion")
-    def tpsp_os_version(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider minimum os version
-        """
-        return pulumi.get(self, "tpsp_os_version")
-
-    @tpsp_os_version.setter
-    def tpsp_os_version(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_os_version", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspPasswordProctectionWarningTrigger")
-    def tpsp_password_proctection_warning_trigger(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider password protection warning trigger
-        """
-        return pulumi.get(self, "tpsp_password_proctection_warning_trigger")
-
-    @tpsp_password_proctection_warning_trigger.setter
-    def tpsp_password_proctection_warning_trigger(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_password_proctection_warning_trigger", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspRealtimeUrlCheckMode")
-    def tpsp_realtime_url_check_mode(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider realtime url check mode
-        """
-        return pulumi.get(self, "tpsp_realtime_url_check_mode")
-
-    @tpsp_realtime_url_check_mode.setter
-    def tpsp_realtime_url_check_mode(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_realtime_url_check_mode", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspSafeBrowsingProtectionLevel")
-    def tpsp_safe_browsing_protection_level(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider safe browsing protection level
-        """
-        return pulumi.get(self, "tpsp_safe_browsing_protection_level")
-
-    @tpsp_safe_browsing_protection_level.setter
-    def tpsp_safe_browsing_protection_level(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_safe_browsing_protection_level", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspScreenLockSecured")
-    def tpsp_screen_lock_secured(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider screen lock secure
-        """
-        return pulumi.get(self, "tpsp_screen_lock_secured")
-
-    @tpsp_screen_lock_secured.setter
-    def tpsp_screen_lock_secured(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_screen_lock_secured", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspSiteIsolationEnabled")
-    def tpsp_site_isolation_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider site isolation enabled
-        """
-        return pulumi.get(self, "tpsp_site_isolation_enabled")
-
-    @tpsp_site_isolation_enabled.setter
-    def tpsp_site_isolation_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_site_isolation_enabled", value)
+    @third_party_signal_providers.setter
+    def third_party_signal_providers(self, value: pulumi.Input[Optional['DeviceAssuranceChromeosThirdPartySignalProvidersArgs']]):
+        pulumi.set(self, "third_party_signal_providers", value)
 
 
 @pulumi.input_type
 class _DeviceAssuranceChromeosState:
     def __init__(__self__, *,
                  created_by: pulumi.Input[Optional[_builtins.str]] = None,
-                 created_date: pulumi.Input[Optional[_builtins.str]] = None,
-                 last_update: pulumi.Input[Optional[_builtins.str]] = None,
+                 display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 grace_period: pulumi.Input[Optional['DeviceAssuranceChromeosGracePeriodArgs']] = None,
                  last_updated_by: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  platform: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_allow_screen_lock: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_browser_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_builtin_dns_client_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_chrome_remote_desktop_app_blocked: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_device_enrollment_domain: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_disk_encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_key_trust_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_os_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_os_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_password_proctection_warning_trigger: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_realtime_url_check_mode: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_safe_browsing_protection_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_screen_lock_secured: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_site_isolation_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+                 third_party_signal_providers: pulumi.Input[Optional['DeviceAssuranceChromeosThirdPartySignalProvidersArgs']] = None):
         """
         Input properties used for looking up and filtering DeviceAssuranceChromeos resources.
 
-        :param pulumi.Input[_builtins.str] created_by: Created by
-        :param pulumi.Input[_builtins.str] created_date: Created date
-        :param pulumi.Input[_builtins.str] last_update: Last update
-        :param pulumi.Input[_builtins.str] last_updated_by: Last updated by
-        :param pulumi.Input[_builtins.str] name: Name of the device assurance policy.
-        :param pulumi.Input[_builtins.str] platform: Policy device assurance platform
-        :param pulumi.Input[_builtins.bool] tpsp_allow_screen_lock: Third party signal provider allow screen lock
-        :param pulumi.Input[_builtins.str] tpsp_browser_version: Third party signal provider minimum browser version
-        :param pulumi.Input[_builtins.bool] tpsp_builtin_dns_client_enabled: Third party signal provider builtin dns client enabled
-        :param pulumi.Input[_builtins.bool] tpsp_chrome_remote_desktop_app_blocked: Third party signal provider chrome remote desktop app blocked
-        :param pulumi.Input[_builtins.str] tpsp_device_enrollment_domain: Third party signal provider device enrollment domain
-        :param pulumi.Input[_builtins.bool] tpsp_disk_encrypted: Third party signal provider disk encrypted
-        :param pulumi.Input[_builtins.str] tpsp_key_trust_level: Third party signal provider key trust level
-        :param pulumi.Input[_builtins.bool] tpsp_os_firewall: Third party signal provider os firewall
-        :param pulumi.Input[_builtins.str] tpsp_os_version: Third party signal provider minimum os version
-        :param pulumi.Input[_builtins.str] tpsp_password_proctection_warning_trigger: Third party signal provider password protection warning trigger
-        :param pulumi.Input[_builtins.bool] tpsp_realtime_url_check_mode: Third party signal provider realtime url check mode
-        :param pulumi.Input[_builtins.str] tpsp_safe_browsing_protection_level: Third party signal provider safe browsing protection level
-        :param pulumi.Input[_builtins.bool] tpsp_screen_lock_secured: Third party signal provider screen lock secure
-        :param pulumi.Input[_builtins.bool] tpsp_site_isolation_enabled: Third party signal provider site isolation enabled
+        :param pulumi.Input[_builtins.str] created_by: CreatedBy
+        :param pulumi.Input[_builtins.str] display_remediation_mode: Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+        :param pulumi.Input['DeviceAssuranceChromeosGracePeriodArgs'] grace_period: Represents the Grace Period configuration for the device assurance policy
+        :param pulumi.Input[_builtins.str] last_updated_by: LastUpdatedBy
+        :param pulumi.Input[_builtins.str] name: Display name of the device assurance policy
+        :param pulumi.Input[_builtins.str] platform: Discriminator field identifying the variant type. Must be set to "CHROMEOS".
+        :param pulumi.Input['DeviceAssuranceChromeosThirdPartySignalProvidersArgs'] third_party_signal_providers: Settings for third-party signal providers (based on the `CHROMEOS` platform)
         """
         if created_by is not None:
             pulumi.set(__self__, "created_by", created_by)
-        if created_date is not None:
-            pulumi.set(__self__, "created_date", created_date)
-        if last_update is not None:
-            pulumi.set(__self__, "last_update", last_update)
+        if display_remediation_mode is not None:
+            pulumi.set(__self__, "display_remediation_mode", display_remediation_mode)
+        if grace_period is not None:
+            pulumi.set(__self__, "grace_period", grace_period)
         if last_updated_by is not None:
             pulumi.set(__self__, "last_updated_by", last_updated_by)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if platform is not None:
             pulumi.set(__self__, "platform", platform)
-        if tpsp_allow_screen_lock is not None:
-            pulumi.set(__self__, "tpsp_allow_screen_lock", tpsp_allow_screen_lock)
-        if tpsp_browser_version is not None:
-            pulumi.set(__self__, "tpsp_browser_version", tpsp_browser_version)
-        if tpsp_builtin_dns_client_enabled is not None:
-            pulumi.set(__self__, "tpsp_builtin_dns_client_enabled", tpsp_builtin_dns_client_enabled)
-        if tpsp_chrome_remote_desktop_app_blocked is not None:
-            pulumi.set(__self__, "tpsp_chrome_remote_desktop_app_blocked", tpsp_chrome_remote_desktop_app_blocked)
-        if tpsp_device_enrollment_domain is not None:
-            pulumi.set(__self__, "tpsp_device_enrollment_domain", tpsp_device_enrollment_domain)
-        if tpsp_disk_encrypted is not None:
-            pulumi.set(__self__, "tpsp_disk_encrypted", tpsp_disk_encrypted)
-        if tpsp_key_trust_level is not None:
-            pulumi.set(__self__, "tpsp_key_trust_level", tpsp_key_trust_level)
-        if tpsp_os_firewall is not None:
-            pulumi.set(__self__, "tpsp_os_firewall", tpsp_os_firewall)
-        if tpsp_os_version is not None:
-            pulumi.set(__self__, "tpsp_os_version", tpsp_os_version)
-        if tpsp_password_proctection_warning_trigger is not None:
-            pulumi.set(__self__, "tpsp_password_proctection_warning_trigger", tpsp_password_proctection_warning_trigger)
-        if tpsp_realtime_url_check_mode is not None:
-            pulumi.set(__self__, "tpsp_realtime_url_check_mode", tpsp_realtime_url_check_mode)
-        if tpsp_safe_browsing_protection_level is not None:
-            pulumi.set(__self__, "tpsp_safe_browsing_protection_level", tpsp_safe_browsing_protection_level)
-        if tpsp_screen_lock_secured is not None:
-            pulumi.set(__self__, "tpsp_screen_lock_secured", tpsp_screen_lock_secured)
-        if tpsp_site_isolation_enabled is not None:
-            pulumi.set(__self__, "tpsp_site_isolation_enabled", tpsp_site_isolation_enabled)
+        if third_party_signal_providers is not None:
+            pulumi.set(__self__, "third_party_signal_providers", third_party_signal_providers)
 
     @_builtins.property
     @pulumi.getter(name="createdBy")
     def created_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Created by
+        CreatedBy
         """
         return pulumi.get(self, "created_by")
 
@@ -366,34 +155,34 @@ class _DeviceAssuranceChromeosState:
         pulumi.set(self, "created_by", value)
 
     @_builtins.property
-    @pulumi.getter(name="createdDate")
-    def created_date(self) -> pulumi.Input[Optional[_builtins.str]]:
+    @pulumi.getter(name="displayRemediationMode")
+    def display_remediation_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Created date
+        Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
         """
-        return pulumi.get(self, "created_date")
+        return pulumi.get(self, "display_remediation_mode")
 
-    @created_date.setter
-    def created_date(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "created_date", value)
+    @display_remediation_mode.setter
+    def display_remediation_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "display_remediation_mode", value)
 
     @_builtins.property
-    @pulumi.getter(name="lastUpdate")
-    def last_update(self) -> pulumi.Input[Optional[_builtins.str]]:
+    @pulumi.getter(name="gracePeriod")
+    def grace_period(self) -> pulumi.Input[Optional['DeviceAssuranceChromeosGracePeriodArgs']]:
         """
-        Last update
+        Represents the Grace Period configuration for the device assurance policy
         """
-        return pulumi.get(self, "last_update")
+        return pulumi.get(self, "grace_period")
 
-    @last_update.setter
-    def last_update(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "last_update", value)
+    @grace_period.setter
+    def grace_period(self, value: pulumi.Input[Optional['DeviceAssuranceChromeosGracePeriodArgs']]):
+        pulumi.set(self, "grace_period", value)
 
     @_builtins.property
     @pulumi.getter(name="lastUpdatedBy")
     def last_updated_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last updated by
+        LastUpdatedBy
         """
         return pulumi.get(self, "last_updated_by")
 
@@ -405,7 +194,7 @@ class _DeviceAssuranceChromeosState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the device assurance policy.
+        Display name of the device assurance policy
         """
         return pulumi.get(self, "name")
 
@@ -417,7 +206,7 @@ class _DeviceAssuranceChromeosState:
     @pulumi.getter
     def platform(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy device assurance platform
+        Discriminator field identifying the variant type. Must be set to "CHROMEOS".
         """
         return pulumi.get(self, "platform")
 
@@ -426,172 +215,16 @@ class _DeviceAssuranceChromeosState:
         pulumi.set(self, "platform", value)
 
     @_builtins.property
-    @pulumi.getter(name="tpspAllowScreenLock")
-    def tpsp_allow_screen_lock(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    @pulumi.getter(name="thirdPartySignalProviders")
+    def third_party_signal_providers(self) -> pulumi.Input[Optional['DeviceAssuranceChromeosThirdPartySignalProvidersArgs']]:
         """
-        Third party signal provider allow screen lock
+        Settings for third-party signal providers (based on the `CHROMEOS` platform)
         """
-        return pulumi.get(self, "tpsp_allow_screen_lock")
+        return pulumi.get(self, "third_party_signal_providers")
 
-    @tpsp_allow_screen_lock.setter
-    def tpsp_allow_screen_lock(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_allow_screen_lock", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspBrowserVersion")
-    def tpsp_browser_version(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider minimum browser version
-        """
-        return pulumi.get(self, "tpsp_browser_version")
-
-    @tpsp_browser_version.setter
-    def tpsp_browser_version(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_browser_version", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspBuiltinDnsClientEnabled")
-    def tpsp_builtin_dns_client_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider builtin dns client enabled
-        """
-        return pulumi.get(self, "tpsp_builtin_dns_client_enabled")
-
-    @tpsp_builtin_dns_client_enabled.setter
-    def tpsp_builtin_dns_client_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_builtin_dns_client_enabled", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspChromeRemoteDesktopAppBlocked")
-    def tpsp_chrome_remote_desktop_app_blocked(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider chrome remote desktop app blocked
-        """
-        return pulumi.get(self, "tpsp_chrome_remote_desktop_app_blocked")
-
-    @tpsp_chrome_remote_desktop_app_blocked.setter
-    def tpsp_chrome_remote_desktop_app_blocked(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_chrome_remote_desktop_app_blocked", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspDeviceEnrollmentDomain")
-    def tpsp_device_enrollment_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider device enrollment domain
-        """
-        return pulumi.get(self, "tpsp_device_enrollment_domain")
-
-    @tpsp_device_enrollment_domain.setter
-    def tpsp_device_enrollment_domain(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_device_enrollment_domain", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspDiskEncrypted")
-    def tpsp_disk_encrypted(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider disk encrypted
-        """
-        return pulumi.get(self, "tpsp_disk_encrypted")
-
-    @tpsp_disk_encrypted.setter
-    def tpsp_disk_encrypted(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_disk_encrypted", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspKeyTrustLevel")
-    def tpsp_key_trust_level(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider key trust level
-        """
-        return pulumi.get(self, "tpsp_key_trust_level")
-
-    @tpsp_key_trust_level.setter
-    def tpsp_key_trust_level(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_key_trust_level", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspOsFirewall")
-    def tpsp_os_firewall(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider os firewall
-        """
-        return pulumi.get(self, "tpsp_os_firewall")
-
-    @tpsp_os_firewall.setter
-    def tpsp_os_firewall(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_os_firewall", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspOsVersion")
-    def tpsp_os_version(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider minimum os version
-        """
-        return pulumi.get(self, "tpsp_os_version")
-
-    @tpsp_os_version.setter
-    def tpsp_os_version(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_os_version", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspPasswordProctectionWarningTrigger")
-    def tpsp_password_proctection_warning_trigger(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider password protection warning trigger
-        """
-        return pulumi.get(self, "tpsp_password_proctection_warning_trigger")
-
-    @tpsp_password_proctection_warning_trigger.setter
-    def tpsp_password_proctection_warning_trigger(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_password_proctection_warning_trigger", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspRealtimeUrlCheckMode")
-    def tpsp_realtime_url_check_mode(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider realtime url check mode
-        """
-        return pulumi.get(self, "tpsp_realtime_url_check_mode")
-
-    @tpsp_realtime_url_check_mode.setter
-    def tpsp_realtime_url_check_mode(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_realtime_url_check_mode", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspSafeBrowsingProtectionLevel")
-    def tpsp_safe_browsing_protection_level(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider safe browsing protection level
-        """
-        return pulumi.get(self, "tpsp_safe_browsing_protection_level")
-
-    @tpsp_safe_browsing_protection_level.setter
-    def tpsp_safe_browsing_protection_level(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_safe_browsing_protection_level", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspScreenLockSecured")
-    def tpsp_screen_lock_secured(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider screen lock secure
-        """
-        return pulumi.get(self, "tpsp_screen_lock_secured")
-
-    @tpsp_screen_lock_secured.setter
-    def tpsp_screen_lock_secured(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_screen_lock_secured", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspSiteIsolationEnabled")
-    def tpsp_site_isolation_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider site isolation enabled
-        """
-        return pulumi.get(self, "tpsp_site_isolation_enabled")
-
-    @tpsp_site_isolation_enabled.setter
-    def tpsp_site_isolation_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_site_isolation_enabled", value)
+    @third_party_signal_providers.setter
+    def third_party_signal_providers(self, value: pulumi.Input[Optional['DeviceAssuranceChromeosThirdPartySignalProvidersArgs']]):
+        pulumi.set(self, "third_party_signal_providers", value)
 
 
 @pulumi.type_token("okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos")
@@ -600,24 +233,28 @@ class DeviceAssuranceChromeos(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 grace_period: pulumi.Input[Optional[Union['DeviceAssuranceChromeosGracePeriodArgs', 'DeviceAssuranceChromeosGracePeriodArgsDict', 'outputs.DeviceAssuranceChromeosGracePeriod']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_allow_screen_lock: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_browser_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_builtin_dns_client_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_chrome_remote_desktop_app_blocked: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_device_enrollment_domain: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_disk_encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_key_trust_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_os_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_os_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_password_proctection_warning_trigger: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_realtime_url_check_mode: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_safe_browsing_protection_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_screen_lock_secured: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_site_isolation_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 platform: pulumi.Input[Optional[_builtins.str]] = None,
+                 third_party_signal_providers: pulumi.Input[Optional[Union['DeviceAssuranceChromeosThirdPartySignalProvidersArgs', 'DeviceAssuranceChromeosThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceChromeosThirdPartySignalProviders']]] = None,
                  __props__=None):
         """
-        Manages a device assurance policy for chromeos.
+        This resource allows you to create and configure a ChromeOS Device Assurance Policy.
+
+        > **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+
+        ## Breaking Changes
+
+        ### 1. Resource Name Unchanged
+        The resource type remains `policy.DeviceAssuranceChromeos`. No changes are required to your resource addressing (`resource "policy.DeviceAssuranceChromeos" "example" { ... }`).
+
+        ### 2. Schema Changes
+        The resource now uses an updated API schema with the following changes:
+        - `platform` is now a **required** attribute and must be set to `"CHROMEOS"` (previously computed automatically)
+        - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpsp_disk_encrypted`, `tpsp_os_firewall`, `tpsp_browser_version`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix (for example `disk_encrypted`, `os_firewall`, `browser_version { minimum = ... }`)
+        - `created_date` and `last_update` are no longer exposed on the resource (still available on the corresponding data source)
+        - New optional attributes: `display_remediation_mode`, `grace_period` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
 
         ## Example Usage
 
@@ -626,56 +263,85 @@ class DeviceAssuranceChromeos(pulumi.CustomResource):
         import pulumi_okta as okta
 
         example = okta.policy.DeviceAssuranceChromeos("example",
-            name="example",
-            tpsp_allow_screen_lock=True,
-            tpsp_browser_version="15393.27.0",
-            tpsp_builtin_dns_client_enabled=True,
-            tpsp_chrome_remote_desktop_app_blocked=True,
-            tpsp_device_enrollment_domain="exampleDomain",
-            tpsp_disk_encrypted=True,
-            tpsp_key_trust_level="CHROME_OS_VERIFIED_MODE",
-            tpsp_os_firewall=True,
-            tpsp_os_version="10.0.19041.1110",
-            tpsp_password_proctection_warning_trigger="PASSWORD_PROTECTION_OFF",
-            tpsp_realtime_url_check_mode=True,
-            tpsp_safe_browsing_protection_level="ENHANCED_PROTECTION",
-            tpsp_screen_lock_secured=True,
-            tpsp_site_isolation_enabled=True)
+            name="My ChromeOS Policy",
+            platform="CHROMEOS",
+            third_party_signal_providers={
+                "device_posture_id_p": {
+                    "compliant": True,
+                },
+            })
+        example_with_providers = okta.policy.DeviceAssuranceChromeos("example_with_providers",
+            name="My ChromeOS Policy with Providers",
+            platform="CHROMEOS",
+            display_remediation_mode="HIDE",
+            third_party_signal_providers={
+                "device_posture_id_p": {
+                    "compliant": True,
+                    "managed": True,
+                },
+                "dtc": {
+                    "allow_screen_lock": True,
+                    "disk_encrypted": True,
+                    "managed_device": True,
+                    "os_firewall": True,
+                    "screen_lock_secured": True,
+                    "site_isolation_enabled": True,
+                    "realtime_url_check_mode": True,
+                    "safe_browsing_protection_level": "ENHANCED_PROTECTION",
+                    "password_protection_warning_trigger": "PASSWORD_PROTECTION_OFF",
+                    "device_enrollment_domain": "example.com",
+                    "key_trust_level": "CHROME_BROWSER_HW_KEY",
+                    "os_version": {
+                        "minimum": "110",
+                    },
+                    "browser_version": {
+                        "minimum": "110",
+                    },
+                },
+            },
+            grace_period={
+                "type": "BY_DURATION",
+                "expiry": "P30D",
+            })
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos example <device_assurance_id>
+        $ pulumi import okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos example <policy-id>
         ```
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] name: Name of the device assurance policy.
-        :param pulumi.Input[_builtins.bool] tpsp_allow_screen_lock: Third party signal provider allow screen lock
-        :param pulumi.Input[_builtins.str] tpsp_browser_version: Third party signal provider minimum browser version
-        :param pulumi.Input[_builtins.bool] tpsp_builtin_dns_client_enabled: Third party signal provider builtin dns client enabled
-        :param pulumi.Input[_builtins.bool] tpsp_chrome_remote_desktop_app_blocked: Third party signal provider chrome remote desktop app blocked
-        :param pulumi.Input[_builtins.str] tpsp_device_enrollment_domain: Third party signal provider device enrollment domain
-        :param pulumi.Input[_builtins.bool] tpsp_disk_encrypted: Third party signal provider disk encrypted
-        :param pulumi.Input[_builtins.str] tpsp_key_trust_level: Third party signal provider key trust level
-        :param pulumi.Input[_builtins.bool] tpsp_os_firewall: Third party signal provider os firewall
-        :param pulumi.Input[_builtins.str] tpsp_os_version: Third party signal provider minimum os version
-        :param pulumi.Input[_builtins.str] tpsp_password_proctection_warning_trigger: Third party signal provider password protection warning trigger
-        :param pulumi.Input[_builtins.bool] tpsp_realtime_url_check_mode: Third party signal provider realtime url check mode
-        :param pulumi.Input[_builtins.str] tpsp_safe_browsing_protection_level: Third party signal provider safe browsing protection level
-        :param pulumi.Input[_builtins.bool] tpsp_screen_lock_secured: Third party signal provider screen lock secure
-        :param pulumi.Input[_builtins.bool] tpsp_site_isolation_enabled: Third party signal provider site isolation enabled
+        :param pulumi.Input[_builtins.str] display_remediation_mode: Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+        :param pulumi.Input[Union['DeviceAssuranceChromeosGracePeriodArgs', 'DeviceAssuranceChromeosGracePeriodArgsDict', 'outputs.DeviceAssuranceChromeosGracePeriod']] grace_period: Represents the Grace Period configuration for the device assurance policy
+        :param pulumi.Input[_builtins.str] name: Display name of the device assurance policy
+        :param pulumi.Input[_builtins.str] platform: Discriminator field identifying the variant type. Must be set to "CHROMEOS".
+        :param pulumi.Input[Union['DeviceAssuranceChromeosThirdPartySignalProvidersArgs', 'DeviceAssuranceChromeosThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceChromeosThirdPartySignalProviders']] third_party_signal_providers: Settings for third-party signal providers (based on the `CHROMEOS` platform)
         """
         ...
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: Optional[DeviceAssuranceChromeosArgs] = None,
+                 args: DeviceAssuranceChromeosArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages a device assurance policy for chromeos.
+        This resource allows you to create and configure a ChromeOS Device Assurance Policy.
+
+        > **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+
+        ## Breaking Changes
+
+        ### 1. Resource Name Unchanged
+        The resource type remains `policy.DeviceAssuranceChromeos`. No changes are required to your resource addressing (`resource "policy.DeviceAssuranceChromeos" "example" { ... }`).
+
+        ### 2. Schema Changes
+        The resource now uses an updated API schema with the following changes:
+        - `platform` is now a **required** attribute and must be set to `"CHROMEOS"` (previously computed automatically)
+        - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpsp_disk_encrypted`, `tpsp_os_firewall`, `tpsp_browser_version`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix (for example `disk_encrypted`, `os_firewall`, `browser_version { minimum = ... }`)
+        - `created_date` and `last_update` are no longer exposed on the resource (still available on the corresponding data source)
+        - New optional attributes: `display_remediation_mode`, `grace_period` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
 
         ## Example Usage
 
@@ -684,27 +350,52 @@ class DeviceAssuranceChromeos(pulumi.CustomResource):
         import pulumi_okta as okta
 
         example = okta.policy.DeviceAssuranceChromeos("example",
-            name="example",
-            tpsp_allow_screen_lock=True,
-            tpsp_browser_version="15393.27.0",
-            tpsp_builtin_dns_client_enabled=True,
-            tpsp_chrome_remote_desktop_app_blocked=True,
-            tpsp_device_enrollment_domain="exampleDomain",
-            tpsp_disk_encrypted=True,
-            tpsp_key_trust_level="CHROME_OS_VERIFIED_MODE",
-            tpsp_os_firewall=True,
-            tpsp_os_version="10.0.19041.1110",
-            tpsp_password_proctection_warning_trigger="PASSWORD_PROTECTION_OFF",
-            tpsp_realtime_url_check_mode=True,
-            tpsp_safe_browsing_protection_level="ENHANCED_PROTECTION",
-            tpsp_screen_lock_secured=True,
-            tpsp_site_isolation_enabled=True)
+            name="My ChromeOS Policy",
+            platform="CHROMEOS",
+            third_party_signal_providers={
+                "device_posture_id_p": {
+                    "compliant": True,
+                },
+            })
+        example_with_providers = okta.policy.DeviceAssuranceChromeos("example_with_providers",
+            name="My ChromeOS Policy with Providers",
+            platform="CHROMEOS",
+            display_remediation_mode="HIDE",
+            third_party_signal_providers={
+                "device_posture_id_p": {
+                    "compliant": True,
+                    "managed": True,
+                },
+                "dtc": {
+                    "allow_screen_lock": True,
+                    "disk_encrypted": True,
+                    "managed_device": True,
+                    "os_firewall": True,
+                    "screen_lock_secured": True,
+                    "site_isolation_enabled": True,
+                    "realtime_url_check_mode": True,
+                    "safe_browsing_protection_level": "ENHANCED_PROTECTION",
+                    "password_protection_warning_trigger": "PASSWORD_PROTECTION_OFF",
+                    "device_enrollment_domain": "example.com",
+                    "key_trust_level": "CHROME_BROWSER_HW_KEY",
+                    "os_version": {
+                        "minimum": "110",
+                    },
+                    "browser_version": {
+                        "minimum": "110",
+                    },
+                },
+            },
+            grace_period={
+                "type": "BY_DURATION",
+                "expiry": "P30D",
+            })
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos example <device_assurance_id>
+        $ pulumi import okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos example <policy-id>
         ```
 
 
@@ -723,21 +414,11 @@ class DeviceAssuranceChromeos(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 grace_period: pulumi.Input[Optional[Union['DeviceAssuranceChromeosGracePeriodArgs', 'DeviceAssuranceChromeosGracePeriodArgsDict', 'outputs.DeviceAssuranceChromeosGracePeriod']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_allow_screen_lock: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_browser_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_builtin_dns_client_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_chrome_remote_desktop_app_blocked: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_device_enrollment_domain: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_disk_encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_key_trust_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_os_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_os_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_password_proctection_warning_trigger: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_realtime_url_check_mode: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_safe_browsing_protection_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_screen_lock_secured: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_site_isolation_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 platform: pulumi.Input[Optional[_builtins.str]] = None,
+                 third_party_signal_providers: pulumi.Input[Optional[Union['DeviceAssuranceChromeosThirdPartySignalProvidersArgs', 'DeviceAssuranceChromeosThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceChromeosThirdPartySignalProviders']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -747,26 +428,15 @@ class DeviceAssuranceChromeos(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = DeviceAssuranceChromeosArgs.__new__(DeviceAssuranceChromeosArgs)
 
+            __props__.__dict__["display_remediation_mode"] = display_remediation_mode
+            __props__.__dict__["grace_period"] = grace_period
             __props__.__dict__["name"] = name
-            __props__.__dict__["tpsp_allow_screen_lock"] = tpsp_allow_screen_lock
-            __props__.__dict__["tpsp_browser_version"] = tpsp_browser_version
-            __props__.__dict__["tpsp_builtin_dns_client_enabled"] = tpsp_builtin_dns_client_enabled
-            __props__.__dict__["tpsp_chrome_remote_desktop_app_blocked"] = tpsp_chrome_remote_desktop_app_blocked
-            __props__.__dict__["tpsp_device_enrollment_domain"] = tpsp_device_enrollment_domain
-            __props__.__dict__["tpsp_disk_encrypted"] = tpsp_disk_encrypted
-            __props__.__dict__["tpsp_key_trust_level"] = tpsp_key_trust_level
-            __props__.__dict__["tpsp_os_firewall"] = tpsp_os_firewall
-            __props__.__dict__["tpsp_os_version"] = tpsp_os_version
-            __props__.__dict__["tpsp_password_proctection_warning_trigger"] = tpsp_password_proctection_warning_trigger
-            __props__.__dict__["tpsp_realtime_url_check_mode"] = tpsp_realtime_url_check_mode
-            __props__.__dict__["tpsp_safe_browsing_protection_level"] = tpsp_safe_browsing_protection_level
-            __props__.__dict__["tpsp_screen_lock_secured"] = tpsp_screen_lock_secured
-            __props__.__dict__["tpsp_site_isolation_enabled"] = tpsp_site_isolation_enabled
+            if platform is None and not opts.urn:
+                raise TypeError("Missing required property 'platform'")
+            __props__.__dict__["platform"] = platform
+            __props__.__dict__["third_party_signal_providers"] = third_party_signal_providers
             __props__.__dict__["created_by"] = None
-            __props__.__dict__["created_date"] = None
-            __props__.__dict__["last_update"] = None
             __props__.__dict__["last_updated_by"] = None
-            __props__.__dict__["platform"] = None
         super(DeviceAssuranceChromeos, __self__).__init__(
             'okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos',
             resource_name,
@@ -778,25 +448,12 @@ class DeviceAssuranceChromeos(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
-            created_date: pulumi.Input[Optional[_builtins.str]] = None,
-            last_update: pulumi.Input[Optional[_builtins.str]] = None,
+            display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            grace_period: pulumi.Input[Optional[Union['DeviceAssuranceChromeosGracePeriodArgs', 'DeviceAssuranceChromeosGracePeriodArgsDict', 'outputs.DeviceAssuranceChromeosGracePeriod']]] = None,
             last_updated_by: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             platform: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_allow_screen_lock: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_browser_version: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_builtin_dns_client_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_chrome_remote_desktop_app_blocked: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_device_enrollment_domain: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_disk_encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_key_trust_level: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_os_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_os_version: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_password_proctection_warning_trigger: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_realtime_url_check_mode: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_safe_browsing_protection_level: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_screen_lock_secured: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_site_isolation_enabled: pulumi.Input[Optional[_builtins.bool]] = None) -> 'DeviceAssuranceChromeos':
+            third_party_signal_providers: pulumi.Input[Optional[Union['DeviceAssuranceChromeosThirdPartySignalProvidersArgs', 'DeviceAssuranceChromeosThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceChromeosThirdPartySignalProviders']]] = None) -> 'DeviceAssuranceChromeos':
         """
         Get an existing DeviceAssuranceChromeos resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -804,128 +461,76 @@ class DeviceAssuranceChromeos(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] created_by: Created by
-        :param pulumi.Input[_builtins.str] created_date: Created date
-        :param pulumi.Input[_builtins.str] last_update: Last update
-        :param pulumi.Input[_builtins.str] last_updated_by: Last updated by
-        :param pulumi.Input[_builtins.str] name: Name of the device assurance policy.
-        :param pulumi.Input[_builtins.str] platform: Policy device assurance platform
-        :param pulumi.Input[_builtins.bool] tpsp_allow_screen_lock: Third party signal provider allow screen lock
-        :param pulumi.Input[_builtins.str] tpsp_browser_version: Third party signal provider minimum browser version
-        :param pulumi.Input[_builtins.bool] tpsp_builtin_dns_client_enabled: Third party signal provider builtin dns client enabled
-        :param pulumi.Input[_builtins.bool] tpsp_chrome_remote_desktop_app_blocked: Third party signal provider chrome remote desktop app blocked
-        :param pulumi.Input[_builtins.str] tpsp_device_enrollment_domain: Third party signal provider device enrollment domain
-        :param pulumi.Input[_builtins.bool] tpsp_disk_encrypted: Third party signal provider disk encrypted
-        :param pulumi.Input[_builtins.str] tpsp_key_trust_level: Third party signal provider key trust level
-        :param pulumi.Input[_builtins.bool] tpsp_os_firewall: Third party signal provider os firewall
-        :param pulumi.Input[_builtins.str] tpsp_os_version: Third party signal provider minimum os version
-        :param pulumi.Input[_builtins.str] tpsp_password_proctection_warning_trigger: Third party signal provider password protection warning trigger
-        :param pulumi.Input[_builtins.bool] tpsp_realtime_url_check_mode: Third party signal provider realtime url check mode
-        :param pulumi.Input[_builtins.str] tpsp_safe_browsing_protection_level: Third party signal provider safe browsing protection level
-        :param pulumi.Input[_builtins.bool] tpsp_screen_lock_secured: Third party signal provider screen lock secure
-        :param pulumi.Input[_builtins.bool] tpsp_site_isolation_enabled: Third party signal provider site isolation enabled
+        :param pulumi.Input[_builtins.str] created_by: CreatedBy
+        :param pulumi.Input[_builtins.str] display_remediation_mode: Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+        :param pulumi.Input[Union['DeviceAssuranceChromeosGracePeriodArgs', 'DeviceAssuranceChromeosGracePeriodArgsDict', 'outputs.DeviceAssuranceChromeosGracePeriod']] grace_period: Represents the Grace Period configuration for the device assurance policy
+        :param pulumi.Input[_builtins.str] last_updated_by: LastUpdatedBy
+        :param pulumi.Input[_builtins.str] name: Display name of the device assurance policy
+        :param pulumi.Input[_builtins.str] platform: Discriminator field identifying the variant type. Must be set to "CHROMEOS".
+        :param pulumi.Input[Union['DeviceAssuranceChromeosThirdPartySignalProvidersArgs', 'DeviceAssuranceChromeosThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceChromeosThirdPartySignalProviders']] third_party_signal_providers: Settings for third-party signal providers (based on the `CHROMEOS` platform)
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _DeviceAssuranceChromeosState.__new__(_DeviceAssuranceChromeosState)
 
         __props__.__dict__["created_by"] = created_by
-        __props__.__dict__["created_date"] = created_date
-        __props__.__dict__["last_update"] = last_update
+        __props__.__dict__["display_remediation_mode"] = display_remediation_mode
+        __props__.__dict__["grace_period"] = grace_period
         __props__.__dict__["last_updated_by"] = last_updated_by
         __props__.__dict__["name"] = name
         __props__.__dict__["platform"] = platform
-        __props__.__dict__["tpsp_allow_screen_lock"] = tpsp_allow_screen_lock
-        __props__.__dict__["tpsp_browser_version"] = tpsp_browser_version
-        __props__.__dict__["tpsp_builtin_dns_client_enabled"] = tpsp_builtin_dns_client_enabled
-        __props__.__dict__["tpsp_chrome_remote_desktop_app_blocked"] = tpsp_chrome_remote_desktop_app_blocked
-        __props__.__dict__["tpsp_device_enrollment_domain"] = tpsp_device_enrollment_domain
-        __props__.__dict__["tpsp_disk_encrypted"] = tpsp_disk_encrypted
-        __props__.__dict__["tpsp_key_trust_level"] = tpsp_key_trust_level
-        __props__.__dict__["tpsp_os_firewall"] = tpsp_os_firewall
-        __props__.__dict__["tpsp_os_version"] = tpsp_os_version
-        __props__.__dict__["tpsp_password_proctection_warning_trigger"] = tpsp_password_proctection_warning_trigger
-        __props__.__dict__["tpsp_realtime_url_check_mode"] = tpsp_realtime_url_check_mode
-        __props__.__dict__["tpsp_safe_browsing_protection_level"] = tpsp_safe_browsing_protection_level
-        __props__.__dict__["tpsp_screen_lock_secured"] = tpsp_screen_lock_secured
-        __props__.__dict__["tpsp_site_isolation_enabled"] = tpsp_site_isolation_enabled
+        __props__.__dict__["third_party_signal_providers"] = third_party_signal_providers
         return DeviceAssuranceChromeos(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
-            created_date: pulumi.Input[Optional[_builtins.str]] = None,
-            last_update: pulumi.Input[Optional[_builtins.str]] = None,
+            display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            grace_period: pulumi.Input[Optional[Union['DeviceAssuranceChromeosGracePeriodArgs', 'DeviceAssuranceChromeosGracePeriodArgsDict', 'outputs.DeviceAssuranceChromeosGracePeriod']]] = None,
             last_updated_by: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             platform: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_allow_screen_lock: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_browser_version: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_builtin_dns_client_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_chrome_remote_desktop_app_blocked: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_device_enrollment_domain: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_disk_encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_key_trust_level: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_os_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_os_version: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_password_proctection_warning_trigger: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_realtime_url_check_mode: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_safe_browsing_protection_level: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_screen_lock_secured: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_site_isolation_enabled: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+            third_party_signal_providers: pulumi.Input[Optional[Union['DeviceAssuranceChromeosThirdPartySignalProvidersArgs', 'DeviceAssuranceChromeosThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceChromeosThirdPartySignalProviders']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["createdBy"] = created_by
-        __props__["createdDate"] = created_date
-        __props__["lastUpdate"] = last_update
+        __props__["displayRemediationMode"] = display_remediation_mode
+        __props__["gracePeriod"] = grace_period
         __props__["lastUpdatedBy"] = last_updated_by
         __props__["name"] = name
         __props__["platform"] = platform
-        __props__["tpspAllowScreenLock"] = tpsp_allow_screen_lock
-        __props__["tpspBrowserVersion"] = tpsp_browser_version
-        __props__["tpspBuiltinDnsClientEnabled"] = tpsp_builtin_dns_client_enabled
-        __props__["tpspChromeRemoteDesktopAppBlocked"] = tpsp_chrome_remote_desktop_app_blocked
-        __props__["tpspDeviceEnrollmentDomain"] = tpsp_device_enrollment_domain
-        __props__["tpspDiskEncrypted"] = tpsp_disk_encrypted
-        __props__["tpspKeyTrustLevel"] = tpsp_key_trust_level
-        __props__["tpspOsFirewall"] = tpsp_os_firewall
-        __props__["tpspOsVersion"] = tpsp_os_version
-        __props__["tpspPasswordProctectionWarningTrigger"] = tpsp_password_proctection_warning_trigger
-        __props__["tpspRealtimeUrlCheckMode"] = tpsp_realtime_url_check_mode
-        __props__["tpspSafeBrowsingProtectionLevel"] = tpsp_safe_browsing_protection_level
-        __props__["tpspScreenLockSecured"] = tpsp_screen_lock_secured
-        __props__["tpspSiteIsolationEnabled"] = tpsp_site_isolation_enabled
+        __props__["thirdPartySignalProviders"] = third_party_signal_providers
         return pulumi.runtime.exists_resource(None, 'okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="createdBy")
     def created_by(self) -> pulumi.Output[_builtins.str]:
         """
-        Created by
+        CreatedBy
         """
         return pulumi.get(self, "created_by")
 
     @_builtins.property
-    @pulumi.getter(name="createdDate")
-    def created_date(self) -> pulumi.Output[_builtins.str]:
+    @pulumi.getter(name="displayRemediationMode")
+    def display_remediation_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        Created date
+        Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
         """
-        return pulumi.get(self, "created_date")
+        return pulumi.get(self, "display_remediation_mode")
 
     @_builtins.property
-    @pulumi.getter(name="lastUpdate")
-    def last_update(self) -> pulumi.Output[_builtins.str]:
+    @pulumi.getter(name="gracePeriod")
+    def grace_period(self) -> pulumi.Output[Optional['outputs.DeviceAssuranceChromeosGracePeriod']]:
         """
-        Last update
+        Represents the Grace Period configuration for the device assurance policy
         """
-        return pulumi.get(self, "last_update")
+        return pulumi.get(self, "grace_period")
 
     @_builtins.property
     @pulumi.getter(name="lastUpdatedBy")
     def last_updated_by(self) -> pulumi.Output[_builtins.str]:
         """
-        Last updated by
+        LastUpdatedBy
         """
         return pulumi.get(self, "last_updated_by")
 
@@ -933,7 +538,7 @@ class DeviceAssuranceChromeos(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of the device assurance policy.
+        Display name of the device assurance policy
         """
         return pulumi.get(self, "name")
 
@@ -941,119 +546,15 @@ class DeviceAssuranceChromeos(pulumi.CustomResource):
     @pulumi.getter
     def platform(self) -> pulumi.Output[_builtins.str]:
         """
-        Policy device assurance platform
+        Discriminator field identifying the variant type. Must be set to "CHROMEOS".
         """
         return pulumi.get(self, "platform")
 
     @_builtins.property
-    @pulumi.getter(name="tpspAllowScreenLock")
-    def tpsp_allow_screen_lock(self) -> pulumi.Output[Optional[_builtins.bool]]:
+    @pulumi.getter(name="thirdPartySignalProviders")
+    def third_party_signal_providers(self) -> pulumi.Output[Optional['outputs.DeviceAssuranceChromeosThirdPartySignalProviders']]:
         """
-        Third party signal provider allow screen lock
+        Settings for third-party signal providers (based on the `CHROMEOS` platform)
         """
-        return pulumi.get(self, "tpsp_allow_screen_lock")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspBrowserVersion")
-    def tpsp_browser_version(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider minimum browser version
-        """
-        return pulumi.get(self, "tpsp_browser_version")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspBuiltinDnsClientEnabled")
-    def tpsp_builtin_dns_client_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider builtin dns client enabled
-        """
-        return pulumi.get(self, "tpsp_builtin_dns_client_enabled")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspChromeRemoteDesktopAppBlocked")
-    def tpsp_chrome_remote_desktop_app_blocked(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider chrome remote desktop app blocked
-        """
-        return pulumi.get(self, "tpsp_chrome_remote_desktop_app_blocked")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspDeviceEnrollmentDomain")
-    def tpsp_device_enrollment_domain(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider device enrollment domain
-        """
-        return pulumi.get(self, "tpsp_device_enrollment_domain")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspDiskEncrypted")
-    def tpsp_disk_encrypted(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider disk encrypted
-        """
-        return pulumi.get(self, "tpsp_disk_encrypted")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspKeyTrustLevel")
-    def tpsp_key_trust_level(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider key trust level
-        """
-        return pulumi.get(self, "tpsp_key_trust_level")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspOsFirewall")
-    def tpsp_os_firewall(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider os firewall
-        """
-        return pulumi.get(self, "tpsp_os_firewall")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspOsVersion")
-    def tpsp_os_version(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider minimum os version
-        """
-        return pulumi.get(self, "tpsp_os_version")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspPasswordProctectionWarningTrigger")
-    def tpsp_password_proctection_warning_trigger(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider password protection warning trigger
-        """
-        return pulumi.get(self, "tpsp_password_proctection_warning_trigger")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspRealtimeUrlCheckMode")
-    def tpsp_realtime_url_check_mode(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider realtime url check mode
-        """
-        return pulumi.get(self, "tpsp_realtime_url_check_mode")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspSafeBrowsingProtectionLevel")
-    def tpsp_safe_browsing_protection_level(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider safe browsing protection level
-        """
-        return pulumi.get(self, "tpsp_safe_browsing_protection_level")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspScreenLockSecured")
-    def tpsp_screen_lock_secured(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider screen lock secure
-        """
-        return pulumi.get(self, "tpsp_screen_lock_secured")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspSiteIsolationEnabled")
-    def tpsp_site_isolation_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider site isolation enabled
-        """
-        return pulumi.get(self, "tpsp_site_isolation_enabled")
+        return pulumi.get(self, "third_party_signal_providers")
 

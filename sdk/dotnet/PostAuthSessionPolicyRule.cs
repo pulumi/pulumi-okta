@@ -70,6 +70,12 @@ namespace Pulumi.Okta
         public Output<string> PolicyId { get; private set; } = null!;
 
         /// <summary>
+        /// Priority of the rule. If not set, the rule keeps its current priority.
+        /// </summary>
+        [Output("priority")]
+        public Output<int> Priority { get; private set; } = null!;
+
+        /// <summary>
         /// Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
         /// </summary>
         [Output("status")]
@@ -176,6 +182,12 @@ namespace Pulumi.Okta
         public Input<string> PolicyId { get; set; } = null!;
 
         /// <summary>
+        /// Priority of the rule. If not set, the rule keeps its current priority.
+        /// </summary>
+        [Input("priority")]
+        public Input<int>? Priority { get; set; }
+
+        /// <summary>
         /// Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
         /// </summary>
         [Input("status")]
@@ -248,6 +260,12 @@ namespace Pulumi.Okta
         /// </summary>
         [Input("policyId")]
         public Input<string>? PolicyId { get; set; }
+
+        /// <summary>
+        /// Priority of the rule. If not set, the rule keeps its current priority.
+        /// </summary>
+        [Input("priority")]
+        public Input<int>? Priority { get; set; }
 
         /// <summary>
         /// Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.

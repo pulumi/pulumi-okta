@@ -7,7 +7,7 @@ import (
 	"fmt"
 
 	"github.com/blang/semver"
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -21,6 +21,8 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "okta:user/lockoutSettings:LockoutSettings":
+		r = &LockoutSettings{}
 	case "okta:user/risk:Risk":
 		r = &Risk{}
 	case "okta:user/subscription:Subscription":
@@ -42,6 +44,11 @@ func init() {
 	if err != nil {
 		version = semver.Version{Major: 1}
 	}
+	pulumi.RegisterResourceModule(
+		"okta",
+		"user/lockoutSettings",
+		&module{version},
+	)
 	pulumi.RegisterResourceModule(
 		"okta",
 		"user/risk",

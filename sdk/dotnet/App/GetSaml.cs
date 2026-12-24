@@ -321,6 +321,10 @@ namespace Pulumi.Okta.App
         /// </summary>
         public readonly bool ResponseSigned;
         /// <summary>
+        /// Determines the SAML app session lifetime with Okta, in seconds.
+        /// </summary>
+        public readonly int SamlAssertionLifetimeSeconds;
+        /// <summary>
         /// SAML Signed Request enabled
         /// </summary>
         public readonly bool SamlSignedRequestEnabled;
@@ -454,6 +458,8 @@ namespace Pulumi.Okta.App
 
             bool responseSigned,
 
+            int samlAssertionLifetimeSeconds,
+
             bool samlSignedRequestEnabled,
 
             string signatureAlgorithm,
@@ -520,6 +526,7 @@ namespace Pulumi.Okta.App
             Recipient = recipient;
             RequestCompressed = requestCompressed;
             ResponseSigned = responseSigned;
+            SamlAssertionLifetimeSeconds = samlAssertionLifetimeSeconds;
             SamlSignedRequestEnabled = samlSignedRequestEnabled;
             SignatureAlgorithm = signatureAlgorithm;
             SingleLogoutCertificate = singleLogoutCertificate;

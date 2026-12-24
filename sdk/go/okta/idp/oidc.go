@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -21,7 +21,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/idp"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/idp"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -120,7 +120,7 @@ type Oidc struct {
 	RequestSignatureScope pulumi.StringPtrOutput `pulumi:"requestSignatureScope"`
 	// The scopes of the IdP.
 	Scopes pulumi.StringArrayOutput `pulumi:"scopes"`
-	// OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true.
+	// OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
 	SloUrl pulumi.StringPtrOutput `pulumi:"sloUrl"`
 	// Default to `ACTIVE`
 	Status pulumi.StringPtrOutput `pulumi:"status"`
@@ -272,7 +272,7 @@ type oidcState struct {
 	RequestSignatureScope *string `pulumi:"requestSignatureScope"`
 	// The scopes of the IdP.
 	Scopes []string `pulumi:"scopes"`
-	// OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true.
+	// OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
 	SloUrl *string `pulumi:"sloUrl"`
 	// Default to `ACTIVE`
 	Status *string `pulumi:"status"`
@@ -357,7 +357,7 @@ type OidcState struct {
 	RequestSignatureScope pulumi.StringPtrInput
 	// The scopes of the IdP.
 	Scopes pulumi.StringArrayInput
-	// OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true.
+	// OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
 	SloUrl pulumi.StringPtrInput
 	// Default to `ACTIVE`
 	Status pulumi.StringPtrInput
@@ -452,7 +452,7 @@ type oidcArgs struct {
 	RequestSignatureScope *string `pulumi:"requestSignatureScope"`
 	// The scopes of the IdP.
 	Scopes []string `pulumi:"scopes"`
-	// OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true.
+	// OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
 	SloUrl *string `pulumi:"sloUrl"`
 	// Default to `ACTIVE`
 	Status *string `pulumi:"status"`
@@ -534,7 +534,7 @@ type OidcArgs struct {
 	RequestSignatureScope pulumi.StringPtrInput
 	// The scopes of the IdP.
 	Scopes pulumi.StringArrayInput
-	// OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true.
+	// OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
 	SloUrl pulumi.StringPtrInput
 	// Default to `ACTIVE`
 	Status pulumi.StringPtrInput
@@ -785,7 +785,7 @@ func (o OidcOutput) Scopes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Oidc) pulumi.StringArrayOutput { return v.Scopes }).(pulumi.StringArrayOutput)
 }
 
-// OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true.
+// OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
 func (o OidcOutput) SloUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Oidc) pulumi.StringPtrOutput { return v.SloUrl }).(pulumi.StringPtrOutput)
 }

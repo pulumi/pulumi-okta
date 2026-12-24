@@ -149,6 +149,10 @@ export class PolicyPasswordDefault extends pulumi.CustomResource {
      */
     declare public readonly passwordMaxAgeDays: pulumi.Output<number | undefined>;
     /**
+     * Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+     */
+    declare public readonly passwordMaxConsecutiveRepeatingCharacters: pulumi.Output<number | undefined>;
+    /**
      * Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
      */
     declare public readonly passwordMaxLockoutAttempts: pulumi.Output<number | undefined>;
@@ -176,6 +180,10 @@ export class PolicyPasswordDefault extends pulumi.CustomResource {
      * If a password must contain at least one upper case letter: 0 = no, 1 = yes. Default = 1
      */
     declare public readonly passwordMinUppercase: pulumi.Output<number | undefined>;
+    /**
+     * An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
+     */
+    declare public readonly passwordOelStatement: pulumi.Output<string | undefined>;
     /**
      * If a user should be informed when their account is locked. Default: `false`
      */
@@ -240,6 +248,7 @@ export class PolicyPasswordDefault extends pulumi.CustomResource {
             resourceInputs["passwordHistoryCount"] = state?.passwordHistoryCount;
             resourceInputs["passwordLockoutNotificationChannels"] = state?.passwordLockoutNotificationChannels;
             resourceInputs["passwordMaxAgeDays"] = state?.passwordMaxAgeDays;
+            resourceInputs["passwordMaxConsecutiveRepeatingCharacters"] = state?.passwordMaxConsecutiveRepeatingCharacters;
             resourceInputs["passwordMaxLockoutAttempts"] = state?.passwordMaxLockoutAttempts;
             resourceInputs["passwordMinAgeMinutes"] = state?.passwordMinAgeMinutes;
             resourceInputs["passwordMinLength"] = state?.passwordMinLength;
@@ -247,6 +256,7 @@ export class PolicyPasswordDefault extends pulumi.CustomResource {
             resourceInputs["passwordMinNumber"] = state?.passwordMinNumber;
             resourceInputs["passwordMinSymbol"] = state?.passwordMinSymbol;
             resourceInputs["passwordMinUppercase"] = state?.passwordMinUppercase;
+            resourceInputs["passwordOelStatement"] = state?.passwordOelStatement;
             resourceInputs["passwordShowLockoutFailures"] = state?.passwordShowLockoutFailures;
             resourceInputs["priority"] = state?.priority;
             resourceInputs["questionMinLength"] = state?.questionMinLength;
@@ -271,6 +281,7 @@ export class PolicyPasswordDefault extends pulumi.CustomResource {
             resourceInputs["passwordHistoryCount"] = args?.passwordHistoryCount;
             resourceInputs["passwordLockoutNotificationChannels"] = args?.passwordLockoutNotificationChannels;
             resourceInputs["passwordMaxAgeDays"] = args?.passwordMaxAgeDays;
+            resourceInputs["passwordMaxConsecutiveRepeatingCharacters"] = args?.passwordMaxConsecutiveRepeatingCharacters;
             resourceInputs["passwordMaxLockoutAttempts"] = args?.passwordMaxLockoutAttempts;
             resourceInputs["passwordMinAgeMinutes"] = args?.passwordMinAgeMinutes;
             resourceInputs["passwordMinLength"] = args?.passwordMinLength;
@@ -278,6 +289,7 @@ export class PolicyPasswordDefault extends pulumi.CustomResource {
             resourceInputs["passwordMinNumber"] = args?.passwordMinNumber;
             resourceInputs["passwordMinSymbol"] = args?.passwordMinSymbol;
             resourceInputs["passwordMinUppercase"] = args?.passwordMinUppercase;
+            resourceInputs["passwordOelStatement"] = args?.passwordOelStatement;
             resourceInputs["passwordShowLockoutFailures"] = args?.passwordShowLockoutFailures;
             resourceInputs["questionMinLength"] = args?.questionMinLength;
             resourceInputs["questionRecovery"] = args?.questionRecovery;
@@ -373,6 +385,10 @@ export interface PolicyPasswordDefaultState {
      */
     passwordMaxAgeDays?: pulumi.Input<number | undefined>;
     /**
+     * Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+     */
+    passwordMaxConsecutiveRepeatingCharacters?: pulumi.Input<number | undefined>;
+    /**
      * Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
      */
     passwordMaxLockoutAttempts?: pulumi.Input<number | undefined>;
@@ -400,6 +416,10 @@ export interface PolicyPasswordDefaultState {
      * If a password must contain at least one upper case letter: 0 = no, 1 = yes. Default = 1
      */
     passwordMinUppercase?: pulumi.Input<number | undefined>;
+    /**
+     * An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
+     */
+    passwordOelStatement?: pulumi.Input<string | undefined>;
     /**
      * If a user should be informed when their account is locked. Default: `false`
      */
@@ -495,6 +515,10 @@ export interface PolicyPasswordDefaultArgs {
      */
     passwordMaxAgeDays?: pulumi.Input<number | undefined>;
     /**
+     * Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+     */
+    passwordMaxConsecutiveRepeatingCharacters?: pulumi.Input<number | undefined>;
+    /**
      * Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
      */
     passwordMaxLockoutAttempts?: pulumi.Input<number | undefined>;
@@ -522,6 +546,10 @@ export interface PolicyPasswordDefaultArgs {
      * If a password must contain at least one upper case letter: 0 = no, 1 = yes. Default = 1
      */
     passwordMinUppercase?: pulumi.Input<number | undefined>;
+    /**
+     * An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
+     */
+    passwordOelStatement?: pulumi.Input<string | undefined>;
     /**
      * If a user should be informed when their account is locked. Default: `false`
      */

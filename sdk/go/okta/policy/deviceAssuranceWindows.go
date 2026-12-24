@@ -7,11 +7,29 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"errors"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Manages a device assurance policy for windows.
+// This resource allows you to create and configure a Windows Device Assurance Policy.
+//
+// > **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+//
+// ## Breaking Changes
+//
+// ### 1. Resource Name Unchanged
+// The resource type remains `policy.DeviceAssuranceWindows`. No changes are required to your resource addressing (`resource "policy.DeviceAssuranceWindows" "example" { ... }`).
+//
+// ### 2. Schema Changes
+// The resource now uses an updated API schema with the following changes:
+// - `platform` is now a **required** attribute and must be set to `"WINDOWS"` (previously computed automatically)
+// - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute (previously a list of strings)
+// - `diskEncryptionType` is now a nested block with an `include` attribute (previously a list of strings)
+// - `osVersion` is now a nested block with a `minimum` attribute (previously a plain string); a new `osVersionConstraints` repeatable block supports `majorVersionConstraint`, `minimum`, and `dynamicVersionRequirement`
+// - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspWindowsMachineDomain`, `tpspCrowdStrikeAgentId`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix (for example `diskEncrypted`, `windowsMachineDomain`, `crowdStrikeAgentId`)
+// - `createdDate` and `lastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+// - New optional attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
 //
 // ## Example Usage
 //
@@ -20,57 +38,60 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/policy"
-//	"github.com/pulumi/pulumi-std/sdk/go/std"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/policy"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			invokeToset, err := std.Toset(ctx, map[string][]string{
-//				"input": []string{
-//					"ALL_INTERNAL_VOLUMES",
-//				},
-//			}, nil)
+//			_, err := policy.NewDeviceAssuranceWindows(ctx, "example", &policy.DeviceAssuranceWindowsArgs{
+//				Name:                  pulumi.String("My Windows Policy"),
+//				Platform:              pulumi.String("WINDOWS"),
+//				SecureHardwarePresent: pulumi.Bool(true),
+//			})
 //			if err != nil {
 //				return err
 //			}
-//			invokeToset1, err := std.Toset(ctx, map[string][]string{
-//				"input": []string{
-//					"BIOMETRIC",
-//					"PASSCODE",
+//			_, err = policy.NewDeviceAssuranceWindows(ctx, "example_with_providers", &policy.DeviceAssuranceWindowsArgs{
+//				Name:                   pulumi.String("My Windows Policy with Providers"),
+//				Platform:               pulumi.String("WINDOWS"),
+//				DisplayRemediationMode: pulumi.String("HIDE"),
+//				ThirdPartySignalProviders: &policy.DeviceAssuranceWindowsThirdPartySignalProvidersArgs{
+//					DevicePostureIdP: &policy.DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs{
+//						Compliant: pulumi.Bool(true),
+//						Managed:   pulumi.Bool(true),
+//					},
+//					Dtc: &policy.DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs{
+//						AntivirusEnabled:                 pulumi.Bool(true),
+//						BuiltInDnsClientEnabled:          pulumi.Bool(true),
+//						DiskEncrypted:                    pulumi.Bool(true),
+//						OsFirewall:                       pulumi.Bool(true),
+//						ScreenLockSecured:                pulumi.Bool(true),
+//						SecureBootEnabled:                pulumi.Bool(true),
+//						SiteIsolationEnabled:             pulumi.Bool(true),
+//						ThirdPartyBlockingEnabled:        pulumi.Bool(true),
+//						RealtimeUrlCheckMode:             pulumi.Bool(true),
+//						SafeBrowsingProtectionLevel:      pulumi.String("ENHANCED_PROTECTION"),
+//						PasswordProtectionWarningTrigger: pulumi.String("PASSWORD_PROTECTION_OFF"),
+//						DeviceEnrollmentDomain:           pulumi.String("example.com"),
+//						KeyTrustLevel:                    pulumi.String("CHROME_BROWSER_HW_KEY"),
+//						WindowsMachineDomain:             pulumi.String("example.com"),
+//						WindowsUserDomain:                pulumi.String("example.com"),
+//						CrowdStrikeAgentId:               pulumi.String("agent-id"),
+//						CrowdStrikeCustomerId:            pulumi.String("customer-id"),
+//						OsVersion: &policy.DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs{
+//							Minimum: pulumi.String("10"),
+//						},
+//						BrowserVersion: &policy.DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs{
+//							Minimum: pulumi.String("110"),
+//						},
+//					},
 //				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = policy.NewDeviceAssuranceWindows(ctx, "example", &policy.DeviceAssuranceWindowsArgs{
-//				Name:                                  pulumi.String("example"),
-//				OsVersion:                             pulumi.String("12.4.6"),
-//				DiskEncryptionTypes:                   invokeToset.Result.(pulumi.StringArray),
-//				SecureHardwarePresent:                 pulumi.Bool(true),
-//				ScreenlockTypes:                       invokeToset1.Result.(pulumi.StringArray),
-//				ThirdPartySignalProviders:             pulumi.Bool(true),
-//				TpspBrowserVersion:                    pulumi.String("15393.27.0"),
-//				TpspBuiltinDnsClientEnabled:           pulumi.Bool(true),
-//				TpspChromeRemoteDesktopAppBlocked:     pulumi.Bool(true),
-//				TpspCrowdStrikeAgentId:                pulumi.String("exampleAgentId"),
-//				TpspCrowdStrikeCustomerId:             pulumi.String("exampleCustomerId"),
-//				TpspDeviceEnrollmentDomain:            pulumi.String("exampleDomain"),
-//				TpspDiskEncrypted:                     pulumi.Bool(true),
-//				TpspKeyTrustLevel:                     pulumi.String("CHROME_BROWSER_HW_KEY"),
-//				TpspOsFirewall:                        pulumi.Bool(true),
-//				TpspOsVersion:                         pulumi.String("10.0.19041"),
-//				TpspPasswordProctectionWarningTrigger: pulumi.String("PASSWORD_PROTECTION_OFF"),
-//				TpspRealtimeUrlCheckMode:              pulumi.Bool(true),
-//				TpspSafeBrowsingProtectionLevel:       pulumi.String("ENHANCED_PROTECTION"),
-//				TpspScreenLockSecured:                 pulumi.Bool(true),
-//				TpspSecureBootEnabled:                 pulumi.Bool(true),
-//				TpspSiteIsolationEnabled:              pulumi.Bool(true),
-//				TpspThirdPartyBlockingEnabled:         pulumi.Bool(true),
-//				TpspWindowsMachineDomain:              pulumi.String("exampleMachineDomain"),
-//				TpspWindowsUserDomain:                 pulumi.String("exampleUserDomain"),
+//				GracePeriod: &policy.DeviceAssuranceWindowsGracePeriodArgs{
+//					Type:   pulumi.String("BY_DURATION"),
+//					Expiry: pulumi.String("P30D"),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -84,80 +105,47 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import okta:policy/deviceAssuranceWindows:DeviceAssuranceWindows example <device_assurance_id>
+// $ pulumi import okta:policy/deviceAssuranceWindows:DeviceAssuranceWindows example <policy-id>
 // ```
 type DeviceAssuranceWindows struct {
 	pulumi.CustomResourceState
 
-	// Created by
+	// CreatedBy
 	CreatedBy pulumi.StringOutput `pulumi:"createdBy"`
-	// Created date
-	CreatedDate pulumi.StringOutput `pulumi:"createdDate"`
-	// List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-	DiskEncryptionTypes pulumi.StringArrayOutput `pulumi:"diskEncryptionTypes"`
-	// Last update
-	LastUpdate pulumi.StringOutput `pulumi:"lastUpdate"`
-	// Last updated by
+	// List of disk encryption type, can be `FULL`, `USER`
+	DiskEncryptionType DeviceAssuranceWindowsDiskEncryptionTypePtrOutput `pulumi:"diskEncryptionType"`
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode pulumi.StringOutput `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod DeviceAssuranceWindowsGracePeriodPtrOutput `pulumi:"gracePeriod"`
+	// LastUpdatedBy
 	LastUpdatedBy pulumi.StringOutput `pulumi:"lastUpdatedBy"`
-	// Name of the device assurance policy.
+	// Display name of the device assurance policy
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion pulumi.StringPtrOutput `pulumi:"osVersion"`
-	// Policy device assurance platform
+	// Current version of the operating system (maximum of four components in the versioning scheme)
+	OsVersion DeviceAssuranceWindowsOsVersionPtrOutput `pulumi:"osVersion"`
+	// Specifies the OS version requirements.
+	OsVersionConstraints DeviceAssuranceWindowsOsVersionConstraintArrayOutput `pulumi:"osVersionConstraints"`
+	// Discriminator field identifying the variant type. Must be set to "WINDOWS".
 	Platform pulumi.StringOutput `pulumi:"platform"`
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes pulumi.StringArrayOutput `pulumi:"screenlockTypes"`
-	// Is the device secure with hardware in the device assurance policy.
+	ScreenLockType DeviceAssuranceWindowsScreenLockTypePtrOutput `pulumi:"screenLockType"`
+	// Indicates if the device contains a secure hardware functionality
 	SecureHardwarePresent pulumi.BoolPtrOutput `pulumi:"secureHardwarePresent"`
-	// Check to include third party signal provider
-	ThirdPartySignalProviders pulumi.BoolPtrOutput `pulumi:"thirdPartySignalProviders"`
-	// Third party signal provider minimum browser version
-	TpspBrowserVersion pulumi.StringPtrOutput `pulumi:"tpspBrowserVersion"`
-	// Third party signal provider builtin dns client enable
-	TpspBuiltinDnsClientEnabled pulumi.BoolPtrOutput `pulumi:"tpspBuiltinDnsClientEnabled"`
-	// Third party signal provider chrome remote desktop app blocked
-	TpspChromeRemoteDesktopAppBlocked pulumi.BoolPtrOutput `pulumi:"tpspChromeRemoteDesktopAppBlocked"`
-	// Third party signal provider crowdstrike agent id
-	TpspCrowdStrikeAgentId pulumi.StringPtrOutput `pulumi:"tpspCrowdStrikeAgentId"`
-	// Third party signal provider crowdstrike user id
-	TpspCrowdStrikeCustomerId pulumi.StringPtrOutput `pulumi:"tpspCrowdStrikeCustomerId"`
-	// Third party signal provider device enrollment domain
-	TpspDeviceEnrollmentDomain pulumi.StringPtrOutput `pulumi:"tpspDeviceEnrollmentDomain"`
-	// Third party signal provider disk encrypted
-	TpspDiskEncrypted pulumi.BoolPtrOutput `pulumi:"tpspDiskEncrypted"`
-	// Third party signal provider key trust level
-	TpspKeyTrustLevel pulumi.StringPtrOutput `pulumi:"tpspKeyTrustLevel"`
-	// Third party signal provider os firewall
-	TpspOsFirewall pulumi.BoolPtrOutput `pulumi:"tpspOsFirewall"`
-	// Third party signal provider minimum os version
-	TpspOsVersion pulumi.StringPtrOutput `pulumi:"tpspOsVersion"`
-	// Third party signal provider password protection warning trigger
-	TpspPasswordProctectionWarningTrigger pulumi.StringPtrOutput `pulumi:"tpspPasswordProctectionWarningTrigger"`
-	// Third party signal provider realtime url check mode
-	TpspRealtimeUrlCheckMode pulumi.BoolPtrOutput `pulumi:"tpspRealtimeUrlCheckMode"`
-	// Third party signal provider safe browsing protection level
-	TpspSafeBrowsingProtectionLevel pulumi.StringPtrOutput `pulumi:"tpspSafeBrowsingProtectionLevel"`
-	// Third party signal provider screen lock secure
-	TpspScreenLockSecured pulumi.BoolPtrOutput `pulumi:"tpspScreenLockSecured"`
-	// Third party signal provider secure boot enabled
-	TpspSecureBootEnabled pulumi.BoolPtrOutput `pulumi:"tpspSecureBootEnabled"`
-	// Third party signal provider site isolation enabled
-	TpspSiteIsolationEnabled pulumi.BoolPtrOutput `pulumi:"tpspSiteIsolationEnabled"`
-	// Third party signal provider third party blocking enabled
-	TpspThirdPartyBlockingEnabled pulumi.BoolPtrOutput `pulumi:"tpspThirdPartyBlockingEnabled"`
-	// Third party signal provider windows machine domain
-	TpspWindowsMachineDomain pulumi.StringPtrOutput `pulumi:"tpspWindowsMachineDomain"`
-	// Third party signal provider windows user domain
-	TpspWindowsUserDomain pulumi.StringPtrOutput `pulumi:"tpspWindowsUserDomain"`
+	// Settings for third-party signal providers (based on the `WINDOWS` platform)
+	ThirdPartySignalProviders DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput `pulumi:"thirdPartySignalProviders"`
 }
 
 // NewDeviceAssuranceWindows registers a new resource with the given unique name, arguments, and options.
 func NewDeviceAssuranceWindows(ctx *pulumi.Context,
 	name string, args *DeviceAssuranceWindowsArgs, opts ...pulumi.ResourceOption) (*DeviceAssuranceWindows, error) {
 	if args == nil {
-		args = &DeviceAssuranceWindowsArgs{}
+		return nil, errors.New("missing one or more required arguments")
 	}
 
+	if args.Platform == nil {
+		return nil, errors.New("invalid value for required argument 'Platform'")
+	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource DeviceAssuranceWindows
 	err := ctx.RegisterResource("okta:policy/deviceAssuranceWindows:DeviceAssuranceWindows", name, args, &resource, opts...)
@@ -181,129 +169,57 @@ func GetDeviceAssuranceWindows(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DeviceAssuranceWindows resources.
 type deviceAssuranceWindowsState struct {
-	// Created by
+	// CreatedBy
 	CreatedBy *string `pulumi:"createdBy"`
-	// Created date
-	CreatedDate *string `pulumi:"createdDate"`
-	// List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-	DiskEncryptionTypes []string `pulumi:"diskEncryptionTypes"`
-	// Last update
-	LastUpdate *string `pulumi:"lastUpdate"`
-	// Last updated by
+	// List of disk encryption type, can be `FULL`, `USER`
+	DiskEncryptionType *DeviceAssuranceWindowsDiskEncryptionType `pulumi:"diskEncryptionType"`
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode *string `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod *DeviceAssuranceWindowsGracePeriod `pulumi:"gracePeriod"`
+	// LastUpdatedBy
 	LastUpdatedBy *string `pulumi:"lastUpdatedBy"`
-	// Name of the device assurance policy.
+	// Display name of the device assurance policy
 	Name *string `pulumi:"name"`
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion *string `pulumi:"osVersion"`
-	// Policy device assurance platform
+	// Current version of the operating system (maximum of four components in the versioning scheme)
+	OsVersion *DeviceAssuranceWindowsOsVersion `pulumi:"osVersion"`
+	// Specifies the OS version requirements.
+	OsVersionConstraints []DeviceAssuranceWindowsOsVersionConstraint `pulumi:"osVersionConstraints"`
+	// Discriminator field identifying the variant type. Must be set to "WINDOWS".
 	Platform *string `pulumi:"platform"`
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes []string `pulumi:"screenlockTypes"`
-	// Is the device secure with hardware in the device assurance policy.
+	ScreenLockType *DeviceAssuranceWindowsScreenLockType `pulumi:"screenLockType"`
+	// Indicates if the device contains a secure hardware functionality
 	SecureHardwarePresent *bool `pulumi:"secureHardwarePresent"`
-	// Check to include third party signal provider
-	ThirdPartySignalProviders *bool `pulumi:"thirdPartySignalProviders"`
-	// Third party signal provider minimum browser version
-	TpspBrowserVersion *string `pulumi:"tpspBrowserVersion"`
-	// Third party signal provider builtin dns client enable
-	TpspBuiltinDnsClientEnabled *bool `pulumi:"tpspBuiltinDnsClientEnabled"`
-	// Third party signal provider chrome remote desktop app blocked
-	TpspChromeRemoteDesktopAppBlocked *bool `pulumi:"tpspChromeRemoteDesktopAppBlocked"`
-	// Third party signal provider crowdstrike agent id
-	TpspCrowdStrikeAgentId *string `pulumi:"tpspCrowdStrikeAgentId"`
-	// Third party signal provider crowdstrike user id
-	TpspCrowdStrikeCustomerId *string `pulumi:"tpspCrowdStrikeCustomerId"`
-	// Third party signal provider device enrollment domain
-	TpspDeviceEnrollmentDomain *string `pulumi:"tpspDeviceEnrollmentDomain"`
-	// Third party signal provider disk encrypted
-	TpspDiskEncrypted *bool `pulumi:"tpspDiskEncrypted"`
-	// Third party signal provider key trust level
-	TpspKeyTrustLevel *string `pulumi:"tpspKeyTrustLevel"`
-	// Third party signal provider os firewall
-	TpspOsFirewall *bool `pulumi:"tpspOsFirewall"`
-	// Third party signal provider minimum os version
-	TpspOsVersion *string `pulumi:"tpspOsVersion"`
-	// Third party signal provider password protection warning trigger
-	TpspPasswordProctectionWarningTrigger *string `pulumi:"tpspPasswordProctectionWarningTrigger"`
-	// Third party signal provider realtime url check mode
-	TpspRealtimeUrlCheckMode *bool `pulumi:"tpspRealtimeUrlCheckMode"`
-	// Third party signal provider safe browsing protection level
-	TpspSafeBrowsingProtectionLevel *string `pulumi:"tpspSafeBrowsingProtectionLevel"`
-	// Third party signal provider screen lock secure
-	TpspScreenLockSecured *bool `pulumi:"tpspScreenLockSecured"`
-	// Third party signal provider secure boot enabled
-	TpspSecureBootEnabled *bool `pulumi:"tpspSecureBootEnabled"`
-	// Third party signal provider site isolation enabled
-	TpspSiteIsolationEnabled *bool `pulumi:"tpspSiteIsolationEnabled"`
-	// Third party signal provider third party blocking enabled
-	TpspThirdPartyBlockingEnabled *bool `pulumi:"tpspThirdPartyBlockingEnabled"`
-	// Third party signal provider windows machine domain
-	TpspWindowsMachineDomain *string `pulumi:"tpspWindowsMachineDomain"`
-	// Third party signal provider windows user domain
-	TpspWindowsUserDomain *string `pulumi:"tpspWindowsUserDomain"`
+	// Settings for third-party signal providers (based on the `WINDOWS` platform)
+	ThirdPartySignalProviders *DeviceAssuranceWindowsThirdPartySignalProviders `pulumi:"thirdPartySignalProviders"`
 }
 
 type DeviceAssuranceWindowsState struct {
-	// Created by
+	// CreatedBy
 	CreatedBy pulumi.StringPtrInput
-	// Created date
-	CreatedDate pulumi.StringPtrInput
-	// List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-	DiskEncryptionTypes pulumi.StringArrayInput
-	// Last update
-	LastUpdate pulumi.StringPtrInput
-	// Last updated by
+	// List of disk encryption type, can be `FULL`, `USER`
+	DiskEncryptionType DeviceAssuranceWindowsDiskEncryptionTypePtrInput
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode pulumi.StringPtrInput
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod DeviceAssuranceWindowsGracePeriodPtrInput
+	// LastUpdatedBy
 	LastUpdatedBy pulumi.StringPtrInput
-	// Name of the device assurance policy.
+	// Display name of the device assurance policy
 	Name pulumi.StringPtrInput
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion pulumi.StringPtrInput
-	// Policy device assurance platform
+	// Current version of the operating system (maximum of four components in the versioning scheme)
+	OsVersion DeviceAssuranceWindowsOsVersionPtrInput
+	// Specifies the OS version requirements.
+	OsVersionConstraints DeviceAssuranceWindowsOsVersionConstraintArrayInput
+	// Discriminator field identifying the variant type. Must be set to "WINDOWS".
 	Platform pulumi.StringPtrInput
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes pulumi.StringArrayInput
-	// Is the device secure with hardware in the device assurance policy.
+	ScreenLockType DeviceAssuranceWindowsScreenLockTypePtrInput
+	// Indicates if the device contains a secure hardware functionality
 	SecureHardwarePresent pulumi.BoolPtrInput
-	// Check to include third party signal provider
-	ThirdPartySignalProviders pulumi.BoolPtrInput
-	// Third party signal provider minimum browser version
-	TpspBrowserVersion pulumi.StringPtrInput
-	// Third party signal provider builtin dns client enable
-	TpspBuiltinDnsClientEnabled pulumi.BoolPtrInput
-	// Third party signal provider chrome remote desktop app blocked
-	TpspChromeRemoteDesktopAppBlocked pulumi.BoolPtrInput
-	// Third party signal provider crowdstrike agent id
-	TpspCrowdStrikeAgentId pulumi.StringPtrInput
-	// Third party signal provider crowdstrike user id
-	TpspCrowdStrikeCustomerId pulumi.StringPtrInput
-	// Third party signal provider device enrollment domain
-	TpspDeviceEnrollmentDomain pulumi.StringPtrInput
-	// Third party signal provider disk encrypted
-	TpspDiskEncrypted pulumi.BoolPtrInput
-	// Third party signal provider key trust level
-	TpspKeyTrustLevel pulumi.StringPtrInput
-	// Third party signal provider os firewall
-	TpspOsFirewall pulumi.BoolPtrInput
-	// Third party signal provider minimum os version
-	TpspOsVersion pulumi.StringPtrInput
-	// Third party signal provider password protection warning trigger
-	TpspPasswordProctectionWarningTrigger pulumi.StringPtrInput
-	// Third party signal provider realtime url check mode
-	TpspRealtimeUrlCheckMode pulumi.BoolPtrInput
-	// Third party signal provider safe browsing protection level
-	TpspSafeBrowsingProtectionLevel pulumi.StringPtrInput
-	// Third party signal provider screen lock secure
-	TpspScreenLockSecured pulumi.BoolPtrInput
-	// Third party signal provider secure boot enabled
-	TpspSecureBootEnabled pulumi.BoolPtrInput
-	// Third party signal provider site isolation enabled
-	TpspSiteIsolationEnabled pulumi.BoolPtrInput
-	// Third party signal provider third party blocking enabled
-	TpspThirdPartyBlockingEnabled pulumi.BoolPtrInput
-	// Third party signal provider windows machine domain
-	TpspWindowsMachineDomain pulumi.StringPtrInput
-	// Third party signal provider windows user domain
-	TpspWindowsUserDomain pulumi.StringPtrInput
+	// Settings for third-party signal providers (based on the `WINDOWS` platform)
+	ThirdPartySignalProviders DeviceAssuranceWindowsThirdPartySignalProvidersPtrInput
 }
 
 func (DeviceAssuranceWindowsState) ElementType() reflect.Type {
@@ -317,110 +233,50 @@ func DeviceAssuranceWindowsExists(ctx *pulumi.Context,
 }
 
 type deviceAssuranceWindowsArgs struct {
-	// List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-	DiskEncryptionTypes []string `pulumi:"diskEncryptionTypes"`
-	// Name of the device assurance policy.
+	// List of disk encryption type, can be `FULL`, `USER`
+	DiskEncryptionType *DeviceAssuranceWindowsDiskEncryptionType `pulumi:"diskEncryptionType"`
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode *string `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod *DeviceAssuranceWindowsGracePeriod `pulumi:"gracePeriod"`
+	// Display name of the device assurance policy
 	Name *string `pulumi:"name"`
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion *string `pulumi:"osVersion"`
+	// Current version of the operating system (maximum of four components in the versioning scheme)
+	OsVersion *DeviceAssuranceWindowsOsVersion `pulumi:"osVersion"`
+	// Specifies the OS version requirements.
+	OsVersionConstraints []DeviceAssuranceWindowsOsVersionConstraint `pulumi:"osVersionConstraints"`
+	// Discriminator field identifying the variant type. Must be set to "WINDOWS".
+	Platform string `pulumi:"platform"`
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes []string `pulumi:"screenlockTypes"`
-	// Is the device secure with hardware in the device assurance policy.
+	ScreenLockType *DeviceAssuranceWindowsScreenLockType `pulumi:"screenLockType"`
+	// Indicates if the device contains a secure hardware functionality
 	SecureHardwarePresent *bool `pulumi:"secureHardwarePresent"`
-	// Check to include third party signal provider
-	ThirdPartySignalProviders *bool `pulumi:"thirdPartySignalProviders"`
-	// Third party signal provider minimum browser version
-	TpspBrowserVersion *string `pulumi:"tpspBrowserVersion"`
-	// Third party signal provider builtin dns client enable
-	TpspBuiltinDnsClientEnabled *bool `pulumi:"tpspBuiltinDnsClientEnabled"`
-	// Third party signal provider chrome remote desktop app blocked
-	TpspChromeRemoteDesktopAppBlocked *bool `pulumi:"tpspChromeRemoteDesktopAppBlocked"`
-	// Third party signal provider crowdstrike agent id
-	TpspCrowdStrikeAgentId *string `pulumi:"tpspCrowdStrikeAgentId"`
-	// Third party signal provider crowdstrike user id
-	TpspCrowdStrikeCustomerId *string `pulumi:"tpspCrowdStrikeCustomerId"`
-	// Third party signal provider device enrollment domain
-	TpspDeviceEnrollmentDomain *string `pulumi:"tpspDeviceEnrollmentDomain"`
-	// Third party signal provider disk encrypted
-	TpspDiskEncrypted *bool `pulumi:"tpspDiskEncrypted"`
-	// Third party signal provider key trust level
-	TpspKeyTrustLevel *string `pulumi:"tpspKeyTrustLevel"`
-	// Third party signal provider os firewall
-	TpspOsFirewall *bool `pulumi:"tpspOsFirewall"`
-	// Third party signal provider minimum os version
-	TpspOsVersion *string `pulumi:"tpspOsVersion"`
-	// Third party signal provider password protection warning trigger
-	TpspPasswordProctectionWarningTrigger *string `pulumi:"tpspPasswordProctectionWarningTrigger"`
-	// Third party signal provider realtime url check mode
-	TpspRealtimeUrlCheckMode *bool `pulumi:"tpspRealtimeUrlCheckMode"`
-	// Third party signal provider safe browsing protection level
-	TpspSafeBrowsingProtectionLevel *string `pulumi:"tpspSafeBrowsingProtectionLevel"`
-	// Third party signal provider screen lock secure
-	TpspScreenLockSecured *bool `pulumi:"tpspScreenLockSecured"`
-	// Third party signal provider secure boot enabled
-	TpspSecureBootEnabled *bool `pulumi:"tpspSecureBootEnabled"`
-	// Third party signal provider site isolation enabled
-	TpspSiteIsolationEnabled *bool `pulumi:"tpspSiteIsolationEnabled"`
-	// Third party signal provider third party blocking enabled
-	TpspThirdPartyBlockingEnabled *bool `pulumi:"tpspThirdPartyBlockingEnabled"`
-	// Third party signal provider windows machine domain
-	TpspWindowsMachineDomain *string `pulumi:"tpspWindowsMachineDomain"`
-	// Third party signal provider windows user domain
-	TpspWindowsUserDomain *string `pulumi:"tpspWindowsUserDomain"`
+	// Settings for third-party signal providers (based on the `WINDOWS` platform)
+	ThirdPartySignalProviders *DeviceAssuranceWindowsThirdPartySignalProviders `pulumi:"thirdPartySignalProviders"`
 }
 
 // The set of arguments for constructing a DeviceAssuranceWindows resource.
 type DeviceAssuranceWindowsArgs struct {
-	// List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-	DiskEncryptionTypes pulumi.StringArrayInput
-	// Name of the device assurance policy.
+	// List of disk encryption type, can be `FULL`, `USER`
+	DiskEncryptionType DeviceAssuranceWindowsDiskEncryptionTypePtrInput
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode pulumi.StringPtrInput
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod DeviceAssuranceWindowsGracePeriodPtrInput
+	// Display name of the device assurance policy
 	Name pulumi.StringPtrInput
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion pulumi.StringPtrInput
+	// Current version of the operating system (maximum of four components in the versioning scheme)
+	OsVersion DeviceAssuranceWindowsOsVersionPtrInput
+	// Specifies the OS version requirements.
+	OsVersionConstraints DeviceAssuranceWindowsOsVersionConstraintArrayInput
+	// Discriminator field identifying the variant type. Must be set to "WINDOWS".
+	Platform pulumi.StringInput
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes pulumi.StringArrayInput
-	// Is the device secure with hardware in the device assurance policy.
+	ScreenLockType DeviceAssuranceWindowsScreenLockTypePtrInput
+	// Indicates if the device contains a secure hardware functionality
 	SecureHardwarePresent pulumi.BoolPtrInput
-	// Check to include third party signal provider
-	ThirdPartySignalProviders pulumi.BoolPtrInput
-	// Third party signal provider minimum browser version
-	TpspBrowserVersion pulumi.StringPtrInput
-	// Third party signal provider builtin dns client enable
-	TpspBuiltinDnsClientEnabled pulumi.BoolPtrInput
-	// Third party signal provider chrome remote desktop app blocked
-	TpspChromeRemoteDesktopAppBlocked pulumi.BoolPtrInput
-	// Third party signal provider crowdstrike agent id
-	TpspCrowdStrikeAgentId pulumi.StringPtrInput
-	// Third party signal provider crowdstrike user id
-	TpspCrowdStrikeCustomerId pulumi.StringPtrInput
-	// Third party signal provider device enrollment domain
-	TpspDeviceEnrollmentDomain pulumi.StringPtrInput
-	// Third party signal provider disk encrypted
-	TpspDiskEncrypted pulumi.BoolPtrInput
-	// Third party signal provider key trust level
-	TpspKeyTrustLevel pulumi.StringPtrInput
-	// Third party signal provider os firewall
-	TpspOsFirewall pulumi.BoolPtrInput
-	// Third party signal provider minimum os version
-	TpspOsVersion pulumi.StringPtrInput
-	// Third party signal provider password protection warning trigger
-	TpspPasswordProctectionWarningTrigger pulumi.StringPtrInput
-	// Third party signal provider realtime url check mode
-	TpspRealtimeUrlCheckMode pulumi.BoolPtrInput
-	// Third party signal provider safe browsing protection level
-	TpspSafeBrowsingProtectionLevel pulumi.StringPtrInput
-	// Third party signal provider screen lock secure
-	TpspScreenLockSecured pulumi.BoolPtrInput
-	// Third party signal provider secure boot enabled
-	TpspSecureBootEnabled pulumi.BoolPtrInput
-	// Third party signal provider site isolation enabled
-	TpspSiteIsolationEnabled pulumi.BoolPtrInput
-	// Third party signal provider third party blocking enabled
-	TpspThirdPartyBlockingEnabled pulumi.BoolPtrInput
-	// Third party signal provider windows machine domain
-	TpspWindowsMachineDomain pulumi.StringPtrInput
-	// Third party signal provider windows user domain
-	TpspWindowsUserDomain pulumi.StringPtrInput
+	// Settings for third-party signal providers (based on the `WINDOWS` platform)
+	ThirdPartySignalProviders DeviceAssuranceWindowsThirdPartySignalProvidersPtrInput
 }
 
 func (DeviceAssuranceWindowsArgs) ElementType() reflect.Type {
@@ -510,154 +366,70 @@ func (o DeviceAssuranceWindowsOutput) ToDeviceAssuranceWindowsOutputWithContext(
 	return o
 }
 
-// Created by
+// CreatedBy
 func (o DeviceAssuranceWindowsOutput) CreatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringOutput { return v.CreatedBy }).(pulumi.StringOutput)
 }
 
-// Created date
-func (o DeviceAssuranceWindowsOutput) CreatedDate() pulumi.StringOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringOutput { return v.CreatedDate }).(pulumi.StringOutput)
+// List of disk encryption type, can be `FULL`, `USER`
+func (o DeviceAssuranceWindowsOutput) DiskEncryptionType() DeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindows) DeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+		return v.DiskEncryptionType
+	}).(DeviceAssuranceWindowsDiskEncryptionTypePtrOutput)
 }
 
-// List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-func (o DeviceAssuranceWindowsOutput) DiskEncryptionTypes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringArrayOutput { return v.DiskEncryptionTypes }).(pulumi.StringArrayOutput)
+// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+func (o DeviceAssuranceWindowsOutput) DisplayRemediationMode() pulumi.StringOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringOutput { return v.DisplayRemediationMode }).(pulumi.StringOutput)
 }
 
-// Last update
-func (o DeviceAssuranceWindowsOutput) LastUpdate() pulumi.StringOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringOutput { return v.LastUpdate }).(pulumi.StringOutput)
+// Represents the Grace Period configuration for the device assurance policy
+func (o DeviceAssuranceWindowsOutput) GracePeriod() DeviceAssuranceWindowsGracePeriodPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindows) DeviceAssuranceWindowsGracePeriodPtrOutput { return v.GracePeriod }).(DeviceAssuranceWindowsGracePeriodPtrOutput)
 }
 
-// Last updated by
+// LastUpdatedBy
 func (o DeviceAssuranceWindowsOutput) LastUpdatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringOutput { return v.LastUpdatedBy }).(pulumi.StringOutput)
 }
 
-// Name of the device assurance policy.
+// Display name of the device assurance policy
 func (o DeviceAssuranceWindowsOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Minimum os version of the device in the device assurance policy.
-func (o DeviceAssuranceWindowsOutput) OsVersion() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringPtrOutput { return v.OsVersion }).(pulumi.StringPtrOutput)
+// Current version of the operating system (maximum of four components in the versioning scheme)
+func (o DeviceAssuranceWindowsOutput) OsVersion() DeviceAssuranceWindowsOsVersionPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindows) DeviceAssuranceWindowsOsVersionPtrOutput { return v.OsVersion }).(DeviceAssuranceWindowsOsVersionPtrOutput)
 }
 
-// Policy device assurance platform
+// Specifies the OS version requirements.
+func (o DeviceAssuranceWindowsOutput) OsVersionConstraints() DeviceAssuranceWindowsOsVersionConstraintArrayOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindows) DeviceAssuranceWindowsOsVersionConstraintArrayOutput {
+		return v.OsVersionConstraints
+	}).(DeviceAssuranceWindowsOsVersionConstraintArrayOutput)
+}
+
+// Discriminator field identifying the variant type. Must be set to "WINDOWS".
 func (o DeviceAssuranceWindowsOutput) Platform() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringOutput { return v.Platform }).(pulumi.StringOutput)
 }
 
 // List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-func (o DeviceAssuranceWindowsOutput) ScreenlockTypes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringArrayOutput { return v.ScreenlockTypes }).(pulumi.StringArrayOutput)
+func (o DeviceAssuranceWindowsOutput) ScreenLockType() DeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindows) DeviceAssuranceWindowsScreenLockTypePtrOutput { return v.ScreenLockType }).(DeviceAssuranceWindowsScreenLockTypePtrOutput)
 }
 
-// Is the device secure with hardware in the device assurance policy.
+// Indicates if the device contains a secure hardware functionality
 func (o DeviceAssuranceWindowsOutput) SecureHardwarePresent() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.BoolPtrOutput { return v.SecureHardwarePresent }).(pulumi.BoolPtrOutput)
 }
 
-// Check to include third party signal provider
-func (o DeviceAssuranceWindowsOutput) ThirdPartySignalProviders() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.BoolPtrOutput { return v.ThirdPartySignalProviders }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider minimum browser version
-func (o DeviceAssuranceWindowsOutput) TpspBrowserVersion() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringPtrOutput { return v.TpspBrowserVersion }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider builtin dns client enable
-func (o DeviceAssuranceWindowsOutput) TpspBuiltinDnsClientEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.BoolPtrOutput { return v.TpspBuiltinDnsClientEnabled }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider chrome remote desktop app blocked
-func (o DeviceAssuranceWindowsOutput) TpspChromeRemoteDesktopAppBlocked() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.BoolPtrOutput { return v.TpspChromeRemoteDesktopAppBlocked }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider crowdstrike agent id
-func (o DeviceAssuranceWindowsOutput) TpspCrowdStrikeAgentId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringPtrOutput { return v.TpspCrowdStrikeAgentId }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider crowdstrike user id
-func (o DeviceAssuranceWindowsOutput) TpspCrowdStrikeCustomerId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringPtrOutput { return v.TpspCrowdStrikeCustomerId }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider device enrollment domain
-func (o DeviceAssuranceWindowsOutput) TpspDeviceEnrollmentDomain() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringPtrOutput { return v.TpspDeviceEnrollmentDomain }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider disk encrypted
-func (o DeviceAssuranceWindowsOutput) TpspDiskEncrypted() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.BoolPtrOutput { return v.TpspDiskEncrypted }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider key trust level
-func (o DeviceAssuranceWindowsOutput) TpspKeyTrustLevel() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringPtrOutput { return v.TpspKeyTrustLevel }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider os firewall
-func (o DeviceAssuranceWindowsOutput) TpspOsFirewall() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.BoolPtrOutput { return v.TpspOsFirewall }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider minimum os version
-func (o DeviceAssuranceWindowsOutput) TpspOsVersion() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringPtrOutput { return v.TpspOsVersion }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider password protection warning trigger
-func (o DeviceAssuranceWindowsOutput) TpspPasswordProctectionWarningTrigger() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringPtrOutput { return v.TpspPasswordProctectionWarningTrigger }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider realtime url check mode
-func (o DeviceAssuranceWindowsOutput) TpspRealtimeUrlCheckMode() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.BoolPtrOutput { return v.TpspRealtimeUrlCheckMode }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider safe browsing protection level
-func (o DeviceAssuranceWindowsOutput) TpspSafeBrowsingProtectionLevel() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringPtrOutput { return v.TpspSafeBrowsingProtectionLevel }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider screen lock secure
-func (o DeviceAssuranceWindowsOutput) TpspScreenLockSecured() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.BoolPtrOutput { return v.TpspScreenLockSecured }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider secure boot enabled
-func (o DeviceAssuranceWindowsOutput) TpspSecureBootEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.BoolPtrOutput { return v.TpspSecureBootEnabled }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider site isolation enabled
-func (o DeviceAssuranceWindowsOutput) TpspSiteIsolationEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.BoolPtrOutput { return v.TpspSiteIsolationEnabled }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider third party blocking enabled
-func (o DeviceAssuranceWindowsOutput) TpspThirdPartyBlockingEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.BoolPtrOutput { return v.TpspThirdPartyBlockingEnabled }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider windows machine domain
-func (o DeviceAssuranceWindowsOutput) TpspWindowsMachineDomain() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringPtrOutput { return v.TpspWindowsMachineDomain }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider windows user domain
-func (o DeviceAssuranceWindowsOutput) TpspWindowsUserDomain() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceWindows) pulumi.StringPtrOutput { return v.TpspWindowsUserDomain }).(pulumi.StringPtrOutput)
+// Settings for third-party signal providers (based on the `WINDOWS` platform)
+func (o DeviceAssuranceWindowsOutput) ThirdPartySignalProviders() DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindows) DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+		return v.ThirdPartySignalProviders
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput)
 }
 
 type DeviceAssuranceWindowsArrayOutput struct{ *pulumi.OutputState }

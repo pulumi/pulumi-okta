@@ -11,11 +11,29 @@ import com.pulumi.deployment.InvokeOutputOptions;
 import com.pulumi.okta.Utilities;
 import com.pulumi.okta.policy.inputs.GetDefaultPolicyArgs;
 import com.pulumi.okta.policy.inputs.GetDefaultPolicyPlainArgs;
+import com.pulumi.okta.policy.inputs.GetDeviceAssuranceAndroidArgs;
+import com.pulumi.okta.policy.inputs.GetDeviceAssuranceAndroidPlainArgs;
+import com.pulumi.okta.policy.inputs.GetDeviceAssuranceChromeosArgs;
+import com.pulumi.okta.policy.inputs.GetDeviceAssuranceChromeosPlainArgs;
+import com.pulumi.okta.policy.inputs.GetDeviceAssuranceIosArgs;
+import com.pulumi.okta.policy.inputs.GetDeviceAssuranceIosPlainArgs;
+import com.pulumi.okta.policy.inputs.GetDeviceAssuranceMacosArgs;
+import com.pulumi.okta.policy.inputs.GetDeviceAssuranceMacosPlainArgs;
+import com.pulumi.okta.policy.inputs.GetDeviceAssuranceWindowsArgs;
+import com.pulumi.okta.policy.inputs.GetDeviceAssuranceWindowsPlainArgs;
+import com.pulumi.okta.policy.inputs.GetDeviceAssurancesArgs;
+import com.pulumi.okta.policy.inputs.GetDeviceAssurancesPlainArgs;
 import com.pulumi.okta.policy.inputs.GetPolicyArgs;
 import com.pulumi.okta.policy.inputs.GetPolicyPlainArgs;
 import com.pulumi.okta.policy.inputs.GetRulePasswordArgs;
 import com.pulumi.okta.policy.inputs.GetRulePasswordPlainArgs;
 import com.pulumi.okta.policy.outputs.GetDefaultPolicyResult;
+import com.pulumi.okta.policy.outputs.GetDeviceAssuranceAndroidResult;
+import com.pulumi.okta.policy.outputs.GetDeviceAssuranceChromeosResult;
+import com.pulumi.okta.policy.outputs.GetDeviceAssuranceIosResult;
+import com.pulumi.okta.policy.outputs.GetDeviceAssuranceMacosResult;
+import com.pulumi.okta.policy.outputs.GetDeviceAssuranceWindowsResult;
+import com.pulumi.okta.policy.outputs.GetDeviceAssurancesResult;
 import com.pulumi.okta.policy.outputs.GetPolicyResult;
 import com.pulumi.okta.policy.outputs.GetRulePasswordResult;
 import java.util.concurrent.CompletableFuture;
@@ -230,6 +248,1719 @@ public final class PolicyFunctions {
      */
     public static CompletableFuture<GetDefaultPolicyResult> getDefaultPolicyPlain(GetDefaultPolicyPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("okta:policy/getDefaultPolicy:getDefaultPolicy", TypeShape.of(GetDefaultPolicyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceAndroid`, retrieves Android device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `diskEncryptionType` is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `thirdPartySignalProviders` (`androidDeviceTrust`, `devicePostureIdP`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceAndroid;
+     * import com.pulumi.okta.policy.DeviceAssuranceAndroidArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceAndroidArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceAndroid = new DeviceAssuranceAndroid("exampleDeviceAssuranceAndroid", DeviceAssuranceAndroidArgs.builder()
+     *             .name("My Android Policy")
+     *             .platform("ANDROID")
+     *             .secureHardwarePresent(true)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceAndroid(GetDeviceAssuranceAndroidArgs.builder()
+     *             .id(exampleDeviceAssuranceAndroid.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDeviceAssuranceAndroidResult> getDeviceAssuranceAndroid(GetDeviceAssuranceAndroidArgs args) {
+        return getDeviceAssuranceAndroid(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceAndroid`, retrieves Android device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `diskEncryptionType` is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `thirdPartySignalProviders` (`androidDeviceTrust`, `devicePostureIdP`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceAndroid;
+     * import com.pulumi.okta.policy.DeviceAssuranceAndroidArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceAndroidArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceAndroid = new DeviceAssuranceAndroid("exampleDeviceAssuranceAndroid", DeviceAssuranceAndroidArgs.builder()
+     *             .name("My Android Policy")
+     *             .platform("ANDROID")
+     *             .secureHardwarePresent(true)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceAndroid(GetDeviceAssuranceAndroidArgs.builder()
+     *             .id(exampleDeviceAssuranceAndroid.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDeviceAssuranceAndroidResult> getDeviceAssuranceAndroidPlain(GetDeviceAssuranceAndroidPlainArgs args) {
+        return getDeviceAssuranceAndroidPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceAndroid`, retrieves Android device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `diskEncryptionType` is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `thirdPartySignalProviders` (`androidDeviceTrust`, `devicePostureIdP`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceAndroid;
+     * import com.pulumi.okta.policy.DeviceAssuranceAndroidArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceAndroidArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceAndroid = new DeviceAssuranceAndroid("exampleDeviceAssuranceAndroid", DeviceAssuranceAndroidArgs.builder()
+     *             .name("My Android Policy")
+     *             .platform("ANDROID")
+     *             .secureHardwarePresent(true)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceAndroid(GetDeviceAssuranceAndroidArgs.builder()
+     *             .id(exampleDeviceAssuranceAndroid.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDeviceAssuranceAndroidResult> getDeviceAssuranceAndroid(GetDeviceAssuranceAndroidArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:policy/getDeviceAssuranceAndroid:getDeviceAssuranceAndroid", TypeShape.of(GetDeviceAssuranceAndroidResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceAndroid`, retrieves Android device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `diskEncryptionType` is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `thirdPartySignalProviders` (`androidDeviceTrust`, `devicePostureIdP`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceAndroid;
+     * import com.pulumi.okta.policy.DeviceAssuranceAndroidArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceAndroidArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceAndroid = new DeviceAssuranceAndroid("exampleDeviceAssuranceAndroid", DeviceAssuranceAndroidArgs.builder()
+     *             .name("My Android Policy")
+     *             .platform("ANDROID")
+     *             .secureHardwarePresent(true)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceAndroid(GetDeviceAssuranceAndroidArgs.builder()
+     *             .id(exampleDeviceAssuranceAndroid.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDeviceAssuranceAndroidResult> getDeviceAssuranceAndroid(GetDeviceAssuranceAndroidArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:policy/getDeviceAssuranceAndroid:getDeviceAssuranceAndroid", TypeShape.of(GetDeviceAssuranceAndroidResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceAndroid`, retrieves Android device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `diskEncryptionType` is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `thirdPartySignalProviders` (`androidDeviceTrust`, `devicePostureIdP`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceAndroid;
+     * import com.pulumi.okta.policy.DeviceAssuranceAndroidArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceAndroidArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceAndroid = new DeviceAssuranceAndroid("exampleDeviceAssuranceAndroid", DeviceAssuranceAndroidArgs.builder()
+     *             .name("My Android Policy")
+     *             .platform("ANDROID")
+     *             .secureHardwarePresent(true)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceAndroid(GetDeviceAssuranceAndroidArgs.builder()
+     *             .id(exampleDeviceAssuranceAndroid.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDeviceAssuranceAndroidResult> getDeviceAssuranceAndroidPlain(GetDeviceAssuranceAndroidPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:policy/getDeviceAssuranceAndroid:getDeviceAssuranceAndroid", TypeShape.of(GetDeviceAssuranceAndroidResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceChromeos`, retrieves ChromeOS device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspOsFirewall`, `tpspBrowserVersion`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceChromeos;
+     * import com.pulumi.okta.policy.DeviceAssuranceChromeosArgs;
+     * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosThirdPartySignalProvidersArgs;
+     * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceChromeosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceChromeos = new DeviceAssuranceChromeos("exampleDeviceAssuranceChromeos", DeviceAssuranceChromeosArgs.builder()
+     *             .name("My ChromeOS Policy")
+     *             .platform("CHROMEOS")
+     *             .thirdPartySignalProviders(DeviceAssuranceChromeosThirdPartySignalProvidersArgs.builder()
+     *                 .devicePostureIdP(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs.builder()
+     *                     .compliant(true)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceChromeos(GetDeviceAssuranceChromeosArgs.builder()
+     *             .id(exampleDeviceAssuranceChromeos.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDeviceAssuranceChromeosResult> getDeviceAssuranceChromeos(GetDeviceAssuranceChromeosArgs args) {
+        return getDeviceAssuranceChromeos(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceChromeos`, retrieves ChromeOS device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspOsFirewall`, `tpspBrowserVersion`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceChromeos;
+     * import com.pulumi.okta.policy.DeviceAssuranceChromeosArgs;
+     * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosThirdPartySignalProvidersArgs;
+     * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceChromeosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceChromeos = new DeviceAssuranceChromeos("exampleDeviceAssuranceChromeos", DeviceAssuranceChromeosArgs.builder()
+     *             .name("My ChromeOS Policy")
+     *             .platform("CHROMEOS")
+     *             .thirdPartySignalProviders(DeviceAssuranceChromeosThirdPartySignalProvidersArgs.builder()
+     *                 .devicePostureIdP(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs.builder()
+     *                     .compliant(true)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceChromeos(GetDeviceAssuranceChromeosArgs.builder()
+     *             .id(exampleDeviceAssuranceChromeos.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDeviceAssuranceChromeosResult> getDeviceAssuranceChromeosPlain(GetDeviceAssuranceChromeosPlainArgs args) {
+        return getDeviceAssuranceChromeosPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceChromeos`, retrieves ChromeOS device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspOsFirewall`, `tpspBrowserVersion`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceChromeos;
+     * import com.pulumi.okta.policy.DeviceAssuranceChromeosArgs;
+     * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosThirdPartySignalProvidersArgs;
+     * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceChromeosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceChromeos = new DeviceAssuranceChromeos("exampleDeviceAssuranceChromeos", DeviceAssuranceChromeosArgs.builder()
+     *             .name("My ChromeOS Policy")
+     *             .platform("CHROMEOS")
+     *             .thirdPartySignalProviders(DeviceAssuranceChromeosThirdPartySignalProvidersArgs.builder()
+     *                 .devicePostureIdP(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs.builder()
+     *                     .compliant(true)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceChromeos(GetDeviceAssuranceChromeosArgs.builder()
+     *             .id(exampleDeviceAssuranceChromeos.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDeviceAssuranceChromeosResult> getDeviceAssuranceChromeos(GetDeviceAssuranceChromeosArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:policy/getDeviceAssuranceChromeos:getDeviceAssuranceChromeos", TypeShape.of(GetDeviceAssuranceChromeosResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceChromeos`, retrieves ChromeOS device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspOsFirewall`, `tpspBrowserVersion`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceChromeos;
+     * import com.pulumi.okta.policy.DeviceAssuranceChromeosArgs;
+     * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosThirdPartySignalProvidersArgs;
+     * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceChromeosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceChromeos = new DeviceAssuranceChromeos("exampleDeviceAssuranceChromeos", DeviceAssuranceChromeosArgs.builder()
+     *             .name("My ChromeOS Policy")
+     *             .platform("CHROMEOS")
+     *             .thirdPartySignalProviders(DeviceAssuranceChromeosThirdPartySignalProvidersArgs.builder()
+     *                 .devicePostureIdP(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs.builder()
+     *                     .compliant(true)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceChromeos(GetDeviceAssuranceChromeosArgs.builder()
+     *             .id(exampleDeviceAssuranceChromeos.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDeviceAssuranceChromeosResult> getDeviceAssuranceChromeos(GetDeviceAssuranceChromeosArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:policy/getDeviceAssuranceChromeos:getDeviceAssuranceChromeos", TypeShape.of(GetDeviceAssuranceChromeosResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceChromeos`, retrieves ChromeOS device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspOsFirewall`, `tpspBrowserVersion`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceChromeos;
+     * import com.pulumi.okta.policy.DeviceAssuranceChromeosArgs;
+     * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosThirdPartySignalProvidersArgs;
+     * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceChromeosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceChromeos = new DeviceAssuranceChromeos("exampleDeviceAssuranceChromeos", DeviceAssuranceChromeosArgs.builder()
+     *             .name("My ChromeOS Policy")
+     *             .platform("CHROMEOS")
+     *             .thirdPartySignalProviders(DeviceAssuranceChromeosThirdPartySignalProvidersArgs.builder()
+     *                 .devicePostureIdP(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs.builder()
+     *                     .compliant(true)
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceChromeos(GetDeviceAssuranceChromeosArgs.builder()
+     *             .id(exampleDeviceAssuranceChromeos.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDeviceAssuranceChromeosResult> getDeviceAssuranceChromeosPlain(GetDeviceAssuranceChromeosPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:policy/getDeviceAssuranceChromeos:getDeviceAssuranceChromeos", TypeShape.of(GetDeviceAssuranceChromeosResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceIos`, retrieves iOS device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute and a read-only `dynamicVersionRequirement` sub-block
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceIos;
+     * import com.pulumi.okta.policy.DeviceAssuranceIosArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceIosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceIos = new DeviceAssuranceIos("exampleDeviceAssuranceIos", DeviceAssuranceIosArgs.builder()
+     *             .name("My iOS Policy")
+     *             .platform("IOS")
+     *             .jailbreak(false)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceIos(GetDeviceAssuranceIosArgs.builder()
+     *             .id(exampleDeviceAssuranceIos.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDeviceAssuranceIosResult> getDeviceAssuranceIos(GetDeviceAssuranceIosArgs args) {
+        return getDeviceAssuranceIos(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceIos`, retrieves iOS device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute and a read-only `dynamicVersionRequirement` sub-block
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceIos;
+     * import com.pulumi.okta.policy.DeviceAssuranceIosArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceIosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceIos = new DeviceAssuranceIos("exampleDeviceAssuranceIos", DeviceAssuranceIosArgs.builder()
+     *             .name("My iOS Policy")
+     *             .platform("IOS")
+     *             .jailbreak(false)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceIos(GetDeviceAssuranceIosArgs.builder()
+     *             .id(exampleDeviceAssuranceIos.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDeviceAssuranceIosResult> getDeviceAssuranceIosPlain(GetDeviceAssuranceIosPlainArgs args) {
+        return getDeviceAssuranceIosPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceIos`, retrieves iOS device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute and a read-only `dynamicVersionRequirement` sub-block
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceIos;
+     * import com.pulumi.okta.policy.DeviceAssuranceIosArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceIosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceIos = new DeviceAssuranceIos("exampleDeviceAssuranceIos", DeviceAssuranceIosArgs.builder()
+     *             .name("My iOS Policy")
+     *             .platform("IOS")
+     *             .jailbreak(false)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceIos(GetDeviceAssuranceIosArgs.builder()
+     *             .id(exampleDeviceAssuranceIos.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDeviceAssuranceIosResult> getDeviceAssuranceIos(GetDeviceAssuranceIosArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:policy/getDeviceAssuranceIos:getDeviceAssuranceIos", TypeShape.of(GetDeviceAssuranceIosResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceIos`, retrieves iOS device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute and a read-only `dynamicVersionRequirement` sub-block
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceIos;
+     * import com.pulumi.okta.policy.DeviceAssuranceIosArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceIosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceIos = new DeviceAssuranceIos("exampleDeviceAssuranceIos", DeviceAssuranceIosArgs.builder()
+     *             .name("My iOS Policy")
+     *             .platform("IOS")
+     *             .jailbreak(false)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceIos(GetDeviceAssuranceIosArgs.builder()
+     *             .id(exampleDeviceAssuranceIos.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDeviceAssuranceIosResult> getDeviceAssuranceIos(GetDeviceAssuranceIosArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:policy/getDeviceAssuranceIos:getDeviceAssuranceIos", TypeShape.of(GetDeviceAssuranceIosResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceIos`, retrieves iOS device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute and a read-only `dynamicVersionRequirement` sub-block
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceIos;
+     * import com.pulumi.okta.policy.DeviceAssuranceIosArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceIosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceIos = new DeviceAssuranceIos("exampleDeviceAssuranceIos", DeviceAssuranceIosArgs.builder()
+     *             .name("My iOS Policy")
+     *             .platform("IOS")
+     *             .jailbreak(false)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceIos(GetDeviceAssuranceIosArgs.builder()
+     *             .id(exampleDeviceAssuranceIos.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDeviceAssuranceIosResult> getDeviceAssuranceIosPlain(GetDeviceAssuranceIosPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:policy/getDeviceAssuranceIos:getDeviceAssuranceIos", TypeShape.of(GetDeviceAssuranceIosResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceMacos`, retrieves macOS device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `diskEncryptionType` is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block
+     * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceMacos;
+     * import com.pulumi.okta.policy.DeviceAssuranceMacosArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceMacosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceMacos = new DeviceAssuranceMacos("exampleDeviceAssuranceMacos", DeviceAssuranceMacosArgs.builder()
+     *             .name("My macOS Policy")
+     *             .platform("MACOS")
+     *             .secureHardwarePresent(true)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceMacos(GetDeviceAssuranceMacosArgs.builder()
+     *             .id(exampleDeviceAssuranceMacos.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDeviceAssuranceMacosResult> getDeviceAssuranceMacos(GetDeviceAssuranceMacosArgs args) {
+        return getDeviceAssuranceMacos(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceMacos`, retrieves macOS device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `diskEncryptionType` is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block
+     * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceMacos;
+     * import com.pulumi.okta.policy.DeviceAssuranceMacosArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceMacosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceMacos = new DeviceAssuranceMacos("exampleDeviceAssuranceMacos", DeviceAssuranceMacosArgs.builder()
+     *             .name("My macOS Policy")
+     *             .platform("MACOS")
+     *             .secureHardwarePresent(true)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceMacos(GetDeviceAssuranceMacosArgs.builder()
+     *             .id(exampleDeviceAssuranceMacos.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDeviceAssuranceMacosResult> getDeviceAssuranceMacosPlain(GetDeviceAssuranceMacosPlainArgs args) {
+        return getDeviceAssuranceMacosPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceMacos`, retrieves macOS device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `diskEncryptionType` is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block
+     * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceMacos;
+     * import com.pulumi.okta.policy.DeviceAssuranceMacosArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceMacosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceMacos = new DeviceAssuranceMacos("exampleDeviceAssuranceMacos", DeviceAssuranceMacosArgs.builder()
+     *             .name("My macOS Policy")
+     *             .platform("MACOS")
+     *             .secureHardwarePresent(true)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceMacos(GetDeviceAssuranceMacosArgs.builder()
+     *             .id(exampleDeviceAssuranceMacos.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDeviceAssuranceMacosResult> getDeviceAssuranceMacos(GetDeviceAssuranceMacosArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:policy/getDeviceAssuranceMacos:getDeviceAssuranceMacos", TypeShape.of(GetDeviceAssuranceMacosResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceMacos`, retrieves macOS device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `diskEncryptionType` is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block
+     * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceMacos;
+     * import com.pulumi.okta.policy.DeviceAssuranceMacosArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceMacosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceMacos = new DeviceAssuranceMacos("exampleDeviceAssuranceMacos", DeviceAssuranceMacosArgs.builder()
+     *             .name("My macOS Policy")
+     *             .platform("MACOS")
+     *             .secureHardwarePresent(true)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceMacos(GetDeviceAssuranceMacosArgs.builder()
+     *             .id(exampleDeviceAssuranceMacos.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDeviceAssuranceMacosResult> getDeviceAssuranceMacos(GetDeviceAssuranceMacosArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:policy/getDeviceAssuranceMacos:getDeviceAssuranceMacos", TypeShape.of(GetDeviceAssuranceMacosResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceMacos`, retrieves macOS device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `diskEncryptionType` is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block
+     * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceMacos;
+     * import com.pulumi.okta.policy.DeviceAssuranceMacosArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceMacosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceMacos = new DeviceAssuranceMacos("exampleDeviceAssuranceMacos", DeviceAssuranceMacosArgs.builder()
+     *             .name("My macOS Policy")
+     *             .platform("MACOS")
+     *             .secureHardwarePresent(true)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceMacos(GetDeviceAssuranceMacosArgs.builder()
+     *             .id(exampleDeviceAssuranceMacos.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDeviceAssuranceMacosResult> getDeviceAssuranceMacosPlain(GetDeviceAssuranceMacosPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:policy/getDeviceAssuranceMacos:getDeviceAssuranceMacos", TypeShape.of(GetDeviceAssuranceMacosResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceWindows`, retrieves Windows device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `diskEncryptionType` is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute; `osVersionConstraints` is now exposed as a computed list
+     * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspWindowsMachineDomain`, `tpspCrowdStrikeAgentId`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceWindows;
+     * import com.pulumi.okta.policy.DeviceAssuranceWindowsArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceWindows = new DeviceAssuranceWindows("exampleDeviceAssuranceWindows", DeviceAssuranceWindowsArgs.builder()
+     *             .name("My Windows Policy")
+     *             .platform("WINDOWS")
+     *             .secureHardwarePresent(true)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceWindows(GetDeviceAssuranceWindowsArgs.builder()
+     *             .id(exampleDeviceAssuranceWindows.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDeviceAssuranceWindowsResult> getDeviceAssuranceWindows(GetDeviceAssuranceWindowsArgs args) {
+        return getDeviceAssuranceWindows(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceWindows`, retrieves Windows device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `diskEncryptionType` is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute; `osVersionConstraints` is now exposed as a computed list
+     * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspWindowsMachineDomain`, `tpspCrowdStrikeAgentId`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceWindows;
+     * import com.pulumi.okta.policy.DeviceAssuranceWindowsArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceWindows = new DeviceAssuranceWindows("exampleDeviceAssuranceWindows", DeviceAssuranceWindowsArgs.builder()
+     *             .name("My Windows Policy")
+     *             .platform("WINDOWS")
+     *             .secureHardwarePresent(true)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceWindows(GetDeviceAssuranceWindowsArgs.builder()
+     *             .id(exampleDeviceAssuranceWindows.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDeviceAssuranceWindowsResult> getDeviceAssuranceWindowsPlain(GetDeviceAssuranceWindowsPlainArgs args) {
+        return getDeviceAssuranceWindowsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceWindows`, retrieves Windows device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `diskEncryptionType` is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute; `osVersionConstraints` is now exposed as a computed list
+     * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspWindowsMachineDomain`, `tpspCrowdStrikeAgentId`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceWindows;
+     * import com.pulumi.okta.policy.DeviceAssuranceWindowsArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceWindows = new DeviceAssuranceWindows("exampleDeviceAssuranceWindows", DeviceAssuranceWindowsArgs.builder()
+     *             .name("My Windows Policy")
+     *             .platform("WINDOWS")
+     *             .secureHardwarePresent(true)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceWindows(GetDeviceAssuranceWindowsArgs.builder()
+     *             .id(exampleDeviceAssuranceWindows.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDeviceAssuranceWindowsResult> getDeviceAssuranceWindows(GetDeviceAssuranceWindowsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:policy/getDeviceAssuranceWindows:getDeviceAssuranceWindows", TypeShape.of(GetDeviceAssuranceWindowsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceWindows`, retrieves Windows device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `diskEncryptionType` is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute; `osVersionConstraints` is now exposed as a computed list
+     * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspWindowsMachineDomain`, `tpspCrowdStrikeAgentId`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceWindows;
+     * import com.pulumi.okta.policy.DeviceAssuranceWindowsArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceWindows = new DeviceAssuranceWindows("exampleDeviceAssuranceWindows", DeviceAssuranceWindowsArgs.builder()
+     *             .name("My Windows Policy")
+     *             .platform("WINDOWS")
+     *             .secureHardwarePresent(true)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceWindows(GetDeviceAssuranceWindowsArgs.builder()
+     *             .id(exampleDeviceAssuranceWindows.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDeviceAssuranceWindowsResult> getDeviceAssuranceWindows(GetDeviceAssuranceWindowsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:policy/getDeviceAssuranceWindows:getDeviceAssuranceWindows", TypeShape.of(GetDeviceAssuranceWindowsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a device assurance policy by `deviceAssuranceId`.
+     * 
+     * &gt; **BREAKING CHANGE**: This data source has been migrated to use Okta SDK v7, which introduces schema changes. Migration guide below.
+     * 
+     * ## Breaking Changes
+     * 
+     * ### 1. Data Source Replaces the Generic `oktaDeviceAssurancePolicy` Data Source
+     * The previous generic `oktaDeviceAssurancePolicy` data source (queryable by `id` or `name`) has been replaced by platform-specific data sources, one per OS. This data source, `okta.policy.DeviceAssuranceWindows`, retrieves Windows device assurance policies.
+     * 
+     * ### 2. Argument Changes
+     * - `id` is now **required**; querying by `name` is no longer supported
+     * - `platform` is no longer exposed (the platform is implied by the data source itself)
+     * 
+     * ### 3. Schema Changes
+     * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute
+     * - `diskEncryptionType` is now a nested block with an `include` attribute
+     * - `osVersion` is now a nested block with a `minimum` attribute; `osVersionConstraints` is now exposed as a computed list
+     * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspWindowsMachineDomain`, `tpspCrowdStrikeAgentId`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+     * - New computed attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.policy.DeviceAssuranceWindows;
+     * import com.pulumi.okta.policy.DeviceAssuranceWindowsArgs;
+     * import com.pulumi.okta.policy.PolicyFunctions;
+     * import com.pulumi.okta.policy.inputs.GetDeviceAssuranceWindowsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var exampleDeviceAssuranceWindows = new DeviceAssuranceWindows("exampleDeviceAssuranceWindows", DeviceAssuranceWindowsArgs.builder()
+     *             .name("My Windows Policy")
+     *             .platform("WINDOWS")
+     *             .secureHardwarePresent(true)
+     *             .build());
+     * 
+     *         final var example = PolicyFunctions.getDeviceAssuranceWindows(GetDeviceAssuranceWindowsArgs.builder()
+     *             .id(exampleDeviceAssuranceWindows.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDeviceAssuranceWindowsResult> getDeviceAssuranceWindowsPlain(GetDeviceAssuranceWindowsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:policy/getDeviceAssuranceWindows:getDeviceAssuranceWindows", TypeShape.of(GetDeviceAssuranceWindowsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the org&#39;s device assurance policies for every platform (Android, ChromeOS, iOS, macOS and Windows). Every page of results is read, and items are sorted by `id`. To read one policy with all of its platform-specific settings, use the data source for its platform, for example `okta.policy.DeviceAssuranceAndroid`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDeviceAssurancesResult> getDeviceAssurances() {
+        return getDeviceAssurances(GetDeviceAssurancesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the org&#39;s device assurance policies for every platform (Android, ChromeOS, iOS, macOS and Windows). Every page of results is read, and items are sorted by `id`. To read one policy with all of its platform-specific settings, use the data source for its platform, for example `okta.policy.DeviceAssuranceAndroid`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetDeviceAssurancesResult> getDeviceAssurancesPlain() {
+        return getDeviceAssurancesPlain(GetDeviceAssurancesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the org&#39;s device assurance policies for every platform (Android, ChromeOS, iOS, macOS and Windows). Every page of results is read, and items are sorted by `id`. To read one policy with all of its platform-specific settings, use the data source for its platform, for example `okta.policy.DeviceAssuranceAndroid`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDeviceAssurancesResult> getDeviceAssurances(GetDeviceAssurancesArgs args) {
+        return getDeviceAssurances(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the org&#39;s device assurance policies for every platform (Android, ChromeOS, iOS, macOS and Windows). Every page of results is read, and items are sorted by `id`. To read one policy with all of its platform-specific settings, use the data source for its platform, for example `okta.policy.DeviceAssuranceAndroid`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetDeviceAssurancesResult> getDeviceAssurancesPlain(GetDeviceAssurancesPlainArgs args) {
+        return getDeviceAssurancesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the org&#39;s device assurance policies for every platform (Android, ChromeOS, iOS, macOS and Windows). Every page of results is read, and items are sorted by `id`. To read one policy with all of its platform-specific settings, use the data source for its platform, for example `okta.policy.DeviceAssuranceAndroid`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDeviceAssurancesResult> getDeviceAssurances(GetDeviceAssurancesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:policy/getDeviceAssurances:getDeviceAssurances", TypeShape.of(GetDeviceAssurancesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the org&#39;s device assurance policies for every platform (Android, ChromeOS, iOS, macOS and Windows). Every page of results is read, and items are sorted by `id`. To read one policy with all of its platform-specific settings, use the data source for its platform, for example `okta.policy.DeviceAssuranceAndroid`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDeviceAssurancesResult> getDeviceAssurances(GetDeviceAssurancesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:policy/getDeviceAssurances:getDeviceAssurances", TypeShape.of(GetDeviceAssurancesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the org&#39;s device assurance policies for every platform (Android, ChromeOS, iOS, macOS and Windows). Every page of results is read, and items are sorted by `id`. To read one policy with all of its platform-specific settings, use the data source for its platform, for example `okta.policy.DeviceAssuranceAndroid`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetDeviceAssurancesResult> getDeviceAssurancesPlain(GetDeviceAssurancesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:policy/getDeviceAssurances:getDeviceAssurances", TypeShape.of(GetDeviceAssurancesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Get a policy from Okta.

@@ -10,14 +10,35 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.okta.Utilities;
 import com.pulumi.okta.policy.DeviceAssuranceMacosArgs;
 import com.pulumi.okta.policy.inputs.DeviceAssuranceMacosState;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceMacosDiskEncryptionType;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceMacosGracePeriod;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceMacosOsVersion;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceMacosScreenLockType;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceMacosThirdPartySignalProviders;
 import java.lang.Boolean;
 import java.lang.String;
-import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Manages a device assurance policy for macos.
+ * This resource allows you to create and configure a macOS Device Assurance Policy.
+ * 
+ * &gt; **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+ * 
+ * ## Breaking Changes
+ * 
+ * ### 1. Resource Name Unchanged
+ * The resource type remains `okta.policy.DeviceAssuranceMacos`. No changes are required to your resource addressing (`resource &#34;okta.policy.DeviceAssuranceMacos&#34; &#34;example&#34; { ... }`).
+ * 
+ * ### 2. Schema Changes
+ * The resource now uses an updated API schema with the following changes:
+ * - `platform` is now a **required** attribute and must be set to `&#34;MACOS&#34;` (previously computed automatically)
+ * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute (previously a list of strings)
+ * - `diskEncryptionType` is now a nested block with an `include` attribute (previously a list of strings)
+ * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block (previously a plain string)
+ * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspOsFirewall`, `tpspBrowserVersion`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+ * - `createdDate` and `lastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+ * - New optional attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
  * 
  * ## Example Usage
  * 
@@ -30,7 +51,12 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.okta.policy.DeviceAssuranceMacos;
  * import com.pulumi.okta.policy.DeviceAssuranceMacosArgs;
- * import com.pulumi.std.StdFunctions;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceMacosThirdPartySignalProvidersArgs;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceMacosGracePeriodArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -45,27 +71,43 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new DeviceAssuranceMacos("example", DeviceAssuranceMacosArgs.builder()
- *             .name("example")
- *             .osVersion("12.4.6")
- *             .diskEncryptionTypes(StdFunctions.toset(Map.of("input", Arrays.asList("ALL_INTERNAL_VOLUMES"))).get("result"))
+ *             .name("My macOS Policy")
+ *             .platform("MACOS")
  *             .secureHardwarePresent(true)
- *             .screenlockTypes(StdFunctions.toset(Map.of("input", Arrays.asList(            
- *                 "BIOMETRIC",
- *                 "PASSCODE"))).get("result"))
- *             .thirdPartySignalProviders(true)
- *             .tpspBrowserVersion("15393.27.0")
- *             .tpspBuiltinDnsClientEnabled(true)
- *             .tpspChromeRemoteDesktopAppBlocked(true)
- *             .tpspDeviceEnrollmentDomain("exampleDomain")
- *             .tpspDiskEncrypted(true)
- *             .tpspKeyTrustLevel("CHROME_BROWSER_HW_KEY")
- *             .tpspOsFirewall(true)
- *             .tpspOsVersion("10.0.19041")
- *             .tpspPasswordProctectionWarningTrigger("PASSWORD_PROTECTION_OFF")
- *             .tpspRealtimeUrlCheckMode(true)
- *             .tpspSafeBrowsingProtectionLevel("ENHANCED_PROTECTION")
- *             .tpspScreenLockSecured(true)
- *             .tpspSiteIsolationEnabled(true)
+ *             .build());
+ * 
+ *         var exampleWithProviders = new DeviceAssuranceMacos("exampleWithProviders", DeviceAssuranceMacosArgs.builder()
+ *             .name("My macOS Policy with Providers")
+ *             .platform("MACOS")
+ *             .displayRemediationMode("HIDE")
+ *             .thirdPartySignalProviders(DeviceAssuranceMacosThirdPartySignalProvidersArgs.builder()
+ *                 .devicePostureIdP(DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs.builder()
+ *                     .compliant(true)
+ *                     .managed(true)
+ *                     .build())
+ *                 .dtc(DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs.builder()
+ *                     .builtInDnsClientEnabled(true)
+ *                     .diskEncrypted(true)
+ *                     .osFirewall(true)
+ *                     .screenLockSecured(true)
+ *                     .siteIsolationEnabled(true)
+ *                     .realtimeUrlCheckMode(true)
+ *                     .safeBrowsingProtectionLevel("ENHANCED_PROTECTION")
+ *                     .passwordProtectionWarningTrigger("PASSWORD_PROTECTION_OFF")
+ *                     .deviceEnrollmentDomain("example.com")
+ *                     .keyTrustLevel("CHROME_BROWSER_HW_KEY")
+ *                     .osVersion(DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs.builder()
+ *                         .minimum("13")
+ *                         .build())
+ *                     .browserVersion(DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs.builder()
+ *                         .minimum("110")
+ *                         .build())
+ *                     .build())
+ *                 .build())
+ *             .gracePeriod(DeviceAssuranceMacosGracePeriodArgs.builder()
+ *                 .type("BY_DURATION")
+ *                 .expiry("P30D")
+ *                 .build())
  *             .build());
  * 
  *     }
@@ -76,119 +118,119 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import okta:policy/deviceAssuranceMacos:DeviceAssuranceMacos example &lt;device_assurance_id&gt;
+ * $ pulumi import okta:policy/deviceAssuranceMacos:DeviceAssuranceMacos example &lt;policy-id&gt;
  * ```
  * 
  */
 @ResourceType(type="okta:policy/deviceAssuranceMacos:DeviceAssuranceMacos")
 public class DeviceAssuranceMacos extends com.pulumi.resources.CustomResource {
     /**
-     * Created by
+     * CreatedBy
      * 
      */
     @Export(name="createdBy", refs={String.class}, tree="[0]")
     private Output<String> createdBy;
 
     /**
-     * @return Created by
+     * @return CreatedBy
      * 
      */
     public Output<String> createdBy() {
         return this.createdBy;
     }
     /**
-     * Created date
+     * List of disk encryption type, can be `FULL`, `USER`
      * 
      */
-    @Export(name="createdDate", refs={String.class}, tree="[0]")
-    private Output<String> createdDate;
+    @Export(name="diskEncryptionType", refs={DeviceAssuranceMacosDiskEncryptionType.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceMacosDiskEncryptionType> diskEncryptionType;
 
     /**
-     * @return Created date
+     * @return List of disk encryption type, can be `FULL`, `USER`
      * 
      */
-    public Output<String> createdDate() {
-        return this.createdDate;
+    public Output<Optional<DeviceAssuranceMacosDiskEncryptionType>> diskEncryptionType() {
+        return Codegen.optional(this.diskEncryptionType);
     }
     /**
-     * List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
      * 
      */
-    @Export(name="diskEncryptionTypes", refs={List.class,String.class}, tree="[0,1]")
-    private Output</* @Nullable */ List<String>> diskEncryptionTypes;
+    @Export(name="displayRemediationMode", refs={String.class}, tree="[0]")
+    private Output<String> displayRemediationMode;
 
     /**
-     * @return List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
+     * @return Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
      * 
      */
-    public Output<Optional<List<String>>> diskEncryptionTypes() {
-        return Codegen.optional(this.diskEncryptionTypes);
+    public Output<String> displayRemediationMode() {
+        return this.displayRemediationMode;
     }
     /**
-     * Last update
+     * Represents the Grace Period configuration for the device assurance policy
      * 
      */
-    @Export(name="lastUpdate", refs={String.class}, tree="[0]")
-    private Output<String> lastUpdate;
+    @Export(name="gracePeriod", refs={DeviceAssuranceMacosGracePeriod.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceMacosGracePeriod> gracePeriod;
 
     /**
-     * @return Last update
+     * @return Represents the Grace Period configuration for the device assurance policy
      * 
      */
-    public Output<String> lastUpdate() {
-        return this.lastUpdate;
+    public Output<Optional<DeviceAssuranceMacosGracePeriod>> gracePeriod() {
+        return Codegen.optional(this.gracePeriod);
     }
     /**
-     * Last updated by
+     * LastUpdatedBy
      * 
      */
     @Export(name="lastUpdatedBy", refs={String.class}, tree="[0]")
     private Output<String> lastUpdatedBy;
 
     /**
-     * @return Last updated by
+     * @return LastUpdatedBy
      * 
      */
     public Output<String> lastUpdatedBy() {
         return this.lastUpdatedBy;
     }
     /**
-     * Name of the device assurance policy.
+     * Display name of the device assurance policy
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return Name of the device assurance policy.
+     * @return Display name of the device assurance policy
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * Minimum os version of the device in the device assurance policy.
+     * Specifies the OS version requirement.
      * 
      */
-    @Export(name="osVersion", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> osVersion;
+    @Export(name="osVersion", refs={DeviceAssuranceMacosOsVersion.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceMacosOsVersion> osVersion;
 
     /**
-     * @return Minimum os version of the device in the device assurance policy.
+     * @return Specifies the OS version requirement.
      * 
      */
-    public Output<Optional<String>> osVersion() {
+    public Output<Optional<DeviceAssuranceMacosOsVersion>> osVersion() {
         return Codegen.optional(this.osVersion);
     }
     /**
-     * Policy device assurance platform
+     * Discriminator field identifying the variant type. Must be set to `&#34;MACOS&#34;`.
      * 
      */
     @Export(name="platform", refs={String.class}, tree="[0]")
     private Output<String> platform;
 
     /**
-     * @return Policy device assurance platform
+     * @return Discriminator field identifying the variant type. Must be set to `&#34;MACOS&#34;`.
      * 
      */
     public Output<String> platform() {
@@ -198,225 +240,43 @@ public class DeviceAssuranceMacos extends com.pulumi.resources.CustomResource {
      * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      * 
      */
-    @Export(name="screenlockTypes", refs={List.class,String.class}, tree="[0,1]")
-    private Output</* @Nullable */ List<String>> screenlockTypes;
+    @Export(name="screenLockType", refs={DeviceAssuranceMacosScreenLockType.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceMacosScreenLockType> screenLockType;
 
     /**
      * @return List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      * 
      */
-    public Output<Optional<List<String>>> screenlockTypes() {
-        return Codegen.optional(this.screenlockTypes);
+    public Output<Optional<DeviceAssuranceMacosScreenLockType>> screenLockType() {
+        return Codegen.optional(this.screenLockType);
     }
     /**
-     * Is the device secure with hardware in the device assurance policy.
+     * Indicates if the device contains a secure hardware functionality
      * 
      */
     @Export(name="secureHardwarePresent", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> secureHardwarePresent;
 
     /**
-     * @return Is the device secure with hardware in the device assurance policy.
+     * @return Indicates if the device contains a secure hardware functionality
      * 
      */
     public Output<Optional<Boolean>> secureHardwarePresent() {
         return Codegen.optional(this.secureHardwarePresent);
     }
     /**
-     * Check to include third party signal provider
+     * Settings for third-party signal providers (based on the `MACOS` platform)
      * 
      */
-    @Export(name="thirdPartySignalProviders", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> thirdPartySignalProviders;
+    @Export(name="thirdPartySignalProviders", refs={DeviceAssuranceMacosThirdPartySignalProviders.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceMacosThirdPartySignalProviders> thirdPartySignalProviders;
 
     /**
-     * @return Check to include third party signal provider
+     * @return Settings for third-party signal providers (based on the `MACOS` platform)
      * 
      */
-    public Output<Optional<Boolean>> thirdPartySignalProviders() {
+    public Output<Optional<DeviceAssuranceMacosThirdPartySignalProviders>> thirdPartySignalProviders() {
         return Codegen.optional(this.thirdPartySignalProviders);
-    }
-    /**
-     * Third party signal provider minimum browser version
-     * 
-     */
-    @Export(name="tpspBrowserVersion", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> tpspBrowserVersion;
-
-    /**
-     * @return Third party signal provider minimum browser version
-     * 
-     */
-    public Output<Optional<String>> tpspBrowserVersion() {
-        return Codegen.optional(this.tpspBrowserVersion);
-    }
-    /**
-     * Third party signal provider builtin dns client enable
-     * 
-     */
-    @Export(name="tpspBuiltinDnsClientEnabled", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> tpspBuiltinDnsClientEnabled;
-
-    /**
-     * @return Third party signal provider builtin dns client enable
-     * 
-     */
-    public Output<Optional<Boolean>> tpspBuiltinDnsClientEnabled() {
-        return Codegen.optional(this.tpspBuiltinDnsClientEnabled);
-    }
-    /**
-     * Third party signal provider chrome remote desktop app blocked
-     * 
-     */
-    @Export(name="tpspChromeRemoteDesktopAppBlocked", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> tpspChromeRemoteDesktopAppBlocked;
-
-    /**
-     * @return Third party signal provider chrome remote desktop app blocked
-     * 
-     */
-    public Output<Optional<Boolean>> tpspChromeRemoteDesktopAppBlocked() {
-        return Codegen.optional(this.tpspChromeRemoteDesktopAppBlocked);
-    }
-    /**
-     * Third party signal provider device enrollment domain
-     * 
-     */
-    @Export(name="tpspDeviceEnrollmentDomain", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> tpspDeviceEnrollmentDomain;
-
-    /**
-     * @return Third party signal provider device enrollment domain
-     * 
-     */
-    public Output<Optional<String>> tpspDeviceEnrollmentDomain() {
-        return Codegen.optional(this.tpspDeviceEnrollmentDomain);
-    }
-    /**
-     * Third party signal provider disk encrypted
-     * 
-     */
-    @Export(name="tpspDiskEncrypted", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> tpspDiskEncrypted;
-
-    /**
-     * @return Third party signal provider disk encrypted
-     * 
-     */
-    public Output<Optional<Boolean>> tpspDiskEncrypted() {
-        return Codegen.optional(this.tpspDiskEncrypted);
-    }
-    /**
-     * Third party signal provider key trust level
-     * 
-     */
-    @Export(name="tpspKeyTrustLevel", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> tpspKeyTrustLevel;
-
-    /**
-     * @return Third party signal provider key trust level
-     * 
-     */
-    public Output<Optional<String>> tpspKeyTrustLevel() {
-        return Codegen.optional(this.tpspKeyTrustLevel);
-    }
-    /**
-     * Third party signal provider os firewall
-     * 
-     */
-    @Export(name="tpspOsFirewall", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> tpspOsFirewall;
-
-    /**
-     * @return Third party signal provider os firewall
-     * 
-     */
-    public Output<Optional<Boolean>> tpspOsFirewall() {
-        return Codegen.optional(this.tpspOsFirewall);
-    }
-    /**
-     * Third party signal provider minimum os version
-     * 
-     */
-    @Export(name="tpspOsVersion", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> tpspOsVersion;
-
-    /**
-     * @return Third party signal provider minimum os version
-     * 
-     */
-    public Output<Optional<String>> tpspOsVersion() {
-        return Codegen.optional(this.tpspOsVersion);
-    }
-    /**
-     * Third party signal provider password protection warning trigger
-     * 
-     */
-    @Export(name="tpspPasswordProctectionWarningTrigger", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> tpspPasswordProctectionWarningTrigger;
-
-    /**
-     * @return Third party signal provider password protection warning trigger
-     * 
-     */
-    public Output<Optional<String>> tpspPasswordProctectionWarningTrigger() {
-        return Codegen.optional(this.tpspPasswordProctectionWarningTrigger);
-    }
-    /**
-     * Third party signal provider realtime url check mode
-     * 
-     */
-    @Export(name="tpspRealtimeUrlCheckMode", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> tpspRealtimeUrlCheckMode;
-
-    /**
-     * @return Third party signal provider realtime url check mode
-     * 
-     */
-    public Output<Optional<Boolean>> tpspRealtimeUrlCheckMode() {
-        return Codegen.optional(this.tpspRealtimeUrlCheckMode);
-    }
-    /**
-     * Third party signal provider safe browsing protection level
-     * 
-     */
-    @Export(name="tpspSafeBrowsingProtectionLevel", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> tpspSafeBrowsingProtectionLevel;
-
-    /**
-     * @return Third party signal provider safe browsing protection level
-     * 
-     */
-    public Output<Optional<String>> tpspSafeBrowsingProtectionLevel() {
-        return Codegen.optional(this.tpspSafeBrowsingProtectionLevel);
-    }
-    /**
-     * Third party signal provider screen lock secure
-     * 
-     */
-    @Export(name="tpspScreenLockSecured", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> tpspScreenLockSecured;
-
-    /**
-     * @return Third party signal provider screen lock secure
-     * 
-     */
-    public Output<Optional<Boolean>> tpspScreenLockSecured() {
-        return Codegen.optional(this.tpspScreenLockSecured);
-    }
-    /**
-     * Third party signal provider site isolation enabled
-     * 
-     */
-    @Export(name="tpspSiteIsolationEnabled", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> tpspSiteIsolationEnabled;
-
-    /**
-     * @return Third party signal provider site isolation enabled
-     * 
-     */
-    public Output<Optional<Boolean>> tpspSiteIsolationEnabled() {
-        return Codegen.optional(this.tpspSiteIsolationEnabled);
     }
 
     /**
@@ -431,7 +291,7 @@ public class DeviceAssuranceMacos extends com.pulumi.resources.CustomResource {
      * @param name The _unique_ name of the resulting resource.
      * @param args The arguments to use to populate this resource's properties.
      */
-    public DeviceAssuranceMacos(java.lang.String name, @Nullable DeviceAssuranceMacosArgs args) {
+    public DeviceAssuranceMacos(java.lang.String name, DeviceAssuranceMacosArgs args) {
         this(name, args, null);
     }
     /**
@@ -440,7 +300,7 @@ public class DeviceAssuranceMacos extends com.pulumi.resources.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param options A bag of options that control this resource's behavior.
      */
-    public DeviceAssuranceMacos(java.lang.String name, @Nullable DeviceAssuranceMacosArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    public DeviceAssuranceMacos(java.lang.String name, DeviceAssuranceMacosArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         super("okta:policy/deviceAssuranceMacos:DeviceAssuranceMacos", name, makeArgs(args, options), makeResourceOptions(options, Codegen.empty()), false);
     }
 
@@ -448,7 +308,7 @@ public class DeviceAssuranceMacos extends com.pulumi.resources.CustomResource {
         super("okta:policy/deviceAssuranceMacos:DeviceAssuranceMacos", name, state, makeResourceOptions(options, id), false);
     }
 
-    private static DeviceAssuranceMacosArgs makeArgs(@Nullable DeviceAssuranceMacosArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    private static DeviceAssuranceMacosArgs makeArgs(DeviceAssuranceMacosArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         if (options != null && options.getUrn().isPresent()) {
             return null;
         }

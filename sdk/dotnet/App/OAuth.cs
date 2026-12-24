@@ -19,6 +19,13 @@ namespace Pulumi.Okta.App
     /// in the v5 release of the provider. Operators should manage the redirect URIs for
     /// an oauth app directly on that resource.
     /// 
+    /// &gt; Some Okta catalog applications have no `ApplicationType`. When importing
+    /// one of these with `PreconfiguredApp` set, `Type` can be omitted. If reading
+    /// an application returns `403 Forbidden`, the provider credentials are not
+    /// permitted to read it: check the admin role assigned to the API token or OAuth
+    /// service app, and that OAuth 2.0 credentials are granted the `okta.apps.read`
+    /// scope.
+    /// 
     /// ### DPoP (Demonstrating Proof-of-Possession)
     /// 
     /// Set `DpopBoundAccessTokens = true` to require DPoP for this client. The
@@ -151,6 +158,7 @@ namespace Pulumi.Okta.App
     ///             {
     ///                 Kty = jwks.Kty,
     ///                 Kid = jwks.Kid,
+    ///                 Use = "sig",
     ///                 E = jwks.E,
     ///                 N = jwks.N,
     ///             },
@@ -338,7 +346,7 @@ namespace Pulumi.Okta.App
         public Output<string?> IssuerMode { get; private set; } = null!;
 
         /// <summary>
-        /// JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using JwksUri instead.
+        /// JSON Web Key Set (JWKS) for application.
         /// </summary>
         [Output("jwks")]
         public Output<ImmutableArray<Outputs.OAuthJwk>> Jwks { get; private set; } = null!;
@@ -500,7 +508,7 @@ namespace Pulumi.Okta.App
         public Output<string?> TosUri { get; private set; } = null!;
 
         /// <summary>
-        /// The type of client application.
+        /// The type of client application. Required unless `PreconfiguredApp` is set; some catalog applications have no type.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -779,7 +787,7 @@ namespace Pulumi.Okta.App
         private InputList<Inputs.OAuthJwkArgs>? _jwks;
 
         /// <summary>
-        /// JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using JwksUri instead.
+        /// JSON Web Key Set (JWKS) for application.
         /// </summary>
         public InputList<Inputs.OAuthJwkArgs> Jwks
         {
@@ -950,10 +958,10 @@ namespace Pulumi.Okta.App
         public Input<string>? TosUri { get; set; }
 
         /// <summary>
-        /// The type of client application.
+        /// The type of client application. Required unless `PreconfiguredApp` is set; some catalog applications have no type.
         /// </summary>
-        [Input("type", required: true)]
-        public Input<string> Type { get; set; } = null!;
+        [Input("type")]
+        public Input<string>? Type { get; set; }
 
         /// <summary>
         /// Username template. Default: `${source.login}`
@@ -1201,7 +1209,7 @@ namespace Pulumi.Okta.App
         private InputList<Inputs.OAuthJwkGetArgs>? _jwks;
 
         /// <summary>
-        /// JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using JwksUri instead.
+        /// JSON Web Key Set (JWKS) for application.
         /// </summary>
         public InputList<Inputs.OAuthJwkGetArgs> Jwks
         {
@@ -1390,7 +1398,7 @@ namespace Pulumi.Okta.App
         public Input<string>? TosUri { get; set; }
 
         /// <summary>
-        /// The type of client application.
+        /// The type of client application. Required unless `PreconfiguredApp` is set; some catalog applications have no type.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

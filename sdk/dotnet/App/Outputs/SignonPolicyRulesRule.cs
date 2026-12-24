@@ -42,7 +42,7 @@ namespace Pulumi.Okta.App.Outputs
         /// </summary>
         public readonly bool? DeviceIsRegistered;
         /// <summary>
-        /// Number of factors required: 1FA or 2FA.
+        /// Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
         /// </summary>
         public readonly string? FactorMode;
         /// <summary>

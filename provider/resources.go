@@ -40,7 +40,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/common/tokens"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/contract"
 
-	"github.com/pulumi/pulumi-okta/provider/v7/pkg/version"
+	"github.com/pulumi/pulumi-okta/provider/v8/pkg/version"
 )
 
 // all of the token components used below.
@@ -136,6 +136,12 @@ func Provider() tfbridge.ProviderInfo {
 			EditRules: editRules,
 		},
 		Resources: map[string]*tfbridge.ResourceInfo{
+			// Okta returns a plaintext secret even when the caller omits it.
+			"okta_ai_agents_credentials_secret": {
+				Fields: map[string]*info.Schema{
+					"client_secret": {Secret: tfbridge.True()},
+				},
+			},
 			// Drop the trailing "s" the bridge's pluralizer adds to names that
 			// already read as plural.
 			"okta_app_signon_policy_rules": {
@@ -517,13 +523,13 @@ func Provider() tfbridge.ProviderInfo {
 			},
 			RespectSchemaVersion: true,
 		},
-		Python: (func() *tfbridge.PythonInfo {
+		Python: func() *tfbridge.PythonInfo {
 			i := &tfbridge.PythonInfo{
 				RespectSchemaVersion: true,
 			}
 			i.PyProject.Enabled = true
 			return i
-		})(),
+		}(),
 
 		Golang: &tfbridge.GolangInfo{
 			ImportBasePath: filepath.Join(

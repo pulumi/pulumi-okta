@@ -10,7 +10,22 @@ using Pulumi.Serialization;
 namespace Pulumi.Okta.Policy
 {
     /// <summary>
-    /// Manages a device assurance policy for ios.
+    /// This resource allows you to create and configure an iOS Device Assurance Policy.
+    /// 
+    /// &gt; **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+    /// 
+    /// ## Breaking Changes
+    /// 
+    /// ### 1. Resource Name Unchanged
+    /// The resource type remains `okta.policy.DeviceAssuranceIos`. No changes are required to your resource addressing (`resource "okta.policy.DeviceAssuranceIos" "example" { ... }`).
+    /// 
+    /// ### 2. Schema Changes
+    /// The resource now uses an updated API schema with the following changes:
+    /// - `Platform` is now a **required** attribute and must be set to `"IOS"` (previously computed automatically)
+    /// - `ScreenlockType` has been renamed to `ScreenLockType` and is now a nested block with an `Include` attribute (previously a list of strings)
+    /// - `OsVersion` is now a nested block with a `Minimum` attribute and an optional `DynamicVersionRequirement` sub-block (previously a plain string)
+    /// - `CreatedDate` and `LastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+    /// - New optional attributes: `DisplayRemediationMode`, `GracePeriod` (`Type`, `Expiry`), and `third_party_signal_providers.device_posture_id_p` (`Compliant`, `Managed`)
     /// 
     /// ## Example Usage
     /// 
@@ -19,22 +34,35 @@ namespace Pulumi.Okta.Policy
     /// using System.Linq;
     /// using Pulumi;
     /// using Okta = Pulumi.Okta;
-    /// using Std = Pulumi.Std;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var example = new Okta.Policy.DeviceAssuranceIos("example", new()
     ///     {
-    ///         Name = "example",
-    ///         OsVersion = "12.4.5",
+    ///         Name = "My iOS Policy",
+    ///         Platform = "IOS",
     ///         Jailbreak = false,
-    ///         ScreenlockTypes = Std.Toset.Invoke(new()
+    ///     });
+    /// 
+    ///     var exampleWithProviders = new Okta.Policy.DeviceAssuranceIos("example_with_providers", new()
+    ///     {
+    ///         Name = "My iOS Policy with Providers",
+    ///         Platform = "IOS",
+    ///         Jailbreak = false,
+    ///         DisplayRemediationMode = "HIDE",
+    ///         ThirdPartySignalProviders = new Okta.Policy.Inputs.DeviceAssuranceIosThirdPartySignalProvidersArgs
     ///         {
-    ///             Input = new[]
+    ///             DevicePostureIdP = new Okta.Policy.Inputs.DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs
     ///             {
-    ///                 "BIOMETRIC",
+    ///                 Compliant = true,
+    ///                 Managed = true,
     ///             },
-    ///         }).Result,
+    ///         },
+    ///         GracePeriod = new Okta.Policy.Inputs.DeviceAssuranceIosGracePeriodArgs
+    ///         {
+    ///             Type = "BY_DURATION",
+    ///             Expiry = "P30D",
+    ///         },
     ///     });
     /// 
     /// });
@@ -43,56 +71,56 @@ namespace Pulumi.Okta.Policy
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import okta:policy/deviceAssuranceIos:DeviceAssuranceIos example &lt;device_assurance_id&gt;
+    /// $ pulumi import okta:policy/deviceAssuranceIos:DeviceAssuranceIos example &lt;policy-id&gt;
     /// ```
     /// </summary>
     [OktaResourceType("okta:policy/deviceAssuranceIos:DeviceAssuranceIos")]
     public partial class DeviceAssuranceIos : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Created by of the device assurance polic
+        /// CreatedBy
         /// </summary>
         [Output("createdBy")]
         public Output<string> CreatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// Created date of the device assurance polic
+        /// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
         /// </summary>
-        [Output("createdDate")]
-        public Output<string> CreatedDate { get; private set; } = null!;
+        [Output("displayRemediationMode")]
+        public Output<string> DisplayRemediationMode { get; private set; } = null!;
+
+        /// <summary>
+        /// Represents the Grace Period configuration for the device assurance policy
+        /// </summary>
+        [Output("gracePeriod")]
+        public Output<Outputs.DeviceAssuranceIosGracePeriod?> GracePeriod { get; private set; } = null!;
 
         /// <summary>
         /// Is the device jailbroken in the device assurance policy.
         /// </summary>
         [Output("jailbreak")]
-        public Output<bool?> Jailbreak { get; private set; } = null!;
+        public Output<bool> Jailbreak { get; private set; } = null!;
 
         /// <summary>
-        /// Last update of the device assurance polic
-        /// </summary>
-        [Output("lastUpdate")]
-        public Output<string> LastUpdate { get; private set; } = null!;
-
-        /// <summary>
-        /// Last updated by of the device assurance polic
+        /// LastUpdatedBy
         /// </summary>
         [Output("lastUpdatedBy")]
         public Output<string> LastUpdatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// Name of the device assurance policy.
+        /// Display name of the device assurance policy
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Minimum os version of the device in the device assurance policy.
+        /// Specifies the OS version requirement.
         /// </summary>
         [Output("osVersion")]
-        public Output<string?> OsVersion { get; private set; } = null!;
+        public Output<Outputs.DeviceAssuranceIosOsVersion?> OsVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Policy device assurance platform
+        /// Discriminator field identifying the variant type. Must be set to `"IOS"`.
         /// </summary>
         [Output("platform")]
         public Output<string> Platform { get; private set; } = null!;
@@ -100,8 +128,14 @@ namespace Pulumi.Okta.Policy
         /// <summary>
         /// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
         /// </summary>
-        [Output("screenlockTypes")]
-        public Output<ImmutableArray<string>> ScreenlockTypes { get; private set; } = null!;
+        [Output("screenLockType")]
+        public Output<Outputs.DeviceAssuranceIosScreenLockType?> ScreenLockType { get; private set; } = null!;
+
+        /// <summary>
+        /// Settings for third-party signal providers (based on the `IOS` platform)
+        /// </summary>
+        [Output("thirdPartySignalProviders")]
+        public Output<Outputs.DeviceAssuranceIosThirdPartySignalProviders?> ThirdPartySignalProviders { get; private set; } = null!;
 
 
         /// <summary>
@@ -111,7 +145,7 @@ namespace Pulumi.Okta.Policy
         /// <param name="name">The unique name of the resource</param>
         /// <param name="args">The arguments used to populate this resource's properties</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
-        public DeviceAssuranceIos(string name, DeviceAssuranceIosArgs? args = null, CustomResourceOptions? options = null)
+        public DeviceAssuranceIos(string name, DeviceAssuranceIosArgs args, CustomResourceOptions? options = null)
             : base("okta:policy/deviceAssuranceIos:DeviceAssuranceIos", name, args ?? new DeviceAssuranceIosArgs(), MakeResourceOptions(options, ""))
         {
         }
@@ -150,34 +184,52 @@ namespace Pulumi.Okta.Policy
     public sealed class DeviceAssuranceIosArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+        /// </summary>
+        [Input("displayRemediationMode")]
+        public Input<string>? DisplayRemediationMode { get; set; }
+
+        /// <summary>
+        /// Represents the Grace Period configuration for the device assurance policy
+        /// </summary>
+        [Input("gracePeriod")]
+        public Input<Inputs.DeviceAssuranceIosGracePeriodArgs>? GracePeriod { get; set; }
+
+        /// <summary>
         /// Is the device jailbroken in the device assurance policy.
         /// </summary>
         [Input("jailbreak")]
         public Input<bool>? Jailbreak { get; set; }
 
         /// <summary>
-        /// Name of the device assurance policy.
+        /// Display name of the device assurance policy
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Minimum os version of the device in the device assurance policy.
+        /// Specifies the OS version requirement.
         /// </summary>
         [Input("osVersion")]
-        public Input<string>? OsVersion { get; set; }
+        public Input<Inputs.DeviceAssuranceIosOsVersionArgs>? OsVersion { get; set; }
 
-        [Input("screenlockTypes")]
-        private InputList<string>? _screenlockTypes;
+        /// <summary>
+        /// Discriminator field identifying the variant type. Must be set to `"IOS"`.
+        /// </summary>
+        [Input("platform", required: true)]
+        public Input<string> Platform { get; set; } = null!;
 
         /// <summary>
         /// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
         /// </summary>
-        public InputList<string> ScreenlockTypes
-        {
-            get => _screenlockTypes ?? (_screenlockTypes = new InputList<string>());
-            set => _screenlockTypes = value;
-        }
+        [Input("screenLockType")]
+        public Input<Inputs.DeviceAssuranceIosScreenLockTypeArgs>? ScreenLockType { get; set; }
+
+        /// <summary>
+        /// Settings for third-party signal providers (based on the `IOS` platform)
+        /// </summary>
+        [Input("thirdPartySignalProviders")]
+        public Input<Inputs.DeviceAssuranceIosThirdPartySignalProvidersArgs>? ThirdPartySignalProviders { get; set; }
 
         public DeviceAssuranceIosArgs()
         {
@@ -188,16 +240,22 @@ namespace Pulumi.Okta.Policy
     public sealed class DeviceAssuranceIosState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Created by of the device assurance polic
+        /// CreatedBy
         /// </summary>
         [Input("createdBy")]
         public Input<string>? CreatedBy { get; set; }
 
         /// <summary>
-        /// Created date of the device assurance polic
+        /// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
         /// </summary>
-        [Input("createdDate")]
-        public Input<string>? CreatedDate { get; set; }
+        [Input("displayRemediationMode")]
+        public Input<string>? DisplayRemediationMode { get; set; }
+
+        /// <summary>
+        /// Represents the Grace Period configuration for the device assurance policy
+        /// </summary>
+        [Input("gracePeriod")]
+        public Input<Inputs.DeviceAssuranceIosGracePeriodGetArgs>? GracePeriod { get; set; }
 
         /// <summary>
         /// Is the device jailbroken in the device assurance policy.
@@ -206,46 +264,40 @@ namespace Pulumi.Okta.Policy
         public Input<bool>? Jailbreak { get; set; }
 
         /// <summary>
-        /// Last update of the device assurance polic
-        /// </summary>
-        [Input("lastUpdate")]
-        public Input<string>? LastUpdate { get; set; }
-
-        /// <summary>
-        /// Last updated by of the device assurance polic
+        /// LastUpdatedBy
         /// </summary>
         [Input("lastUpdatedBy")]
         public Input<string>? LastUpdatedBy { get; set; }
 
         /// <summary>
-        /// Name of the device assurance policy.
+        /// Display name of the device assurance policy
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Minimum os version of the device in the device assurance policy.
+        /// Specifies the OS version requirement.
         /// </summary>
         [Input("osVersion")]
-        public Input<string>? OsVersion { get; set; }
+        public Input<Inputs.DeviceAssuranceIosOsVersionGetArgs>? OsVersion { get; set; }
 
         /// <summary>
-        /// Policy device assurance platform
+        /// Discriminator field identifying the variant type. Must be set to `"IOS"`.
         /// </summary>
         [Input("platform")]
         public Input<string>? Platform { get; set; }
 
-        [Input("screenlockTypes")]
-        private InputList<string>? _screenlockTypes;
-
         /// <summary>
         /// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
         /// </summary>
-        public InputList<string> ScreenlockTypes
-        {
-            get => _screenlockTypes ?? (_screenlockTypes = new InputList<string>());
-            set => _screenlockTypes = value;
-        }
+        [Input("screenLockType")]
+        public Input<Inputs.DeviceAssuranceIosScreenLockTypeGetArgs>? ScreenLockType { get; set; }
+
+        /// <summary>
+        /// Settings for third-party signal providers (based on the `IOS` platform)
+        /// </summary>
+        [Input("thirdPartySignalProviders")]
+        public Input<Inputs.DeviceAssuranceIosThirdPartySignalProvidersGetArgs>? ThirdPartySignalProviders { get; set; }
 
         public DeviceAssuranceIosState()
         {

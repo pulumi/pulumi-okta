@@ -11,6 +11,7 @@ import com.pulumi.okta.PostAuthSessionPolicyRuleArgs;
 import com.pulumi.okta.Utilities;
 import com.pulumi.okta.inputs.PostAuthSessionPolicyRuleState;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Optional;
@@ -123,6 +124,20 @@ public class PostAuthSessionPolicyRule extends com.pulumi.resources.CustomResour
      */
     public Output<String> policyId() {
         return this.policyId;
+    }
+    /**
+     * Priority of the rule. If not set, the rule keeps its current priority.
+     * 
+     */
+    @Export(name="priority", refs={Integer.class}, tree="[0]")
+    private Output<Integer> priority;
+
+    /**
+     * @return Priority of the rule. If not set, the rule keeps its current priority.
+     * 
+     */
+    public Output<Integer> priority() {
+        return this.priority;
     }
     /**
      * Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.

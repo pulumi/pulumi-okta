@@ -5,9 +5,12 @@ package com.pulumi.okta.policy.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.okta.policy.inputs.DeviceAssuranceIosGracePeriodArgs;
+import com.pulumi.okta.policy.inputs.DeviceAssuranceIosOsVersionArgs;
+import com.pulumi.okta.policy.inputs.DeviceAssuranceIosScreenLockTypeArgs;
+import com.pulumi.okta.policy.inputs.DeviceAssuranceIosThirdPartySignalProvidersArgs;
 import java.lang.Boolean;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -18,14 +21,14 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
     public static final DeviceAssuranceIosState Empty = new DeviceAssuranceIosState();
 
     /**
-     * Created by of the device assurance polic
+     * CreatedBy
      * 
      */
     @Import(name="createdBy")
     private @Nullable Output<String> createdBy;
 
     /**
-     * @return Created by of the device assurance polic
+     * @return CreatedBy
      * 
      */
     public Optional<Output<String>> createdBy() {
@@ -33,18 +36,33 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Created date of the device assurance polic
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
      * 
      */
-    @Import(name="createdDate")
-    private @Nullable Output<String> createdDate;
+    @Import(name="displayRemediationMode")
+    private @Nullable Output<String> displayRemediationMode;
 
     /**
-     * @return Created date of the device assurance polic
+     * @return Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
      * 
      */
-    public Optional<Output<String>> createdDate() {
-        return Optional.ofNullable(this.createdDate);
+    public Optional<Output<String>> displayRemediationMode() {
+        return Optional.ofNullable(this.displayRemediationMode);
+    }
+
+    /**
+     * Represents the Grace Period configuration for the device assurance policy
+     * 
+     */
+    @Import(name="gracePeriod")
+    private @Nullable Output<DeviceAssuranceIosGracePeriodArgs> gracePeriod;
+
+    /**
+     * @return Represents the Grace Period configuration for the device assurance policy
+     * 
+     */
+    public Optional<Output<DeviceAssuranceIosGracePeriodArgs>> gracePeriod() {
+        return Optional.ofNullable(this.gracePeriod);
     }
 
     /**
@@ -63,29 +81,14 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Last update of the device assurance polic
-     * 
-     */
-    @Import(name="lastUpdate")
-    private @Nullable Output<String> lastUpdate;
-
-    /**
-     * @return Last update of the device assurance polic
-     * 
-     */
-    public Optional<Output<String>> lastUpdate() {
-        return Optional.ofNullable(this.lastUpdate);
-    }
-
-    /**
-     * Last updated by of the device assurance polic
+     * LastUpdatedBy
      * 
      */
     @Import(name="lastUpdatedBy")
     private @Nullable Output<String> lastUpdatedBy;
 
     /**
-     * @return Last updated by of the device assurance polic
+     * @return LastUpdatedBy
      * 
      */
     public Optional<Output<String>> lastUpdatedBy() {
@@ -93,14 +96,14 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Name of the device assurance policy.
+     * Display name of the device assurance policy
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of the device assurance policy.
+     * @return Display name of the device assurance policy
      * 
      */
     public Optional<Output<String>> name() {
@@ -108,29 +111,29 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Minimum os version of the device in the device assurance policy.
+     * Specifies the OS version requirement.
      * 
      */
     @Import(name="osVersion")
-    private @Nullable Output<String> osVersion;
+    private @Nullable Output<DeviceAssuranceIosOsVersionArgs> osVersion;
 
     /**
-     * @return Minimum os version of the device in the device assurance policy.
+     * @return Specifies the OS version requirement.
      * 
      */
-    public Optional<Output<String>> osVersion() {
+    public Optional<Output<DeviceAssuranceIosOsVersionArgs>> osVersion() {
         return Optional.ofNullable(this.osVersion);
     }
 
     /**
-     * Policy device assurance platform
+     * Discriminator field identifying the variant type. Must be set to `&#34;IOS&#34;`.
      * 
      */
     @Import(name="platform")
     private @Nullable Output<String> platform;
 
     /**
-     * @return Policy device assurance platform
+     * @return Discriminator field identifying the variant type. Must be set to `&#34;IOS&#34;`.
      * 
      */
     public Optional<Output<String>> platform() {
@@ -141,29 +144,45 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
      * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      * 
      */
-    @Import(name="screenlockTypes")
-    private @Nullable Output<List<String>> screenlockTypes;
+    @Import(name="screenLockType")
+    private @Nullable Output<DeviceAssuranceIosScreenLockTypeArgs> screenLockType;
 
     /**
      * @return List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      * 
      */
-    public Optional<Output<List<String>>> screenlockTypes() {
-        return Optional.ofNullable(this.screenlockTypes);
+    public Optional<Output<DeviceAssuranceIosScreenLockTypeArgs>> screenLockType() {
+        return Optional.ofNullable(this.screenLockType);
+    }
+
+    /**
+     * Settings for third-party signal providers (based on the `IOS` platform)
+     * 
+     */
+    @Import(name="thirdPartySignalProviders")
+    private @Nullable Output<DeviceAssuranceIosThirdPartySignalProvidersArgs> thirdPartySignalProviders;
+
+    /**
+     * @return Settings for third-party signal providers (based on the `IOS` platform)
+     * 
+     */
+    public Optional<Output<DeviceAssuranceIosThirdPartySignalProvidersArgs>> thirdPartySignalProviders() {
+        return Optional.ofNullable(this.thirdPartySignalProviders);
     }
 
     private DeviceAssuranceIosState() {}
 
     private DeviceAssuranceIosState(DeviceAssuranceIosState $) {
         this.createdBy = $.createdBy;
-        this.createdDate = $.createdDate;
+        this.displayRemediationMode = $.displayRemediationMode;
+        this.gracePeriod = $.gracePeriod;
         this.jailbreak = $.jailbreak;
-        this.lastUpdate = $.lastUpdate;
         this.lastUpdatedBy = $.lastUpdatedBy;
         this.name = $.name;
         this.osVersion = $.osVersion;
         this.platform = $.platform;
-        this.screenlockTypes = $.screenlockTypes;
+        this.screenLockType = $.screenLockType;
+        this.thirdPartySignalProviders = $.thirdPartySignalProviders;
     }
 
     public static Builder builder() {
@@ -185,7 +204,7 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createdBy Created by of the device assurance polic
+         * @param createdBy CreatedBy
          * 
          * @return builder
          * 
@@ -196,7 +215,7 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createdBy Created by of the device assurance polic
+         * @param createdBy CreatedBy
          * 
          * @return builder
          * 
@@ -206,24 +225,45 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createdDate Created date of the device assurance polic
+         * @param displayRemediationMode Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
          * 
          * @return builder
          * 
          */
-        public Builder createdDate(@Nullable Output<String> createdDate) {
-            $.createdDate = createdDate;
+        public Builder displayRemediationMode(@Nullable Output<String> displayRemediationMode) {
+            $.displayRemediationMode = displayRemediationMode;
             return this;
         }
 
         /**
-         * @param createdDate Created date of the device assurance polic
+         * @param displayRemediationMode Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
          * 
          * @return builder
          * 
          */
-        public Builder createdDate(String createdDate) {
-            return createdDate(Output.of(createdDate));
+        public Builder displayRemediationMode(String displayRemediationMode) {
+            return displayRemediationMode(Output.of(displayRemediationMode));
+        }
+
+        /**
+         * @param gracePeriod Represents the Grace Period configuration for the device assurance policy
+         * 
+         * @return builder
+         * 
+         */
+        public Builder gracePeriod(@Nullable Output<DeviceAssuranceIosGracePeriodArgs> gracePeriod) {
+            $.gracePeriod = gracePeriod;
+            return this;
+        }
+
+        /**
+         * @param gracePeriod Represents the Grace Period configuration for the device assurance policy
+         * 
+         * @return builder
+         * 
+         */
+        public Builder gracePeriod(DeviceAssuranceIosGracePeriodArgs gracePeriod) {
+            return gracePeriod(Output.of(gracePeriod));
         }
 
         /**
@@ -248,28 +288,7 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param lastUpdate Last update of the device assurance polic
-         * 
-         * @return builder
-         * 
-         */
-        public Builder lastUpdate(@Nullable Output<String> lastUpdate) {
-            $.lastUpdate = lastUpdate;
-            return this;
-        }
-
-        /**
-         * @param lastUpdate Last update of the device assurance polic
-         * 
-         * @return builder
-         * 
-         */
-        public Builder lastUpdate(String lastUpdate) {
-            return lastUpdate(Output.of(lastUpdate));
-        }
-
-        /**
-         * @param lastUpdatedBy Last updated by of the device assurance polic
+         * @param lastUpdatedBy LastUpdatedBy
          * 
          * @return builder
          * 
@@ -280,7 +299,7 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param lastUpdatedBy Last updated by of the device assurance polic
+         * @param lastUpdatedBy LastUpdatedBy
          * 
          * @return builder
          * 
@@ -290,7 +309,7 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param name Name of the device assurance policy.
+         * @param name Display name of the device assurance policy
          * 
          * @return builder
          * 
@@ -301,7 +320,7 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param name Name of the device assurance policy.
+         * @param name Display name of the device assurance policy
          * 
          * @return builder
          * 
@@ -311,28 +330,28 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param osVersion Minimum os version of the device in the device assurance policy.
+         * @param osVersion Specifies the OS version requirement.
          * 
          * @return builder
          * 
          */
-        public Builder osVersion(@Nullable Output<String> osVersion) {
+        public Builder osVersion(@Nullable Output<DeviceAssuranceIosOsVersionArgs> osVersion) {
             $.osVersion = osVersion;
             return this;
         }
 
         /**
-         * @param osVersion Minimum os version of the device in the device assurance policy.
+         * @param osVersion Specifies the OS version requirement.
          * 
          * @return builder
          * 
          */
-        public Builder osVersion(String osVersion) {
+        public Builder osVersion(DeviceAssuranceIosOsVersionArgs osVersion) {
             return osVersion(Output.of(osVersion));
         }
 
         /**
-         * @param platform Policy device assurance platform
+         * @param platform Discriminator field identifying the variant type. Must be set to `&#34;IOS&#34;`.
          * 
          * @return builder
          * 
@@ -343,7 +362,7 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param platform Policy device assurance platform
+         * @param platform Discriminator field identifying the variant type. Must be set to `&#34;IOS&#34;`.
          * 
          * @return builder
          * 
@@ -353,34 +372,45 @@ public final class DeviceAssuranceIosState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param screenlockTypes List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+         * @param screenLockType List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
          * 
          * @return builder
          * 
          */
-        public Builder screenlockTypes(@Nullable Output<List<String>> screenlockTypes) {
-            $.screenlockTypes = screenlockTypes;
+        public Builder screenLockType(@Nullable Output<DeviceAssuranceIosScreenLockTypeArgs> screenLockType) {
+            $.screenLockType = screenLockType;
             return this;
         }
 
         /**
-         * @param screenlockTypes List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+         * @param screenLockType List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
          * 
          * @return builder
          * 
          */
-        public Builder screenlockTypes(List<String> screenlockTypes) {
-            return screenlockTypes(Output.of(screenlockTypes));
+        public Builder screenLockType(DeviceAssuranceIosScreenLockTypeArgs screenLockType) {
+            return screenLockType(Output.of(screenLockType));
         }
 
         /**
-         * @param screenlockTypes List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+         * @param thirdPartySignalProviders Settings for third-party signal providers (based on the `IOS` platform)
          * 
          * @return builder
          * 
          */
-        public Builder screenlockTypes(String... screenlockTypes) {
-            return screenlockTypes(List.of(screenlockTypes));
+        public Builder thirdPartySignalProviders(@Nullable Output<DeviceAssuranceIosThirdPartySignalProvidersArgs> thirdPartySignalProviders) {
+            $.thirdPartySignalProviders = thirdPartySignalProviders;
+            return this;
+        }
+
+        /**
+         * @param thirdPartySignalProviders Settings for third-party signal providers (based on the `IOS` platform)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder thirdPartySignalProviders(DeviceAssuranceIosThirdPartySignalProvidersArgs thirdPartySignalProviders) {
+            return thirdPartySignalProviders(Output.of(thirdPartySignalProviders));
         }
 
         public DeviceAssuranceIosState build() {

@@ -177,14 +177,14 @@ public class SessionViolationPolicyRule extends com.pulumi.resources.CustomResou
         return this.policyId;
     }
     /**
-     * Priority of the rule. Rules are evaluated in priority order.
+     * Priority of the rule. If not set, the rule keeps its current priority.
      * 
      */
     @Export(name="priority", refs={Integer.class}, tree="[0]")
     private Output<Integer> priority;
 
     /**
-     * @return Priority of the rule. Rules are evaluated in priority order.
+     * @return Priority of the rule. If not set, the rule keeps its current priority.
      * 
      */
     public Output<Integer> priority() {

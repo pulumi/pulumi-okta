@@ -229,6 +229,21 @@ public final class PolicyPasswordDefaultArgs extends com.pulumi.resources.Resour
     }
 
     /**
+     * Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+     * 
+     */
+    @Import(name="passwordMaxConsecutiveRepeatingCharacters")
+    private @Nullable Output<Integer> passwordMaxConsecutiveRepeatingCharacters;
+
+    /**
+     * @return Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+     * 
+     */
+    public Optional<Output<Integer>> passwordMaxConsecutiveRepeatingCharacters() {
+        return Optional.ofNullable(this.passwordMaxConsecutiveRepeatingCharacters);
+    }
+
+    /**
      * Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
      * 
      */
@@ -331,6 +346,21 @@ public final class PolicyPasswordDefaultArgs extends com.pulumi.resources.Resour
      */
     public Optional<Output<Integer>> passwordMinUppercase() {
         return Optional.ofNullable(this.passwordMinUppercase);
+    }
+
+    /**
+     * An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains(&#39;Word1&#39;) OR password.value.contains(&#39;Word2&#39;)`. Only available on Okta Identity Engine orgs with the feature enabled.
+     * 
+     */
+    @Import(name="passwordOelStatement")
+    private @Nullable Output<String> passwordOelStatement;
+
+    /**
+     * @return An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains(&#39;Word1&#39;) OR password.value.contains(&#39;Word2&#39;)`. Only available on Okta Identity Engine orgs with the feature enabled.
+     * 
+     */
+    public Optional<Output<String>> passwordOelStatement() {
+        return Optional.ofNullable(this.passwordOelStatement);
     }
 
     /**
@@ -440,6 +470,7 @@ public final class PolicyPasswordDefaultArgs extends com.pulumi.resources.Resour
         this.passwordHistoryCount = $.passwordHistoryCount;
         this.passwordLockoutNotificationChannels = $.passwordLockoutNotificationChannels;
         this.passwordMaxAgeDays = $.passwordMaxAgeDays;
+        this.passwordMaxConsecutiveRepeatingCharacters = $.passwordMaxConsecutiveRepeatingCharacters;
         this.passwordMaxLockoutAttempts = $.passwordMaxLockoutAttempts;
         this.passwordMinAgeMinutes = $.passwordMinAgeMinutes;
         this.passwordMinLength = $.passwordMinLength;
@@ -447,6 +478,7 @@ public final class PolicyPasswordDefaultArgs extends com.pulumi.resources.Resour
         this.passwordMinNumber = $.passwordMinNumber;
         this.passwordMinSymbol = $.passwordMinSymbol;
         this.passwordMinUppercase = $.passwordMinUppercase;
+        this.passwordOelStatement = $.passwordOelStatement;
         this.passwordShowLockoutFailures = $.passwordShowLockoutFailures;
         this.questionMinLength = $.questionMinLength;
         this.questionRecovery = $.questionRecovery;
@@ -778,6 +810,27 @@ public final class PolicyPasswordDefaultArgs extends com.pulumi.resources.Resour
         }
 
         /**
+         * @param passwordMaxConsecutiveRepeatingCharacters Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordMaxConsecutiveRepeatingCharacters(@Nullable Output<Integer> passwordMaxConsecutiveRepeatingCharacters) {
+            $.passwordMaxConsecutiveRepeatingCharacters = passwordMaxConsecutiveRepeatingCharacters;
+            return this;
+        }
+
+        /**
+         * @param passwordMaxConsecutiveRepeatingCharacters Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordMaxConsecutiveRepeatingCharacters(Integer passwordMaxConsecutiveRepeatingCharacters) {
+            return passwordMaxConsecutiveRepeatingCharacters(Output.of(passwordMaxConsecutiveRepeatingCharacters));
+        }
+
+        /**
          * @param passwordMaxLockoutAttempts Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
          * 
          * @return builder
@@ -922,6 +975,27 @@ public final class PolicyPasswordDefaultArgs extends com.pulumi.resources.Resour
          */
         public Builder passwordMinUppercase(Integer passwordMinUppercase) {
             return passwordMinUppercase(Output.of(passwordMinUppercase));
+        }
+
+        /**
+         * @param passwordOelStatement An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains(&#39;Word1&#39;) OR password.value.contains(&#39;Word2&#39;)`. Only available on Okta Identity Engine orgs with the feature enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordOelStatement(@Nullable Output<String> passwordOelStatement) {
+            $.passwordOelStatement = passwordOelStatement;
+            return this;
+        }
+
+        /**
+         * @param passwordOelStatement An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains(&#39;Word1&#39;) OR password.value.contains(&#39;Word2&#39;)`. Only available on Okta Identity Engine orgs with the feature enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordOelStatement(String passwordOelStatement) {
+            return passwordOelStatement(Output.of(passwordOelStatement));
         }
 
         /**

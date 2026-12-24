@@ -27,7 +27,7 @@ class GetSamlResult:
     """
     A collection of values returned by getSaml.
     """
-    def __init__(__self__, accessibility_error_redirect_url=None, accessibility_login_redirect_url=None, accessibility_self_service=None, acs_endpoints=None, active_only=None, app_settings_json=None, assertion_signed=None, attribute_statements=None, audience=None, authn_context_class_ref=None, auto_submit_toolbar=None, default_relay_state=None, destination=None, digest_algorithm=None, features=None, groups=None, hide_ios=None, hide_web=None, honor_force_authn=None, id=None, idp_issuer=None, inline_hook_id=None, key_id=None, label=None, label_prefix=None, links=None, name=None, recipient=None, request_compressed=None, response_signed=None, saml_signed_request_enabled=None, signature_algorithm=None, single_logout_certificate=None, single_logout_issuer=None, single_logout_url=None, skip_groups=None, skip_users=None, sp_issuer=None, sso_url=None, status=None, subject_name_id_format=None, subject_name_id_template=None, user_name_template=None, user_name_template_push_status=None, user_name_template_suffix=None, user_name_template_type=None, users=None):
+    def __init__(__self__, accessibility_error_redirect_url=None, accessibility_login_redirect_url=None, accessibility_self_service=None, acs_endpoints=None, active_only=None, app_settings_json=None, assertion_signed=None, attribute_statements=None, audience=None, authn_context_class_ref=None, auto_submit_toolbar=None, default_relay_state=None, destination=None, digest_algorithm=None, features=None, groups=None, hide_ios=None, hide_web=None, honor_force_authn=None, id=None, idp_issuer=None, inline_hook_id=None, key_id=None, label=None, label_prefix=None, links=None, name=None, recipient=None, request_compressed=None, response_signed=None, saml_assertion_lifetime_seconds=None, saml_signed_request_enabled=None, signature_algorithm=None, single_logout_certificate=None, single_logout_issuer=None, single_logout_url=None, skip_groups=None, skip_users=None, sp_issuer=None, sso_url=None, status=None, subject_name_id_format=None, subject_name_id_template=None, user_name_template=None, user_name_template_push_status=None, user_name_template_suffix=None, user_name_template_type=None, users=None):
         if accessibility_error_redirect_url and not isinstance(accessibility_error_redirect_url, str):
             raise TypeError("Expected argument 'accessibility_error_redirect_url' to be a str")
         pulumi.set(__self__, "accessibility_error_redirect_url", accessibility_error_redirect_url)
@@ -118,6 +118,9 @@ class GetSamlResult:
         if response_signed and not isinstance(response_signed, bool):
             raise TypeError("Expected argument 'response_signed' to be a bool")
         pulumi.set(__self__, "response_signed", response_signed)
+        if saml_assertion_lifetime_seconds and not isinstance(saml_assertion_lifetime_seconds, int):
+            raise TypeError("Expected argument 'saml_assertion_lifetime_seconds' to be a int")
+        pulumi.set(__self__, "saml_assertion_lifetime_seconds", saml_assertion_lifetime_seconds)
         if saml_signed_request_enabled and not isinstance(saml_signed_request_enabled, bool):
             raise TypeError("Expected argument 'saml_signed_request_enabled' to be a bool")
         pulumi.set(__self__, "saml_signed_request_enabled", saml_signed_request_enabled)
@@ -412,6 +415,14 @@ class GetSamlResult:
         return pulumi.get(self, "response_signed")
 
     @_builtins.property
+    @pulumi.getter(name="samlAssertionLifetimeSeconds")
+    def saml_assertion_lifetime_seconds(self) -> _builtins.int:
+        """
+        Determines the SAML app session lifetime with Okta, in seconds.
+        """
+        return pulumi.get(self, "saml_assertion_lifetime_seconds")
+
+    @_builtins.property
     @pulumi.getter(name="samlSignedRequestEnabled")
     def saml_signed_request_enabled(self) -> _builtins.bool:
         """
@@ -587,6 +598,7 @@ class AwaitableGetSamlResult(GetSamlResult):
             recipient=self.recipient,
             request_compressed=self.request_compressed,
             response_signed=self.response_signed,
+            saml_assertion_lifetime_seconds=self.saml_assertion_lifetime_seconds,
             saml_signed_request_enabled=self.saml_signed_request_enabled,
             signature_algorithm=self.signature_algorithm,
             single_logout_certificate=self.single_logout_certificate,
@@ -680,6 +692,7 @@ def get_saml(active_only: Optional[_builtins.bool] = None,
         recipient=pulumi.get(__ret__, 'recipient'),
         request_compressed=pulumi.get(__ret__, 'request_compressed'),
         response_signed=pulumi.get(__ret__, 'response_signed'),
+        saml_assertion_lifetime_seconds=pulumi.get(__ret__, 'saml_assertion_lifetime_seconds'),
         saml_signed_request_enabled=pulumi.get(__ret__, 'saml_signed_request_enabled'),
         signature_algorithm=pulumi.get(__ret__, 'signature_algorithm'),
         single_logout_certificate=pulumi.get(__ret__, 'single_logout_certificate'),
@@ -770,6 +783,7 @@ def get_saml_output(active_only: pulumi.Input[Optional[_builtins.bool]] = None,
         recipient=pulumi.get(__response__, 'recipient'),
         request_compressed=pulumi.get(__response__, 'request_compressed'),
         response_signed=pulumi.get(__response__, 'response_signed'),
+        saml_assertion_lifetime_seconds=pulumi.get(__response__, 'saml_assertion_lifetime_seconds'),
         saml_signed_request_enabled=pulumi.get(__response__, 'saml_signed_request_enabled'),
         signature_algorithm=pulumi.get(__response__, 'signature_algorithm'),
         single_logout_certificate=pulumi.get(__response__, 'single_logout_certificate'),

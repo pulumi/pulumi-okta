@@ -52,6 +52,16 @@ namespace Pulumi.Okta
             set => _apiToken.Set(value);
         }
 
+        private static readonly __Value<bool?> _appReadBatching = new __Value<bool?>(() => __config.GetBoolean("appReadBatching"));
+        /// <summary>
+        /// Share paginated app assignment and push-mapping reads during refresh. Enable for configurations managing many groups per app. Defaults to false; collection reads may cost more for apps with few managed groups. Cached collections expire after 30 seconds and are bypassed after management writes.
+        /// </summary>
+        public static bool? AppReadBatching
+        {
+            get => _appReadBatching.Get();
+            set => _appReadBatching.Set(value);
+        }
+
         private static readonly __Value<bool?> _backoff = new __Value<bool?>(() => __config.GetBoolean("backoff"));
         /// <summary>
         /// Use exponential back off strategy for rate limits.

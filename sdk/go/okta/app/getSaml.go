@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -20,7 +20,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/app"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/app"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -139,6 +139,8 @@ type LookupSamlResult struct {
 	RequestCompressed *bool `pulumi:"requestCompressed"`
 	// Determines whether the SAML auth response message is digitally signed
 	ResponseSigned bool `pulumi:"responseSigned"`
+	// Determines the SAML app session lifetime with Okta, in seconds.
+	SamlAssertionLifetimeSeconds int `pulumi:"samlAssertionLifetimeSeconds"`
 	// SAML Signed Request enabled
 	SamlSignedRequestEnabled bool `pulumi:"samlSignedRequestEnabled"`
 	// Signature algorithm used to digitally sign the assertion and response
@@ -384,6 +386,11 @@ func (o LookupSamlResultOutput) RequestCompressed() pulumi.BoolPtrOutput {
 // Determines whether the SAML auth response message is digitally signed
 func (o LookupSamlResultOutput) ResponseSigned() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupSamlResult) bool { return v.ResponseSigned }).(pulumi.BoolOutput)
+}
+
+// Determines the SAML app session lifetime with Okta, in seconds.
+func (o LookupSamlResultOutput) SamlAssertionLifetimeSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupSamlResult) int { return v.SamlAssertionLifetimeSeconds }).(pulumi.IntOutput)
 }
 
 // SAML Signed Request enabled

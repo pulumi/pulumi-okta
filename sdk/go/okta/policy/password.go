@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -20,7 +20,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/policy"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/policy"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -89,6 +89,8 @@ type Password struct {
 	PasswordLockoutNotificationChannels pulumi.StringArrayOutput `pulumi:"passwordLockoutNotificationChannels"`
 	// Length in days a password is valid before expiry: 0 = no limit. Default: `0`
 	PasswordMaxAgeDays pulumi.IntPtrOutput `pulumi:"passwordMaxAgeDays"`
+	// Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+	PasswordMaxConsecutiveRepeatingCharacters pulumi.IntPtrOutput `pulumi:"passwordMaxConsecutiveRepeatingCharacters"`
 	// Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
 	PasswordMaxLockoutAttempts pulumi.IntPtrOutput `pulumi:"passwordMaxLockoutAttempts"`
 	// Minimum time interval in minutes between password changes: 0 = no limit. Default: `0`
@@ -103,6 +105,8 @@ type Password struct {
 	PasswordMinSymbol pulumi.IntPtrOutput `pulumi:"passwordMinSymbol"`
 	// If a password must contain at least one upper case letter: 0 = no, 1 = yes. Default: `1`
 	PasswordMinUppercase pulumi.IntPtrOutput `pulumi:"passwordMinUppercase"`
+	// An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
+	PasswordOelStatement pulumi.StringPtrOutput `pulumi:"passwordOelStatement"`
 	// If a user should be informed when their account is locked. Default: `false`
 	PasswordShowLockoutFailures pulumi.BoolPtrOutput `pulumi:"passwordShowLockoutFailures"`
 	// Policy Priority, this attribute can be set to a valid priority. To avoid endless diff situation we error if an invalid priority is provided. API defaults it to the last (lowest) if not there.
@@ -187,6 +191,8 @@ type passwordState struct {
 	PasswordLockoutNotificationChannels []string `pulumi:"passwordLockoutNotificationChannels"`
 	// Length in days a password is valid before expiry: 0 = no limit. Default: `0`
 	PasswordMaxAgeDays *int `pulumi:"passwordMaxAgeDays"`
+	// Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+	PasswordMaxConsecutiveRepeatingCharacters *int `pulumi:"passwordMaxConsecutiveRepeatingCharacters"`
 	// Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
 	PasswordMaxLockoutAttempts *int `pulumi:"passwordMaxLockoutAttempts"`
 	// Minimum time interval in minutes between password changes: 0 = no limit. Default: `0`
@@ -201,6 +207,8 @@ type passwordState struct {
 	PasswordMinSymbol *int `pulumi:"passwordMinSymbol"`
 	// If a password must contain at least one upper case letter: 0 = no, 1 = yes. Default: `1`
 	PasswordMinUppercase *int `pulumi:"passwordMinUppercase"`
+	// An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
+	PasswordOelStatement *string `pulumi:"passwordOelStatement"`
 	// If a user should be informed when their account is locked. Default: `false`
 	PasswordShowLockoutFailures *bool `pulumi:"passwordShowLockoutFailures"`
 	// Policy Priority, this attribute can be set to a valid priority. To avoid endless diff situation we error if an invalid priority is provided. API defaults it to the last (lowest) if not there.
@@ -256,6 +264,8 @@ type PasswordState struct {
 	PasswordLockoutNotificationChannels pulumi.StringArrayInput
 	// Length in days a password is valid before expiry: 0 = no limit. Default: `0`
 	PasswordMaxAgeDays pulumi.IntPtrInput
+	// Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+	PasswordMaxConsecutiveRepeatingCharacters pulumi.IntPtrInput
 	// Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
 	PasswordMaxLockoutAttempts pulumi.IntPtrInput
 	// Minimum time interval in minutes between password changes: 0 = no limit. Default: `0`
@@ -270,6 +280,8 @@ type PasswordState struct {
 	PasswordMinSymbol pulumi.IntPtrInput
 	// If a password must contain at least one upper case letter: 0 = no, 1 = yes. Default: `1`
 	PasswordMinUppercase pulumi.IntPtrInput
+	// An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
+	PasswordOelStatement pulumi.StringPtrInput
 	// If a user should be informed when their account is locked. Default: `false`
 	PasswordShowLockoutFailures pulumi.BoolPtrInput
 	// Policy Priority, this attribute can be set to a valid priority. To avoid endless diff situation we error if an invalid priority is provided. API defaults it to the last (lowest) if not there.
@@ -335,6 +347,8 @@ type passwordArgs struct {
 	PasswordLockoutNotificationChannels []string `pulumi:"passwordLockoutNotificationChannels"`
 	// Length in days a password is valid before expiry: 0 = no limit. Default: `0`
 	PasswordMaxAgeDays *int `pulumi:"passwordMaxAgeDays"`
+	// Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+	PasswordMaxConsecutiveRepeatingCharacters *int `pulumi:"passwordMaxConsecutiveRepeatingCharacters"`
 	// Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
 	PasswordMaxLockoutAttempts *int `pulumi:"passwordMaxLockoutAttempts"`
 	// Minimum time interval in minutes between password changes: 0 = no limit. Default: `0`
@@ -349,6 +363,8 @@ type passwordArgs struct {
 	PasswordMinSymbol *int `pulumi:"passwordMinSymbol"`
 	// If a password must contain at least one upper case letter: 0 = no, 1 = yes. Default: `1`
 	PasswordMinUppercase *int `pulumi:"passwordMinUppercase"`
+	// An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
+	PasswordOelStatement *string `pulumi:"passwordOelStatement"`
 	// If a user should be informed when their account is locked. Default: `false`
 	PasswordShowLockoutFailures *bool `pulumi:"passwordShowLockoutFailures"`
 	// Policy Priority, this attribute can be set to a valid priority. To avoid endless diff situation we error if an invalid priority is provided. API defaults it to the last (lowest) if not there.
@@ -405,6 +421,8 @@ type PasswordArgs struct {
 	PasswordLockoutNotificationChannels pulumi.StringArrayInput
 	// Length in days a password is valid before expiry: 0 = no limit. Default: `0`
 	PasswordMaxAgeDays pulumi.IntPtrInput
+	// Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+	PasswordMaxConsecutiveRepeatingCharacters pulumi.IntPtrInput
 	// Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
 	PasswordMaxLockoutAttempts pulumi.IntPtrInput
 	// Minimum time interval in minutes between password changes: 0 = no limit. Default: `0`
@@ -419,6 +437,8 @@ type PasswordArgs struct {
 	PasswordMinSymbol pulumi.IntPtrInput
 	// If a password must contain at least one upper case letter: 0 = no, 1 = yes. Default: `1`
 	PasswordMinUppercase pulumi.IntPtrInput
+	// An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
+	PasswordOelStatement pulumi.StringPtrInput
 	// If a user should be informed when their account is locked. Default: `false`
 	PasswordShowLockoutFailures pulumi.BoolPtrInput
 	// Policy Priority, this attribute can be set to a valid priority. To avoid endless diff situation we error if an invalid priority is provided. API defaults it to the last (lowest) if not there.
@@ -614,6 +634,11 @@ func (o PasswordOutput) PasswordMaxAgeDays() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Password) pulumi.IntPtrOutput { return v.PasswordMaxAgeDays }).(pulumi.IntPtrOutput)
 }
 
+// Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+func (o PasswordOutput) PasswordMaxConsecutiveRepeatingCharacters() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *Password) pulumi.IntPtrOutput { return v.PasswordMaxConsecutiveRepeatingCharacters }).(pulumi.IntPtrOutput)
+}
+
 // Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
 func (o PasswordOutput) PasswordMaxLockoutAttempts() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Password) pulumi.IntPtrOutput { return v.PasswordMaxLockoutAttempts }).(pulumi.IntPtrOutput)
@@ -647,6 +672,11 @@ func (o PasswordOutput) PasswordMinSymbol() pulumi.IntPtrOutput {
 // If a password must contain at least one upper case letter: 0 = no, 1 = yes. Default: `1`
 func (o PasswordOutput) PasswordMinUppercase() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Password) pulumi.IntPtrOutput { return v.PasswordMinUppercase }).(pulumi.IntPtrOutput)
+}
+
+// An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
+func (o PasswordOutput) PasswordOelStatement() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Password) pulumi.StringPtrOutput { return v.PasswordOelStatement }).(pulumi.StringPtrOutput)
 }
 
 // If a user should be informed when their account is locked. Default: `false`

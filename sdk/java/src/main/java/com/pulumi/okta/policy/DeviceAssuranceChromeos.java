@@ -10,13 +10,28 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.okta.Utilities;
 import com.pulumi.okta.policy.DeviceAssuranceChromeosArgs;
 import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosState;
-import java.lang.Boolean;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceChromeosGracePeriod;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceChromeosThirdPartySignalProviders;
 import java.lang.String;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Manages a device assurance policy for chromeos.
+ * This resource allows you to create and configure a ChromeOS Device Assurance Policy.
+ * 
+ * &gt; **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+ * 
+ * ## Breaking Changes
+ * 
+ * ### 1. Resource Name Unchanged
+ * The resource type remains `okta.policy.DeviceAssuranceChromeos`. No changes are required to your resource addressing (`resource &#34;okta.policy.DeviceAssuranceChromeos&#34; &#34;example&#34; { ... }`).
+ * 
+ * ### 2. Schema Changes
+ * The resource now uses an updated API schema with the following changes:
+ * - `platform` is now a **required** attribute and must be set to `&#34;CHROMEOS&#34;` (previously computed automatically)
+ * - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspOsFirewall`, `tpspBrowserVersion`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix (for example `diskEncrypted`, `osFirewall`, `browserVersion { minimum = ... }`)
+ * - `createdDate` and `lastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+ * - New optional attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
  * 
  * ## Example Usage
  * 
@@ -29,6 +44,12 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.okta.policy.DeviceAssuranceChromeos;
  * import com.pulumi.okta.policy.DeviceAssuranceChromeosArgs;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosThirdPartySignalProvidersArgs;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceChromeosGracePeriodArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -43,21 +64,48 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new DeviceAssuranceChromeos("example", DeviceAssuranceChromeosArgs.builder()
- *             .name("example")
- *             .tpspAllowScreenLock(true)
- *             .tpspBrowserVersion("15393.27.0")
- *             .tpspBuiltinDnsClientEnabled(true)
- *             .tpspChromeRemoteDesktopAppBlocked(true)
- *             .tpspDeviceEnrollmentDomain("exampleDomain")
- *             .tpspDiskEncrypted(true)
- *             .tpspKeyTrustLevel("CHROME_OS_VERIFIED_MODE")
- *             .tpspOsFirewall(true)
- *             .tpspOsVersion("10.0.19041.1110")
- *             .tpspPasswordProctectionWarningTrigger("PASSWORD_PROTECTION_OFF")
- *             .tpspRealtimeUrlCheckMode(true)
- *             .tpspSafeBrowsingProtectionLevel("ENHANCED_PROTECTION")
- *             .tpspScreenLockSecured(true)
- *             .tpspSiteIsolationEnabled(true)
+ *             .name("My ChromeOS Policy")
+ *             .platform("CHROMEOS")
+ *             .thirdPartySignalProviders(DeviceAssuranceChromeosThirdPartySignalProvidersArgs.builder()
+ *                 .devicePostureIdP(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs.builder()
+ *                     .compliant(true)
+ *                     .build())
+ *                 .build())
+ *             .build());
+ * 
+ *         var exampleWithProviders = new DeviceAssuranceChromeos("exampleWithProviders", DeviceAssuranceChromeosArgs.builder()
+ *             .name("My ChromeOS Policy with Providers")
+ *             .platform("CHROMEOS")
+ *             .displayRemediationMode("HIDE")
+ *             .thirdPartySignalProviders(DeviceAssuranceChromeosThirdPartySignalProvidersArgs.builder()
+ *                 .devicePostureIdP(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs.builder()
+ *                     .compliant(true)
+ *                     .managed(true)
+ *                     .build())
+ *                 .dtc(DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs.builder()
+ *                     .allowScreenLock(true)
+ *                     .diskEncrypted(true)
+ *                     .managedDevice(true)
+ *                     .osFirewall(true)
+ *                     .screenLockSecured(true)
+ *                     .siteIsolationEnabled(true)
+ *                     .realtimeUrlCheckMode(true)
+ *                     .safeBrowsingProtectionLevel("ENHANCED_PROTECTION")
+ *                     .passwordProtectionWarningTrigger("PASSWORD_PROTECTION_OFF")
+ *                     .deviceEnrollmentDomain("example.com")
+ *                     .keyTrustLevel("CHROME_BROWSER_HW_KEY")
+ *                     .osVersion(DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs.builder()
+ *                         .minimum("110")
+ *                         .build())
+ *                     .browserVersion(DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs.builder()
+ *                         .minimum("110")
+ *                         .build())
+ *                     .build())
+ *                 .build())
+ *             .gracePeriod(DeviceAssuranceChromeosGracePeriodArgs.builder()
+ *                 .type("BY_DURATION")
+ *                 .expiry("P30D")
+ *                 .build())
  *             .build());
  * 
  *     }
@@ -68,291 +116,109 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos example &lt;device_assurance_id&gt;
+ * $ pulumi import okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos example &lt;policy-id&gt;
  * ```
  * 
  */
 @ResourceType(type="okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos")
 public class DeviceAssuranceChromeos extends com.pulumi.resources.CustomResource {
     /**
-     * Created by
+     * CreatedBy
      * 
      */
     @Export(name="createdBy", refs={String.class}, tree="[0]")
     private Output<String> createdBy;
 
     /**
-     * @return Created by
+     * @return CreatedBy
      * 
      */
     public Output<String> createdBy() {
         return this.createdBy;
     }
     /**
-     * Created date
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
      * 
      */
-    @Export(name="createdDate", refs={String.class}, tree="[0]")
-    private Output<String> createdDate;
+    @Export(name="displayRemediationMode", refs={String.class}, tree="[0]")
+    private Output<String> displayRemediationMode;
 
     /**
-     * @return Created date
+     * @return Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
      * 
      */
-    public Output<String> createdDate() {
-        return this.createdDate;
+    public Output<String> displayRemediationMode() {
+        return this.displayRemediationMode;
     }
     /**
-     * Last update
+     * Represents the Grace Period configuration for the device assurance policy
      * 
      */
-    @Export(name="lastUpdate", refs={String.class}, tree="[0]")
-    private Output<String> lastUpdate;
+    @Export(name="gracePeriod", refs={DeviceAssuranceChromeosGracePeriod.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceChromeosGracePeriod> gracePeriod;
 
     /**
-     * @return Last update
+     * @return Represents the Grace Period configuration for the device assurance policy
      * 
      */
-    public Output<String> lastUpdate() {
-        return this.lastUpdate;
+    public Output<Optional<DeviceAssuranceChromeosGracePeriod>> gracePeriod() {
+        return Codegen.optional(this.gracePeriod);
     }
     /**
-     * Last updated by
+     * LastUpdatedBy
      * 
      */
     @Export(name="lastUpdatedBy", refs={String.class}, tree="[0]")
     private Output<String> lastUpdatedBy;
 
     /**
-     * @return Last updated by
+     * @return LastUpdatedBy
      * 
      */
     public Output<String> lastUpdatedBy() {
         return this.lastUpdatedBy;
     }
     /**
-     * Name of the device assurance policy.
+     * Display name of the device assurance policy
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return Name of the device assurance policy.
+     * @return Display name of the device assurance policy
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * Policy device assurance platform
+     * Discriminator field identifying the variant type. Must be set to &#34;CHROMEOS&#34;.
      * 
      */
     @Export(name="platform", refs={String.class}, tree="[0]")
     private Output<String> platform;
 
     /**
-     * @return Policy device assurance platform
+     * @return Discriminator field identifying the variant type. Must be set to &#34;CHROMEOS&#34;.
      * 
      */
     public Output<String> platform() {
         return this.platform;
     }
     /**
-     * Third party signal provider allow screen lock
+     * Settings for third-party signal providers (based on the `CHROMEOS` platform)
      * 
      */
-    @Export(name="tpspAllowScreenLock", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> tpspAllowScreenLock;
+    @Export(name="thirdPartySignalProviders", refs={DeviceAssuranceChromeosThirdPartySignalProviders.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceChromeosThirdPartySignalProviders> thirdPartySignalProviders;
 
     /**
-     * @return Third party signal provider allow screen lock
+     * @return Settings for third-party signal providers (based on the `CHROMEOS` platform)
      * 
      */
-    public Output<Optional<Boolean>> tpspAllowScreenLock() {
-        return Codegen.optional(this.tpspAllowScreenLock);
-    }
-    /**
-     * Third party signal provider minimum browser version
-     * 
-     */
-    @Export(name="tpspBrowserVersion", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> tpspBrowserVersion;
-
-    /**
-     * @return Third party signal provider minimum browser version
-     * 
-     */
-    public Output<Optional<String>> tpspBrowserVersion() {
-        return Codegen.optional(this.tpspBrowserVersion);
-    }
-    /**
-     * Third party signal provider builtin dns client enabled
-     * 
-     */
-    @Export(name="tpspBuiltinDnsClientEnabled", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> tpspBuiltinDnsClientEnabled;
-
-    /**
-     * @return Third party signal provider builtin dns client enabled
-     * 
-     */
-    public Output<Optional<Boolean>> tpspBuiltinDnsClientEnabled() {
-        return Codegen.optional(this.tpspBuiltinDnsClientEnabled);
-    }
-    /**
-     * Third party signal provider chrome remote desktop app blocked
-     * 
-     */
-    @Export(name="tpspChromeRemoteDesktopAppBlocked", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> tpspChromeRemoteDesktopAppBlocked;
-
-    /**
-     * @return Third party signal provider chrome remote desktop app blocked
-     * 
-     */
-    public Output<Optional<Boolean>> tpspChromeRemoteDesktopAppBlocked() {
-        return Codegen.optional(this.tpspChromeRemoteDesktopAppBlocked);
-    }
-    /**
-     * Third party signal provider device enrollment domain
-     * 
-     */
-    @Export(name="tpspDeviceEnrollmentDomain", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> tpspDeviceEnrollmentDomain;
-
-    /**
-     * @return Third party signal provider device enrollment domain
-     * 
-     */
-    public Output<Optional<String>> tpspDeviceEnrollmentDomain() {
-        return Codegen.optional(this.tpspDeviceEnrollmentDomain);
-    }
-    /**
-     * Third party signal provider disk encrypted
-     * 
-     */
-    @Export(name="tpspDiskEncrypted", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> tpspDiskEncrypted;
-
-    /**
-     * @return Third party signal provider disk encrypted
-     * 
-     */
-    public Output<Optional<Boolean>> tpspDiskEncrypted() {
-        return Codegen.optional(this.tpspDiskEncrypted);
-    }
-    /**
-     * Third party signal provider key trust level
-     * 
-     */
-    @Export(name="tpspKeyTrustLevel", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> tpspKeyTrustLevel;
-
-    /**
-     * @return Third party signal provider key trust level
-     * 
-     */
-    public Output<Optional<String>> tpspKeyTrustLevel() {
-        return Codegen.optional(this.tpspKeyTrustLevel);
-    }
-    /**
-     * Third party signal provider os firewall
-     * 
-     */
-    @Export(name="tpspOsFirewall", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> tpspOsFirewall;
-
-    /**
-     * @return Third party signal provider os firewall
-     * 
-     */
-    public Output<Optional<Boolean>> tpspOsFirewall() {
-        return Codegen.optional(this.tpspOsFirewall);
-    }
-    /**
-     * Third party signal provider minimum os version
-     * 
-     */
-    @Export(name="tpspOsVersion", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> tpspOsVersion;
-
-    /**
-     * @return Third party signal provider minimum os version
-     * 
-     */
-    public Output<Optional<String>> tpspOsVersion() {
-        return Codegen.optional(this.tpspOsVersion);
-    }
-    /**
-     * Third party signal provider password protection warning trigger
-     * 
-     */
-    @Export(name="tpspPasswordProctectionWarningTrigger", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> tpspPasswordProctectionWarningTrigger;
-
-    /**
-     * @return Third party signal provider password protection warning trigger
-     * 
-     */
-    public Output<Optional<String>> tpspPasswordProctectionWarningTrigger() {
-        return Codegen.optional(this.tpspPasswordProctectionWarningTrigger);
-    }
-    /**
-     * Third party signal provider realtime url check mode
-     * 
-     */
-    @Export(name="tpspRealtimeUrlCheckMode", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> tpspRealtimeUrlCheckMode;
-
-    /**
-     * @return Third party signal provider realtime url check mode
-     * 
-     */
-    public Output<Optional<Boolean>> tpspRealtimeUrlCheckMode() {
-        return Codegen.optional(this.tpspRealtimeUrlCheckMode);
-    }
-    /**
-     * Third party signal provider safe browsing protection level
-     * 
-     */
-    @Export(name="tpspSafeBrowsingProtectionLevel", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> tpspSafeBrowsingProtectionLevel;
-
-    /**
-     * @return Third party signal provider safe browsing protection level
-     * 
-     */
-    public Output<Optional<String>> tpspSafeBrowsingProtectionLevel() {
-        return Codegen.optional(this.tpspSafeBrowsingProtectionLevel);
-    }
-    /**
-     * Third party signal provider screen lock secure
-     * 
-     */
-    @Export(name="tpspScreenLockSecured", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> tpspScreenLockSecured;
-
-    /**
-     * @return Third party signal provider screen lock secure
-     * 
-     */
-    public Output<Optional<Boolean>> tpspScreenLockSecured() {
-        return Codegen.optional(this.tpspScreenLockSecured);
-    }
-    /**
-     * Third party signal provider site isolation enabled
-     * 
-     */
-    @Export(name="tpspSiteIsolationEnabled", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> tpspSiteIsolationEnabled;
-
-    /**
-     * @return Third party signal provider site isolation enabled
-     * 
-     */
-    public Output<Optional<Boolean>> tpspSiteIsolationEnabled() {
-        return Codegen.optional(this.tpspSiteIsolationEnabled);
+    public Output<Optional<DeviceAssuranceChromeosThirdPartySignalProviders>> thirdPartySignalProviders() {
+        return Codegen.optional(this.thirdPartySignalProviders);
     }
 
     /**
@@ -367,7 +233,7 @@ public class DeviceAssuranceChromeos extends com.pulumi.resources.CustomResource
      * @param name The _unique_ name of the resulting resource.
      * @param args The arguments to use to populate this resource's properties.
      */
-    public DeviceAssuranceChromeos(java.lang.String name, @Nullable DeviceAssuranceChromeosArgs args) {
+    public DeviceAssuranceChromeos(java.lang.String name, DeviceAssuranceChromeosArgs args) {
         this(name, args, null);
     }
     /**
@@ -376,7 +242,7 @@ public class DeviceAssuranceChromeos extends com.pulumi.resources.CustomResource
      * @param args The arguments to use to populate this resource's properties.
      * @param options A bag of options that control this resource's behavior.
      */
-    public DeviceAssuranceChromeos(java.lang.String name, @Nullable DeviceAssuranceChromeosArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    public DeviceAssuranceChromeos(java.lang.String name, DeviceAssuranceChromeosArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         super("okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos", name, makeArgs(args, options), makeResourceOptions(options, Codegen.empty()), false);
     }
 
@@ -384,7 +250,7 @@ public class DeviceAssuranceChromeos extends com.pulumi.resources.CustomResource
         super("okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos", name, state, makeResourceOptions(options, id), false);
     }
 
-    private static DeviceAssuranceChromeosArgs makeArgs(@Nullable DeviceAssuranceChromeosArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    private static DeviceAssuranceChromeosArgs makeArgs(DeviceAssuranceChromeosArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         if (options != null && options.getUrn().isPresent()) {
             return null;
         }

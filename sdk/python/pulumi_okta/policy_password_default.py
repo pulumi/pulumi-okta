@@ -33,6 +33,7 @@ class PolicyPasswordDefaultArgs:
                  password_history_count: pulumi.Input[Optional[_builtins.int]] = None,
                  password_lockout_notification_channels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  password_max_age_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 password_max_consecutive_repeating_characters: pulumi.Input[Optional[_builtins.int]] = None,
                  password_max_lockout_attempts: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_age_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_length: pulumi.Input[Optional[_builtins.int]] = None,
@@ -40,6 +41,7 @@ class PolicyPasswordDefaultArgs:
                  password_min_number: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_symbol: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_uppercase: pulumi.Input[Optional[_builtins.int]] = None,
+                 password_oel_statement: pulumi.Input[Optional[_builtins.str]] = None,
                  password_show_lockout_failures: pulumi.Input[Optional[_builtins.bool]] = None,
                  question_min_length: pulumi.Input[Optional[_builtins.int]] = None,
                  question_recovery: pulumi.Input[Optional[_builtins.str]] = None,
@@ -63,6 +65,7 @@ class PolicyPasswordDefaultArgs:
         :param pulumi.Input[_builtins.int] password_history_count: Number of distinct passwords that must be created before they can be reused: 0 = none. Default: `4`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] password_lockout_notification_channels: Notification channels to use to notify a user when their account has been locked.
         :param pulumi.Input[_builtins.int] password_max_age_days: Length in days a password is valid before expiry: 0 = no limit. Default: `0`
+        :param pulumi.Input[_builtins.int] password_max_consecutive_repeating_characters: Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
         :param pulumi.Input[_builtins.int] password_max_lockout_attempts: Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
         :param pulumi.Input[_builtins.int] password_min_age_minutes: Minimum time interval in minutes between password changes: 0 = no limit. Default: `0`
         :param pulumi.Input[_builtins.int] password_min_length: Minimum password length. Default is `8`.
@@ -70,6 +73,7 @@ class PolicyPasswordDefaultArgs:
         :param pulumi.Input[_builtins.int] password_min_number: If a password must contain at least one number: 0 = no, 1 = yes. Default = `1`
         :param pulumi.Input[_builtins.int] password_min_symbol: If a password must contain at least one symbol (!@#$%^&*): 0 = no, 1 = yes. Default = `0`
         :param pulumi.Input[_builtins.int] password_min_uppercase: If a password must contain at least one upper case letter: 0 = no, 1 = yes. Default = 1
+        :param pulumi.Input[_builtins.str] password_oel_statement: An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
         :param pulumi.Input[_builtins.bool] password_show_lockout_failures: If a user should be informed when their account is locked. Default: `false`
         :param pulumi.Input[_builtins.int] question_min_length: Min length of the password recovery question answer. Default: `4`
         :param pulumi.Input[_builtins.str] question_recovery: Enable or disable security question password recovery: ACTIVE or INACTIVE. Default: `ACTIVE`
@@ -105,6 +109,8 @@ class PolicyPasswordDefaultArgs:
             pulumi.set(__self__, "password_lockout_notification_channels", password_lockout_notification_channels)
         if password_max_age_days is not None:
             pulumi.set(__self__, "password_max_age_days", password_max_age_days)
+        if password_max_consecutive_repeating_characters is not None:
+            pulumi.set(__self__, "password_max_consecutive_repeating_characters", password_max_consecutive_repeating_characters)
         if password_max_lockout_attempts is not None:
             pulumi.set(__self__, "password_max_lockout_attempts", password_max_lockout_attempts)
         if password_min_age_minutes is not None:
@@ -119,6 +125,8 @@ class PolicyPasswordDefaultArgs:
             pulumi.set(__self__, "password_min_symbol", password_min_symbol)
         if password_min_uppercase is not None:
             pulumi.set(__self__, "password_min_uppercase", password_min_uppercase)
+        if password_oel_statement is not None:
+            pulumi.set(__self__, "password_oel_statement", password_oel_statement)
         if password_show_lockout_failures is not None:
             pulumi.set(__self__, "password_show_lockout_failures", password_show_lockout_failures)
         if question_min_length is not None:
@@ -301,6 +309,18 @@ class PolicyPasswordDefaultArgs:
         pulumi.set(self, "password_max_age_days", value)
 
     @_builtins.property
+    @pulumi.getter(name="passwordMaxConsecutiveRepeatingCharacters")
+    def password_max_consecutive_repeating_characters(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+        """
+        return pulumi.get(self, "password_max_consecutive_repeating_characters")
+
+    @password_max_consecutive_repeating_characters.setter
+    def password_max_consecutive_repeating_characters(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "password_max_consecutive_repeating_characters", value)
+
+    @_builtins.property
     @pulumi.getter(name="passwordMaxLockoutAttempts")
     def password_max_lockout_attempts(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -383,6 +403,18 @@ class PolicyPasswordDefaultArgs:
     @password_min_uppercase.setter
     def password_min_uppercase(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "password_min_uppercase", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordOelStatement")
+    def password_oel_statement(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
+        """
+        return pulumi.get(self, "password_oel_statement")
+
+    @password_oel_statement.setter
+    def password_oel_statement(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password_oel_statement", value)
 
     @_builtins.property
     @pulumi.getter(name="passwordShowLockoutFailures")
@@ -478,6 +510,7 @@ class _PolicyPasswordDefaultState:
                  password_history_count: pulumi.Input[Optional[_builtins.int]] = None,
                  password_lockout_notification_channels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  password_max_age_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 password_max_consecutive_repeating_characters: pulumi.Input[Optional[_builtins.int]] = None,
                  password_max_lockout_attempts: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_age_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_length: pulumi.Input[Optional[_builtins.int]] = None,
@@ -485,6 +518,7 @@ class _PolicyPasswordDefaultState:
                  password_min_number: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_symbol: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_uppercase: pulumi.Input[Optional[_builtins.int]] = None,
+                 password_oel_statement: pulumi.Input[Optional[_builtins.str]] = None,
                  password_show_lockout_failures: pulumi.Input[Optional[_builtins.bool]] = None,
                  priority: pulumi.Input[Optional[_builtins.int]] = None,
                  question_min_length: pulumi.Input[Optional[_builtins.int]] = None,
@@ -514,6 +548,7 @@ class _PolicyPasswordDefaultState:
         :param pulumi.Input[_builtins.int] password_history_count: Number of distinct passwords that must be created before they can be reused: 0 = none. Default: `4`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] password_lockout_notification_channels: Notification channels to use to notify a user when their account has been locked.
         :param pulumi.Input[_builtins.int] password_max_age_days: Length in days a password is valid before expiry: 0 = no limit. Default: `0`
+        :param pulumi.Input[_builtins.int] password_max_consecutive_repeating_characters: Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
         :param pulumi.Input[_builtins.int] password_max_lockout_attempts: Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
         :param pulumi.Input[_builtins.int] password_min_age_minutes: Minimum time interval in minutes between password changes: 0 = no limit. Default: `0`
         :param pulumi.Input[_builtins.int] password_min_length: Minimum password length. Default is `8`.
@@ -521,6 +556,7 @@ class _PolicyPasswordDefaultState:
         :param pulumi.Input[_builtins.int] password_min_number: If a password must contain at least one number: 0 = no, 1 = yes. Default = `1`
         :param pulumi.Input[_builtins.int] password_min_symbol: If a password must contain at least one symbol (!@#$%^&*): 0 = no, 1 = yes. Default = `0`
         :param pulumi.Input[_builtins.int] password_min_uppercase: If a password must contain at least one upper case letter: 0 = no, 1 = yes. Default = 1
+        :param pulumi.Input[_builtins.str] password_oel_statement: An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
         :param pulumi.Input[_builtins.bool] password_show_lockout_failures: If a user should be informed when their account is locked. Default: `false`
         :param pulumi.Input[_builtins.int] priority: Default policy priority
         :param pulumi.Input[_builtins.int] question_min_length: Min length of the password recovery question answer. Default: `4`
@@ -566,6 +602,8 @@ class _PolicyPasswordDefaultState:
             pulumi.set(__self__, "password_lockout_notification_channels", password_lockout_notification_channels)
         if password_max_age_days is not None:
             pulumi.set(__self__, "password_max_age_days", password_max_age_days)
+        if password_max_consecutive_repeating_characters is not None:
+            pulumi.set(__self__, "password_max_consecutive_repeating_characters", password_max_consecutive_repeating_characters)
         if password_max_lockout_attempts is not None:
             pulumi.set(__self__, "password_max_lockout_attempts", password_max_lockout_attempts)
         if password_min_age_minutes is not None:
@@ -580,6 +618,8 @@ class _PolicyPasswordDefaultState:
             pulumi.set(__self__, "password_min_symbol", password_min_symbol)
         if password_min_uppercase is not None:
             pulumi.set(__self__, "password_min_uppercase", password_min_uppercase)
+        if password_oel_statement is not None:
+            pulumi.set(__self__, "password_oel_statement", password_oel_statement)
         if password_show_lockout_failures is not None:
             pulumi.set(__self__, "password_show_lockout_failures", password_show_lockout_failures)
         if priority is not None:
@@ -814,6 +854,18 @@ class _PolicyPasswordDefaultState:
         pulumi.set(self, "password_max_age_days", value)
 
     @_builtins.property
+    @pulumi.getter(name="passwordMaxConsecutiveRepeatingCharacters")
+    def password_max_consecutive_repeating_characters(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+        """
+        return pulumi.get(self, "password_max_consecutive_repeating_characters")
+
+    @password_max_consecutive_repeating_characters.setter
+    def password_max_consecutive_repeating_characters(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "password_max_consecutive_repeating_characters", value)
+
+    @_builtins.property
     @pulumi.getter(name="passwordMaxLockoutAttempts")
     def password_max_lockout_attempts(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -896,6 +948,18 @@ class _PolicyPasswordDefaultState:
     @password_min_uppercase.setter
     def password_min_uppercase(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "password_min_uppercase", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordOelStatement")
+    def password_oel_statement(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
+        """
+        return pulumi.get(self, "password_oel_statement")
+
+    @password_oel_statement.setter
+    def password_oel_statement(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password_oel_statement", value)
 
     @_builtins.property
     @pulumi.getter(name="passwordShowLockoutFailures")
@@ -1014,6 +1078,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
                  password_history_count: pulumi.Input[Optional[_builtins.int]] = None,
                  password_lockout_notification_channels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  password_max_age_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 password_max_consecutive_repeating_characters: pulumi.Input[Optional[_builtins.int]] = None,
                  password_max_lockout_attempts: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_age_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_length: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1021,6 +1086,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
                  password_min_number: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_symbol: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_uppercase: pulumi.Input[Optional[_builtins.int]] = None,
+                 password_oel_statement: pulumi.Input[Optional[_builtins.str]] = None,
                  password_show_lockout_failures: pulumi.Input[Optional[_builtins.bool]] = None,
                  question_min_length: pulumi.Input[Optional[_builtins.int]] = None,
                  question_recovery: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1076,6 +1142,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] password_history_count: Number of distinct passwords that must be created before they can be reused: 0 = none. Default: `4`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] password_lockout_notification_channels: Notification channels to use to notify a user when their account has been locked.
         :param pulumi.Input[_builtins.int] password_max_age_days: Length in days a password is valid before expiry: 0 = no limit. Default: `0`
+        :param pulumi.Input[_builtins.int] password_max_consecutive_repeating_characters: Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
         :param pulumi.Input[_builtins.int] password_max_lockout_attempts: Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
         :param pulumi.Input[_builtins.int] password_min_age_minutes: Minimum time interval in minutes between password changes: 0 = no limit. Default: `0`
         :param pulumi.Input[_builtins.int] password_min_length: Minimum password length. Default is `8`.
@@ -1083,6 +1150,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] password_min_number: If a password must contain at least one number: 0 = no, 1 = yes. Default = `1`
         :param pulumi.Input[_builtins.int] password_min_symbol: If a password must contain at least one symbol (!@#$%^&*): 0 = no, 1 = yes. Default = `0`
         :param pulumi.Input[_builtins.int] password_min_uppercase: If a password must contain at least one upper case letter: 0 = no, 1 = yes. Default = 1
+        :param pulumi.Input[_builtins.str] password_oel_statement: An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
         :param pulumi.Input[_builtins.bool] password_show_lockout_failures: If a user should be informed when their account is locked. Default: `false`
         :param pulumi.Input[_builtins.int] question_min_length: Min length of the password recovery question answer. Default: `4`
         :param pulumi.Input[_builtins.str] question_recovery: Enable or disable security question password recovery: ACTIVE or INACTIVE. Default: `ACTIVE`
@@ -1157,6 +1225,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
                  password_history_count: pulumi.Input[Optional[_builtins.int]] = None,
                  password_lockout_notification_channels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  password_max_age_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 password_max_consecutive_repeating_characters: pulumi.Input[Optional[_builtins.int]] = None,
                  password_max_lockout_attempts: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_age_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_length: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1164,6 +1233,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
                  password_min_number: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_symbol: pulumi.Input[Optional[_builtins.int]] = None,
                  password_min_uppercase: pulumi.Input[Optional[_builtins.int]] = None,
+                 password_oel_statement: pulumi.Input[Optional[_builtins.str]] = None,
                  password_show_lockout_failures: pulumi.Input[Optional[_builtins.bool]] = None,
                  question_min_length: pulumi.Input[Optional[_builtins.int]] = None,
                  question_recovery: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1193,6 +1263,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
             __props__.__dict__["password_history_count"] = password_history_count
             __props__.__dict__["password_lockout_notification_channels"] = password_lockout_notification_channels
             __props__.__dict__["password_max_age_days"] = password_max_age_days
+            __props__.__dict__["password_max_consecutive_repeating_characters"] = password_max_consecutive_repeating_characters
             __props__.__dict__["password_max_lockout_attempts"] = password_max_lockout_attempts
             __props__.__dict__["password_min_age_minutes"] = password_min_age_minutes
             __props__.__dict__["password_min_length"] = password_min_length
@@ -1200,6 +1271,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
             __props__.__dict__["password_min_number"] = password_min_number
             __props__.__dict__["password_min_symbol"] = password_min_symbol
             __props__.__dict__["password_min_uppercase"] = password_min_uppercase
+            __props__.__dict__["password_oel_statement"] = password_oel_statement
             __props__.__dict__["password_show_lockout_failures"] = password_show_lockout_failures
             __props__.__dict__["question_min_length"] = question_min_length
             __props__.__dict__["question_recovery"] = question_recovery
@@ -1240,6 +1312,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
             password_history_count: pulumi.Input[Optional[_builtins.int]] = None,
             password_lockout_notification_channels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             password_max_age_days: pulumi.Input[Optional[_builtins.int]] = None,
+            password_max_consecutive_repeating_characters: pulumi.Input[Optional[_builtins.int]] = None,
             password_max_lockout_attempts: pulumi.Input[Optional[_builtins.int]] = None,
             password_min_age_minutes: pulumi.Input[Optional[_builtins.int]] = None,
             password_min_length: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1247,6 +1320,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
             password_min_number: pulumi.Input[Optional[_builtins.int]] = None,
             password_min_symbol: pulumi.Input[Optional[_builtins.int]] = None,
             password_min_uppercase: pulumi.Input[Optional[_builtins.int]] = None,
+            password_oel_statement: pulumi.Input[Optional[_builtins.str]] = None,
             password_show_lockout_failures: pulumi.Input[Optional[_builtins.bool]] = None,
             priority: pulumi.Input[Optional[_builtins.int]] = None,
             question_min_length: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1280,6 +1354,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] password_history_count: Number of distinct passwords that must be created before they can be reused: 0 = none. Default: `4`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] password_lockout_notification_channels: Notification channels to use to notify a user when their account has been locked.
         :param pulumi.Input[_builtins.int] password_max_age_days: Length in days a password is valid before expiry: 0 = no limit. Default: `0`
+        :param pulumi.Input[_builtins.int] password_max_consecutive_repeating_characters: Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
         :param pulumi.Input[_builtins.int] password_max_lockout_attempts: Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
         :param pulumi.Input[_builtins.int] password_min_age_minutes: Minimum time interval in minutes between password changes: 0 = no limit. Default: `0`
         :param pulumi.Input[_builtins.int] password_min_length: Minimum password length. Default is `8`.
@@ -1287,6 +1362,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] password_min_number: If a password must contain at least one number: 0 = no, 1 = yes. Default = `1`
         :param pulumi.Input[_builtins.int] password_min_symbol: If a password must contain at least one symbol (!@#$%^&*): 0 = no, 1 = yes. Default = `0`
         :param pulumi.Input[_builtins.int] password_min_uppercase: If a password must contain at least one upper case letter: 0 = no, 1 = yes. Default = 1
+        :param pulumi.Input[_builtins.str] password_oel_statement: An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
         :param pulumi.Input[_builtins.bool] password_show_lockout_failures: If a user should be informed when their account is locked. Default: `false`
         :param pulumi.Input[_builtins.int] priority: Default policy priority
         :param pulumi.Input[_builtins.int] question_min_length: Min length of the password recovery question answer. Default: `4`
@@ -1318,6 +1394,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
         __props__.__dict__["password_history_count"] = password_history_count
         __props__.__dict__["password_lockout_notification_channels"] = password_lockout_notification_channels
         __props__.__dict__["password_max_age_days"] = password_max_age_days
+        __props__.__dict__["password_max_consecutive_repeating_characters"] = password_max_consecutive_repeating_characters
         __props__.__dict__["password_max_lockout_attempts"] = password_max_lockout_attempts
         __props__.__dict__["password_min_age_minutes"] = password_min_age_minutes
         __props__.__dict__["password_min_length"] = password_min_length
@@ -1325,6 +1402,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
         __props__.__dict__["password_min_number"] = password_min_number
         __props__.__dict__["password_min_symbol"] = password_min_symbol
         __props__.__dict__["password_min_uppercase"] = password_min_uppercase
+        __props__.__dict__["password_oel_statement"] = password_oel_statement
         __props__.__dict__["password_show_lockout_failures"] = password_show_lockout_failures
         __props__.__dict__["priority"] = priority
         __props__.__dict__["question_min_length"] = question_min_length
@@ -1356,6 +1434,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
             password_history_count: pulumi.Input[Optional[_builtins.int]] = None,
             password_lockout_notification_channels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             password_max_age_days: pulumi.Input[Optional[_builtins.int]] = None,
+            password_max_consecutive_repeating_characters: pulumi.Input[Optional[_builtins.int]] = None,
             password_max_lockout_attempts: pulumi.Input[Optional[_builtins.int]] = None,
             password_min_age_minutes: pulumi.Input[Optional[_builtins.int]] = None,
             password_min_length: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1363,6 +1442,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
             password_min_number: pulumi.Input[Optional[_builtins.int]] = None,
             password_min_symbol: pulumi.Input[Optional[_builtins.int]] = None,
             password_min_uppercase: pulumi.Input[Optional[_builtins.int]] = None,
+            password_oel_statement: pulumi.Input[Optional[_builtins.str]] = None,
             password_show_lockout_failures: pulumi.Input[Optional[_builtins.bool]] = None,
             priority: pulumi.Input[Optional[_builtins.int]] = None,
             question_min_length: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1390,6 +1470,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
         __props__["passwordHistoryCount"] = password_history_count
         __props__["passwordLockoutNotificationChannels"] = password_lockout_notification_channels
         __props__["passwordMaxAgeDays"] = password_max_age_days
+        __props__["passwordMaxConsecutiveRepeatingCharacters"] = password_max_consecutive_repeating_characters
         __props__["passwordMaxLockoutAttempts"] = password_max_lockout_attempts
         __props__["passwordMinAgeMinutes"] = password_min_age_minutes
         __props__["passwordMinLength"] = password_min_length
@@ -1397,6 +1478,7 @@ class PolicyPasswordDefault(pulumi.CustomResource):
         __props__["passwordMinNumber"] = password_min_number
         __props__["passwordMinSymbol"] = password_min_symbol
         __props__["passwordMinUppercase"] = password_min_uppercase
+        __props__["passwordOelStatement"] = password_oel_statement
         __props__["passwordShowLockoutFailures"] = password_show_lockout_failures
         __props__["priority"] = priority
         __props__["questionMinLength"] = question_min_length
@@ -1552,6 +1634,14 @@ class PolicyPasswordDefault(pulumi.CustomResource):
         return pulumi.get(self, "password_max_age_days")
 
     @_builtins.property
+    @pulumi.getter(name="passwordMaxConsecutiveRepeatingCharacters")
+    def password_max_consecutive_repeating_characters(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+        """
+        return pulumi.get(self, "password_max_consecutive_repeating_characters")
+
+    @_builtins.property
     @pulumi.getter(name="passwordMaxLockoutAttempts")
     def password_max_lockout_attempts(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
@@ -1606,6 +1696,14 @@ class PolicyPasswordDefault(pulumi.CustomResource):
         If a password must contain at least one upper case letter: 0 = no, 1 = yes. Default = 1
         """
         return pulumi.get(self, "password_min_uppercase")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordOelStatement")
+    def password_oel_statement(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
+        """
+        return pulumi.get(self, "password_oel_statement")
 
     @_builtins.property
     @pulumi.getter(name="passwordShowLockoutFailures")

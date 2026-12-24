@@ -470,14 +470,14 @@ public class Oidc extends com.pulumi.resources.CustomResource {
         return this.scopes;
     }
     /**
-     * OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true.
+     * OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource&#39;s attribute), the check is deferred and runs again at apply time.
      * 
      */
     @Export(name="sloUrl", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> sloUrl;
 
     /**
-     * @return OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true.
+     * @return OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource&#39;s attribute), the check is deferred and runs again at apply time.
      * 
      */
     public Output<Optional<String>> sloUrl() {

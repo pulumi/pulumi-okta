@@ -5,9 +5,13 @@ package com.pulumi.okta.policy.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.okta.policy.inputs.DeviceAssuranceAndroidDiskEncryptionTypeArgs;
+import com.pulumi.okta.policy.inputs.DeviceAssuranceAndroidGracePeriodArgs;
+import com.pulumi.okta.policy.inputs.DeviceAssuranceAndroidOsVersionArgs;
+import com.pulumi.okta.policy.inputs.DeviceAssuranceAndroidScreenLockTypeArgs;
+import com.pulumi.okta.policy.inputs.DeviceAssuranceAndroidThirdPartySignalProvidersArgs;
 import java.lang.Boolean;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -18,14 +22,14 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
     public static final DeviceAssuranceAndroidState Empty = new DeviceAssuranceAndroidState();
 
     /**
-     * Created by
+     * CreatedBy
      * 
      */
     @Import(name="createdBy")
     private @Nullable Output<String> createdBy;
 
     /**
-     * @return Created by
+     * @return CreatedBy
      * 
      */
     public Optional<Output<String>> createdBy() {
@@ -33,33 +37,48 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
     }
 
     /**
-     * Created date
-     * 
-     */
-    @Import(name="createdDate")
-    private @Nullable Output<String> createdDate;
-
-    /**
-     * @return Created date
-     * 
-     */
-    public Optional<Output<String>> createdDate() {
-        return Optional.ofNullable(this.createdDate);
-    }
-
-    /**
      * List of disk encryption type, can be `FULL`, `USER`
      * 
      */
-    @Import(name="diskEncryptionTypes")
-    private @Nullable Output<List<String>> diskEncryptionTypes;
+    @Import(name="diskEncryptionType")
+    private @Nullable Output<DeviceAssuranceAndroidDiskEncryptionTypeArgs> diskEncryptionType;
 
     /**
      * @return List of disk encryption type, can be `FULL`, `USER`
      * 
      */
-    public Optional<Output<List<String>>> diskEncryptionTypes() {
-        return Optional.ofNullable(this.diskEncryptionTypes);
+    public Optional<Output<DeviceAssuranceAndroidDiskEncryptionTypeArgs>> diskEncryptionType() {
+        return Optional.ofNullable(this.diskEncryptionType);
+    }
+
+    /**
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+     * 
+     */
+    @Import(name="displayRemediationMode")
+    private @Nullable Output<String> displayRemediationMode;
+
+    /**
+     * @return Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+     * 
+     */
+    public Optional<Output<String>> displayRemediationMode() {
+        return Optional.ofNullable(this.displayRemediationMode);
+    }
+
+    /**
+     * Represents the Grace Period configuration for the device assurance policy
+     * 
+     */
+    @Import(name="gracePeriod")
+    private @Nullable Output<DeviceAssuranceAndroidGracePeriodArgs> gracePeriod;
+
+    /**
+     * @return Represents the Grace Period configuration for the device assurance policy
+     * 
+     */
+    public Optional<Output<DeviceAssuranceAndroidGracePeriodArgs>> gracePeriod() {
+        return Optional.ofNullable(this.gracePeriod);
     }
 
     /**
@@ -78,29 +97,14 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
     }
 
     /**
-     * Last update
-     * 
-     */
-    @Import(name="lastUpdate")
-    private @Nullable Output<String> lastUpdate;
-
-    /**
-     * @return Last update
-     * 
-     */
-    public Optional<Output<String>> lastUpdate() {
-        return Optional.ofNullable(this.lastUpdate);
-    }
-
-    /**
-     * Last updated by
+     * LastUpdatedBy
      * 
      */
     @Import(name="lastUpdatedBy")
     private @Nullable Output<String> lastUpdatedBy;
 
     /**
-     * @return Last updated by
+     * @return LastUpdatedBy
      * 
      */
     public Optional<Output<String>> lastUpdatedBy() {
@@ -108,14 +112,14 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
     }
 
     /**
-     * Policy device assurance name
+     * Display name of the device assurance policy.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Policy device assurance name
+     * @return Display name of the device assurance policy.
      * 
      */
     public Optional<Output<String>> name() {
@@ -123,29 +127,29 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
     }
 
     /**
-     * Minimum os version of the device in the device assurance policy.
+     * Specifies the OS version requirement.
      * 
      */
     @Import(name="osVersion")
-    private @Nullable Output<String> osVersion;
+    private @Nullable Output<DeviceAssuranceAndroidOsVersionArgs> osVersion;
 
     /**
-     * @return Minimum os version of the device in the device assurance policy.
+     * @return Specifies the OS version requirement.
      * 
      */
-    public Optional<Output<String>> osVersion() {
+    public Optional<Output<DeviceAssuranceAndroidOsVersionArgs>> osVersion() {
         return Optional.ofNullable(this.osVersion);
     }
 
     /**
-     * Policy device assurance platform
+     * Discriminator field identifying the variant type. Must be set to `&#34;ANDROID&#34;`.
      * 
      */
     @Import(name="platform")
     private @Nullable Output<String> platform;
 
     /**
-     * @return Policy device assurance platform
+     * @return Discriminator field identifying the variant type. Must be set to `&#34;ANDROID&#34;`.
      * 
      */
     public Optional<Output<String>> platform() {
@@ -156,46 +160,62 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
      * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      * 
      */
-    @Import(name="screenlockTypes")
-    private @Nullable Output<List<String>> screenlockTypes;
+    @Import(name="screenLockType")
+    private @Nullable Output<DeviceAssuranceAndroidScreenLockTypeArgs> screenLockType;
 
     /**
      * @return List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      * 
      */
-    public Optional<Output<List<String>>> screenlockTypes() {
-        return Optional.ofNullable(this.screenlockTypes);
+    public Optional<Output<DeviceAssuranceAndroidScreenLockTypeArgs>> screenLockType() {
+        return Optional.ofNullable(this.screenLockType);
     }
 
     /**
-     * Indicates if the device contains a secure hardware functionality
+     * Indicates if the device contains a secure hardware functionality.
      * 
      */
     @Import(name="secureHardwarePresent")
     private @Nullable Output<Boolean> secureHardwarePresent;
 
     /**
-     * @return Indicates if the device contains a secure hardware functionality
+     * @return Indicates if the device contains a secure hardware functionality.
      * 
      */
     public Optional<Output<Boolean>> secureHardwarePresent() {
         return Optional.ofNullable(this.secureHardwarePresent);
     }
 
+    /**
+     * Settings for third-party signal providers (based on the `ANDROID` platform)
+     * 
+     */
+    @Import(name="thirdPartySignalProviders")
+    private @Nullable Output<DeviceAssuranceAndroidThirdPartySignalProvidersArgs> thirdPartySignalProviders;
+
+    /**
+     * @return Settings for third-party signal providers (based on the `ANDROID` platform)
+     * 
+     */
+    public Optional<Output<DeviceAssuranceAndroidThirdPartySignalProvidersArgs>> thirdPartySignalProviders() {
+        return Optional.ofNullable(this.thirdPartySignalProviders);
+    }
+
     private DeviceAssuranceAndroidState() {}
 
     private DeviceAssuranceAndroidState(DeviceAssuranceAndroidState $) {
         this.createdBy = $.createdBy;
-        this.createdDate = $.createdDate;
-        this.diskEncryptionTypes = $.diskEncryptionTypes;
+        this.diskEncryptionType = $.diskEncryptionType;
+        this.displayRemediationMode = $.displayRemediationMode;
+        this.gracePeriod = $.gracePeriod;
         this.jailbreak = $.jailbreak;
-        this.lastUpdate = $.lastUpdate;
         this.lastUpdatedBy = $.lastUpdatedBy;
         this.name = $.name;
         this.osVersion = $.osVersion;
         this.platform = $.platform;
-        this.screenlockTypes = $.screenlockTypes;
+        this.screenLockType = $.screenLockType;
         this.secureHardwarePresent = $.secureHardwarePresent;
+        this.thirdPartySignalProviders = $.thirdPartySignalProviders;
     }
 
     public static Builder builder() {
@@ -217,7 +237,7 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createdBy Created by
+         * @param createdBy CreatedBy
          * 
          * @return builder
          * 
@@ -228,7 +248,7 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createdBy Created by
+         * @param createdBy CreatedBy
          * 
          * @return builder
          * 
@@ -238,55 +258,66 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createdDate Created date
+         * @param diskEncryptionType List of disk encryption type, can be `FULL`, `USER`
          * 
          * @return builder
          * 
          */
-        public Builder createdDate(@Nullable Output<String> createdDate) {
-            $.createdDate = createdDate;
+        public Builder diskEncryptionType(@Nullable Output<DeviceAssuranceAndroidDiskEncryptionTypeArgs> diskEncryptionType) {
+            $.diskEncryptionType = diskEncryptionType;
             return this;
         }
 
         /**
-         * @param createdDate Created date
+         * @param diskEncryptionType List of disk encryption type, can be `FULL`, `USER`
          * 
          * @return builder
          * 
          */
-        public Builder createdDate(String createdDate) {
-            return createdDate(Output.of(createdDate));
+        public Builder diskEncryptionType(DeviceAssuranceAndroidDiskEncryptionTypeArgs diskEncryptionType) {
+            return diskEncryptionType(Output.of(diskEncryptionType));
         }
 
         /**
-         * @param diskEncryptionTypes List of disk encryption type, can be `FULL`, `USER`
+         * @param displayRemediationMode Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
          * 
          * @return builder
          * 
          */
-        public Builder diskEncryptionTypes(@Nullable Output<List<String>> diskEncryptionTypes) {
-            $.diskEncryptionTypes = diskEncryptionTypes;
+        public Builder displayRemediationMode(@Nullable Output<String> displayRemediationMode) {
+            $.displayRemediationMode = displayRemediationMode;
             return this;
         }
 
         /**
-         * @param diskEncryptionTypes List of disk encryption type, can be `FULL`, `USER`
+         * @param displayRemediationMode Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
          * 
          * @return builder
          * 
          */
-        public Builder diskEncryptionTypes(List<String> diskEncryptionTypes) {
-            return diskEncryptionTypes(Output.of(diskEncryptionTypes));
+        public Builder displayRemediationMode(String displayRemediationMode) {
+            return displayRemediationMode(Output.of(displayRemediationMode));
         }
 
         /**
-         * @param diskEncryptionTypes List of disk encryption type, can be `FULL`, `USER`
+         * @param gracePeriod Represents the Grace Period configuration for the device assurance policy
          * 
          * @return builder
          * 
          */
-        public Builder diskEncryptionTypes(String... diskEncryptionTypes) {
-            return diskEncryptionTypes(List.of(diskEncryptionTypes));
+        public Builder gracePeriod(@Nullable Output<DeviceAssuranceAndroidGracePeriodArgs> gracePeriod) {
+            $.gracePeriod = gracePeriod;
+            return this;
+        }
+
+        /**
+         * @param gracePeriod Represents the Grace Period configuration for the device assurance policy
+         * 
+         * @return builder
+         * 
+         */
+        public Builder gracePeriod(DeviceAssuranceAndroidGracePeriodArgs gracePeriod) {
+            return gracePeriod(Output.of(gracePeriod));
         }
 
         /**
@@ -311,28 +342,7 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param lastUpdate Last update
-         * 
-         * @return builder
-         * 
-         */
-        public Builder lastUpdate(@Nullable Output<String> lastUpdate) {
-            $.lastUpdate = lastUpdate;
-            return this;
-        }
-
-        /**
-         * @param lastUpdate Last update
-         * 
-         * @return builder
-         * 
-         */
-        public Builder lastUpdate(String lastUpdate) {
-            return lastUpdate(Output.of(lastUpdate));
-        }
-
-        /**
-         * @param lastUpdatedBy Last updated by
+         * @param lastUpdatedBy LastUpdatedBy
          * 
          * @return builder
          * 
@@ -343,7 +353,7 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param lastUpdatedBy Last updated by
+         * @param lastUpdatedBy LastUpdatedBy
          * 
          * @return builder
          * 
@@ -353,7 +363,7 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param name Policy device assurance name
+         * @param name Display name of the device assurance policy.
          * 
          * @return builder
          * 
@@ -364,7 +374,7 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param name Policy device assurance name
+         * @param name Display name of the device assurance policy.
          * 
          * @return builder
          * 
@@ -374,28 +384,28 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param osVersion Minimum os version of the device in the device assurance policy.
+         * @param osVersion Specifies the OS version requirement.
          * 
          * @return builder
          * 
          */
-        public Builder osVersion(@Nullable Output<String> osVersion) {
+        public Builder osVersion(@Nullable Output<DeviceAssuranceAndroidOsVersionArgs> osVersion) {
             $.osVersion = osVersion;
             return this;
         }
 
         /**
-         * @param osVersion Minimum os version of the device in the device assurance policy.
+         * @param osVersion Specifies the OS version requirement.
          * 
          * @return builder
          * 
          */
-        public Builder osVersion(String osVersion) {
+        public Builder osVersion(DeviceAssuranceAndroidOsVersionArgs osVersion) {
             return osVersion(Output.of(osVersion));
         }
 
         /**
-         * @param platform Policy device assurance platform
+         * @param platform Discriminator field identifying the variant type. Must be set to `&#34;ANDROID&#34;`.
          * 
          * @return builder
          * 
@@ -406,7 +416,7 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param platform Policy device assurance platform
+         * @param platform Discriminator field identifying the variant type. Must be set to `&#34;ANDROID&#34;`.
          * 
          * @return builder
          * 
@@ -416,38 +426,28 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param screenlockTypes List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+         * @param screenLockType List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
          * 
          * @return builder
          * 
          */
-        public Builder screenlockTypes(@Nullable Output<List<String>> screenlockTypes) {
-            $.screenlockTypes = screenlockTypes;
+        public Builder screenLockType(@Nullable Output<DeviceAssuranceAndroidScreenLockTypeArgs> screenLockType) {
+            $.screenLockType = screenLockType;
             return this;
         }
 
         /**
-         * @param screenlockTypes List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+         * @param screenLockType List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
          * 
          * @return builder
          * 
          */
-        public Builder screenlockTypes(List<String> screenlockTypes) {
-            return screenlockTypes(Output.of(screenlockTypes));
+        public Builder screenLockType(DeviceAssuranceAndroidScreenLockTypeArgs screenLockType) {
+            return screenLockType(Output.of(screenLockType));
         }
 
         /**
-         * @param screenlockTypes List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-         * 
-         * @return builder
-         * 
-         */
-        public Builder screenlockTypes(String... screenlockTypes) {
-            return screenlockTypes(List.of(screenlockTypes));
-        }
-
-        /**
-         * @param secureHardwarePresent Indicates if the device contains a secure hardware functionality
+         * @param secureHardwarePresent Indicates if the device contains a secure hardware functionality.
          * 
          * @return builder
          * 
@@ -458,13 +458,34 @@ public final class DeviceAssuranceAndroidState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param secureHardwarePresent Indicates if the device contains a secure hardware functionality
+         * @param secureHardwarePresent Indicates if the device contains a secure hardware functionality.
          * 
          * @return builder
          * 
          */
         public Builder secureHardwarePresent(Boolean secureHardwarePresent) {
             return secureHardwarePresent(Output.of(secureHardwarePresent));
+        }
+
+        /**
+         * @param thirdPartySignalProviders Settings for third-party signal providers (based on the `ANDROID` platform)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder thirdPartySignalProviders(@Nullable Output<DeviceAssuranceAndroidThirdPartySignalProvidersArgs> thirdPartySignalProviders) {
+            $.thirdPartySignalProviders = thirdPartySignalProviders;
+            return this;
+        }
+
+        /**
+         * @param thirdPartySignalProviders Settings for third-party signal providers (based on the `ANDROID` platform)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder thirdPartySignalProviders(DeviceAssuranceAndroidThirdPartySignalProvidersArgs thirdPartySignalProviders) {
+            return thirdPartySignalProviders(Output.of(thirdPartySignalProviders));
         }
 
         public DeviceAssuranceAndroidState build() {

@@ -5,6 +5,26 @@ import * as pulumi from "@pulumi/pulumi";
 import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 
+export interface A2aServersAuthorizationServerAuthorizationServer {
+    id: string;
+    issuer: string;
+    orn: string;
+    status: string;
+    subjectMappingExpression: string;
+    type: string;
+}
+
+export interface AgentGatewayProfile {
+    /**
+     * Description of the agent gateway
+     */
+    description?: string;
+    /**
+     * Human-readable display name for the agent gateway
+     */
+    displayName: string;
+}
+
 export interface AgentPoolUpdateAgent {
     /**
      * The unique identifier of the agent.
@@ -37,6 +57,492 @@ export interface AgentPoolUpdateSchedule {
      * Timezone of where the scheduled job takes place.
      */
     timezone?: string;
+}
+
+export interface AiAgentOauthClient {
+    /**
+     * The HTTPS URL of the agent's Client ID Metadata Document (CIMD).
+     */
+    clientIdMatchPattern?: string;
+    /**
+     * OAuth client type. Okta sets a default when omitted.
+     */
+    type: string;
+}
+
+export interface AiAgentProfile {
+    /**
+     * Description of the AI agent.
+     */
+    description?: string;
+    /**
+     * Unique external ID for an AI agent.
+     */
+    externalId?: string;
+    /**
+     * Unique name of the AI agent.
+     */
+    name: string;
+    /**
+     * The hosting platform of the AI agent.
+     */
+    platform?: string;
+}
+
+export interface AiAgentProviderOwners {
+    /**
+     * The resource-owner group [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn).
+     */
+    groupOrn?: string;
+    /**
+     * List of resource-owner user [ORNs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn).
+     */
+    userOrns?: string[];
+}
+
+export interface AiAgentProviderSchedule {
+    /**
+     * The import schedule in cron format, for example `"0 0 * * *"` for daily at midnight.
+     */
+    cron?: string;
+    /**
+     * Time zone the cron expression is evaluated in, for example `"America/New_York"`.
+     */
+    timezone?: string;
+}
+
+export interface AiAgentSignOnProvider {
+    /**
+     * ID of the app instance to bind the workload principal to.
+     */
+    appInstanceId?: string;
+    /**
+     * Sign-on provider type.
+     */
+    type?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitions {
+    /**
+     * The `#base` subschema: Okta's built-in attributes (`name`, `description`, `externalId`, `platform`). You normally leave this out of your configuration. Okta defines the base attributes, and they are only read back when you configure this block or import the resource.
+     */
+    base?: outputs.AiAgentsSchemaDefaultDefinitionsBase;
+    /**
+     * The `#custom` subschema: attributes your org adds to AI agents.
+     */
+    custom?: outputs.AiAgentsSchemaDefaultDefinitionsCustom;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBase {
+    /**
+     * The subschema name.
+     */
+    id: string;
+    /**
+     * The `#base` object properties.
+     */
+    properties?: outputs.AiAgentsSchemaDefaultDefinitionsBaseProperties;
+    /**
+     * Names of the base attributes that are required.
+     */
+    requireds: string[];
+    /**
+     * The object type.
+     */
+    type: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBaseProperties {
+    /**
+     * The AI agent's description.
+     */
+    description?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesDescription;
+    /**
+     * The AI agent's ID on the external platform.
+     */
+    externalId?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalId;
+    /**
+     * The AI agent's name.
+     */
+    name?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesName;
+    /**
+     * The platform the AI agent was built on.
+     */
+    platform?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatform;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesDescription {
+    /**
+     * Description for the schema.
+     */
+    description?: string;
+    /**
+     * Enumerated values of the property
+     */
+    enums?: string[];
+    /**
+     * Defines the source of truth for the property value
+     */
+    master?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionMaster;
+    /**
+     * Maximum character length of a string property
+     */
+    maxLength?: number;
+    /**
+     * Minimum character length of a string property
+     */
+    minLength?: number;
+    /**
+     * Defines the mutability of the property
+     */
+    mutability?: string;
+    /**
+     * Non-empty array of valid JSON schemas.
+     */
+    oneOfs?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionOneOf[];
+    /**
+     * Access control permissions for the property
+     */
+    permissions?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionPermission[];
+    /**
+     * Determines whether the property is required
+     */
+    required?: boolean;
+    /**
+     * Determines the property access scope
+     */
+    scope?: string;
+    /**
+     * Display name for the schema.
+     */
+    title?: string;
+    /**
+     * Type of the root schema.
+     */
+    type?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionMaster {
+    /**
+     * Type of the root schema.
+     */
+    type?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionOneOf {
+    /**
+     * The enumerated value
+     */
+    const?: string;
+    /**
+     * Display name for the schema.
+     */
+    title?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionPermission {
+    /**
+     * Allowed action for the property
+     */
+    action?: string;
+    /**
+     * Security principal
+     */
+    principal?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalId {
+    /**
+     * Description for the schema.
+     */
+    description?: string;
+    /**
+     * Enumerated values of the property
+     */
+    enums?: string[];
+    /**
+     * Defines the source of truth for the property value
+     */
+    master?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdMaster;
+    /**
+     * Maximum character length of a string property
+     */
+    maxLength?: number;
+    /**
+     * Minimum character length of a string property
+     */
+    minLength?: number;
+    /**
+     * Defines the mutability of the property
+     */
+    mutability?: string;
+    /**
+     * Non-empty array of valid JSON schemas.
+     */
+    oneOfs?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdOneOf[];
+    /**
+     * Access control permissions for the property
+     */
+    permissions?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdPermission[];
+    /**
+     * Determines whether the property is required
+     */
+    required?: boolean;
+    /**
+     * Determines the property access scope
+     */
+    scope?: string;
+    /**
+     * Display name for the schema.
+     */
+    title?: string;
+    /**
+     * Type of the root schema.
+     */
+    type?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdMaster {
+    /**
+     * Type of the root schema.
+     */
+    type?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdOneOf {
+    /**
+     * The enumerated value
+     */
+    const?: string;
+    /**
+     * Display name for the schema.
+     */
+    title?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdPermission {
+    /**
+     * Allowed action for the property
+     */
+    action?: string;
+    /**
+     * Security principal
+     */
+    principal?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesName {
+    /**
+     * Description for the schema.
+     */
+    description?: string;
+    /**
+     * Enumerated values of the property
+     */
+    enums?: string[];
+    /**
+     * Defines the source of truth for the property value
+     */
+    master?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesNameMaster;
+    /**
+     * Maximum character length of a string property
+     */
+    maxLength?: number;
+    /**
+     * Minimum character length of a string property
+     */
+    minLength?: number;
+    /**
+     * Defines the mutability of the property
+     */
+    mutability?: string;
+    /**
+     * Non-empty array of valid JSON schemas.
+     */
+    oneOfs?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesNameOneOf[];
+    /**
+     * Access control permissions for the property
+     */
+    permissions?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesNamePermission[];
+    /**
+     * Determines whether the property is required
+     */
+    required?: boolean;
+    /**
+     * Determines the property access scope
+     */
+    scope?: string;
+    /**
+     * Display name for the schema.
+     */
+    title?: string;
+    /**
+     * Type of the root schema.
+     */
+    type?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesNameMaster {
+    /**
+     * Type of the root schema.
+     */
+    type?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesNameOneOf {
+    /**
+     * The enumerated value
+     */
+    const?: string;
+    /**
+     * Display name for the schema.
+     */
+    title?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesNamePermission {
+    /**
+     * Allowed action for the property
+     */
+    action?: string;
+    /**
+     * Security principal
+     */
+    principal?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatform {
+    /**
+     * Description for the schema.
+     */
+    description?: string;
+    /**
+     * Enumerated values of the property
+     */
+    enums?: string[];
+    /**
+     * Defines the source of truth for the property value
+     */
+    master?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformMaster;
+    /**
+     * Maximum character length of a string property
+     */
+    maxLength?: number;
+    /**
+     * Minimum character length of a string property
+     */
+    minLength?: number;
+    /**
+     * Defines the mutability of the property
+     */
+    mutability?: string;
+    /**
+     * Non-empty array of valid JSON schemas.
+     */
+    oneOfs?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformOneOf[];
+    /**
+     * Access control permissions for the property
+     */
+    permissions?: outputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformPermission[];
+    /**
+     * Determines whether the property is required
+     */
+    required?: boolean;
+    /**
+     * Determines the property access scope
+     */
+    scope?: string;
+    /**
+     * Display name for the schema.
+     */
+    title?: string;
+    /**
+     * Type of the root schema.
+     */
+    type?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformMaster {
+    /**
+     * Type of the root schema.
+     */
+    type?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformOneOf {
+    /**
+     * The enumerated value
+     */
+    const?: string;
+    /**
+     * Display name for the schema.
+     */
+    title?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformPermission {
+    /**
+     * Allowed action for the property
+     */
+    action?: string;
+    /**
+     * Security principal
+     */
+    principal?: string;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsCustom {
+    /**
+     * The subschema name.
+     */
+    id: string;
+    /**
+     * JSON object of custom attributes, keyed by attribute name. Each value is an attribute definition with fields such as `title`, `type`, `description`, `mutability` and `required`. Build it with `jsonencode()`.
+     */
+    properties?: string;
+    /**
+     * Names of the custom attributes that are required.
+     */
+    requireds: string[];
+    /**
+     * The object type.
+     */
+    type: string;
+}
+
+export interface ApiServerMetadata {
+    /**
+     * The app instance that represents the API resource server in the Cross App Access (XAA) flow.
+     */
+    app?: outputs.ApiServerMetadataApp;
+    /**
+     * Description of the API server
+     */
+    description?: string;
+    /**
+     * Human-readable display name for the API server
+     */
+    displayName?: string;
+    /**
+     * The OAuth 2.0 scopes that the API server supports. Provide these when you manually register an API server.
+     */
+    scopesSupporteds?: string[];
+}
+
+export interface ApiServerMetadataApp {
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+     */
+    orn?: string;
+}
+
+export interface ApiServersAuthorizationServerAuthorizationServer {
+    id: string;
+    issuer: string;
+    orn: string;
+    status: string;
+    subjectMappingExpression: string;
+    type: string;
 }
 
 export interface ApiServiceIntegrationGrantedScope {
@@ -118,6 +624,28 @@ export interface AppUserSchemaPropertyOneOf {
     title: string;
 }
 
+export interface AuthenticatorAaguidAttestationRootCertificate {
+    /**
+     * X.
+     */
+    x5c?: string;
+}
+
+export interface AuthenticatorAaguidAuthenticatorCharacteristics {
+    /**
+     * Indicates whether the authenticator meets Federal Information Processing Standards (FIPS) compliance requirements
+     */
+    fipsCompliant?: boolean;
+    /**
+     * Indicates whether the authenticator stores the private key on a hardware component
+     */
+    hardwareProtected?: boolean;
+    /**
+     * Indicates whether the custom AAGUID is built into the authenticator (`true`) or if it's a separate, external authenticator
+     */
+    platformAttached?: boolean;
+}
+
 export interface AuthenticatorMethodWebauthnAaguidGroup {
     /**
      * A list of FIDO2 AAGUIDs in this group.
@@ -149,6 +677,59 @@ export interface AuthenticatorMethodWebauthnRpIdDomain {
      * The validation status of the domain.
      */
     validationStatus: string;
+}
+
+export interface AuthenticatorTacProviderTac {
+    /**
+     * Define the configuration settings of the TAC
+     */
+    configuration?: outputs.AuthenticatorTacProviderTacConfiguration;
+    /**
+     * Provider type
+     */
+    type?: string;
+}
+
+export interface AuthenticatorTacProviderTacConfiguration {
+    /**
+     * Define the complexity of the TAC
+     */
+    complexity?: outputs.AuthenticatorTacProviderTacConfigurationComplexity;
+    /**
+     * The default TTL in minutes when you create a TAC.
+     */
+    defaultTtl?: number;
+    /**
+     * Defines the number of characters in a TAC.
+     */
+    length?: number;
+    /**
+     * Maximum TTL of the TAC in minutes.
+     */
+    maxTtl?: number;
+    /**
+     * Minimum time-to-live (TTL) of the TAC in minutes.
+     */
+    minTtl?: number;
+    /**
+     * Indicates whether a TAC can be used multiple times.
+     */
+    multiUseAllowed?: boolean;
+}
+
+export interface AuthenticatorTacProviderTacConfigurationComplexity {
+    /**
+     * Use letters in the TAC
+     */
+    letters?: boolean;
+    /**
+     * Use numbers in the TAC.
+     */
+    numbers?: boolean;
+    /**
+     * Use special characters in the TAC
+     */
+    specialCharacters?: boolean;
 }
 
 export interface AuthenticatorWebauthnCustomAaguidAttestationRootCertificate {
@@ -183,6 +764,65 @@ export interface AuthenticatorWebauthnCustomAaguidAuthenticatorCharacteristics {
      * Indicates whether the custom AAGUID is built into the authenticator or is external.
      */
     platformAttached: boolean;
+}
+
+export interface BehaviorAnomalousDeviceSettings {
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation?: number;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation?: number;
+}
+
+export interface BehaviorAnomalousIpSettings {
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation?: number;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation?: number;
+}
+
+export interface BehaviorAnomalousLocationSettings {
+    /**
+     * Granularity
+     */
+    granularity?: string;
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation?: number;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation?: number;
+    /**
+     * Required when `granularity` is `LAT_LONG`.
+     */
+    radiusKilometers?: number;
+}
+
+export interface BehaviorNewAsnSettings {
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation?: number;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation?: number;
+}
+
+export interface BehaviorVelocitySettings {
+    /**
+     * VelocityKph
+     */
+    velocityKph?: number;
 }
 
 export interface CampaignNotificationSettings {
@@ -499,6 +1139,307 @@ export interface CampaignScheduleSettingsRecurrence {
     repeatOnType?: string;
 }
 
+export interface ClientAuthSettingAuthorizationServerConfiguration {
+    /**
+     * The custom `/authorize` endpoint URL for the authorization server.
+     */
+    authorizeEndpoint?: string;
+    /**
+     * The custom `/token` endpoint URL for the authorization server.
+     */
+    tokenEndpoint?: string;
+}
+
+export interface ClientAuthSettingOauthClientConfiguration {
+    /**
+     * Custom parameters appended to OAuth requests made by Okta on behalf of this connection.
+     */
+    additionalRequestParameters?: outputs.ClientAuthSettingOauthClientConfigurationAdditionalRequestParameters;
+    /**
+     * OAuth client credentials.
+     */
+    clientCredentials?: outputs.ClientAuthSettingOauthClientConfigurationClientCredentials;
+    /**
+     * The OAuth 2.0 grant types used for this connection. Currently limited to a single value.
+     */
+    grantTypes?: string[];
+    /**
+     * How the OAuth client credentials for this connection are registered, for example `STATIC`. Changing this forces replacement.
+     */
+    registrationMethod?: string;
+    /**
+     * OAuth scopes to request when obtaining tokens.
+     */
+    scopes?: string[];
+}
+
+export interface ClientAuthSettingOauthClientConfigurationAdditionalRequestParameters {
+    /**
+     * Additional parameters for the `/authorize` endpoint, keyed by grant type.
+     */
+    authorize?: outputs.ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorize;
+    /**
+     * Additional parameters for the `/token` endpoint, keyed by grant type.
+     */
+    token?: outputs.ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersToken;
+}
+
+export interface ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorize {
+    /**
+     * Additional parameters sent with `grant_type=authorization_code` requests to the `/authorize` endpoint.
+     */
+    authorizationCode?: {[key: string]: string};
+}
+
+export interface ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersToken {
+    /**
+     * Additional parameters sent with `grant_type=authorization_code` requests to the `/token` endpoint.
+     */
+    authorizationCode?: {[key: string]: string};
+    /**
+     * Additional parameters sent with `grant_type=client_credentials` requests to the `/token` endpoint.
+     */
+    clientCredentials?: {[key: string]: string};
+    /**
+     * Additional parameters sent with `grant_type=refresh_token` requests to the `/token` endpoint.
+     */
+    refreshToken?: {[key: string]: string};
+    /**
+     * Additional parameters sent with JWT Bearer assertion grant requests to the `/token` endpoint.
+     */
+    urnIetfParamsOauthGrantTypeJwtBearer?: {[key: string]: string};
+}
+
+export interface ClientAuthSettingOauthClientConfigurationClientCredentials {
+    /**
+     * OAuth client ID.
+     */
+    clientId?: string;
+    /**
+     * OAuth client secret. The API never returns it, so Terraform keeps the configured value.
+     */
+    clientSecret?: string;
+    /**
+     * The type of client credential, Defaults to `CLIENT_SECRET`.
+     */
+    credentialType: string;
+}
+
+export interface CollectionCounts {
+    /**
+     * The number of principals the collection is assigned to.
+     */
+    principalAssignmentCount: number;
+    /**
+     * The number of resources in the collection.
+     */
+    resourceCount: number;
+}
+
+export interface CollectionsAssignmentPrincipal {
+    /**
+     * The Okta user `id`.
+     */
+    externalId?: string;
+    /**
+     * The type of principal. Enum: `"OKTA_USER"`.
+     */
+    type?: string;
+}
+
+export interface CollectionsAssignmentPrincipalProfile {
+    /**
+     * The Okta user's email address.
+     */
+    email: string;
+    /**
+     * The Okta user's first name.
+     */
+    firstName: string;
+    /**
+     * The Okta user `id`.
+     */
+    id: string;
+    /**
+     * The Okta user's last name.
+     */
+    lastName: string;
+    /**
+     * The Okta user's sign-in name.
+     */
+    login: string;
+    /**
+     * The Okta user's status.
+     */
+    status: string;
+}
+
+export interface CollectionsResourceEntitlement {
+    /**
+     * The `id` of an entitlement.
+     */
+    id?: string;
+    /**
+     * Entitlement value identifiers .
+     */
+    values?: outputs.CollectionsResourceEntitlementValue[];
+}
+
+export interface CollectionsResourceEntitlementValue {
+    /**
+     * The `id` of the entitlement value.
+     */
+    id?: string;
+}
+
+export interface CollectionsResourceResourceConfiguration {
+    /**
+     * Counts of related objects for this resource .
+     */
+    counts: outputs.CollectionsResourceResourceConfigurationCounts;
+    /**
+     * Whether entitlement management is enabled for the resource.
+     */
+    entitlementManagementEnabled: boolean;
+    /**
+     * Whether the group is mapped to apps through a push group.
+     */
+    hasPushMapping: boolean;
+    /**
+     * The resource type, for example `APPLICATION`.
+     */
+    type: string;
+}
+
+export interface CollectionsResourceResourceConfigurationCounts {
+    entitlements: number;
+    labels: number;
+    pushGroups: number;
+    relatedApps: number;
+}
+
+export interface CollectionsResourceResourceProfile {
+    description: string;
+    id: string;
+    label: string;
+    logos: string[];
+    name: string;
+}
+
+export interface ConnectionActor {
+    /**
+     * Display name of the workload principal
+     */
+    displayName: string;
+    /**
+     * ID of the workload principal (for example, an AI agent or an MCP server)
+     */
+    wlpId: string;
+    /**
+     * Type of the workload principal that acts as the actor of the connection.
+     */
+    wlpType: string;
+}
+
+export interface ConnectionAuthorizationServer {
+    /**
+     * Display name of the authorization server.
+     */
+    displayName: string;
+    /**
+     * Issuer URL of the authorization server.
+     */
+    issuerUrl: string;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+     */
+    orn?: string;
+}
+
+export interface ConnectionProtocol {
+    /**
+     * The OAuth client identifier that the actor is registered as at the external authorization server.
+     */
+    clientIdAtResource?: string;
+    /**
+     * The credential that the STS uses to obtain a token for the resource.
+     */
+    credential?: outputs.ConnectionProtocolCredential;
+    /**
+     * How the actor obtains the credential.
+     */
+    protocolType: string;
+    /**
+     * Determines how Okta evaluates requested scopes for the connection
+     */
+    scopeCondition?: string;
+    /**
+     * Array of scopes.
+     */
+    scopes?: string[];
+}
+
+export interface ConnectionProtocolCredential {
+    /**
+     * Type of the credential that the STS uses to obtain a token for the resource
+     */
+    credentialType: string;
+    /**
+     * Display name of the credential
+     */
+    displayName: string;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client authentication settings.
+     */
+    orn?: string;
+    /**
+     * The OAuth scopes configured on the client auth settings that back this credential.
+     */
+    scopes: string[];
+}
+
+export interface ConnectionResource {
+    /**
+     * The app instance that owns the resource.
+     */
+    appInstance?: outputs.ConnectionResourceAppInstance;
+    /**
+     * Description of the vaulted secret
+     */
+    description: string;
+    /**
+     * Display name of the vaulted secret
+     */
+    displayName: string;
+    /**
+     * Path of the secret in Okta Privileged Access.
+     */
+    location: string;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+     */
+    orn?: string;
+    /**
+     * Type of the target resource.
+     */
+    resourceType?: string;
+}
+
+export interface ConnectionResourceAppInstance {
+    /**
+     * Display name of the app instance
+     */
+    displayName: string;
+    /**
+     * Image URL for the app logo
+     */
+    logo: string;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+     */
+    orn: string;
+}
+
 export interface CustomizedSigninPageContentSecurityPolicySetting {
     /**
      * enforced or report_only
@@ -530,6 +1471,65 @@ export interface CustomizedSigninPageWidgetCustomizations {
     usernameInfoTip?: string;
     usernameLabel?: string;
     widgetGeneration: string;
+}
+
+export interface DelegationLinkFrom {
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+     */
+    appInstanceOrn?: string;
+    /**
+     * The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the OAuth 2.0 client whose tokens are accepted.
+     */
+    clientOrn?: string;
+    /**
+     * The type of token accepted by the delegation link.
+     */
+    tokenType?: string;
+    /**
+     * The type of token source.
+     */
+    type: string;
+}
+
+export interface DelegationLinkTo {
+    /**
+     * The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target resource
+     */
+    resourceOrn: string;
+}
+
+export interface DevicePostureCheckRemediationSettings {
+    /**
+     * Link
+     */
+    link?: outputs.DevicePostureCheckRemediationSettingsLink;
+    /**
+     * Message
+     */
+    message?: outputs.DevicePostureCheckRemediationSettingsMessage;
+}
+
+export interface DevicePostureCheckRemediationSettingsLink {
+    /**
+     * Custom URL for the link
+     */
+    customUrl?: string;
+    /**
+     * Default URL for the link.
+     */
+    defaultUrl?: string;
+}
+
+export interface DevicePostureCheckRemediationSettingsMessage {
+    /**
+     * Custom text for the message
+     */
+    customText?: string;
+    /**
+     * Default i18n key for the message.
+     */
+    defaultI18nKey?: string;
 }
 
 export interface DomainDnsRecord {
@@ -676,6 +1676,496 @@ export interface FeatureStage {
     value: string;
 }
 
+export interface GetA2aServersAuthorizationServerAuthorizationServer {
+    /**
+     * Timestamp when the authorization server was created.
+     */
+    created: string;
+    /**
+     * Unique identifier for the authorization server.
+     */
+    id: string;
+    /**
+     * OAuth 2.0 issuer of the authorization server.
+     */
+    issuer: string;
+    /**
+     * Timestamp when the authorization server was last updated.
+     */
+    lastUpdated: string;
+    /**
+     * Metadata about the authorization server. See below.
+     */
+    metadata?: outputs.GetA2aServersAuthorizationServerAuthorizationServerMetadata;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+     */
+    orn: string;
+    /**
+     * Current status of the authorization server in its lifecycle.
+     */
+    status: string;
+    /**
+     * Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+     */
+    subjectMappingExpression: string;
+    /**
+     * How the authorization server's metadata is sourced.
+     */
+    type: string;
+}
+
+export interface GetA2aServersAuthorizationServerAuthorizationServerMetadata {
+    /**
+     * URL of the authorization endpoint.
+     */
+    authorizationEndpoint: string;
+    /**
+     * OAuth 2.0 grant types supported by the authorization server.
+     */
+    grantTypesSupporteds: string[];
+    /**
+     * Token types supported for identity chaining requested tokens.
+     */
+    identityChainingRequestedTokenTypesSupporteds: string[];
+    /**
+     * The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+     */
+    protocolSupporteds: string[];
+    /**
+     * URL of the OAuth 2.0 dynamic client registration endpoint.
+     */
+    registrationEndpoint: string;
+    /**
+     * URL of the token endpoint.
+     */
+    tokenEndpoint: string;
+    /**
+     * The client authentication method used when presenting tokens to the authorization server's token endpoint.
+     */
+    tokenEndpointAuthMethod: string;
+    /**
+     * Client authentication methods supported by the token endpoint.
+     */
+    tokenEndpointAuthMethodsSupporteds: string[];
+}
+
+export interface GetA2aServersAuthorizationServersItem {
+    /**
+     * The linked authorization server.
+     */
+    authorizationServer: outputs.GetA2aServersAuthorizationServersItemAuthorizationServer;
+    /**
+     * Timestamp when the authorization server was linked to the A2A server.
+     */
+    created: string;
+    /**
+     * Position of the link in the list. A link has no ID of its own; use `authorization_server.id` to identify it.
+     */
+    id: string;
+    /**
+     * Timestamp when the link was last updated.
+     */
+    lastUpdated: string;
+}
+
+export interface GetA2aServersAuthorizationServersItemAuthorizationServer {
+    /**
+     * Timestamp when the authorization server was created.
+     */
+    created: string;
+    /**
+     * Unique identifier for the authorization server.
+     */
+    id: string;
+    /**
+     * OAuth 2.0 issuer of the authorization server.
+     */
+    issuer: string;
+    /**
+     * Timestamp when the authorization server was last updated.
+     */
+    lastUpdated: string;
+    /**
+     * Metadata about the authorization server. .
+     */
+    metadata: outputs.GetA2aServersAuthorizationServersItemAuthorizationServerMetadata;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+     */
+    orn: string;
+    /**
+     * Current status of the authorization server in its lifecycle.
+     */
+    status: string;
+    /**
+     * Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+     */
+    subjectMappingExpression: string;
+    /**
+     * How the authorization server's metadata is sourced.
+     */
+    type: string;
+}
+
+export interface GetA2aServersAuthorizationServersItemAuthorizationServerMetadata {
+    /**
+     * URL of the authorization endpoint.
+     */
+    authorizationEndpoint: string;
+    /**
+     * OAuth 2.0 grant types supported by the authorization server.
+     */
+    grantTypesSupporteds: string[];
+    /**
+     * Token types supported for identity chaining requested tokens.
+     */
+    identityChainingRequestedTokenTypesSupporteds: string[];
+    /**
+     * The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+     */
+    protocolSupporteds: string[];
+    /**
+     * URL of the OAuth 2.0 dynamic client registration endpoint.
+     */
+    registrationEndpoint: string;
+    /**
+     * URL of the token endpoint.
+     */
+    tokenEndpoint: string;
+    /**
+     * The client authentication method used when presenting tokens to the authorization server's token endpoint.
+     */
+    tokenEndpointAuthMethod: string;
+    /**
+     * Client authentication methods supported by the token endpoint.
+     */
+    tokenEndpointAuthMethodsSupporteds: string[];
+}
+
+export interface GetA2aServersItem {
+    /**
+     * Unique identifier of the A2A server.
+     */
+    a2aServerId: string;
+    /**
+     * Timestamp when the A2A server was created.
+     */
+    created: string;
+    /**
+     * Unique identifier of the A2A server; the same value as `a2aServerId`.
+     */
+    id: string;
+    /**
+     * Timestamp when the A2A server was last updated.
+     */
+    lastUpdated: string;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the A2A server, used to reference it in connections (`okta.Connection` with `resourceType = "A2A_SERVER"`).
+     */
+    orn: string;
+    /**
+     * The resource URL of the A2A server.
+     */
+    resourceUrl: string;
+}
+
+export interface GetAgentGatewayProfile {
+    /**
+     * (String) Description of the agent gateway
+     */
+    description: string;
+    /**
+     * (String) Human-readable display name for the agent gateway
+     */
+    displayName: string;
+}
+
+export interface GetAgentGatewaysAuthorizationServerAuthorizationServer {
+    /**
+     * Timestamp when the authorization server was created
+     */
+    created: string;
+    /**
+     * Unique identifier for the authorization server
+     */
+    id: string;
+    /**
+     * (String) OAuth 2.0 issuer URL for the authorization server
+     */
+    issuer: string;
+    /**
+     * (String) Timestamp when the authorization server was last updated (RFC3339 format)
+     */
+    lastUpdated: string;
+    /**
+     * (Block) OAuth 2.0 metadata about the authorization server
+     */
+    metadata?: outputs.GetAgentGatewaysAuthorizationServerAuthorizationServerMetadata;
+    /**
+     * (String) The [ORN](https://developer.okta.com/docs/concepts/orn/) identifier
+     */
+    orn: string;
+    /**
+     * (String) Current status of the authorization server
+     */
+    status: string;
+    /**
+     * Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+     */
+    subjectMappingExpression: string;
+    /**
+     * How the authorization server's metadata is sourced
+     */
+    type: string;
+}
+
+export interface GetAgentGatewaysAuthorizationServerAuthorizationServerMetadata {
+    /**
+     * (String) URL of the authorization endpoint
+     */
+    authorizationEndpoint: string;
+    /**
+     * (List of String) Supported OAuth 2.0 grant types
+     */
+    grantTypesSupporteds: string[];
+    /**
+     * Token types supported for identity chaining requested tokens.
+     */
+    identityChainingRequestedTokenTypesSupporteds: string[];
+    /**
+     * The mechanism(s) this authorization server supports for obtaining tokens for resource servers — some combination of `STS` and `IDENTITY_ASSERTION`.
+     */
+    protocolSupporteds: string[];
+    /**
+     * URL of the OAuth 2.0 Dynamic Client Registration endpoint.
+     */
+    registrationEndpoint: string;
+    /**
+     * (String) URL of the token endpoint
+     */
+    tokenEndpoint: string;
+    /**
+     * (String) Client authentication method for the token endpoint
+     */
+    tokenEndpointAuthMethod: string;
+    /**
+     * Client authentication methods supported by the token endpoint.
+     */
+    tokenEndpointAuthMethodsSupporteds: string[];
+}
+
+export interface GetAgentGatewaysAuthorizationServersItem {
+    /**
+     * The linked authorization server.
+     */
+    authorizationServer: outputs.GetAgentGatewaysAuthorizationServersItemAuthorizationServer;
+    /**
+     * Timestamp when the authorization server was linked to the agent gateway.
+     */
+    created: string;
+    /**
+     * Position of the link in the list. A link has no ID of its own; use `authorization_server.id` to identify it.
+     */
+    id: string;
+    /**
+     * Timestamp when the link was last updated.
+     */
+    lastUpdated: string;
+}
+
+export interface GetAgentGatewaysAuthorizationServersItemAuthorizationServer {
+    /**
+     * Timestamp when the authorization server was created.
+     */
+    created: string;
+    /**
+     * Unique identifier for the authorization server.
+     */
+    id: string;
+    /**
+     * OAuth 2.0 issuer of the authorization server.
+     */
+    issuer: string;
+    /**
+     * Timestamp when the authorization server was last updated.
+     */
+    lastUpdated: string;
+    /**
+     * Metadata about the authorization server. .
+     */
+    metadata: outputs.GetAgentGatewaysAuthorizationServersItemAuthorizationServerMetadata;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+     */
+    orn: string;
+    /**
+     * Current status of the authorization server in its lifecycle.
+     */
+    status: string;
+    /**
+     * Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+     */
+    subjectMappingExpression: string;
+    /**
+     * How the authorization server's metadata is sourced.
+     */
+    type: string;
+}
+
+export interface GetAgentGatewaysAuthorizationServersItemAuthorizationServerMetadata {
+    /**
+     * URL of the authorization endpoint.
+     */
+    authorizationEndpoint: string;
+    /**
+     * OAuth 2.0 grant types supported by the authorization server.
+     */
+    grantTypesSupporteds: string[];
+    /**
+     * Token types supported for identity chaining requested tokens.
+     */
+    identityChainingRequestedTokenTypesSupporteds: string[];
+    /**
+     * The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+     */
+    protocolSupporteds: string[];
+    /**
+     * URL of the OAuth 2.0 dynamic client registration endpoint.
+     */
+    registrationEndpoint: string;
+    /**
+     * URL of the token endpoint.
+     */
+    tokenEndpoint: string;
+    /**
+     * The client authentication method used when presenting tokens to the authorization server's token endpoint.
+     */
+    tokenEndpointAuthMethod: string;
+    /**
+     * Client authentication methods supported by the token endpoint.
+     */
+    tokenEndpointAuthMethodsSupporteds: string[];
+}
+
+export interface GetAgentGatewaysItem {
+    /**
+     * Timestamp when the agent gateway was created.
+     */
+    created: string;
+    /**
+     * Unique identifier of the agent gateway.
+     */
+    id: string;
+    /**
+     * Timestamp when the agent gateway was last updated.
+     */
+    lastUpdated: string;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the agent gateway.
+     */
+    orn: string;
+    /**
+     * Admin-editable profile of the agent gateway.
+     */
+    profile: outputs.GetAgentGatewaysItemProfile;
+    /**
+     * Current lifecycle status of the agent gateway: `ACTIVE` or `INACTIVE`.
+     */
+    status: string;
+}
+
+export interface GetAgentGatewaysItemProfile {
+    /**
+     * Description of the agent gateway.
+     */
+    description: string;
+    /**
+     * Display name of the agent gateway.
+     */
+    displayName: string;
+}
+
+export interface GetAgentGatewaysToolProfile {
+    /**
+     * (String) Admin-defined alias that overrides the tool's default name
+     */
+    alias: string;
+    /**
+     * (String) Description of the tool from the upstream MCP server
+     */
+    description: string;
+    /**
+     * (String) Name of the tool as reported by the upstream MCP server
+     */
+    name: string;
+}
+
+export interface GetAgentGatewaysToolsItem {
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the connection the tool is reached through.
+     */
+    connectionOrn: string;
+    /**
+     * Unique identifier of the tool.
+     */
+    id: string;
+    /**
+     * Profile of the tool as selected on the agent gateway.
+     */
+    profile: outputs.GetAgentGatewaysToolsItemProfile;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the MCP server the tool comes from.
+     */
+    sourceOrn: string;
+    /**
+     * Validity status of the tool relative to the upstream MCP server.
+     */
+    status: string;
+}
+
+export interface GetAgentGatewaysToolsItemProfile {
+    /**
+     * Alias the tool is exposed under on the agent gateway.
+     */
+    alias: string;
+    /**
+     * Description of the tool.
+     */
+    description: string;
+    /**
+     * Name of the tool on the upstream MCP server.
+     */
+    name: string;
+}
+
+export interface GetAgentPoolItem {
+    /**
+     * Number of agents in the pool that are in a disrupted state.
+     */
+    disruptedAgents: number;
+    /**
+     * Agent pool ID.
+     */
+    id: string;
+    /**
+     * Number of agents in the pool that are in an inactive state.
+     */
+    inactiveAgents: number;
+    /**
+     * Agent pool name.
+     */
+    name: string;
+    /**
+     * Operational status of a given agent.
+     */
+    operationalStatus: string;
+    /**
+     * Agent types that are being monitored.
+     */
+    type: string;
+}
+
 export interface GetAgentPoolUpdateAgent {
     /**
      * The unique identifier of the agent.
@@ -746,6 +2236,769 @@ export interface GetAgentPoolUpdateSchedule {
     timezone: string;
 }
 
+export interface GetAgentPoolsUpdatesSettingItem {
+    /**
+     * Agent types that are being monitored.
+     */
+    agentType: string;
+    /**
+     * Continues the update even if some agents fail to update.
+     */
+    continueOnError: boolean;
+    /**
+     * Identifier of the settings item.
+     */
+    id: string;
+    /**
+     * Latest version of the agent.
+     */
+    latestVersion: string;
+    /**
+     * Minimal version of the agent.
+     */
+    minimalSupportedVersion: string;
+    /**
+     * Pool name.
+     */
+    poolName: string;
+    /**
+     * Release channel for auto-update.
+     */
+    releaseChannel: string;
+}
+
+export interface GetAiAgentOauthClient {
+    /**
+     * (String) The OAuth client ID for the agent
+     */
+    clientId: string;
+    /**
+     * (String) Type of OAuth client
+     */
+    type: string;
+}
+
+export interface GetAiAgentProfile {
+    /**
+     * (String) Description of the AI agent
+     */
+    description: string;
+    /**
+     * (String) External identifier from the source platform
+     */
+    externalId: string;
+    /**
+     * (String) Unique name of the AI agent
+     */
+    name: string;
+    /**
+     * (String) The hosting platform of the AI agent (e.g., OpenAI, Anthropic)
+     */
+    platform: string;
+}
+
+export interface GetAiAgentProviderOwners {
+    /**
+     * (String) The ORN of the owning group.
+     */
+    groupOrn: string;
+    /**
+     * (List of String) The ORNs of the owning users.
+     */
+    userOrns: string[];
+}
+
+export interface GetAiAgentProviderSchedule {
+    /**
+     * (String) Cron expression for scheduled imports.
+     */
+    cron: string;
+    /**
+     * (String) The timezone the cron expression is evaluated in.
+     */
+    timezone: string;
+}
+
+export interface GetAiAgentProvidersItem {
+    /**
+     * Provider-specific configuration used to connect to the AI agent provider and import agents.
+     */
+    configuration: {[key: string]: string};
+    /**
+     * Expression to uniquely identify imported agents.
+     */
+    deDupExpression: string;
+    id: string;
+    /**
+     * Whether an import job for this provider is currently queued or running.
+     */
+    importInProgress: boolean;
+    /**
+     * The date and time when the AI agent provider was integrated
+     */
+    integrationDate: string;
+    /**
+     * The date and time when the last import from the AI agent provider occurred
+     */
+    lastImportDate: string;
+    /**
+     * The date and time of the next scheduled import from the AI agent provider
+     */
+    nextScheduledImportDate: string;
+    /**
+     * Owners
+     */
+    owners: outputs.GetAiAgentProvidersItemOwners;
+    /**
+     * Schedule
+     */
+    schedule: outputs.GetAiAgentProvidersItemSchedule;
+    /**
+     * The ID of the source
+     */
+    sourceId: string;
+    /**
+     * The name of the source
+     */
+    sourceName: string;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the source.
+     */
+    sourceOrn: string;
+    /**
+     * The type of the source
+     */
+    sourceType: string;
+    /**
+     * Preview option to unify identity for imported agents.
+     */
+    stage: string;
+    /**
+     * The status of the AI agent provider
+     */
+    status: string;
+}
+
+export interface GetAiAgentProvidersItemOwners {
+    groupOrn: string;
+    userOrns: string[];
+}
+
+export interface GetAiAgentProvidersItemSchedule {
+    cron: string;
+    timezone: string;
+}
+
+export interface GetAiAgentProvidersProfileMappingItem {
+    /**
+     * (String) Unique identifier for the mapping
+     */
+    id: string;
+    /**
+     * (List of Strings) Optional per-platform sources for this attribute, useful for integrations covering several platforms whose source fields differ
+     */
+    perPlatforms: string[];
+    /**
+     * (String) OEL (Okta Expression Language) expression that maps the source attribute value to the target field
+     */
+    sourceExpression: string;
+    /**
+     * (String) Target AI agent profile attribute name
+     */
+    targetField: string;
+}
+
+export interface GetAiAgentProvidersStagingExistingAgent {
+    /**
+     * (String) Timestamp when the AI agent was created (RFC3339 format)
+     */
+    created: string;
+    /**
+     * (String) Unique ID for the AI agent in Okta
+     */
+    id: string;
+    /**
+     * (String) Timestamp when the AI agent was last updated (RFC3339 format)
+     */
+    lastUpdated: string;
+    /**
+     * (Block) The workload principal's OAuth client identity
+     */
+    oauthClient?: outputs.GetAiAgentProvidersStagingExistingAgentOauthClient;
+    /**
+     * (Block) AI agent profile information
+     */
+    profile?: outputs.GetAiAgentProvidersStagingExistingAgentProfile;
+    /**
+     * (Block) The sign-on provider bound to the workload principal
+     */
+    signOnProvider?: outputs.GetAiAgentProvidersStagingExistingAgentSignOnProvider;
+    /**
+     * (String) Current status of the AI agent (typically `STAGED` for newly created agents)
+     */
+    status: string;
+}
+
+export interface GetAiAgentProvidersStagingExistingAgentOauthClient {
+    /**
+     * (String) The workload principal's OAuth client ID
+     */
+    clientId: string;
+    /**
+     * (String) OAuth client type
+     */
+    type: string;
+}
+
+export interface GetAiAgentProvidersStagingExistingAgentProfile {
+    /**
+     * (String) Description of the AI agent
+     */
+    description: string;
+    /**
+     * (String) Unique external ID for the AI agent
+     */
+    externalId: string;
+    /**
+     * (String) Unique name of the AI agent
+     */
+    name: string;
+    /**
+     * (String) The hosting platform of the AI agent
+     */
+    platform: string;
+}
+
+export interface GetAiAgentProvidersStagingExistingAgentSignOnProvider {
+    /**
+     * (String) ID of the app instance bound to the workload principal
+     */
+    appInstanceId: string;
+}
+
+export interface GetAiAgentProvidersStagingIncomingAgent {
+    /**
+     * (String) Timestamp when the AI agent was created (RFC3339 format)
+     */
+    created: string;
+    /**
+     * (String) Unique ID for the AI agent in Okta
+     */
+    id: string;
+    /**
+     * (String) Timestamp when the AI agent was last updated (RFC3339 format)
+     */
+    lastUpdated: string;
+    /**
+     * (Block) The workload principal's OAuth client identity
+     */
+    oauthClient?: outputs.GetAiAgentProvidersStagingIncomingAgentOauthClient;
+    /**
+     * (Block) AI agent profile information
+     */
+    profile?: outputs.GetAiAgentProvidersStagingIncomingAgentProfile;
+    /**
+     * (Block) The sign-on provider bound to the workload principal
+     */
+    signOnProvider?: outputs.GetAiAgentProvidersStagingIncomingAgentSignOnProvider;
+    /**
+     * (String) Current status of the AI agent (typically `STAGED` for newly created agents)
+     */
+    status: string;
+}
+
+export interface GetAiAgentProvidersStagingIncomingAgentOauthClient {
+    /**
+     * (String) The workload principal's OAuth client ID
+     */
+    clientId: string;
+    /**
+     * (String) OAuth client type
+     */
+    type: string;
+}
+
+export interface GetAiAgentProvidersStagingIncomingAgentProfile {
+    /**
+     * (String) Description of the AI agent
+     */
+    description: string;
+    /**
+     * (String) Unique external ID for the AI agent
+     */
+    externalId: string;
+    /**
+     * (String) Unique name of the AI agent
+     */
+    name: string;
+    /**
+     * (String) The hosting platform of the AI agent
+     */
+    platform: string;
+}
+
+export interface GetAiAgentProvidersStagingIncomingAgentSignOnProvider {
+    /**
+     * (String) ID of the app instance bound to the workload principal
+     */
+    appInstanceId: string;
+}
+
+export interface GetAiAgentProvidersStagingStatItem {
+    /**
+     * (Number) The number of staging items of type `DUPLICATE`.
+     */
+    duplicateCount: number;
+    /**
+     * (String) Identifier of the staging stat item.
+     */
+    id: string;
+    /**
+     * (Number) The number of staging items of type `IGNORED`.
+     */
+    ignoredCount: number;
+    /**
+     * (Number) The number of staging items of type `NEW`.
+     */
+    newCount: number;
+}
+
+export interface GetAiAgentProvidersStagingsItem {
+    /**
+     * The existing Okta AI agent the incoming agent matches, if any.
+     */
+    existingAgent: outputs.GetAiAgentProvidersStagingsItemExistingAgent;
+    /**
+     * Unique identifier of the staging item.
+     */
+    id: string;
+    /**
+     * The agent as imported from the provider.
+     */
+    incomingAgent: outputs.GetAiAgentProvidersStagingsItemIncomingAgent;
+    /**
+     * Type of the staging item, for example `NEW` for an agent that does not exist in Okta yet.
+     */
+    type: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemExistingAgent {
+    /**
+     * Timestamp when the AI agent was created.
+     */
+    created: string;
+    /**
+     * Unique identifier of the AI agent.
+     */
+    id: string;
+    /**
+     * Timestamp when the AI agent was last updated.
+     */
+    lastUpdated: string;
+    /**
+     * The AI agent's OAuth client identity.
+     */
+    oauthClient: outputs.GetAiAgentProvidersStagingsItemExistingAgentOauthClient;
+    /**
+     * Profile of the AI agent.
+     */
+    profile: outputs.GetAiAgentProvidersStagingsItemExistingAgentProfile;
+    /**
+     * The sign-on provider bound to the AI agent.
+     */
+    signOnProvider: outputs.GetAiAgentProvidersStagingsItemExistingAgentSignOnProvider;
+    /**
+     * How the AI agent was added to Okta.
+     */
+    source: string;
+    /**
+     * Status of the AI agent.
+     */
+    status: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemExistingAgentOauthClient {
+    /**
+     * Client ID of the OAuth client.
+     */
+    clientId: string;
+    /**
+     * Type of the OAuth client.
+     */
+    type: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemExistingAgentProfile {
+    /**
+     * Description of the AI agent.
+     */
+    description: string;
+    /**
+     * Identifier of the AI agent in its source system.
+     */
+    externalId: string;
+    /**
+     * Name of the AI agent.
+     */
+    name: string;
+    /**
+     * Platform the AI agent runs on.
+     */
+    platform: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemExistingAgentSignOnProvider {
+    /**
+     * ID of the app instance the AI agent signs on with.
+     */
+    appInstanceId: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemIncomingAgent {
+    /**
+     * Timestamp when the AI agent was created.
+     */
+    created: string;
+    /**
+     * Unique identifier of the AI agent.
+     */
+    id: string;
+    /**
+     * Timestamp when the AI agent was last updated.
+     */
+    lastUpdated: string;
+    /**
+     * The AI agent's OAuth client identity.
+     */
+    oauthClient: outputs.GetAiAgentProvidersStagingsItemIncomingAgentOauthClient;
+    /**
+     * Profile of the AI agent.
+     */
+    profile: outputs.GetAiAgentProvidersStagingsItemIncomingAgentProfile;
+    /**
+     * The sign-on provider bound to the AI agent.
+     */
+    signOnProvider: outputs.GetAiAgentProvidersStagingsItemIncomingAgentSignOnProvider;
+    /**
+     * How the AI agent was added to Okta.
+     */
+    source: string;
+    /**
+     * Status of the AI agent.
+     */
+    status: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemIncomingAgentOauthClient {
+    /**
+     * Client ID of the OAuth client.
+     */
+    clientId: string;
+    /**
+     * Type of the OAuth client.
+     */
+    type: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemIncomingAgentProfile {
+    /**
+     * Description of the AI agent.
+     */
+    description: string;
+    /**
+     * Identifier of the AI agent in its source system.
+     */
+    externalId: string;
+    /**
+     * Name of the AI agent.
+     */
+    name: string;
+    /**
+     * Platform the AI agent runs on.
+     */
+    platform: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemIncomingAgentSignOnProvider {
+    /**
+     * ID of the app instance the AI agent signs on with.
+     */
+    appInstanceId: string;
+}
+
+export interface GetAiAgentSignOnProvider {
+    /**
+     * (String) ID of the application instance providing authentication
+     */
+    appInstanceId: string;
+}
+
+export interface GetAiAgentsCredentialsJwksItem {
+    /**
+     * Algorithm used with the key, for example `RS256` or `ES256`.
+     */
+    alg: string;
+    /**
+     * Timestamp of when the AI agent JSON Web Key was created.
+     */
+    created: string;
+    /**
+     * Curve of an EC key, for example `P-256`. Not set for RSA keys.
+     */
+    crv: string;
+    /**
+     * Public exponent of an RSA key (Base64URL). Not set for EC keys.
+     */
+    e: string;
+    /**
+     * Unique identifier of the key.
+     */
+    id: string;
+    /**
+     * The unique identifier of the JSON Web Key in the AI agent's JSON Web Key Set (JWKS).
+     */
+    kid: string;
+    /**
+     * Key type: `RSA` or `EC`.
+     */
+    kty: string;
+    /**
+     * Timestamp of when the AI agent JSON Web Key was last updated.
+     */
+    lastUpdated: string;
+    /**
+     * Modulus of an RSA key (Base64URL). Not set for EC keys.
+     */
+    n: string;
+    /**
+     * Status of the key: `ACTIVE` or `INACTIVE`.
+     */
+    status: string;
+    /**
+     * Acceptable use of the key: `sig`.
+     */
+    use: string;
+    /**
+     * Public x coordinate of an EC key (Base64URL). Not set for RSA keys.
+     */
+    x: string;
+    /**
+     * Public y coordinate of an EC key (Base64URL). Not set for RSA keys.
+     */
+    y: string;
+}
+
+export interface GetAiAgentsCredentialsJwksUriItem {
+    id: string;
+    /**
+     * The stored JWKS URI.
+     */
+    jwksUri: string;
+}
+
+export interface GetAiAgentsCredentialsPublicKeyModeItem {
+    id: string;
+    /**
+     * The active key source mode.
+     */
+    mode: string;
+}
+
+export interface GetAiAgentsItem {
+    /**
+     * Timestamp when the AI agent was created
+     */
+    created: string;
+    id: string;
+    /**
+     * Timestamp when the AI agent was updated
+     */
+    lastUpdated: string;
+    /**
+     * The workload principal's OAuth client identity.
+     */
+    oauthClient: outputs.GetAiAgentsItemOauthClient;
+    /**
+     * AI agent profile
+     */
+    profile: outputs.GetAiAgentsItemProfile;
+    /**
+     * The sign-on provider bound to the workload principal.
+     */
+    signOnProvider: outputs.GetAiAgentsItemSignOnProvider;
+    /**
+     * How the AI agent was added to Okta.
+     */
+    source: string;
+    /**
+     * When an AI agent is created, it's in the `STAGED` status.
+     */
+    status: string;
+}
+
+export interface GetAiAgentsItemOauthClient {
+    clientId: string;
+    type: string;
+}
+
+export interface GetAiAgentsItemProfile {
+    description: string;
+    externalId: string;
+    name: string;
+    platform: string;
+}
+
+export interface GetAiAgentsItemSignOnProvider {
+    appInstanceId: string;
+}
+
+export interface GetAiAgentsSchemaDefaultItem {
+    /**
+     * Timestamp when the schema was created.
+     */
+    created: string;
+    /**
+     * Description for the schema.
+     */
+    description: string;
+    /**
+     * Identifier of the schema. Always `aiAgentsSchemaDefault`.
+     */
+    id: string;
+    /**
+     * Timestamp when the schema was last updated.
+     */
+    lastUpdated: string;
+    /**
+     * Name of the schema.
+     */
+    name: string;
+    /**
+     * AI agent schema properties, as returned by the API. Each value is a string; nested objects are rendered with Go's default formatting, not JSON.
+     */
+    properties: {[key: string]: string};
+    /**
+     * JSON schema version identifier.
+     */
+    schema: string;
+    /**
+     * Display name for the schema.
+     */
+    title: string;
+    /**
+     * Type of the root schema.
+     */
+    type: string;
+}
+
+export interface GetApiServerMetadata {
+    /**
+     * The app instance that represents the API resource server in the Cross App Access (XAA) flow.
+     */
+    app?: outputs.GetApiServerMetadataApp;
+    /**
+     * Description of the API server
+     */
+    description: string;
+    /**
+     * Human-readable display name for the API server
+     */
+    displayName: string;
+    /**
+     * The OAuth 2.0 scopes that the API server supports. Provide these when you manually register an API server.
+     */
+    scopesSupporteds: string[];
+}
+
+export interface GetApiServerMetadataApp {
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+     */
+    orn: string;
+}
+
+export interface GetApiServersAuthorizationServersItem {
+    /**
+     * An authorization server.
+     */
+    authorizationServer: outputs.GetApiServersAuthorizationServersItemAuthorizationServer;
+    /**
+     * Timestamp when the authorization server was linked to the resource server
+     */
+    created: string;
+    id: string;
+    /**
+     * Timestamp when the link was last updated
+     */
+    lastUpdated: string;
+    /**
+     * Identifier of the tenant at the authorization server for the app instance, emitted as the `audTenant` claim in the ID-JAG token.
+     */
+    tenantId: string;
+}
+
+export interface GetApiServersAuthorizationServersItemAuthorizationServer {
+    created: string;
+    id: string;
+    issuer: string;
+    lastUpdated: string;
+    metadata: outputs.GetApiServersAuthorizationServersItemAuthorizationServerMetadata;
+    orn: string;
+    status: string;
+    subjectMappingExpression: string;
+    type: string;
+}
+
+export interface GetApiServersAuthorizationServersItemAuthorizationServerMetadata {
+    authorizationEndpoint: string;
+    grantTypesSupporteds: string[];
+    identityChainingRequestedTokenTypesSupporteds: string[];
+    protocolSupporteds: string[];
+    registrationEndpoint: string;
+    tokenEndpoint: string;
+    tokenEndpointAuthMethod: string;
+    tokenEndpointAuthMethodsSupporteds: string[];
+}
+
+export interface GetApiServersItem {
+    /**
+     * Timestamp when the API server was created
+     */
+    created: string;
+    id: string;
+    /**
+     * Timestamp when the API server was last updated
+     */
+    lastUpdated: string;
+    /**
+     * Metadata about the API server
+     */
+    metadata: outputs.GetApiServersItemMetadata;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the API server.
+     */
+    orn: string;
+    /**
+     * The URL of the API server.
+     */
+    resourceUrl: string;
+    /**
+     * Current status of the API server in its lifecycle
+     */
+    status: string;
+}
+
+export interface GetApiServersItemMetadata {
+    app: outputs.GetApiServersItemMetadataApp;
+    description: string;
+    displayName: string;
+    scopesSupporteds: string[];
+}
+
+export interface GetApiServersItemMetadataApp {
+    orn: string;
+}
+
 export interface GetApiServiceIntegrationGrantedScope {
     /**
      * The scope of the API service integration granted.
@@ -764,6 +3017,60 @@ export interface GetApiTokenNetwork {
     excludes: string[];
     /**
      * The IP address the included zone.
+     */
+    includes: string[];
+}
+
+export interface GetApiTokensItem {
+    /**
+     * The name of the client the API token was created for.
+     */
+    clientName: string;
+    /**
+     * Timestamp when the API token was created.
+     */
+    created: string;
+    /**
+     * Timestamp when the API token expires.
+     */
+    expiresAt: string;
+    /**
+     * Unique identifier of the API token.
+     */
+    id: string;
+    /**
+     * Timestamp when the API token was last updated.
+     */
+    lastUpdated: string;
+    /**
+     * The name of the API token.
+     */
+    name: string;
+    /**
+     * The network condition of the API token.
+     */
+    network: outputs.GetApiTokensItemNetwork;
+    /**
+     * How long the token stays valid without being used, as an [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations), e.g. `P30D`.
+     */
+    tokenWindow: string;
+    /**
+     * The ID of the user who created the API token.
+     */
+    userId: string;
+}
+
+export interface GetApiTokensItemNetwork {
+    /**
+     * The connection type of the network condition. Possible values: `ANYWHERE`, `ZONE`.
+     */
+    connection: string;
+    /**
+     * IDs of the network zones the token cannot be used from.
+     */
+    excludes: string[];
+    /**
+     * IDs of the network zones the token can be used from.
      */
     includes: string[];
 }
@@ -791,6 +3098,14 @@ export interface GetAppsAppVisibility {
 export interface GetAppsAppVisibilityHide {
     ios: boolean;
     web: boolean;
+}
+
+export interface GetAppsInterclientAllowedAppItem {
+    id: string;
+}
+
+export interface GetAppsInterclientTargetAppItem {
+    id: string;
 }
 
 export interface GetAuthServerClaimsClaim {
@@ -828,6 +3143,21 @@ export interface GetAuthServerClaimsClaim {
     valueType: string;
 }
 
+export interface GetAuthenticatorAaguidAuthenticatorCharacteristics {
+    /**
+     * Indicates whether the authenticator meets Federal Information Processing Standards (FIPS) compliance requirements
+     */
+    fipsCompliant: boolean;
+    /**
+     * Indicates whether the authenticator stores the private key on a hardware component
+     */
+    hardwareProtected: boolean;
+    /**
+     * Indicates whether the custom AAGUID is built into the authenticator (`true`) or if it's a separate, external authenticator
+     */
+    platformAttached: boolean;
+}
+
 export interface GetAuthenticatorMethodWebauthnAaguidGroup {
     /**
      * List of FIDO2 AAGUIDs in this group.
@@ -861,6 +3191,59 @@ export interface GetAuthenticatorMethodWebauthnRpIdDomain {
     validationStatus: string;
 }
 
+export interface GetAuthenticatorTacProviderTac {
+    /**
+     * Define the configuration settings of the TAC
+     */
+    configuration?: outputs.GetAuthenticatorTacProviderTacConfiguration;
+    /**
+     * Provider type
+     */
+    type: string;
+}
+
+export interface GetAuthenticatorTacProviderTacConfiguration {
+    /**
+     * Define the complexity of the TAC
+     */
+    complexity?: outputs.GetAuthenticatorTacProviderTacConfigurationComplexity;
+    /**
+     * The default TTL in minutes when you create a TAC.
+     */
+    defaultTtl: number;
+    /**
+     * Defines the number of characters in a TAC.
+     */
+    length: number;
+    /**
+     * Maximum TTL of the TAC in minutes.
+     */
+    maxTtl: number;
+    /**
+     * Minimum time-to-live (TTL) of the TAC in minutes.
+     */
+    minTtl: number;
+    /**
+     * Indicates whether a TAC can be used multiple times.
+     */
+    multiUseAllowed: boolean;
+}
+
+export interface GetAuthenticatorTacProviderTacConfigurationComplexity {
+    /**
+     * Use letters in the TAC
+     */
+    letters: boolean;
+    /**
+     * Use numbers in the TAC.
+     */
+    numbers: boolean;
+    /**
+     * Use special characters in the TAC
+     */
+    specialCharacters: boolean;
+}
+
 export interface GetAuthenticatorWebauthnCustomAaguidsCustomAaguid {
     /**
      * The AAGUID identifier.
@@ -889,6 +3272,162 @@ export interface GetAuthenticatorWebauthnCustomAaguidsCustomAaguidAuthenticatorC
      * Whether the AAGUID is built into the authenticator or is external.
      */
     platformAttached: boolean;
+}
+
+export interface GetAuthorizationServerCredentialKeysItem {
+    /**
+     * The algorithm used with the key. Valid value: `RS256`.
+     */
+    alg: string;
+    /**
+     * RSA public exponent of the key.
+     */
+    e: string;
+    /**
+     * Identifier of the key; the same value as `kid`.
+     */
+    id: string;
+    /**
+     * Unique identifier of the key.
+     */
+    kid: string;
+    /**
+     * Cryptographic algorithm family of the key pair. Valid value: `RSA`.
+     */
+    kty: string;
+    /**
+     * RSA modulus of the key.
+     */
+    n: string;
+    /**
+     * Status of the key: `ACTIVE` (used to sign tokens), `NEXT` (used after the next key rotation) or `EXPIRED` (the previous signing key). `NEXT` and `EXPIRED` keys are listed only when they exist.
+     */
+    status: string;
+    /**
+     * Acceptable use of the key. Valid value: `sig`.
+     */
+    use: string;
+}
+
+export interface GetAuthorizationServerPolicyRulesItem {
+    /**
+     * What the rule grants when it matches.
+     */
+    actions: outputs.GetAuthorizationServerPolicyRulesItemActions;
+    /**
+     * When the rule matches.
+     */
+    conditions: outputs.GetAuthorizationServerPolicyRulesItemConditions;
+    /**
+     * Timestamp when the rule was created.
+     */
+    created: string;
+    /**
+     * Unique identifier of the rule.
+     */
+    id: string;
+    /**
+     * Timestamp when the rule was last modified.
+     */
+    lastUpdated: string;
+    /**
+     * Name of the rule.
+     */
+    name: string;
+    /**
+     * Priority of the rule.
+     */
+    priority: number;
+    /**
+     * Status of the rule: `ACTIVE` or `INACTIVE`.
+     */
+    status: string;
+    /**
+     * `true` for system rules.
+     */
+    system: boolean;
+    /**
+     * Rule type, e.g. `RESOURCE_ACCESS`.
+     */
+    type: string;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemActions {
+    /**
+     * Token settings.
+     */
+    token: outputs.GetAuthorizationServerPolicyRulesItemActionsToken;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemActionsToken {
+    /**
+     * Lifetime of the access token, in minutes.
+     */
+    accessTokenLifetimeMinutes: number;
+    /**
+     * The token inline hook the rule calls. Contains `id` (String).
+     */
+    inlineHook: outputs.GetAuthorizationServerPolicyRulesItemActionsTokenInlineHook;
+    /**
+     * Lifetime of the refresh token, in minutes.
+     */
+    refreshTokenLifetimeMinutes: number;
+    /**
+     * How long the refresh token stays valid without being used, in minutes.
+     */
+    refreshTokenWindowMinutes: number;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemActionsTokenInlineHook {
+    /**
+     * Identifier of this list read (always `oktaAuthorizationServerPolicyRulesList`).
+     */
+    id: string;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditions {
+    /**
+     * Grant types the rule applies to. Contains `include` (List of String).
+     */
+    grantTypes: outputs.GetAuthorizationServerPolicyRulesItemConditionsGrantTypes;
+    /**
+     * Users and groups the rule applies to. Contains `groups` and `users`, each with `include` (List of String of IDs).
+     */
+    people: outputs.GetAuthorizationServerPolicyRulesItemConditionsPeople;
+    /**
+     * Scopes the rule applies to. Contains `include` (List of String).
+     */
+    scopes: outputs.GetAuthorizationServerPolicyRulesItemConditionsScopes;
+    /**
+     * Identity providers supported for cross-app access. Contains `idpIds` (List of String) and `provider` (String).
+     */
+    xaaSupportedIdentityProvider: outputs.GetAuthorizationServerPolicyRulesItemConditionsXaaSupportedIdentityProvider;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsGrantTypes {
+    includes: string[];
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsPeople {
+    groups: outputs.GetAuthorizationServerPolicyRulesItemConditionsPeopleGroups;
+    users: outputs.GetAuthorizationServerPolicyRulesItemConditionsPeopleUsers;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsPeopleGroups {
+    includes: string[];
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsPeopleUsers {
+    includes: string[];
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsScopes {
+    includes: string[];
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsXaaSupportedIdentityProvider {
+    idpIds: string[];
+    provider: string;
 }
 
 export interface GetAuthorizationServersPoliciesRuleActions {
@@ -978,6 +3517,65 @@ export interface GetAuthorizationServersPoliciesRuleConditionsScopes {
     includes: string[];
 }
 
+export interface GetBehaviorAnomalousDeviceSettings {
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation: number;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation: number;
+}
+
+export interface GetBehaviorAnomalousIpSettings {
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation: number;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation: number;
+}
+
+export interface GetBehaviorAnomalousLocationSettings {
+    /**
+     * Granularity
+     */
+    granularity: string;
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation: number;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation: number;
+    /**
+     * Required when `granularity` is `LAT_LONG`.
+     */
+    radiusKilometers: number;
+}
+
+export interface GetBehaviorNewAsnSettings {
+    /**
+     * Maximum number of authentication events used to establish the user's behavior history.
+     */
+    maxEventsUsedForEvaluation: number;
+    /**
+     * Minimum number of authentication events needed before the behavior is evaluated.
+     */
+    minEventsNeededForEvaluation: number;
+}
+
+export interface GetBehaviorVelocitySettings {
+    /**
+     * VelocityKph
+     */
+    velocityKph: number;
+}
+
 export interface GetBehavioursBehavior {
     /**
      * Behavior ID.
@@ -1001,6 +3599,26 @@ export interface GetBehavioursBehavior {
     type: string;
 }
 
+export interface GetBotProtectionConfigurationItem {
+    /**
+     * The type of enforcement to trigger when a bot is detected
+     */
+    enforcementType: string;
+    id: string;
+    /**
+     * The sensitivity level of bot detection
+     */
+    level: string;
+    /**
+     * The enforcement mode for bot protection
+     */
+    mode: string;
+    /**
+     * An array of authentication flows that have bot protection enabled
+     */
+    supportedFlows: string[];
+}
+
 export interface GetBrandsBrand {
     /**
      * Custom privacy policy URL
@@ -1022,6 +3640,26 @@ export interface GetBrandsBrand {
      * Removes "Powered by Okta" from the Okta-hosted sign-in page and "© 2021 Okta, Inc." from the Okta End-User Dashboard
      */
     removePoweredByOkta: boolean;
+}
+
+export interface GetBrandsPagesSignOutCustomizedItem {
+    id: string;
+    /**
+     * Type
+     */
+    type: string;
+    /**
+     * Url
+     */
+    url: string;
+}
+
+export interface GetBreachedCredentialProtectionConfigurationItem {
+    /**
+     * The breach detection method used for breached credential protection
+     */
+    detectionMethod: string;
+    id: string;
 }
 
 export interface GetCampaignNotificationSettings {
@@ -1224,6 +3862,25 @@ export interface GetCampaignScheduleSettingsRecurrence {
     repeatOnType: string;
 }
 
+export interface GetCaptchasItem {
+    /**
+     * Unique identifier of the CAPTCHA instance.
+     */
+    id: string;
+    /**
+     * The name of the CAPTCHA instance.
+     */
+    name: string;
+    /**
+     * The site key issued from the CAPTCHA provider to render a CAPTCHA on a page.
+     */
+    siteKey: string;
+    /**
+     * The type of CAPTCHA provider. Possible values: `HCAPTCHA`, `RECAPTCHA_V2`.
+     */
+    type: string;
+}
+
 export interface GetCatalogEntryDefaultCounts {
     /**
      * Collection resource counts.
@@ -1291,6 +3948,495 @@ export interface GetCatalogEntryUserAccessRequestFieldsDataChoice {
     choice: string;
 }
 
+export interface GetClientAuthSettingAuthorizationServerConfiguration {
+    /**
+     * The custom `/authorize` endpoint URL for the authorization server.
+     */
+    authorizeEndpoint: string;
+    /**
+     * The custom `/token` endpoint URL for the authorization server.
+     */
+    tokenEndpoint: string;
+}
+
+export interface GetClientAuthSettingOauthClientConfiguration {
+    /**
+     * Custom parameters appended to OAuth requests made by Okta on behalf of this connection.
+     */
+    additionalRequestParameters?: outputs.GetClientAuthSettingOauthClientConfigurationAdditionalRequestParameters;
+    /**
+     * OAuth client credentials (the credential value is never returned)
+     */
+    clientCredentials?: outputs.GetClientAuthSettingOauthClientConfigurationClientCredentials;
+    /**
+     * The OAuth 2.0 grant types used for this connection. Currently constrained to a single value.
+     */
+    grantTypes: string[];
+    /**
+     * How the OAuth client credentials for this connection are registered.
+     */
+    registrationMethod: string;
+    /**
+     * OAuth scopes to request when obtaining tokens.
+     */
+    scopes: string[];
+}
+
+export interface GetClientAuthSettingOauthClientConfigurationAdditionalRequestParameters {
+    /**
+     * Additional parameters for the `/authorize` endpoint, keyed by grant type.
+     */
+    authorize?: outputs.GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorize;
+    /**
+     * Additional parameters for the `/token` endpoint, keyed by grant type.
+     */
+    token?: outputs.GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersToken;
+}
+
+export interface GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorize {
+    /**
+     * Additional parameters sent with `grant_type=authorization_code` requests to the `/authorize` endpoint.
+     */
+    authorizationCode: {[key: string]: string};
+}
+
+export interface GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersToken {
+    /**
+     * Additional parameters sent with `grant_type=authorization_code` requests to the `/token` endpoint.
+     */
+    authorizationCode: {[key: string]: string};
+    /**
+     * Additional parameters sent with `grant_type=client_credentials` requests to the `/token` endpoint.
+     */
+    clientCredentials: {[key: string]: string};
+    /**
+     * Additional parameters sent with `grant_type=refresh_token` requests to the `/token` endpoint.
+     */
+    refreshToken: {[key: string]: string};
+    /**
+     * Additional parameters sent with JWT Bearer assertion grant requests to the `/token` endpoint.
+     */
+    urnIetfParamsOauthGrantTypeJwtBearer: {[key: string]: string};
+}
+
+export interface GetClientAuthSettingOauthClientConfigurationClientCredentials {
+    /**
+     * OAuth client ID
+     */
+    clientId: string;
+    /**
+     * The type of client credential
+     */
+    credentialType: string;
+}
+
+export interface GetClientAuthSettingsItem {
+    /**
+     * Custom authorization server endpoint overrides for this connection.
+     */
+    authorizationServerConfiguration: outputs.GetClientAuthSettingsItemAuthorizationServerConfiguration;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of an authorization server associated with the resource. This field is required for resources that may be associated with multiple authorization servers, such as MCP servers.
+     */
+    authorizationServerOrn: string;
+    /**
+     * Timestamp when the client authentication settings were created
+     */
+    created: string;
+    id: string;
+    /**
+     * Timestamp when the client authentication settings were last updated
+     */
+    lastUpdated: string;
+    /**
+     * A human-readable name for this client authentication settings connection.
+     */
+    name: string;
+    /**
+     * OAuth protocol configuration for the connection.
+     */
+    oauthClientConfiguration: outputs.GetClientAuthSettingsItemOauthClientConfiguration;
+    /**
+     * The authentication protocol used for this connection.
+     */
+    protocol: string;
+    /**
+     * The purpose of the client authentication settings.
+     */
+    purposes: string[];
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target entity. This entity both provides authorization server resolution information and represents the consumer of the resultant OAuth tokens. Only entities which support STS connections or agent import may be referenced.
+     */
+    resourceOrn: string;
+}
+
+export interface GetClientAuthSettingsItemAuthorizationServerConfiguration {
+    authorizeEndpoint: string;
+    tokenEndpoint: string;
+}
+
+export interface GetClientAuthSettingsItemOauthClientConfiguration {
+    additionalRequestParameters: outputs.GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParameters;
+    clientCredentials: outputs.GetClientAuthSettingsItemOauthClientConfigurationClientCredentials;
+    grantTypes: string[];
+    registrationMethod: string;
+    scopes: string[];
+}
+
+export interface GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParameters {
+    authorize: outputs.GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersAuthorize;
+    token: outputs.GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersToken;
+}
+
+export interface GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersAuthorize {
+    authorizationCode: {[key: string]: string};
+}
+
+export interface GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersToken {
+    authorizationCode: {[key: string]: string};
+    clientCredentials: {[key: string]: string};
+    refreshToken: {[key: string]: string};
+    urnIetfParamsOauthGrantTypeJwtBearer: {[key: string]: string};
+}
+
+export interface GetClientAuthSettingsItemOauthClientConfigurationClientCredentials {
+    clientId: string;
+    credentialType: string;
+}
+
+export interface GetCollectionCounts {
+    /**
+     * Number of principals the collection is assigned to.
+     */
+    principalAssignmentCount: number;
+    /**
+     * The total number of resources in the collection, across all resource types (apps, groups, and push groups).
+     */
+    resourceCount: number;
+}
+
+export interface GetCollectionsAssignmentItem {
+    /**
+     * The flow that triggered the grant request, for example `API` or `ACCESS_REQUEST`.
+     */
+    actor: string;
+    /**
+     * Collection assignment type or source, for example `INDIVIDUAL`.
+     */
+    assignmentType: string;
+    /**
+     * The RFC 3339 date and time at which the principal's access expires. Unset for indefinite access.
+     */
+    expirationTime: string;
+    /**
+     * The item's position in the list (`"0"`, `"1"`, …). This is not the assignment ID.
+     */
+    id: string;
+    /**
+     * The IANA time zone for `expirationTime`.
+     */
+    timeZone: string;
+}
+
+export interface GetCollectionsCollection {
+    /**
+     * Resource and assignment counts. Set only when `includeCounts` is `true` .
+     */
+    counts: outputs.GetCollectionsCollectionCounts;
+    /**
+     * When the collection was created (RFC 3339).
+     */
+    created: string;
+    /**
+     * The ID of the user who created the collection.
+     */
+    createdBy: string;
+    /**
+     * The collection description.
+     */
+    description: string;
+    /**
+     * The collection ID.
+     */
+    id: string;
+    /**
+     * When the collection was last updated (RFC 3339).
+     */
+    lastUpdated: string;
+    /**
+     * The ID of the user who last updated the collection.
+     */
+    lastUpdatedBy: string;
+    /**
+     * The collection name.
+     */
+    name: string;
+    /**
+     * The collection ORN.
+     */
+    orn: string;
+    /**
+     * How the collection is assigned to the filtered principal. Set only when `filter` uses `principalOrn` .
+     */
+    principalAssignment: outputs.GetCollectionsCollectionPrincipalAssignment;
+    /**
+     * How the filtered resource relates to the collection. Set only when `filter` uses `resourceOrn` .
+     */
+    resourceRelationship: outputs.GetCollectionsCollectionResourceRelationship;
+}
+
+export interface GetCollectionsCollectionCounts {
+    /**
+     * The number of principals the collection is assigned to.
+     */
+    principalAssignmentCount: number;
+    /**
+     * The number of resources in the collection.
+     */
+    resourceCount: number;
+}
+
+export interface GetCollectionsCollectionPrincipalAssignment {
+    /**
+     * The flow that created the assignment, for example `API`.
+     */
+    actor: string;
+    /**
+     * The assignment type, for example `INDIVIDUAL`.
+     */
+    assignmentType: string;
+    /**
+     * When the assignment expires (RFC 3339). Unset for indefinite access.
+     */
+    expirationTime: string;
+    /**
+     * The ORN of the filtered principal.
+     */
+    principalOrn: string;
+}
+
+export interface GetCollectionsCollectionResourceRelationship {
+    /**
+     * When the resource was added to the collection (RFC 3339).
+     */
+    addedToCollectionDate: string;
+    /**
+     * The ORN of the filtered resource.
+     */
+    resourceOrn: string;
+}
+
+export interface GetCollectionsResourceResourceConfiguration {
+    /**
+     * Counts of related items for this resource .
+     */
+    counts?: outputs.GetCollectionsResourceResourceConfigurationCounts;
+    /**
+     * Whether Entitlement Management is enabled for this resource.
+     */
+    entitlementManagementEnabled: boolean;
+    /**
+     * Whether this group resource has push group mappings to applications.
+     */
+    hasPushMapping: boolean;
+    /**
+     * The type of resource, for example `APPLICATION`.
+     */
+    type: string;
+}
+
+export interface GetCollectionsResourceResourceConfigurationCounts {
+    /**
+     * The number of entitlements included for this app resource in the collection.
+     */
+    entitlements: number;
+    /**
+     * The number of governance labels associated with this resource.
+     */
+    labels: number;
+    /**
+     * The number of push groups associated with this app resource in the collection.
+     */
+    pushGroups: number;
+    /**
+     * The number of related apps for this resource.
+     */
+    relatedApps: number;
+}
+
+export interface GetCollectionsResourceResourceProfile {
+    /**
+     * The description of the resource.
+     */
+    description: string;
+    /**
+     * Okta resource instance ID.
+     */
+    id: string;
+    /**
+     * The label of the Okta app.
+     */
+    label: string;
+    /**
+     * Logo links, one JSON-encoded object per element.
+     */
+    logos: string[];
+    /**
+     * The name of the Okta resource.
+     */
+    name: string;
+}
+
+export interface GetConnectionActor {
+    /**
+     * (String) Display name of the app instance.
+     */
+    displayName: string;
+    /**
+     * (String) ID of the workload principal, for example an AI agent or an MCP server.
+     */
+    wlpId: string;
+    /**
+     * (String) Type of the workload principal, for example `AI_AGENT`.
+     */
+    wlpType: string;
+}
+
+export interface GetConnectionAuthorizationServer {
+    /**
+     * (String) Display name of the app instance.
+     */
+    displayName: string;
+    /**
+     * (String) Issuer URL of the authorization server.
+     */
+    issuerUrl: string;
+    /**
+     * (String) The ORN of the app instance.
+     */
+    orn: string;
+}
+
+export interface GetConnectionProtocol {
+    /**
+     * (String) The OAuth client identifier that the actor is registered as at the external authorization server.
+     */
+    clientIdAtResource: string;
+    /**
+     * (Block) The credential that the STS uses to obtain a token for the resource. Set for the `STS` protocol type.
+     */
+    credential?: outputs.GetConnectionProtocolCredential;
+    /**
+     * (String) How the actor obtains the credential: `IDENTITY_ASSERTION` or `STS`.
+     */
+    protocolType: string;
+    /**
+     * (String) How Okta evaluates requested scopes for the connection, for example `INCLUDE_ONLY` or `ALL_SCOPES`.
+     */
+    scopeCondition: string;
+    /**
+     * (List of String) The OAuth scopes configured on the client auth settings that back this credential.
+     */
+    scopes: string[];
+}
+
+export interface GetConnectionProtocolCredential {
+    /**
+     * (String) Type of the credential, for example `ACCESS_TOKEN`.
+     */
+    credentialType: string;
+    /**
+     * (String) Display name of the app instance.
+     */
+    displayName: string;
+    /**
+     * (String) The ORN of the app instance.
+     */
+    orn: string;
+    /**
+     * (List of String) The OAuth scopes configured on the client auth settings that back this credential.
+     */
+    scopes: string[];
+}
+
+export interface GetConnectionResource {
+    /**
+     * (Block) The app instance that owns the resource.
+     */
+    appInstance?: outputs.GetConnectionResourceAppInstance;
+    /**
+     * (String) Description of the resource. Set for vaulted secrets.
+     */
+    description: string;
+    /**
+     * (String) Display name of the app instance.
+     */
+    displayName: string;
+    /**
+     * (String) Location of the resource, for example the MCP server URL or the secret's path in Okta Privileged Access.
+     */
+    location: string;
+    /**
+     * (String) The ORN of the app instance.
+     */
+    orn: string;
+    /**
+     * (String) Type of the target resource: `MCP_SERVER`, `API_SERVER`, `A2A_SERVER`, `SERVICE_ACCOUNT`, or `VAULT_SECRET`.
+     */
+    resourceType: string;
+}
+
+export interface GetConnectionResourceAppInstance {
+    /**
+     * (String) Display name of the app instance.
+     */
+    displayName: string;
+    /**
+     * (String) Image URL for the app logo.
+     */
+    logo: string;
+    /**
+     * (String) The ORN of the app instance.
+     */
+    orn: string;
+}
+
+export interface GetConnectionsItem {
+    /**
+     * The workload principal that uses the connection to reach the resource
+     */
+    actor: outputs.GetConnectionsItemActor;
+    /**
+     * The authorization server where the actor redeems the identity assertion.
+     */
+    authorizationServer: outputs.GetConnectionsItemAuthorizationServer;
+    id: string;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+     */
+    orn: string;
+    /**
+     * The resource identifier (audience) used when requesting tokens for the resource.
+     */
+    resourceIdentifier: string;
+    /**
+     * Status of the resource connection.
+     */
+    status: string;
+}
+
+export interface GetConnectionsItemActor {
+    displayName: string;
+    wlpId: string;
+    wlpType: string;
+}
+
+export interface GetConnectionsItemAuthorizationServer {
+    displayName: string;
+    issuerUrl: string;
+    orn: string;
+}
+
 export interface GetDefaultSigninPageContentSecurityPolicySetting {
     /**
      * enforced or report_only
@@ -1324,69 +4470,232 @@ export interface GetDefaultSigninPageWidgetCustomizations {
     widgetGeneration: string;
 }
 
-export interface GetDeviceAssurancePolicyDiskEncryptionType {
-    includes: string[];
-}
-
-export interface GetDeviceAssurancePolicyOsVersion {
-    dynamicVersionRequirement: outputs.GetDeviceAssurancePolicyOsVersionDynamicVersionRequirement;
-    minimum: string;
-}
-
-export interface GetDeviceAssurancePolicyOsVersionConstraint {
-    dynamicVersionRequirement: outputs.GetDeviceAssurancePolicyOsVersionConstraintDynamicVersionRequirement;
-    majorVersionConstraint: string;
-}
-
-export interface GetDeviceAssurancePolicyOsVersionConstraintDynamicVersionRequirement {
-    distanceFromLatestMajor: number;
-    latestSecurityPatch: boolean;
+export interface GetDelegationLinkFrom {
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+     */
+    appInstanceOrn: string;
+    /**
+     * The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the OAuth 2.0 client whose tokens are accepted.
+     */
+    clientOrn: string;
+    /**
+     * The type of token accepted by the delegation link.
+     */
+    tokenType: string;
+    /**
+     * The type of token source.
+     */
     type: string;
 }
 
-export interface GetDeviceAssurancePolicyOsVersionDynamicVersionRequirement {
-    distanceFromLatestMajor: number;
-    latestSecurityPatch: boolean;
+export interface GetDelegationLinkTo {
+    /**
+     * The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the custom authorization server that protects the target resource.
+     */
+    authorizationServerOrn: string;
+    /**
+     * The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target resource
+     */
+    resourceOrn: string;
+}
+
+export interface GetDelegationLinksItem {
+    id: string;
+    /**
+     * The target resource for the delegation link
+     */
+    to: outputs.GetDelegationLinksItemTo;
+}
+
+export interface GetDelegationLinksItemTo {
+    authorizationServerOrn: string;
+    resourceOrn: string;
+}
+
+export interface GetDevicePostureCheckRemediationSettings {
+    /**
+     * Link
+     */
+    link?: outputs.GetDevicePostureCheckRemediationSettingsLink;
+    /**
+     * Message
+     */
+    message?: outputs.GetDevicePostureCheckRemediationSettingsMessage;
+}
+
+export interface GetDevicePostureCheckRemediationSettingsLink {
+    /**
+     * Custom URL for the link
+     */
+    customUrl: string;
+    /**
+     * Default URL for the link.
+     */
+    defaultUrl: string;
+}
+
+export interface GetDevicePostureCheckRemediationSettingsMessage {
+    /**
+     * Custom text for the message
+     */
+    customText: string;
+    /**
+     * Default i18n key for the message.
+     */
+    defaultI18nKey: string;
+}
+
+export interface GetDevicePostureChecksDefaultItem {
+    /**
+     * Not set for default checks.
+     */
+    createdBy: string;
+    /**
+     * Not set for default checks.
+     */
+    createdDate: string;
+    /**
+     * Description of the device posture check.
+     */
+    description: string;
+    /**
+     * The check's `variableName` (default checks have no ID).
+     */
+    id: string;
+    /**
+     * Not set for default checks.
+     */
+    lastUpdate: string;
+    /**
+     * Not set for default checks.
+     */
+    lastUpdatedBy: string;
+    /**
+     * How the check is rendered in device assurance policies: `CHECKBOX` or `TEXTBOX`.
+     */
+    mappingType: string;
+    /**
+     * Display name of the device posture check.
+     */
+    name: string;
+    /**
+     * Platform the check applies to: `ANDROID`, `CHROMEOS`, `IOS`, `MACOS` or `WINDOWS`.
+     */
+    platform: string;
+    /**
+     * OSQuery the check runs on the device.
+     */
+    query: string;
+    /**
+     * Remediation instructions shown to the end user when the check fails.
+     */
+    remediationSettings: outputs.GetDevicePostureChecksDefaultItemRemediationSettings;
+    /**
+     * Type of the check: `BUILTIN` (provided by Okta) or `CUSTOM`.
+     */
     type: string;
+    /**
+     * Unique name of the device posture check, used to reference it in device assurance policies.
+     */
+    variableName: string;
 }
 
-export interface GetDeviceAssurancePolicyScreenlockType {
-    includes: string[];
+export interface GetDevicePostureChecksDefaultItemRemediationSettings {
+    /**
+     * Link to remediation instructions. Contains `customUrl` (String), the URL set for the check, and `defaultUrl` (String), the Okta-provided URL.
+     */
+    link: outputs.GetDevicePostureChecksDefaultItemRemediationSettingsLink;
+    /**
+     * Message shown to the end user. Contains `customText` (String), the text set for the check, and `defaultI18nKey` (String), the key of the Okta-provided text.
+     */
+    message: outputs.GetDevicePostureChecksDefaultItemRemediationSettingsMessage;
 }
 
-export interface GetDeviceAssurancePolicyThirdPartySignalProvider {
-    dtc: outputs.GetDeviceAssurancePolicyThirdPartySignalProviderDtc;
+export interface GetDevicePostureChecksDefaultItemRemediationSettingsLink {
+    customUrl: string;
+    defaultUrl: string;
 }
 
-export interface GetDeviceAssurancePolicyThirdPartySignalProviderDtc {
-    allowScreenLock: boolean;
-    browserVersion: outputs.GetDeviceAssurancePolicyThirdPartySignalProviderDtcBrowserVersion;
-    builtInDnsClientEnabled: boolean;
-    chromeRemoteDesktopAppBlocked: boolean;
-    crowdStrikeAgentId: string;
-    crowdStrikeCustomerId: string;
-    deviceEnrollmentDomain: string;
-    diskEncrypted: boolean;
-    keyTrustLevel: string;
-    managedDevice: boolean;
-    osFirewall: boolean;
-    osVersion: outputs.GetDeviceAssurancePolicyThirdPartySignalProviderDtcOsVersion;
-    passwordProtectionWarningTrigger: string;
-    realtimeUrlCheckMode: boolean;
-    safeBrowsingProtectionLevel: string;
-    screenLockSecured: boolean;
-    siteIsolationEnabled: boolean;
-    thirdPartyBlockingEnabled: boolean;
-    windowsMachineDomain: string;
-    windowsUserDomain: string;
+export interface GetDevicePostureChecksDefaultItemRemediationSettingsMessage {
+    customText: string;
+    defaultI18nKey: string;
 }
 
-export interface GetDeviceAssurancePolicyThirdPartySignalProviderDtcBrowserVersion {
-    minimum: string;
+export interface GetDevicePostureChecksItem {
+    /**
+     * ID of the user who created the device posture check.
+     */
+    createdBy: string;
+    /**
+     * Time the device posture check was created.
+     */
+    createdDate: string;
+    /**
+     * Description of the device posture check.
+     */
+    description: string;
+    /**
+     * Unique identifier of the device posture check.
+     */
+    id: string;
+    /**
+     * Time the device posture check was last updated.
+     */
+    lastUpdate: string;
+    /**
+     * ID of the user who last updated the device posture check.
+     */
+    lastUpdatedBy: string;
+    /**
+     * How the check is rendered in device assurance policies: `CHECKBOX` or `TEXTBOX`.
+     */
+    mappingType: string;
+    /**
+     * Display name of the device posture check.
+     */
+    name: string;
+    /**
+     * Platform the check applies to, e.g. `MACOS` or `WINDOWS`.
+     */
+    platform: string;
+    /**
+     * OSQuery the check runs on the device.
+     */
+    query: string;
+    /**
+     * Remediation instructions shown to the end user when the check fails.
+     */
+    remediationSettings: outputs.GetDevicePostureChecksItemRemediationSettings;
+    /**
+     * Type of the check: `BUILTIN` (provided by Okta) or `CUSTOM`.
+     */
+    type: string;
+    /**
+     * Unique name of the device posture check, used to reference it in device assurance policies.
+     */
+    variableName: string;
 }
 
-export interface GetDeviceAssurancePolicyThirdPartySignalProviderDtcOsVersion {
-    minimum: string;
+export interface GetDevicePostureChecksItemRemediationSettings {
+    /**
+     * Link to remediation instructions. Contains `customUrl` (String), the URL set for the check, and `defaultUrl` (String), the Okta-provided URL.
+     */
+    link: outputs.GetDevicePostureChecksItemRemediationSettingsLink;
+    /**
+     * Message shown to the end user. Contains `customText` (String), the text set for the check, and `defaultI18nKey` (String), the key of the Okta-provided text.
+     */
+    message: outputs.GetDevicePostureChecksItemRemediationSettingsMessage;
+}
+
+export interface GetDevicePostureChecksItemRemediationSettingsLink {
+    customUrl: string;
+    defaultUrl: string;
+}
+
+export interface GetDevicePostureChecksItemRemediationSettingsMessage {
+    customText: string;
+    defaultI18nKey: string;
 }
 
 export interface GetDeviceProfile {
@@ -1822,6 +5131,439 @@ export interface GetLogStreamSettings {
     token: string;
 }
 
+export interface GetMcpServerMetadata {
+    /**
+     * Description of the MCP server.
+     */
+    description: string;
+    /**
+     * Human-readable display name for the MCP server.
+     */
+    displayName: string;
+    /**
+     * Timestamp when the metadata was last detected from the MCP server.
+     */
+    lastRefreshedAt: string;
+    /**
+     * Canonical resource name of the MCP server as reported by the server itself (auto-detected).
+     */
+    resourceName: string;
+    /**
+     * List of OAuth scopes supported by the MCP server.
+     */
+    scopesSupporteds: string[];
+}
+
+export interface GetMcpServerOauthClient {
+    /**
+     * The OAuth client ID that Okta uses when issuing downstream tokens for this MCP server.
+     */
+    clientId: string;
+    /**
+     * Number of resource connections defined on the MCP server's client identity.
+     */
+    connectionCount: number;
+    /**
+     * OAuth 2.0 grant types for the client identity.
+     */
+    grantTypes: string[];
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client identity.
+     */
+    orn: string;
+    /**
+     * Status of the MCP server's client identity.
+     */
+    status: string;
+    /**
+     * The client authentication method that the MCP server uses at the Okta token endpoint.
+     */
+    tokenEndpointAuthMethod: string;
+}
+
+export interface GetMcpServersAuthorizationServerAuthorizationServer {
+    /**
+     * Timestamp when the authorization server was created.
+     */
+    created: string;
+    /**
+     * Unique identifier for the authorization server.
+     */
+    id: string;
+    /**
+     * OAuth 2.0 issuer of the authorization server.
+     */
+    issuer: string;
+    /**
+     * Timestamp when the authorization server was last updated.
+     */
+    lastUpdated: string;
+    /**
+     * Metadata about the authorization server. See the schema in the generated provider documentation for the full list of fields.
+     */
+    metadata?: outputs.GetMcpServersAuthorizationServerAuthorizationServerMetadata;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+     */
+    orn: string;
+    /**
+     * Current status of the authorization server in its lifecycle.
+     */
+    status: string;
+    /**
+     * Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+     */
+    subjectMappingExpression: string;
+    /**
+     * How the authorization server's metadata is sourced.
+     */
+    type: string;
+}
+
+export interface GetMcpServersAuthorizationServerAuthorizationServerMetadata {
+    /**
+     * URL of the authorization endpoint
+     */
+    authorizationEndpoint: string;
+    /**
+     * OAuth 2.0 grant types supported by this authorization server.
+     */
+    grantTypesSupporteds: string[];
+    /**
+     * Token types supported for identity chaining requested tokens.
+     */
+    identityChainingRequestedTokenTypesSupporteds: string[];
+    /**
+     * The mechanism(s) this authorization server supports for obtaining tokens for resource servers — some combination of `STS` and `IDENTITY_ASSERTION`.
+     */
+    protocolSupporteds: string[];
+    /**
+     * URL of the OAuth 2.0 Dynamic Client Registration endpoint.
+     */
+    registrationEndpoint: string;
+    /**
+     * URL of the token endpoint
+     */
+    tokenEndpoint: string;
+    /**
+     * The client authentication method used when presenting tokens to the authorization server's token endpoint.
+     */
+    tokenEndpointAuthMethod: string;
+    /**
+     * Client authentication methods supported by the token endpoint.
+     */
+    tokenEndpointAuthMethodsSupporteds: string[];
+}
+
+export interface GetMcpServersAuthorizationServerProtocolConfigurations {
+    /**
+     * Configuration of the `IDENTITY_ASSERTION` protocol (cross-app access) for this authorization server on this MCP server
+     */
+    identityAssertion?: outputs.GetMcpServersAuthorizationServerProtocolConfigurationsIdentityAssertion;
+    /**
+     * Configuration of the `STS` protocol for this authorization server on this MCP server
+     */
+    sts?: outputs.GetMcpServersAuthorizationServerProtocolConfigurationsSts;
+}
+
+export interface GetMcpServersAuthorizationServerProtocolConfigurationsIdentityAssertion {
+    /**
+     * Whether `IDENTITY_ASSERTION` is enabled for this authorization server on this MCP server
+     */
+    enabled: boolean;
+    /**
+     * Identifier of the tenant at the authorization server for this MCP server (for example, a Slack workspace ID).
+     */
+    tenantId: string;
+}
+
+export interface GetMcpServersAuthorizationServerProtocolConfigurationsSts {
+    /**
+     * Whether `STS` is enabled for this authorization server on this MCP server
+     */
+    enabled: boolean;
+}
+
+export interface GetMcpServersAuthorizationServersItem {
+    /**
+     * An authorization server.
+     */
+    authorizationServer: outputs.GetMcpServersAuthorizationServersItemAuthorizationServer;
+    /**
+     * Timestamp when the authorization server was linked to the resource server
+     */
+    created: string;
+    id: string;
+    /**
+     * Timestamp when the link was last updated
+     */
+    lastUpdated: string;
+    /**
+     * Admin-controlled configuration of each protocol for this authorization server on this MCP server.
+     */
+    protocolConfigurations: outputs.GetMcpServersAuthorizationServersItemProtocolConfigurations;
+}
+
+export interface GetMcpServersAuthorizationServersItemAuthorizationServer {
+    created: string;
+    id: string;
+    issuer: string;
+    lastUpdated: string;
+    metadata: outputs.GetMcpServersAuthorizationServersItemAuthorizationServerMetadata;
+    orn: string;
+    status: string;
+    subjectMappingExpression: string;
+    type: string;
+}
+
+export interface GetMcpServersAuthorizationServersItemAuthorizationServerMetadata {
+    authorizationEndpoint: string;
+    grantTypesSupporteds: string[];
+    identityChainingRequestedTokenTypesSupporteds: string[];
+    protocolSupporteds: string[];
+    registrationEndpoint: string;
+    tokenEndpoint: string;
+    tokenEndpointAuthMethod: string;
+    tokenEndpointAuthMethodsSupporteds: string[];
+}
+
+export interface GetMcpServersAuthorizationServersItemProtocolConfigurations {
+    identityAssertion: outputs.GetMcpServersAuthorizationServersItemProtocolConfigurationsIdentityAssertion;
+    sts: outputs.GetMcpServersAuthorizationServersItemProtocolConfigurationsSts;
+}
+
+export interface GetMcpServersAuthorizationServersItemProtocolConfigurationsIdentityAssertion {
+    enabled: boolean;
+    tenantId: string;
+}
+
+export interface GetMcpServersAuthorizationServersItemProtocolConfigurationsSts {
+    enabled: boolean;
+}
+
+export interface GetMcpServersItem {
+    /**
+     * Number of authorization servers linked to this MCP server
+     */
+    authorizationServerCount: number;
+    /**
+     * Timestamp when the MCP server was created
+     */
+    created: string;
+    id: string;
+    /**
+     * Timestamp when the MCP server was last updated
+     */
+    lastUpdated: string;
+    /**
+     * Metadata about the MCP server.
+     */
+    metadata: outputs.GetMcpServersItemMetadata;
+    /**
+     * The MCP server's own OAuth client identity, used when the MCP server acts as a client to a downstream resource.
+     */
+    oauthClient: outputs.GetMcpServersItemOauthClient;
+    /**
+     * Values for the org-configured properties that the OIN catalog entry defines.
+     */
+    orgConfigPropertyValues: string[];
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the MCP server.
+     */
+    orn: string;
+    /**
+     * ID of the resource server in the Okta Integration Network (OIN) catalog that the MCP server was registered from.
+     */
+    resourceServerGlobalId: string;
+    /**
+     * The URL of the MCP server resource
+     */
+    resourceUrl: string;
+    /**
+     * Current status of the MCP server in its lifecycle
+     */
+    status: string;
+}
+
+export interface GetMcpServersItemMetadata {
+    description: string;
+    displayName: string;
+    lastRefreshedAt: string;
+    resourceName: string;
+    scopesSupporteds: string[];
+}
+
+export interface GetMcpServersItemOauthClient {
+    clientId: string;
+    connectionCount: number;
+    grantTypes: string[];
+    orn: string;
+    status: string;
+    tokenEndpointAuthMethod: string;
+}
+
+export interface GetMcpServersMetadataDiscoveriesItem {
+    /**
+     * The credential context that produced this discovery.
+     */
+    credential: outputs.GetMcpServersMetadataDiscoveriesItemCredential;
+    /**
+     * Reason for the most recent discovery failure.
+     */
+    errorReason: string;
+    id: string;
+    /**
+     * Timestamp when discovery last completed successfully.
+     */
+    lastDiscoveredAt: string;
+    /**
+     * Current status of the discovery record.
+     */
+    status: string;
+    /**
+     * Number of tools found by the most recent successful discovery.
+     */
+    toolsCount: number;
+}
+
+export interface GetMcpServersMetadataDiscoveriesItemCredential {
+    authType: string;
+    clientAuthSettingsId: string;
+    tokenRequestSettingsId: string;
+}
+
+export interface GetMcpServersMetadataDiscoveryCredential {
+    /**
+     * (String) Authentication type used for discovery
+     */
+    authType: string;
+    /**
+     * (String) ID of the resource server client auth settings
+     */
+    clientAuthSettingsId: string;
+    /**
+     * ID of the `TokenRequestSettings` that supplied the credential.
+     */
+    tokenRequestSettingsId: string;
+}
+
+export interface GetMcpServersToolCredential {
+    /**
+     * (String) Authentication type used for discovery
+     */
+    authType: string;
+    /**
+     * (String) ID of the resource server client auth settings
+     */
+    clientAuthSettingsId: string;
+    /**
+     * ID of the `TokenRequestSettings` that supplied the credential.
+     */
+    tokenRequestSettingsId: string;
+}
+
+export interface GetMcpServersToolsItem {
+    /**
+     * Timestamp when the tool was first discovered.
+     */
+    created: string;
+    /**
+     * The credential context that produced this discovery.
+     */
+    credential: outputs.GetMcpServersToolsItemCredential;
+    /**
+     * Human-readable description of what the tool does.
+     */
+    description: string;
+    id: string;
+    /**
+     * JSON Schema describing the tool's input parameters.
+     */
+    inputSchema: {[key: string]: string};
+    /**
+     * Timestamp when the tool was last updated by a discovery run.
+     */
+    lastUpdated: string;
+    /**
+     * Name of the tool as reported by the MCP server.
+     */
+    name: string;
+}
+
+export interface GetMcpServersToolsItemCredential {
+    authType: string;
+    clientAuthSettingsId: string;
+    tokenRequestSettingsId: string;
+}
+
+export interface GetOrgItem {
+    /**
+     * Primary address of the organization associated with the org
+     */
+    address1: string;
+    /**
+     * Secondary address of the organization associated with the org
+     */
+    address2: string;
+    /**
+     * City of the organization associated with the org
+     */
+    city: string;
+    /**
+     * Name of org
+     */
+    companyName: string;
+    /**
+     * County of the organization associated with the org
+     */
+    country: string;
+    /**
+     * When org was created
+     */
+    created: string;
+    /**
+     * Support link of org
+     */
+    endUserSupportHelpUrl: string;
+    /**
+     * Expiration of org
+     */
+    expiresAt: string;
+    id: string;
+    /**
+     * When org was last updated
+     */
+    lastUpdated: string;
+    /**
+     * Phone number of the organization associated with the org
+     */
+    phoneNumber: string;
+    /**
+     * Postal code of the organization associated with the org
+     */
+    postalCode: string;
+    /**
+     * State of the organization associated with the org
+     */
+    state: string;
+    /**
+     * Status of org
+     */
+    status: string;
+    /**
+     * Subdomain of org
+     */
+    subdomain: string;
+    /**
+     * Support help phone of the organization associated with the org
+     */
+    supportPhoneNumber: string;
+    /**
+     * Website of the organization associated with the org
+     */
+    website: string;
+}
+
 export interface GetOrgMetadataDomains {
     /**
      * Custom Domain Org URI
@@ -1987,6 +5729,25 @@ export interface GetPushProviderConfigurationFcmConfigurationServiceAccountJson 
      * The project ID.
      */
     projectId: string;
+}
+
+export interface GetPushProvidersItem {
+    /**
+     * Unique identifier of the push provider.
+     */
+    id: string;
+    /**
+     * Timestamp when the push provider was last modified.
+     */
+    lastUpdatedDate: string;
+    /**
+     * Display name of the push provider.
+     */
+    name: string;
+    /**
+     * Type of the push provider: `APNS` or `FCM`.
+     */
+    providerType: string;
 }
 
 export interface GetRequestConditionAccessScopeSettings {
@@ -2719,17 +6480,188 @@ export interface LogStreamSettings {
     token?: string;
 }
 
-export interface PolicyRuleProfileEnrollmentProfileAttribute {
+export interface McpServerMetadata {
+    /**
+     * Description of the MCP server.
+     */
+    description: string;
+    /**
+     * Human-readable display name for the MCP server.
+     */
+    displayName: string;
+    /**
+     * OAuth scopes supported by the MCP server.
+     */
+    scopesSupporteds: string[];
+}
+
+export interface McpServerOauthClient {
+    /**
+     * The OAuth client ID that Okta uses when issuing downstream tokens for this MCP server.
+     */
+    clientId: string;
+    /**
+     * Number of resource connections defined on the MCP server's client identity.
+     */
+    connectionCount: number;
+    /**
+     * OAuth 2.0 grant types for the client identity.
+     */
+    grantTypes: string[];
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client identity.
+     */
+    orn: string;
+    /**
+     * Status of the MCP server's client identity.
+     */
+    status: string;
+    /**
+     * The client authentication method that the MCP server uses at the Okta token endpoint.
+     */
+    tokenEndpointAuthMethod: string;
+}
+
+export interface McpServerOrgConfigPropertyValue {
+    /**
+     * Name of the org-configured property, as defined by the OIN catalog entry.
+     */
+    name?: string;
+    /**
+     * Value for the org-configured property.
+     */
+    value?: string;
+}
+
+export interface McpServersAuthorizationServerAuthorizationServer {
+    id: string;
+    issuer: string;
+    metadata: outputs.McpServersAuthorizationServerAuthorizationServerMetadata;
+    orn: string;
+    status: string;
+    subjectMappingExpression: string;
+    type: string;
+}
+
+export interface McpServersAuthorizationServerAuthorizationServerMetadata {
+    authorizationEndpoint: string;
+    grantTypesSupporteds: string[];
+    identityChainingRequestedTokenTypesSupporteds: string[];
+    protocolSupporteds: string[];
+    registrationEndpoint: string;
+    tokenEndpoint: string;
+    tokenEndpointAuthMethod: string;
+    tokenEndpointAuthMethodsSupporteds: string[];
+}
+
+export interface McpServersAuthorizationServerProtocolConfigurations {
+    /**
+     * Configuration of the `IDENTITY_ASSERTION` protocol (cross-app access) for this authorization server on this MCP server
+     */
+    identityAssertion?: outputs.McpServersAuthorizationServerProtocolConfigurationsIdentityAssertion;
+    /**
+     * Configuration of the `STS` protocol for this authorization server on this MCP server
+     */
+    sts?: outputs.McpServersAuthorizationServerProtocolConfigurationsSts;
+}
+
+export interface McpServersAuthorizationServerProtocolConfigurationsIdentityAssertion {
+    /**
+     * Whether `IDENTITY_ASSERTION` is enabled for this authorization server on this MCP server
+     */
+    enabled?: boolean;
+    /**
+     * Identifier of the tenant at the authorization server for this MCP server (for example, a Slack workspace ID).
+     */
+    tenantId?: string;
+}
+
+export interface McpServersAuthorizationServerProtocolConfigurationsSts {
+    /**
+     * Whether `STS` is enabled for this authorization server on this MCP server
+     */
+    enabled?: boolean;
+}
+
+export interface PolicyRuleProfileEnrollmentActions {
+    /**
+     * The rule's profile enrollment settings
+     */
+    profileEnrollment?: outputs.PolicyRuleProfileEnrollmentActionsProfileEnrollment;
+}
+
+export interface PolicyRuleProfileEnrollmentActionsProfileEnrollment {
+    /**
+     * Indicates if the user profile is granted access  > **Note:** You can't set the `access` property to `DENY` after you create the policy
+     */
+    access?: string;
+    /**
+     * Activation requirements for new users. Contains a single Boolean property that indicates whether `emailVerification` should occur (`true`) or not (`false`, default)
+     */
+    activationRequirements?: outputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirements;
+    /**
+     * A list of profile attributes the user can use to identify themselves, for example `["login"]`.
+     */
+    allowedIdentifiers?: string[];
+    /**
+     * Additional authenticator fields that can be used on the first page of user registration.
+     */
+    enrollAuthenticatorTypes?: string[];
+    /**
+     * At most one pre-registration inline hook to invoke during registration.
+     */
+    preRegistrationInlineHooks?: outputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHook[];
+    /**
+     * A list of attributes to prompt the user for during registration or progressive profiling.
+     */
+    profileAttributes?: outputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttribute[];
+    /**
+     * Progressive profile enrollment helps evaluate the user profile policy at every user login.
+     */
+    progressiveProfilingAction?: string;
+    /**
+     * (Optional, max 1 entry) The `id` of a group that new users are added to.
+     */
+    targetGroupIds?: string[];
+    /**
+     * Value created by the backend.
+     */
+    uiSchemaId?: string;
+    /**
+     * Which action should be taken if this user is new
+     */
+    unknownUserAction?: string;
+}
+
+export interface PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirements {
+    /**
+     * Indicates whether email verification must happen before access is granted.
+     */
+    emailVerification?: boolean;
+}
+
+export interface PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHook {
+    /**
+     * The `id` of the pre-registration inline hook.
+     */
+    inlineHookId?: string;
+    /**
+     * Specifies the use cases when the configured pre-registration inline hook is invoked. Valid values are: `SELF_SERVICE_REGISTRATION`, `PROGRESSIVE_PROFILING`.
+     */
+    scopes?: string[];
+}
+
+export interface PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttribute {
     /**
      * A display-friendly label for this property
      */
-    label: string;
+    label?: string;
     /**
-     * The name of a User Profile property
+     * The name of a user profile property.
      */
-    name: string;
+    name?: string;
     /**
-     * Indicates if this property is required for enrollment
+     * (Optional, default `FALSE`) Indicates if this property is required for enrollment
      */
     required?: boolean;
 }
@@ -3912,9 +7844,9 @@ export namespace app {
          */
         e?: string;
         /**
-         * Key ID
+         * Key ID. May be omitted, as Okta accepts keys without a key ID.
          */
-        kid: string;
+        kid?: string;
         /**
          * Key type
          */
@@ -3923,6 +7855,10 @@ export namespace app {
          * RSA Modulus
          */
         n?: string;
+        /**
+         * Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = "sig"` explicitly to change an encryption key into a signing key.
+         */
+        use: string;
         /**
          * X coordinate of the elliptic curve point
          */
@@ -4050,7 +7986,7 @@ export namespace app {
          */
         deviceIsRegistered?: boolean;
         /**
-         * Number of factors required: 1FA or 2FA.
+         * Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
          */
         factorMode: string;
         /**
@@ -4228,6 +8164,1362 @@ export namespace inline {
 }
 
 export namespace policy {
+    export interface DeviceAssuranceAndroidDiskEncryptionType {
+        /**
+         * Include
+         */
+        includes?: string[];
+    }
+
+    export interface DeviceAssuranceAndroidGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: string;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: string;
+    }
+
+    export interface DeviceAssuranceAndroidOsVersion {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: outputs.policy.DeviceAssuranceAndroidOsVersionDynamicVersionRequirement;
+        /**
+         * The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+         */
+        minimum?: string;
+    }
+
+    export interface DeviceAssuranceAndroidOsVersionDynamicVersionRequirement {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor?: number;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch?: boolean;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type?: string;
+    }
+
+    export interface DeviceAssuranceAndroidScreenLockType {
+        /**
+         * Include
+         */
+        includes?: string[];
+    }
+
+    export interface DeviceAssuranceAndroidThirdPartySignalProviders {
+        /**
+         * Android Device Trust integration provider
+         */
+        androidDeviceTrust?: outputs.policy.DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust;
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: outputs.policy.DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP;
+    }
+
+    export interface DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust {
+        /**
+         * Indicates how well a device can enforce app integrity
+         */
+        deviceIntegrityLevel?: string;
+        /**
+         * Indicates whether a device has a network proxy disabled
+         */
+        networkProxyDisabled?: boolean;
+        /**
+         * Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+         */
+        playProtectVerdict?: string;
+        /**
+         * Indicates whether the device needs to be on the latest major version available to the device. **Note:** This option requires an `osVersion`.
+         */
+        requireMajorVersionUpdate?: boolean;
+        /**
+         * Indicates whether a device has a screen lock set, and the type or complexity of the screen lock. **Note:** This option requires a `screenLockType`.
+         */
+        screenLockComplexity?: string;
+        /**
+         * Indicates whether Android Debug Bridge (adb) over USB is disabled
+         */
+        usbDebuggingDisabled?: boolean;
+        /**
+         * Indicates whether a device is on a password-protected Wi-Fi network
+         */
+        wifiSecured?: boolean;
+    }
+
+    export interface DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant: boolean;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed: boolean;
+    }
+
+    export interface DeviceAssuranceChromeosGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: string;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: string;
+    }
+
+    export interface DeviceAssuranceChromeosThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: outputs.policy.DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP;
+        /**
+         * Google Chrome Device Trust Connector provider
+         */
+        dtc?: outputs.policy.DeviceAssuranceChromeosThirdPartySignalProvidersDtc;
+    }
+
+    export interface DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant: boolean;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed: boolean;
+    }
+
+    export interface DeviceAssuranceChromeosThirdPartySignalProvidersDtc {
+        /**
+         * Indicates whether the AllowScreenLock enterprise policy is enabled
+         */
+        allowScreenLock?: boolean;
+        /**
+         * Current version of the Chrome Browser
+         */
+        browserVersion?: outputs.policy.DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion;
+        /**
+         * Indicates if a software stack is used to communicate with the DNS server
+         */
+        builtInDnsClientEnabled?: boolean;
+        /**
+         * Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+         */
+        chromeRemoteDesktopAppBlocked?: boolean;
+        /**
+         * Enrollment domain of the customer that is currently managing the device
+         */
+        deviceEnrollmentDomain?: string;
+        /**
+         * Indicates whether the main disk is encrypted
+         */
+        diskEncrypted?: boolean;
+        /**
+         * Represents the attestation strength used by the Chrome Verified Access API
+         */
+        keyTrustLevel?: string;
+        /**
+         * Indicates whether the device is enrolled in ChromeOS device management
+         */
+        managedDevice?: boolean;
+        /**
+         * Indicates whether a firewall is enabled at the OS-level on the device
+         */
+        osFirewall?: boolean;
+        /**
+         * Current version of the operating system (maximum of four components in the versioning scheme)
+         */
+        osVersion?: outputs.policy.DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion;
+        /**
+         * Indicates whether the Password Protection Warning feature is enabled
+         */
+        passwordProtectionWarningTrigger?: string;
+        /**
+         * Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+         */
+        realtimeUrlCheckMode?: boolean;
+        /**
+         * Represents the current value of the Safe Browsing protection level
+         */
+        safeBrowsingProtectionLevel?: string;
+        /**
+         * Indicates whether the device is password-protected
+         */
+        screenLockSecured?: boolean;
+        /**
+         * Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+         */
+        siteIsolationEnabled?: boolean;
+    }
+
+    export interface DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion {
+        /**
+         * Minimum
+         */
+        minimum?: string;
+    }
+
+    export interface DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion {
+        /**
+         * Minimum
+         */
+        minimum?: string;
+    }
+
+    export interface DeviceAssuranceIosGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: string;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: string;
+    }
+
+    export interface DeviceAssuranceIosOsVersion {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: outputs.policy.DeviceAssuranceIosOsVersionDynamicVersionRequirement;
+        /**
+         * The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+         */
+        minimum?: string;
+    }
+
+    export interface DeviceAssuranceIosOsVersionDynamicVersionRequirement {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor?: number;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch?: boolean;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type?: string;
+    }
+
+    export interface DeviceAssuranceIosScreenLockType {
+        /**
+         * Include
+         */
+        includes?: string[];
+    }
+
+    export interface DeviceAssuranceIosThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: outputs.policy.DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP;
+    }
+
+    export interface DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant: boolean;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed: boolean;
+    }
+
+    export interface DeviceAssuranceMacosDiskEncryptionType {
+        /**
+         * Include
+         */
+        includes?: string[];
+    }
+
+    export interface DeviceAssuranceMacosGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: string;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: string;
+    }
+
+    export interface DeviceAssuranceMacosOsVersion {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: outputs.policy.DeviceAssuranceMacosOsVersionDynamicVersionRequirement;
+        /**
+         * The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+         */
+        minimum?: string;
+    }
+
+    export interface DeviceAssuranceMacosOsVersionDynamicVersionRequirement {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor?: number;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch?: boolean;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type?: string;
+    }
+
+    export interface DeviceAssuranceMacosScreenLockType {
+        /**
+         * Include
+         */
+        includes?: string[];
+    }
+
+    export interface DeviceAssuranceMacosThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: outputs.policy.DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP;
+        /**
+         * Google Chrome Device Trust Connector provider
+         */
+        dtc?: outputs.policy.DeviceAssuranceMacosThirdPartySignalProvidersDtc;
+    }
+
+    export interface DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant: boolean;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed: boolean;
+    }
+
+    export interface DeviceAssuranceMacosThirdPartySignalProvidersDtc {
+        /**
+         * Current version of the Chrome Browser
+         */
+        browserVersion?: outputs.policy.DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion;
+        /**
+         * Indicates if a software stack is used to communicate with the DNS server
+         */
+        builtInDnsClientEnabled?: boolean;
+        /**
+         * Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+         */
+        chromeRemoteDesktopAppBlocked?: boolean;
+        /**
+         * Enrollment domain of the customer that is currently managing the device
+         */
+        deviceEnrollmentDomain?: string;
+        /**
+         * Indicates whether the main disk is encrypted
+         */
+        diskEncrypted?: boolean;
+        /**
+         * Represents the attestation strength used by the Chrome Verified Access API
+         */
+        keyTrustLevel?: string;
+        /**
+         * Indicates whether a firewall is enabled at the OS-level on the device
+         */
+        osFirewall?: boolean;
+        /**
+         * Current version of the operating system (maximum of three components in the versioning scheme)
+         */
+        osVersion?: outputs.policy.DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion;
+        /**
+         * Indicates whether the Password Protection Warning feature is enabled
+         */
+        passwordProtectionWarningTrigger?: string;
+        /**
+         * Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+         */
+        realtimeUrlCheckMode?: boolean;
+        /**
+         * Represents the current value of the Safe Browsing protection level
+         */
+        safeBrowsingProtectionLevel?: string;
+        /**
+         * Indicates whether the device is password-protected
+         */
+        screenLockSecured?: boolean;
+        /**
+         * Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+         */
+        siteIsolationEnabled?: boolean;
+    }
+
+    export interface DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion {
+        /**
+         * Minimum
+         */
+        minimum?: string;
+    }
+
+    export interface DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion {
+        /**
+         * Minimum
+         */
+        minimum?: string;
+    }
+
+    export interface DeviceAssuranceWindowsDiskEncryptionType {
+        /**
+         * Include
+         */
+        includes?: string[];
+    }
+
+    export interface DeviceAssuranceWindowsGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: string;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: string;
+    }
+
+    export interface DeviceAssuranceWindowsOsVersion {
+        /**
+         * Minimum
+         */
+        minimum?: string;
+    }
+
+    export interface DeviceAssuranceWindowsOsVersionConstraint {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: outputs.policy.DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement;
+        /**
+         * Indicates the major OS version
+         */
+        majorVersionConstraint?: string;
+        /**
+         * The device version must be equal to or newer than the specified version
+         */
+        minimum?: string;
+    }
+
+    export interface DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor?: number;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch?: boolean;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type?: string;
+    }
+
+    export interface DeviceAssuranceWindowsScreenLockType {
+        /**
+         * Include
+         */
+        includes?: string[];
+    }
+
+    export interface DeviceAssuranceWindowsThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: outputs.policy.DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP;
+        /**
+         * Google Chrome Device Trust Connector provider
+         */
+        dtc?: outputs.policy.DeviceAssuranceWindowsThirdPartySignalProvidersDtc;
+    }
+
+    export interface DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant: boolean;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed: boolean;
+    }
+
+    export interface DeviceAssuranceWindowsThirdPartySignalProvidersDtc {
+        /**
+         * Indicates whether antivirus software is enabled
+         */
+        antivirusEnabled?: boolean;
+        /**
+         * Current version of the Chrome Browser
+         */
+        browserVersion?: outputs.policy.DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion;
+        /**
+         * Indicates if a software stack is used to communicate with the DNS server
+         */
+        builtInDnsClientEnabled?: boolean;
+        /**
+         * Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+         */
+        chromeRemoteDesktopAppBlocked?: boolean;
+        /**
+         * Agent ID of an installed CrowdStrike agent
+         */
+        crowdStrikeAgentId?: string;
+        /**
+         * Customer ID of an installed CrowdStrike agent
+         */
+        crowdStrikeCustomerId?: string;
+        /**
+         * Enrollment domain of the customer that is currently managing the device
+         */
+        deviceEnrollmentDomain?: string;
+        /**
+         * Indicates whether the main disk is encrypted
+         */
+        diskEncrypted?: boolean;
+        /**
+         * Represents the attestation strength used by the Chrome Verified Access API
+         */
+        keyTrustLevel?: string;
+        /**
+         * Indicates whether a firewall is enabled at the OS-level on the device
+         */
+        osFirewall?: boolean;
+        /**
+         * Current version of the operating system (maximum of four components in the versioning scheme)
+         */
+        osVersion?: outputs.policy.DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion;
+        /**
+         * Indicates whether the Password Protection Warning feature is enabled
+         */
+        passwordProtectionWarningTrigger?: string;
+        /**
+         * Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+         */
+        realtimeUrlCheckMode?: boolean;
+        /**
+         * Represents the current value of the Safe Browsing protection level
+         */
+        safeBrowsingProtectionLevel?: string;
+        /**
+         * Indicates whether the device is password-protected
+         */
+        screenLockSecured?: boolean;
+        /**
+         * Indicates whether the device's startup software has its Secure Boot feature enabled
+         */
+        secureBootEnabled?: boolean;
+        /**
+         * Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+         */
+        siteIsolationEnabled?: boolean;
+        /**
+         * Indicates whether Chrome is blocking third-party software injection
+         */
+        thirdPartyBlockingEnabled?: boolean;
+        /**
+         * Windows domain that the current machine has joined
+         */
+        windowsMachineDomain?: string;
+        /**
+         * Windows domain for the current OS user
+         */
+        windowsUserDomain?: string;
+    }
+
+    export interface DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion {
+        /**
+         * Minimum
+         */
+        minimum?: string;
+    }
+
+    export interface DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion {
+        /**
+         * Minimum
+         */
+        minimum?: string;
+    }
+
+    export interface GetDeviceAssuranceAndroidDiskEncryptionType {
+        /**
+         * Include
+         */
+        includes: string[];
+    }
+
+    export interface GetDeviceAssuranceAndroidGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry: string;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type: string;
+    }
+
+    export interface GetDeviceAssuranceAndroidOsVersion {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: outputs.policy.GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement;
+        /**
+         * The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+         */
+        minimum: string;
+    }
+
+    export interface GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor: number;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch: boolean;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type: string;
+    }
+
+    export interface GetDeviceAssuranceAndroidScreenLockType {
+        /**
+         * Include
+         */
+        includes: string[];
+    }
+
+    export interface GetDeviceAssuranceAndroidThirdPartySignalProviders {
+        /**
+         * Android Device Trust integration provider
+         */
+        androidDeviceTrust?: outputs.policy.GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust;
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: outputs.policy.GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP;
+    }
+
+    export interface GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust {
+        /**
+         * Indicates how well a device can enforce app integrity
+         */
+        deviceIntegrityLevel: string;
+        /**
+         * Indicates whether a device has a network proxy disabled
+         */
+        networkProxyDisabled: boolean;
+        /**
+         * Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+         */
+        playProtectVerdict: string;
+        /**
+         * Indicates whether the device needs to be on the latest major version available to the device  **Note:** This option requires an `osVersion.
+         */
+        requireMajorVersionUpdate: boolean;
+        /**
+         * Indicates whether a device has a screen lock set, and the type or complexity of the screen lock  **Note:** This option requires a `screenLockType.
+         */
+        screenLockComplexity: string;
+        /**
+         * Indicates whether Android Debug Bridge (adb) over USB is disabled
+         */
+        usbDebuggingDisabled: boolean;
+        /**
+         * Indicates whether a device is on a password-protected Wi-Fi network
+         */
+        wifiSecured: boolean;
+    }
+
+    export interface GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant: boolean;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed: boolean;
+    }
+
+    export interface GetDeviceAssuranceChromeosGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry: string;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type: string;
+    }
+
+    export interface GetDeviceAssuranceChromeosThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: outputs.policy.GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP;
+        /**
+         * Google Chrome Device Trust Connector provider
+         */
+        dtc?: outputs.policy.GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc;
+    }
+
+    export interface GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant: boolean;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed: boolean;
+    }
+
+    export interface GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc {
+        /**
+         * Indicates whether the AllowScreenLock enterprise policy is enabled
+         */
+        allowScreenLock: boolean;
+        /**
+         * Current version of the Chrome Browser
+         */
+        browserVersion?: outputs.policy.GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion;
+        /**
+         * Indicates if a software stack is used to communicate with the DNS server
+         */
+        builtInDnsClientEnabled: boolean;
+        /**
+         * Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+         */
+        chromeRemoteDesktopAppBlocked: boolean;
+        /**
+         * Enrollment domain of the customer that is currently managing the device
+         */
+        deviceEnrollmentDomain: string;
+        /**
+         * Indicates whether the main disk is encrypted
+         */
+        diskEncrypted: boolean;
+        /**
+         * Represents the attestation strength used by the Chrome Verified Access API
+         */
+        keyTrustLevel: string;
+        /**
+         * Indicates whether the device is enrolled in ChromeOS device management
+         */
+        managedDevice: boolean;
+        /**
+         * Indicates whether a firewall is enabled at the OS-level on the device
+         */
+        osFirewall: boolean;
+        /**
+         * Current version of the operating system (maximum of four components in the versioning scheme)
+         */
+        osVersion?: outputs.policy.GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion;
+        /**
+         * Indicates whether the Password Protection Warning feature is enabled
+         */
+        passwordProtectionWarningTrigger: string;
+        /**
+         * Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+         */
+        realtimeUrlCheckMode: boolean;
+        /**
+         * Represents the current value of the Safe Browsing protection level
+         */
+        safeBrowsingProtectionLevel: string;
+        /**
+         * Indicates whether the device is password-protected
+         */
+        screenLockSecured: boolean;
+        /**
+         * Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+         */
+        siteIsolationEnabled: boolean;
+    }
+
+    export interface GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion {
+        /**
+         * Minimum
+         */
+        minimum: string;
+    }
+
+    export interface GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion {
+        /**
+         * Minimum
+         */
+        minimum: string;
+    }
+
+    export interface GetDeviceAssuranceIosGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry: string;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type: string;
+    }
+
+    export interface GetDeviceAssuranceIosOsVersion {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: outputs.policy.GetDeviceAssuranceIosOsVersionDynamicVersionRequirement;
+        /**
+         * The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+         */
+        minimum: string;
+    }
+
+    export interface GetDeviceAssuranceIosOsVersionDynamicVersionRequirement {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor: number;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch: boolean;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type: string;
+    }
+
+    export interface GetDeviceAssuranceIosScreenLockType {
+        /**
+         * Include
+         */
+        includes: string[];
+    }
+
+    export interface GetDeviceAssuranceIosThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: outputs.policy.GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP;
+    }
+
+    export interface GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant: boolean;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed: boolean;
+    }
+
+    export interface GetDeviceAssuranceMacosDiskEncryptionType {
+        /**
+         * Include
+         */
+        includes: string[];
+    }
+
+    export interface GetDeviceAssuranceMacosGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry: string;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type: string;
+    }
+
+    export interface GetDeviceAssuranceMacosOsVersion {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: outputs.policy.GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement;
+        /**
+         * The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+         */
+        minimum: string;
+    }
+
+    export interface GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor: number;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch: boolean;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type: string;
+    }
+
+    export interface GetDeviceAssuranceMacosScreenLockType {
+        /**
+         * Include
+         */
+        includes: string[];
+    }
+
+    export interface GetDeviceAssuranceMacosThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: outputs.policy.GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP;
+        /**
+         * Google Chrome Device Trust Connector provider
+         */
+        dtc?: outputs.policy.GetDeviceAssuranceMacosThirdPartySignalProvidersDtc;
+    }
+
+    export interface GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant: boolean;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed: boolean;
+    }
+
+    export interface GetDeviceAssuranceMacosThirdPartySignalProvidersDtc {
+        /**
+         * Current version of the Chrome Browser
+         */
+        browserVersion?: outputs.policy.GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion;
+        /**
+         * Indicates if a software stack is used to communicate with the DNS server
+         */
+        builtInDnsClientEnabled: boolean;
+        /**
+         * Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+         */
+        chromeRemoteDesktopAppBlocked: boolean;
+        /**
+         * Enrollment domain of the customer that is currently managing the device
+         */
+        deviceEnrollmentDomain: string;
+        /**
+         * Indicates whether the main disk is encrypted
+         */
+        diskEncrypted: boolean;
+        /**
+         * Represents the attestation strength used by the Chrome Verified Access API
+         */
+        keyTrustLevel: string;
+        /**
+         * Indicates whether a firewall is enabled at the OS-level on the device
+         */
+        osFirewall: boolean;
+        /**
+         * Current version of the operating system (maximum of three components in the versioning scheme)
+         */
+        osVersion?: outputs.policy.GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion;
+        /**
+         * Indicates whether the Password Protection Warning feature is enabled
+         */
+        passwordProtectionWarningTrigger: string;
+        /**
+         * Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+         */
+        realtimeUrlCheckMode: boolean;
+        /**
+         * Represents the current value of the Safe Browsing protection level
+         */
+        safeBrowsingProtectionLevel: string;
+        /**
+         * Indicates whether the device is password-protected
+         */
+        screenLockSecured: boolean;
+        /**
+         * Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+         */
+        siteIsolationEnabled: boolean;
+    }
+
+    export interface GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion {
+        /**
+         * Minimum
+         */
+        minimum: string;
+    }
+
+    export interface GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion {
+        /**
+         * Minimum
+         */
+        minimum: string;
+    }
+
+    export interface GetDeviceAssuranceWindowsDiskEncryptionType {
+        /**
+         * Include
+         */
+        includes: string[];
+    }
+
+    export interface GetDeviceAssuranceWindowsGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry: string;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type: string;
+    }
+
+    export interface GetDeviceAssuranceWindowsOsVersion {
+        /**
+         * Minimum
+         */
+        minimum: string;
+    }
+
+    export interface GetDeviceAssuranceWindowsScreenLockType {
+        /**
+         * Include
+         */
+        includes: string[];
+    }
+
+    export interface GetDeviceAssuranceWindowsThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: outputs.policy.GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP;
+        /**
+         * Google Chrome Device Trust Connector provider
+         */
+        dtc?: outputs.policy.GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc;
+    }
+
+    export interface GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant: boolean;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed: boolean;
+    }
+
+    export interface GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc {
+        /**
+         * Indicates whether antivirus software is enabled
+         */
+        antivirusEnabled: boolean;
+        /**
+         * Current version of the Chrome Browser
+         */
+        browserVersion?: outputs.policy.GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion;
+        /**
+         * Indicates if a software stack is used to communicate with the DNS server
+         */
+        builtInDnsClientEnabled: boolean;
+        /**
+         * Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+         */
+        chromeRemoteDesktopAppBlocked: boolean;
+        /**
+         * Agent ID of an installed CrowdStrike agent
+         */
+        crowdStrikeAgentId: string;
+        /**
+         * Customer ID of an installed CrowdStrike agent
+         */
+        crowdStrikeCustomerId: string;
+        /**
+         * Enrollment domain of the customer that is currently managing the device
+         */
+        deviceEnrollmentDomain: string;
+        /**
+         * Indicates whether the main disk is encrypted
+         */
+        diskEncrypted: boolean;
+        /**
+         * Represents the attestation strength used by the Chrome Verified Access API
+         */
+        keyTrustLevel: string;
+        /**
+         * Indicates whether a firewall is enabled at the OS-level on the device
+         */
+        osFirewall: boolean;
+        /**
+         * Current version of the operating system (maximum of four components in the versioning scheme)
+         */
+        osVersion?: outputs.policy.GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion;
+        /**
+         * Indicates whether the Password Protection Warning feature is enabled
+         */
+        passwordProtectionWarningTrigger: string;
+        /**
+         * Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+         */
+        realtimeUrlCheckMode: boolean;
+        /**
+         * Represents the current value of the Safe Browsing protection level
+         */
+        safeBrowsingProtectionLevel: string;
+        /**
+         * Indicates whether the device is password-protected
+         */
+        screenLockSecured: boolean;
+        /**
+         * Indicates whether the device's startup software has its Secure Boot feature enabled
+         */
+        secureBootEnabled: boolean;
+        /**
+         * Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+         */
+        siteIsolationEnabled: boolean;
+        /**
+         * Indicates whether Chrome is blocking third-party software injection
+         */
+        thirdPartyBlockingEnabled: boolean;
+        /**
+         * Windows domain that the current machine has joined
+         */
+        windowsMachineDomain: string;
+        /**
+         * Windows domain for the current OS user
+         */
+        windowsUserDomain: string;
+    }
+
+    export interface GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion {
+        /**
+         * Minimum
+         */
+        minimum: string;
+    }
+
+    export interface GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion {
+        /**
+         * Minimum
+         */
+        minimum: string;
+    }
+
+    export interface GetDeviceAssurancesItem {
+        /**
+         * ID of the user who created the policy.
+         */
+        createdBy: string;
+        /**
+         * When the policy was created.
+         */
+        createdDate: string;
+        /**
+         * List of disk encryption type, can be `FULL`, `USER`
+         */
+        diskEncryptionType: outputs.policy.GetDeviceAssurancesItemDiskEncryptionType;
+        /**
+         * Whether users denied access because of device noncompliance see remediation instructions: `SHOW` or `HIDE`.
+         */
+        displayRemediationMode: string;
+        /**
+         * Represents the Grace Period configuration for the device assurance policy
+         */
+        gracePeriod: outputs.policy.GetDeviceAssurancesItemGracePeriod;
+        /**
+         * Unique identifier of the policy.
+         */
+        id: string;
+        /**
+         * Whether the policy allows jailbroken or rooted devices. Only set for Android and iOS policies.
+         */
+        jailbreak: boolean;
+        /**
+         * When the policy was last updated.
+         */
+        lastUpdate: string;
+        /**
+         * ID of the user who last updated the policy.
+         */
+        lastUpdatedBy: string;
+        /**
+         * Display name of the policy.
+         */
+        name: string;
+        /**
+         * Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+         */
+        osVersion: outputs.policy.GetDeviceAssurancesItemOsVersion;
+        /**
+         * Operating system version requirements per major version. Only set for Windows policies.
+         */
+        osVersionConstraints: outputs.policy.GetDeviceAssurancesItemOsVersionConstraint[];
+        /**
+         * Platform of the policy: `ANDROID`, `CHROMEOS`, `IOS`, `MACOS` or `WINDOWS`.
+         */
+        platform: string;
+        /**
+         * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+         */
+        screenLockType: outputs.policy.GetDeviceAssurancesItemScreenLockType;
+        /**
+         * Whether the policy requires secure hardware. Only set for Android, macOS and Windows policies.
+         */
+        secureHardwarePresent: boolean;
+        /**
+         * Settings for third-party signal providers (based on the `ANDROID` platform)
+         */
+        thirdPartySignalProviders: outputs.policy.GetDeviceAssurancesItemThirdPartySignalProviders;
+    }
+
+    export interface GetDeviceAssurancesItemDiskEncryptionType {
+        includes: string[];
+    }
+
+    export interface GetDeviceAssurancesItemGracePeriod {
+        /**
+         * Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+         */
+        type: string;
+    }
+
+    export interface GetDeviceAssurancesItemOsVersion {
+        /**
+         * Dynamic OS version requirement, relative to the latest release. Not set for Windows policies.
+         */
+        dynamicVersionRequirement: outputs.policy.GetDeviceAssurancesItemOsVersionDynamicVersionRequirement;
+        /**
+         * Minimum operating system version.
+         */
+        minimum: string;
+    }
+
+    export interface GetDeviceAssurancesItemOsVersionConstraint {
+        /**
+         * Dynamic OS version requirement for this major version.
+         */
+        dynamicVersionRequirement: outputs.policy.GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirement;
+        /**
+         * The Windows major version the constraint applies to, for example `WINDOWS_11`.
+         */
+        majorVersionConstraint: string;
+        /**
+         * Minimum operating system version for this major version.
+         */
+        minimum: string;
+    }
+
+    export interface GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirement {
+        /**
+         * Number of major versions behind the latest release that is still allowed.
+         */
+        distanceFromLatestMajor: number;
+        /**
+         * Whether the latest security patch is required.
+         */
+        latestSecurityPatch: boolean;
+        /**
+         * Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+         */
+        type: string;
+    }
+
+    export interface GetDeviceAssurancesItemOsVersionDynamicVersionRequirement {
+        /**
+         * Number of major versions behind the latest release that is still allowed.
+         */
+        distanceFromLatestMajor: number;
+        /**
+         * Whether the latest security patch is required.
+         */
+        latestSecurityPatch: boolean;
+        /**
+         * Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+         */
+        type: string;
+    }
+
+    export interface GetDeviceAssurancesItemScreenLockType {
+        includes: string[];
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProviders {
+        androidDeviceTrust: outputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust;
+        devicePostureIdP: outputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdP;
+        dtc: outputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersDtc;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust {
+        deviceIntegrityLevel: string;
+        networkProxyDisabled: boolean;
+        playProtectVerdict: string;
+        requireMajorVersionUpdate: boolean;
+        screenLockComplexity: string;
+        usbDebuggingDisabled: boolean;
+        wifiSecured: boolean;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdP {
+        compliant: boolean;
+        managed: boolean;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersDtc {
+        allowScreenLock: boolean;
+        browserVersion: outputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersion;
+        builtInDnsClientEnabled: boolean;
+        chromeRemoteDesktopAppBlocked: boolean;
+        deviceEnrollmentDomain: string;
+        diskEncrypted: boolean;
+        keyTrustLevel: string;
+        managedDevice: boolean;
+        osFirewall: boolean;
+        /**
+         * Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+         */
+        osVersion: outputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersion;
+        passwordProtectionWarningTrigger: string;
+        realtimeUrlCheckMode: boolean;
+        safeBrowsingProtectionLevel: string;
+        screenLockSecured: boolean;
+        siteIsolationEnabled: boolean;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersion {
+        minimum: string;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersion {
+        minimum: string;
+    }
+
     export interface GetRulePasswordPasswordResetRequirement {
         /**
          * Constraints on the values specified in `primaryMethods`.

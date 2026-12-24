@@ -127,14 +127,14 @@ public final class SignonPolicyRulesRuleArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Number of factors required: 1FA or 2FA.
+     * Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
      * 
      */
     @Import(name="factorMode")
     private @Nullable Output<String> factorMode;
 
     /**
-     * @return Number of factors required: 1FA or 2FA.
+     * @return Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
      * 
      */
     public Optional<Output<String>> factorMode() {
@@ -670,7 +670,7 @@ public final class SignonPolicyRulesRuleArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param factorMode Number of factors required: 1FA or 2FA.
+         * @param factorMode Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
          * 
          * @return builder
          * 
@@ -681,7 +681,7 @@ public final class SignonPolicyRulesRuleArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param factorMode Number of factors required: 1FA or 2FA.
+         * @param factorMode Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
          * 
          * @return builder
          * 

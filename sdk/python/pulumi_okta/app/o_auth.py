@@ -22,7 +22,6 @@ __all__ = ['OAuthArgs', 'OAuth']
 class OAuthArgs:
     def __init__(__self__, *,
                  label: pulumi.Input[_builtins.str],
-                 type: pulumi.Input[_builtins.str],
                  accessibility_error_redirect_url: pulumi.Input[Optional[_builtins.str]] = None,
                  accessibility_login_redirect_url: pulumi.Input[Optional[_builtins.str]] = None,
                  accessibility_self_service: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -72,6 +71,7 @@ class OAuthArgs:
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  token_endpoint_auth_method: pulumi.Input[Optional[_builtins.str]] = None,
                  tos_uri: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
                  user_name_template: pulumi.Input[Optional[_builtins.str]] = None,
                  user_name_template_push_status: pulumi.Input[Optional[_builtins.str]] = None,
                  user_name_template_suffix: pulumi.Input[Optional[_builtins.str]] = None,
@@ -81,7 +81,6 @@ class OAuthArgs:
         The set of arguments for constructing a OAuth resource.
 
         :param pulumi.Input[_builtins.str] label: The Application's display name.
-        :param pulumi.Input[_builtins.str] type: The type of client application.
         :param pulumi.Input[_builtins.str] accessibility_error_redirect_url: Custom error page URL
         :param pulumi.Input[_builtins.str] accessibility_login_redirect_url: Custom login page URL
         :param pulumi.Input[_builtins.bool] accessibility_self_service: Enable self service. Default is `false`
@@ -113,7 +112,7 @@ class OAuthArgs:
         :param pulumi.Input[_builtins.bool] hide_web: Do not display application icon to users
         :param pulumi.Input[_builtins.bool] implicit_assignment: *Early Access Property*. Enable Federation Broker Mode.
         :param pulumi.Input[_builtins.str] issuer_mode: *Early Access Property*. Indicates whether the Okta Authorization Server uses the original Okta org domain URL or a custom domain URL as the issuer of ID token for this client.
-        :param pulumi.Input[Sequence[pulumi.Input['OAuthJwkArgs']]] jwks: JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwks_uri instead.
+        :param pulumi.Input[Sequence[pulumi.Input['OAuthJwkArgs']]] jwks: JSON Web Key Set (JWKS) for application.
         :param pulumi.Input[_builtins.str] jwks_uri: URL reference to JWKS
         :param pulumi.Input[_builtins.str] login_mode: The type of Idp-Initiated login that the client supports, if any
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] login_scopes: List of scopes to use for the request
@@ -136,6 +135,7 @@ class OAuthArgs:
         :param pulumi.Input[_builtins.str] status: Status of application. By default, it is `ACTIVE`
         :param pulumi.Input[_builtins.str] token_endpoint_auth_method: Requested authentication method for the token endpoint, valid values include:  'client*secret*basic', 'client*secret*post', 'client*secret*jwt', 'private*key*jwt', 'none', etc.
         :param pulumi.Input[_builtins.str] tos_uri: URI to web page providing client tos (terms of service).
+        :param pulumi.Input[_builtins.str] type: The type of client application. Required unless `preconfigured_app` is set; some catalog applications have no type.
         :param pulumi.Input[_builtins.str] user_name_template: Username template. Default: `${source.login}`
         :param pulumi.Input[_builtins.str] user_name_template_push_status: Push username on update. Valid values: `PUSH` and `DONT_PUSH`
         :param pulumi.Input[_builtins.str] user_name_template_suffix: Username template suffix
@@ -143,7 +143,6 @@ class OAuthArgs:
         :param pulumi.Input[_builtins.str] wildcard_redirect: *Early Access Property*. Indicates if the client is allowed to use wildcard matching of redirect_uris.
         """
         pulumi.set(__self__, "label", label)
-        pulumi.set(__self__, "type", type)
         if accessibility_error_redirect_url is not None:
             pulumi.set(__self__, "accessibility_error_redirect_url", accessibility_error_redirect_url)
         if accessibility_login_redirect_url is not None:
@@ -245,6 +244,8 @@ class OAuthArgs:
             pulumi.set(__self__, "token_endpoint_auth_method", token_endpoint_auth_method)
         if tos_uri is not None:
             pulumi.set(__self__, "tos_uri", tos_uri)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
         if user_name_template is not None:
             pulumi.set(__self__, "user_name_template", user_name_template)
         if user_name_template_push_status is not None:
@@ -267,18 +268,6 @@ class OAuthArgs:
     @label.setter
     def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> pulumi.Input[_builtins.str]:
-        """
-        The type of client application.
-        """
-        return pulumi.get(self, "type")
-
-    @type.setter
-    def type(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="accessibilityErrorRedirectUrl")
@@ -602,7 +591,7 @@ class OAuthArgs:
     @pulumi.getter
     def jwks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OAuthJwkArgs']]]]:
         """
-        JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwks_uri instead.
+        JSON Web Key Set (JWKS) for application.
         """
         return pulumi.get(self, "jwks")
 
@@ -875,6 +864,18 @@ class OAuthArgs:
         pulumi.set(self, "tos_uri", value)
 
     @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of client application. Required unless `preconfigured_app` is set; some catalog applications have no type.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
     @pulumi.getter(name="userNameTemplate")
     def user_name_template(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1033,7 +1034,7 @@ class _OAuthState:
         :param pulumi.Input[_builtins.bool] hide_web: Do not display application icon to users
         :param pulumi.Input[_builtins.bool] implicit_assignment: *Early Access Property*. Enable Federation Broker Mode.
         :param pulumi.Input[_builtins.str] issuer_mode: *Early Access Property*. Indicates whether the Okta Authorization Server uses the original Okta org domain URL or a custom domain URL as the issuer of ID token for this client.
-        :param pulumi.Input[Sequence[pulumi.Input['OAuthJwkArgs']]] jwks: JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwks_uri instead.
+        :param pulumi.Input[Sequence[pulumi.Input['OAuthJwkArgs']]] jwks: JSON Web Key Set (JWKS) for application.
         :param pulumi.Input[_builtins.str] jwks_uri: URL reference to JWKS
         :param pulumi.Input[_builtins.str] label: The Application's display name.
         :param pulumi.Input[_builtins.str] login_mode: The type of Idp-Initiated login that the client supports, if any
@@ -1060,7 +1061,7 @@ class _OAuthState:
         :param pulumi.Input[_builtins.str] status: Status of application. By default, it is `ACTIVE`
         :param pulumi.Input[_builtins.str] token_endpoint_auth_method: Requested authentication method for the token endpoint, valid values include:  'client*secret*basic', 'client*secret*post', 'client*secret*jwt', 'private*key*jwt', 'none', etc.
         :param pulumi.Input[_builtins.str] tos_uri: URI to web page providing client tos (terms of service).
-        :param pulumi.Input[_builtins.str] type: The type of client application.
+        :param pulumi.Input[_builtins.str] type: The type of client application. Required unless `preconfigured_app` is set; some catalog applications have no type.
         :param pulumi.Input[_builtins.str] user_name_template: Username template. Default: `${source.login}`
         :param pulumi.Input[_builtins.str] user_name_template_push_status: Push username on update. Valid values: `PUSH` and `DONT_PUSH`
         :param pulumi.Input[_builtins.str] user_name_template_suffix: Username template suffix
@@ -1525,7 +1526,7 @@ class _OAuthState:
     @pulumi.getter
     def jwks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OAuthJwkArgs']]]]:
         """
-        JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwks_uri instead.
+        JSON Web Key Set (JWKS) for application.
         """
         return pulumi.get(self, "jwks")
 
@@ -1849,7 +1850,7 @@ class _OAuthState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of client application.
+        The type of client application. Required unless `preconfigured_app` is set; some catalog applications have no type.
         """
         return pulumi.get(self, "type")
 
@@ -1991,6 +1992,13 @@ class OAuth(pulumi.CustomResource):
         in the v5 release of the provider. Operators should manage the redirect URIs for
         an oauth app directly on that resource.
 
+        > Some Okta catalog applications have no `application_type`. When importing
+        one of these with `preconfigured_app` set, `type` can be omitted. If reading
+        an application returns `403 Forbidden`, the provider credentials are not
+        permitted to read it: check the admin role assigned to the API token or OAuth
+        service app, and that OAuth 2.0 credentials are granted the `okta.apps.read`
+        scope.
+
         ### DPoP (Demonstrating Proof-of-Possession)
 
         Set `dpop_bound_access_tokens = true` to require DPoP for this client. The
@@ -2081,6 +2089,7 @@ class OAuth(pulumi.CustomResource):
             jwks=[{
                 "kty": jwks_1["kty"],
                 "kid": jwks_1["kid"],
+                "use": "sig",
                 "e": jwks_1["e"],
                 "n": jwks_1["n"],
             }])
@@ -2126,7 +2135,7 @@ class OAuth(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] hide_web: Do not display application icon to users
         :param pulumi.Input[_builtins.bool] implicit_assignment: *Early Access Property*. Enable Federation Broker Mode.
         :param pulumi.Input[_builtins.str] issuer_mode: *Early Access Property*. Indicates whether the Okta Authorization Server uses the original Okta org domain URL or a custom domain URL as the issuer of ID token for this client.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OAuthJwkArgs', 'OAuthJwkArgsDict', 'outputs.OAuthJwk']]]] jwks: JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwks_uri instead.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OAuthJwkArgs', 'OAuthJwkArgsDict', 'outputs.OAuthJwk']]]] jwks: JSON Web Key Set (JWKS) for application.
         :param pulumi.Input[_builtins.str] jwks_uri: URL reference to JWKS
         :param pulumi.Input[_builtins.str] label: The Application's display name.
         :param pulumi.Input[_builtins.str] login_mode: The type of Idp-Initiated login that the client supports, if any
@@ -2150,7 +2159,7 @@ class OAuth(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] status: Status of application. By default, it is `ACTIVE`
         :param pulumi.Input[_builtins.str] token_endpoint_auth_method: Requested authentication method for the token endpoint, valid values include:  'client*secret*basic', 'client*secret*post', 'client*secret*jwt', 'private*key*jwt', 'none', etc.
         :param pulumi.Input[_builtins.str] tos_uri: URI to web page providing client tos (terms of service).
-        :param pulumi.Input[_builtins.str] type: The type of client application.
+        :param pulumi.Input[_builtins.str] type: The type of client application. Required unless `preconfigured_app` is set; some catalog applications have no type.
         :param pulumi.Input[_builtins.str] user_name_template: Username template. Default: `${source.login}`
         :param pulumi.Input[_builtins.str] user_name_template_push_status: Push username on update. Valid values: `PUSH` and `DONT_PUSH`
         :param pulumi.Input[_builtins.str] user_name_template_suffix: Username template suffix
@@ -2172,6 +2181,13 @@ class OAuth(pulumi.CustomResource):
         > `app.OAuthRedirectUri` has been marked deprecated and will be removed
         in the v5 release of the provider. Operators should manage the redirect URIs for
         an oauth app directly on that resource.
+
+        > Some Okta catalog applications have no `application_type`. When importing
+        one of these with `preconfigured_app` set, `type` can be omitted. If reading
+        an application returns `403 Forbidden`, the provider credentials are not
+        permitted to read it: check the admin role assigned to the API token or OAuth
+        service app, and that OAuth 2.0 credentials are granted the `okta.apps.read`
+        scope.
 
         ### DPoP (Demonstrating Proof-of-Possession)
 
@@ -2263,6 +2279,7 @@ class OAuth(pulumi.CustomResource):
             jwks=[{
                 "kty": jwks_1["kty"],
                 "kid": jwks_1["kid"],
+                "use": "sig",
                 "e": jwks_1["e"],
                 "n": jwks_1["n"],
             }])
@@ -2407,8 +2424,6 @@ class OAuth(pulumi.CustomResource):
             __props__.__dict__["status"] = status
             __props__.__dict__["token_endpoint_auth_method"] = token_endpoint_auth_method
             __props__.__dict__["tos_uri"] = tos_uri
-            if type is None and not opts.urn:
-                raise TypeError("Missing required property 'type'")
             __props__.__dict__["type"] = type
             __props__.__dict__["user_name_template"] = user_name_template
             __props__.__dict__["user_name_template_push_status"] = user_name_template_push_status
@@ -2530,7 +2545,7 @@ class OAuth(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] hide_web: Do not display application icon to users
         :param pulumi.Input[_builtins.bool] implicit_assignment: *Early Access Property*. Enable Federation Broker Mode.
         :param pulumi.Input[_builtins.str] issuer_mode: *Early Access Property*. Indicates whether the Okta Authorization Server uses the original Okta org domain URL or a custom domain URL as the issuer of ID token for this client.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OAuthJwkArgs', 'OAuthJwkArgsDict', 'outputs.OAuthJwk']]]] jwks: JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwks_uri instead.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OAuthJwkArgs', 'OAuthJwkArgsDict', 'outputs.OAuthJwk']]]] jwks: JSON Web Key Set (JWKS) for application.
         :param pulumi.Input[_builtins.str] jwks_uri: URL reference to JWKS
         :param pulumi.Input[_builtins.str] label: The Application's display name.
         :param pulumi.Input[_builtins.str] login_mode: The type of Idp-Initiated login that the client supports, if any
@@ -2557,7 +2572,7 @@ class OAuth(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] status: Status of application. By default, it is `ACTIVE`
         :param pulumi.Input[_builtins.str] token_endpoint_auth_method: Requested authentication method for the token endpoint, valid values include:  'client*secret*basic', 'client*secret*post', 'client*secret*jwt', 'private*key*jwt', 'none', etc.
         :param pulumi.Input[_builtins.str] tos_uri: URI to web page providing client tos (terms of service).
-        :param pulumi.Input[_builtins.str] type: The type of client application.
+        :param pulumi.Input[_builtins.str] type: The type of client application. Required unless `preconfigured_app` is set; some catalog applications have no type.
         :param pulumi.Input[_builtins.str] user_name_template: Username template. Default: `${source.login}`
         :param pulumi.Input[_builtins.str] user_name_template_push_status: Push username on update. Valid values: `PUSH` and `DONT_PUSH`
         :param pulumi.Input[_builtins.str] user_name_template_suffix: Username template suffix
@@ -2982,7 +2997,7 @@ class OAuth(pulumi.CustomResource):
     @pulumi.getter
     def jwks(self) -> pulumi.Output[Optional[Sequence['outputs.OAuthJwk']]]:
         """
-        JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwks_uri instead.
+        JSON Web Key Set (JWKS) for application.
         """
         return pulumi.get(self, "jwks")
 
@@ -3198,7 +3213,7 @@ class OAuth(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of client application.
+        The type of client application. Required unless `preconfigured_app` is set; some catalog applications have no type.
         """
         return pulumi.get(self, "type")
 

@@ -94,6 +94,24 @@ namespace Pulumi.Okta
     ///         }),
     ///     });
     /// 
+    ///     // Alphanumeric email OTP codes require the configurable email OTP feature.
+    ///     var email = new Okta.Authenticator("email", new()
+    ///     {
+    ///         Name = "Email",
+    ///         Key = "okta_email",
+    ///         Status = "ACTIVE",
+    ///         Settings = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["allowedFor"] = "any",
+    ///             ["tokenLifetimeInMinutes"] = 10,
+    ///             ["tokenSettings"] = new Dictionary&lt;string, object?&gt;
+    ///             {
+    ///                 ["characterSet"] = "ALPHANUMERIC",
+    ///                 ["codeLength"] = 8,
+    ///             },
+    ///         }),
+    ///     });
+    /// 
     /// });
     /// ```
     /// 
@@ -191,7 +209,7 @@ namespace Pulumi.Okta
         public Output<string?> ProviderUserNameTemplate { get; private set; } = null!;
 
         /// <summary>
-        /// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `SecurityKey`
+        /// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `SecurityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
         /// </summary>
         [Output("settings")]
         public Output<string?> Settings { get; private set; } = null!;
@@ -341,7 +359,7 @@ namespace Pulumi.Okta
         public Input<string>? ProviderUserNameTemplate { get; set; }
 
         /// <summary>
-        /// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `SecurityKey`
+        /// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `SecurityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
         /// </summary>
         [Input("settings")]
         public Input<string>? Settings { get; set; }
@@ -455,7 +473,7 @@ namespace Pulumi.Okta
         public Input<string>? ProviderUserNameTemplate { get; set; }
 
         /// <summary>
-        /// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `SecurityKey`
+        /// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `SecurityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
         /// </summary>
         [Input("settings")]
         public Input<string>? Settings { get; set; }

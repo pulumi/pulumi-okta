@@ -125,14 +125,14 @@ public final class SessionViolationPolicyRuleArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Priority of the rule. Rules are evaluated in priority order.
+     * Priority of the rule. If not set, the rule keeps its current priority.
      * 
      */
     @Import(name="priority")
     private @Nullable Output<Integer> priority;
 
     /**
-     * @return Priority of the rule. Rules are evaluated in priority order.
+     * @return Priority of the rule. If not set, the rule keeps its current priority.
      * 
      */
     public Optional<Output<Integer>> priority() {
@@ -354,7 +354,7 @@ public final class SessionViolationPolicyRuleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param priority Priority of the rule. Rules are evaluated in priority order.
+         * @param priority Priority of the rule. If not set, the rule keeps its current priority.
          * 
          * @return builder
          * 
@@ -365,7 +365,7 @@ public final class SessionViolationPolicyRuleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param priority Priority of the rule. Rules are evaluated in priority order.
+         * @param priority Priority of the rule. If not set, the rule keeps its current priority.
          * 
          * @return builder
          * 

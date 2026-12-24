@@ -305,6 +305,12 @@ namespace Pulumi.Okta.App
         public Output<bool?> ResponseSigned { get; private set; } = null!;
 
         /// <summary>
+        /// Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
+        /// </summary>
+        [Output("samlAssertionLifetimeSeconds")]
+        public Output<int> SamlAssertionLifetimeSeconds { get; private set; } = null!;
+
+        /// <summary>
         /// SAML Signed Request enabled
         /// </summary>
         [Output("samlSignedRequestEnabled")]
@@ -666,6 +672,12 @@ namespace Pulumi.Okta.App
         /// </summary>
         [Input("responseSigned")]
         public Input<bool>? ResponseSigned { get; set; }
+
+        /// <summary>
+        /// Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
+        /// </summary>
+        [Input("samlAssertionLifetimeSeconds")]
+        public Input<int>? SamlAssertionLifetimeSeconds { get; set; }
 
         /// <summary>
         /// SAML Signed Request enabled
@@ -1075,6 +1087,12 @@ namespace Pulumi.Okta.App
         /// </summary>
         [Input("responseSigned")]
         public Input<bool>? ResponseSigned { get; set; }
+
+        /// <summary>
+        /// Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
+        /// </summary>
+        [Input("samlAssertionLifetimeSeconds")]
+        public Input<int>? SamlAssertionLifetimeSeconds { get; set; }
 
         /// <summary>
         /// SAML Signed Request enabled

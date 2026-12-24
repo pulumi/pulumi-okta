@@ -10,13 +10,17 @@ using Pulumi.Serialization;
 namespace Pulumi.Okta
 {
     /// <summary>
-    /// Creates a Profile Enrollment Policy Rule.
+    /// Manages a Profile Enrollment Policy Rule.
     /// 
     /// &gt; **WARNING:** This feature is only available as a part of the Identity Engine. Contact support for further information.
     /// A [profile enrollment
     /// policy](https://developer.okta.com/docs/reference/api/policy/#profile-enrollment-policy)
-    /// is limited to one default rule. This resource does not create a rule for an
-    /// enrollment policy, it allows the default policy rule to be updated.
+    /// is limited to one default rule (the Catch-all Rule). Use this resource to manage that rule.
+    /// 
+    /// &gt; **BREAKING CHANGE:** This resource has been rewritten on the Terraform Plugin Framework and its schema now follows the
+    /// [Okta Policy Rule API](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Policy/#tag/Policy/operation/createPolicyRule)
+    /// object. Most rule settings moved from top-level attributes into an `actions { ProfileEnrollment { ... } }` block.
+    /// Configurations written for earlier versions of this resource must be updated. See Migrating from the previous schema.
     /// 
     /// ## Example Usage
     /// 
@@ -31,6 +35,7 @@ namespace Pulumi.Okta
     ///     var example = new Okta.PolicyProfileEnrollment("example", new()
     ///     {
     ///         Name = "My Enrollment Policy",
+    ///         Status = "ACTIVE",
     ///     });
     /// 
     ///     var exampleHook = new Okta.Inline.Hook("example", new()
@@ -57,36 +62,174 @@ namespace Pulumi.Okta
     ///     var examplePolicyRuleProfileEnrollment = new Okta.PolicyRuleProfileEnrollment("example", new()
     ///     {
     ///         PolicyId = example.Id,
-    ///         InlineHookId = exampleHook.Id,
-    ///         TargetGroupId = exampleGroup.Id,
-    ///         UnknownUserAction = "REGISTER",
-    ///         EmailVerification = true,
-    ///         Access = "ALLOW",
-    ///         ProfileAttributes = new[]
+    ///         Type = "PROFILE_ENROLLMENT",
+    ///         Name = "Catch-all Rule",
+    ///         Status = "ACTIVE",
+    ///         Priority = 99,
+    ///         System = true,
+    ///         Actions = new Okta.Inputs.PolicyRuleProfileEnrollmentActionsArgs
     ///         {
-    ///             new Okta.Inputs.PolicyRuleProfileEnrollmentProfileAttributeArgs
+    ///             ProfileEnrollment = new Okta.Inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgs
     ///             {
-    ///                 Name = "email",
-    ///                 Label = "Email",
-    ///                 Required = true,
-    ///             },
-    ///             new Okta.Inputs.PolicyRuleProfileEnrollmentProfileAttributeArgs
-    ///             {
-    ///                 Name = "name",
-    ///                 Label = "Name",
-    ///                 Required = true,
-    ///             },
-    ///             new Okta.Inputs.PolicyRuleProfileEnrollmentProfileAttributeArgs
-    ///             {
-    ///                 Name = "t-shirt",
-    ///                 Label = "T-Shirt Size",
-    ///                 Required = false,
+    ///                 Access = "ALLOW",
+    ///                 AllowedIdentifiers = new[]
+    ///                 {
+    ///                     "login",
+    ///                 },
+    ///                 TargetGroupIds = new[]
+    ///                 {
+    ///                     exampleGroup.Id,
+    ///                 },
+    ///                 UnknownUserAction = "REGISTER",
+    ///                 ProgressiveProfilingAction = "ENABLED",
+    ///                 UiSchemaId = "&lt;ui_schema_id&gt;",
+    ///                 PreRegistrationInlineHooks = new[]
+    ///                 {
+    ///                     new Okta.Inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgs
+    ///                     {
+    ///                         InlineHookId = exampleHook.Id,
+    ///                         Scopes = new[]
+    ///                         {
+    ///                             "SELF_SERVICE_REGISTRATION",
+    ///                             "PROGRESSIVE_PROFILING",
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 ActivationRequirements = new Okta.Inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgs
+    ///                 {
+    ///                     EmailVerification = true,
+    ///                 },
+    ///                 ProfileAttributes = new[]
+    ///                 {
+    ///                     new Okta.Inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs
+    ///                     {
+    ///                         Name = "email",
+    ///                         Label = "Email",
+    ///                         Required = true,
+    ///                     },
+    ///                     new Okta.Inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs
+    ///                     {
+    ///                         Name = "firstName",
+    ///                         Label = "First Name",
+    ///                         Required = true,
+    ///                     },
+    ///                     new Okta.Inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs
+    ///                     {
+    ///                         Name = "lastName",
+    ///                         Label = "Last Name",
+    ///                         Required = false,
+    ///                     },
+    ///                 },
     ///             },
     ///         },
     ///     });
     /// 
     /// });
     /// ```
+    /// 
+    /// ## Migrating from the previous schema
+    /// 
+    /// ### Attribute mapping
+    /// 
+    /// | Previous attribute | New location | Notes |
+    /// |--------------------|--------------|-------|
+    /// | `PolicyId` | `PolicyId` | Unchanged. |
+    /// | `Name` (Computed) | `Name` | Now Optional. Set it to the rule's existing name (`Catch-all Rule`). |
+    /// | `Status` (Computed) | `Status` | Now Optional. |
+    /// | `InlineHookId` | `actions.profile_enrollment.pre_registration_inline_hooks[*].inline_hook_id` | Now a block. You can also set `Scopes`. |
+    /// | `TargetGroupId` | `actions.profile_enrollment.target_group_ids` | Now a list with at most one entry: `[&lt;group_id&gt;]`. |
+    /// | `UnknownUserAction` | `actions.profile_enrollment.unknown_user_action` | Was Required; now Optional. |
+    /// | `Access` | `actions.profile_enrollment.access` | Previous default `ALLOW` is gone. |
+    /// | `EmailVerification` | `actions.profile_enrollment.activation_requirements.email_verification` | Now in a nested block. Previous default `True` is gone. |
+    /// | `ProgressiveProfilingAction` | `actions.profile_enrollment.progressive_profiling_action` | Previous default `DISABLED` is gone. |
+    /// | `UiSchemaId` | `actions.profile_enrollment.ui_schema_id` | Moved. |
+    /// | `ProfileAttributes` | `actions.profile_enrollment.profile_attributes` | Moved. `Label` and `Name` are now Optional. `Required` has no provider-side default. |
+    /// | `EnrollAuthenticatorTypes` (Set) | `actions.profile_enrollment.enroll_authenticator_types` (List) | Moved; now an ordered list. |
+    /// | — | `Type`, `Priority`, `System`, `Conditions`, `AllowedIdentifiers`, `pre_registration_inline_hooks.scopes` | New. See Schema. |
+    /// 
+    /// ### Behavior changes
+    /// 
+    /// - **No provider-side defaults.** The old resource quietly sent `access = "ALLOW"`, `EmailVerification = true`, `ProgressiveProfilingAction = "DISABLED"`, and `profile_attributes.required = false` when you left them out. The new resource sends only what you configure. Unset attributes stay `Null` in state, so Terraform doesn't track drift on them. To keep managing a value, set it explicitly.
+    /// - **Create calls the API's create endpoint.** The old resource never created a rule; it found the policy's single default rule and updated it in place. A profile enrollment policy allows only one rule, so bring the existing Catch-all Rule under management with `pulumi import` (shown below). Don't rely on `Create`.
+    /// - **Delete calls the API's delete endpoint.** The old `Destroy` only removed the rule from state. The new one asks Okta to delete the rule. To stop managing the default rule without touching it, use `pulumi state rm` instead of `terraform destroy`.
+    /// - **`PolicyId` and `Type` force replacement** when changed.
+    /// - **Inline hook scopes are now managed.** The old resource kept whatever scopes the hook already had. If you set `Scopes` (for example only `PROGRESSIVE_PROFILING`), any other scopes on the rule are removed.
+    /// 
+    /// ### Migration Steps
+    /// 
+    /// 1. **Back up your state.**
+    ///    
+    ///    After:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Okta = Pulumi.Okta;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///  var example = new Okta.PolicyRuleProfileEnrollment("example", new()
+    ///  {
+    ///      PolicyId = exampleOktaPolicyProfileEnrollment.Id,
+    ///      Type = "PROFILE_ENROLLMENT",
+    ///      Name = "Catch-all Rule",
+    ///      Status = "ACTIVE",
+    ///      Priority = 99,
+    ///      System = true,
+    ///      Actions = new Okta.Inputs.PolicyRuleProfileEnrollmentActionsArgs
+    ///      {
+    ///          ProfileEnrollment = new Okta.Inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgs
+    ///          {
+    ///              Access = "ALLOW",
+    ///              AllowedIdentifiers = new[]
+    ///              {
+    ///                  "login",
+    ///              },
+    ///              TargetGroupIds = new[]
+    ///              {
+    ///                  exampleOktaGroup.Id,
+    ///              },
+    ///              UnknownUserAction = "REGISTER",
+    ///              ProgressiveProfilingAction = "ENABLED",
+    ///              UiSchemaId = "&lt;ui_schema_id&gt;",
+    ///              PreRegistrationInlineHooks = new[]
+    ///              {
+    ///                  new Okta.Inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgs
+    ///                  {
+    ///                      InlineHookId = exampleOktaInlineHook.Id,
+    ///                      Scopes = new[]
+    ///                      {
+    ///                          "SELF_SERVICE_REGISTRATION",
+    ///                          "PROGRESSIVE_PROFILING",
+    ///                      },
+    ///                  },
+    ///              },
+    ///              ActivationRequirements = new Okta.Inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgs
+    ///              {
+    ///                  EmailVerification = true,
+    ///              },
+    ///              ProfileAttributes = new[]
+    ///              {
+    ///                  new Okta.Inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs
+    ///                  {
+    ///                      Label = "Email",
+    ///                      Name = "email",
+    ///                      Required = true,
+    ///                  },
+    ///              },
+    ///          },
+    ///      },
+    ///  });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// 4. **Remove the old state entry and re-import the rule** so that state is rebuilt in the new shape:
+    ///    
+    ///    Ideally you see `No changes`. If the plan proposes updates, adjust the configuration to match the values from step 2, unless the change is intended. Watch especially for `Scopes`, `AllowedIdentifiers`, and `UiSchemaId`. Make sure the plan doesn't replace or destroy the rule.
+    /// 
+    /// 5. **Apply** once the plan only shows changes you intend.
     /// 
     /// ## Import
     /// 
@@ -98,79 +241,52 @@ namespace Pulumi.Okta
     public partial class PolicyRuleProfileEnrollment : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
+        /// Wraps the `ProfileEnrollment` block, which holds the rule's profile enrollment settings
         /// </summary>
-        [Output("access")]
-        public Output<string?> Access { get; private set; } = null!;
+        [Output("actions")]
+        public Output<Outputs.PolicyRuleProfileEnrollmentActions?> Actions { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether email verification should occur before access is granted. Default: `True`.
+        /// Policy rule conditions aren't supported for this policy type. Leave it unset.
         /// </summary>
-        [Output("emailVerification")]
-        public Output<bool?> EmailVerification { get; private set; } = null!;
+        [Output("conditions")]
+        public Output<string?> Conditions { get; private set; } = null!;
 
         /// <summary>
-        /// Enrolls authenticator types
-        /// </summary>
-        [Output("enrollAuthenticatorTypes")]
-        public Output<ImmutableArray<string>> EnrollAuthenticatorTypes { get; private set; } = null!;
-
-        /// <summary>
-        /// ID of a Registration Inline Hook
-        /// </summary>
-        [Output("inlineHookId")]
-        public Output<string?> InlineHookId { get; private set; } = null!;
-
-        /// <summary>
-        /// Name of the rule
+        /// Name of the rule. The default rule is named `Catch-all Rule`.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// ID of the policy
+        /// `Id` of the policy. Changing this forces a new resource.
         /// </summary>
         [Output("policyId")]
         public Output<string> PolicyId { get; private set; } = null!;
 
         /// <summary>
-        /// A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-        /// 	- 'label' - (Required) A display-friendly label for this property
-        /// 	- 'name' - (Required) The name of a User Profile property
-        /// 	- 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
+        /// Priority of the rule. The default Catch-all Rule reports `99`.
         /// </summary>
-        [Output("profileAttributes")]
-        public Output<ImmutableArray<Outputs.PolicyRuleProfileEnrollmentProfileAttribute>> ProfileAttributes { get; private set; } = null!;
+        [Output("priority")]
+        public Output<int?> Priority { get; private set; } = null!;
 
         /// <summary>
-        /// Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-        /// </summary>
-        [Output("progressiveProfilingAction")]
-        public Output<string?> ProgressiveProfilingAction { get; private set; } = null!;
-
-        /// <summary>
-        /// Status of the rule
+        /// Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
         /// </summary>
         [Output("status")]
-        public Output<string> Status { get; private set; } = null!;
+        public Output<string?> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of a Group that this User should be added to
+        /// Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `True`.
         /// </summary>
-        [Output("targetGroupId")]
-        public Output<string?> TargetGroupId { get; private set; } = null!;
+        [Output("system")]
+        public Output<bool?> System { get; private set; } = null!;
 
         /// <summary>
-        /// Value created by the backend. If present all policy updates must include this attribute/value.
+        /// Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
         /// </summary>
-        [Output("uiSchemaId")]
-        public Output<string?> UiSchemaId { get; private set; } = null!;
-
-        /// <summary>
-        /// Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-        /// </summary>
-        [Output("unknownUserAction")]
-        public Output<string> UnknownUserAction { get; private set; } = null!;
+        [Output("type")]
+        public Output<string> Type { get; private set; } = null!;
 
 
         /// <summary>
@@ -219,79 +335,52 @@ namespace Pulumi.Okta
     public sealed class PolicyRuleProfileEnrollmentArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
+        /// Wraps the `ProfileEnrollment` block, which holds the rule's profile enrollment settings
         /// </summary>
-        [Input("access")]
-        public Input<string>? Access { get; set; }
+        [Input("actions")]
+        public Input<Inputs.PolicyRuleProfileEnrollmentActionsArgs>? Actions { get; set; }
 
         /// <summary>
-        /// Indicates whether email verification should occur before access is granted. Default: `True`.
+        /// Policy rule conditions aren't supported for this policy type. Leave it unset.
         /// </summary>
-        [Input("emailVerification")]
-        public Input<bool>? EmailVerification { get; set; }
-
-        [Input("enrollAuthenticatorTypes")]
-        private InputList<string>? _enrollAuthenticatorTypes;
+        [Input("conditions")]
+        public Input<string>? Conditions { get; set; }
 
         /// <summary>
-        /// Enrolls authenticator types
+        /// Name of the rule. The default rule is named `Catch-all Rule`.
         /// </summary>
-        public InputList<string> EnrollAuthenticatorTypes
-        {
-            get => _enrollAuthenticatorTypes ?? (_enrollAuthenticatorTypes = new InputList<string>());
-            set => _enrollAuthenticatorTypes = value;
-        }
+        [Input("name")]
+        public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// ID of a Registration Inline Hook
-        /// </summary>
-        [Input("inlineHookId")]
-        public Input<string>? InlineHookId { get; set; }
-
-        /// <summary>
-        /// ID of the policy
+        /// `Id` of the policy. Changing this forces a new resource.
         /// </summary>
         [Input("policyId", required: true)]
         public Input<string> PolicyId { get; set; } = null!;
 
-        [Input("profileAttributes")]
-        private InputList<Inputs.PolicyRuleProfileEnrollmentProfileAttributeArgs>? _profileAttributes;
+        /// <summary>
+        /// Priority of the rule. The default Catch-all Rule reports `99`.
+        /// </summary>
+        [Input("priority")]
+        public Input<int>? Priority { get; set; }
 
         /// <summary>
-        /// A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-        /// 	- 'label' - (Required) A display-friendly label for this property
-        /// 	- 'name' - (Required) The name of a User Profile property
-        /// 	- 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
+        /// Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
         /// </summary>
-        public InputList<Inputs.PolicyRuleProfileEnrollmentProfileAttributeArgs> ProfileAttributes
-        {
-            get => _profileAttributes ?? (_profileAttributes = new InputList<Inputs.PolicyRuleProfileEnrollmentProfileAttributeArgs>());
-            set => _profileAttributes = value;
-        }
+        [Input("status")]
+        public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
+        /// Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `True`.
         /// </summary>
-        [Input("progressiveProfilingAction")]
-        public Input<string>? ProgressiveProfilingAction { get; set; }
+        [Input("system")]
+        public Input<bool>? System { get; set; }
 
         /// <summary>
-        /// The ID of a Group that this User should be added to
+        /// Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
         /// </summary>
-        [Input("targetGroupId")]
-        public Input<string>? TargetGroupId { get; set; }
-
-        /// <summary>
-        /// Value created by the backend. If present all policy updates must include this attribute/value.
-        /// </summary>
-        [Input("uiSchemaId")]
-        public Input<string>? UiSchemaId { get; set; }
-
-        /// <summary>
-        /// Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-        /// </summary>
-        [Input("unknownUserAction", required: true)]
-        public Input<string> UnknownUserAction { get; set; } = null!;
+        [Input("type", required: true)]
+        public Input<string> Type { get; set; } = null!;
 
         public PolicyRuleProfileEnrollmentArgs()
         {
@@ -302,91 +391,52 @@ namespace Pulumi.Okta
     public sealed class PolicyRuleProfileEnrollmentState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
+        /// Wraps the `ProfileEnrollment` block, which holds the rule's profile enrollment settings
         /// </summary>
-        [Input("access")]
-        public Input<string>? Access { get; set; }
+        [Input("actions")]
+        public Input<Inputs.PolicyRuleProfileEnrollmentActionsGetArgs>? Actions { get; set; }
 
         /// <summary>
-        /// Indicates whether email verification should occur before access is granted. Default: `True`.
+        /// Policy rule conditions aren't supported for this policy type. Leave it unset.
         /// </summary>
-        [Input("emailVerification")]
-        public Input<bool>? EmailVerification { get; set; }
-
-        [Input("enrollAuthenticatorTypes")]
-        private InputList<string>? _enrollAuthenticatorTypes;
+        [Input("conditions")]
+        public Input<string>? Conditions { get; set; }
 
         /// <summary>
-        /// Enrolls authenticator types
-        /// </summary>
-        public InputList<string> EnrollAuthenticatorTypes
-        {
-            get => _enrollAuthenticatorTypes ?? (_enrollAuthenticatorTypes = new InputList<string>());
-            set => _enrollAuthenticatorTypes = value;
-        }
-
-        /// <summary>
-        /// ID of a Registration Inline Hook
-        /// </summary>
-        [Input("inlineHookId")]
-        public Input<string>? InlineHookId { get; set; }
-
-        /// <summary>
-        /// Name of the rule
+        /// Name of the rule. The default rule is named `Catch-all Rule`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// ID of the policy
+        /// `Id` of the policy. Changing this forces a new resource.
         /// </summary>
         [Input("policyId")]
         public Input<string>? PolicyId { get; set; }
 
-        [Input("profileAttributes")]
-        private InputList<Inputs.PolicyRuleProfileEnrollmentProfileAttributeGetArgs>? _profileAttributes;
-
         /// <summary>
-        /// A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-        /// 	- 'label' - (Required) A display-friendly label for this property
-        /// 	- 'name' - (Required) The name of a User Profile property
-        /// 	- 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
+        /// Priority of the rule. The default Catch-all Rule reports `99`.
         /// </summary>
-        public InputList<Inputs.PolicyRuleProfileEnrollmentProfileAttributeGetArgs> ProfileAttributes
-        {
-            get => _profileAttributes ?? (_profileAttributes = new InputList<Inputs.PolicyRuleProfileEnrollmentProfileAttributeGetArgs>());
-            set => _profileAttributes = value;
-        }
+        [Input("priority")]
+        public Input<int>? Priority { get; set; }
 
         /// <summary>
-        /// Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-        /// </summary>
-        [Input("progressiveProfilingAction")]
-        public Input<string>? ProgressiveProfilingAction { get; set; }
-
-        /// <summary>
-        /// Status of the rule
+        /// Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The ID of a Group that this User should be added to
+        /// Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `True`.
         /// </summary>
-        [Input("targetGroupId")]
-        public Input<string>? TargetGroupId { get; set; }
+        [Input("system")]
+        public Input<bool>? System { get; set; }
 
         /// <summary>
-        /// Value created by the backend. If present all policy updates must include this attribute/value.
+        /// Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
         /// </summary>
-        [Input("uiSchemaId")]
-        public Input<string>? UiSchemaId { get; set; }
-
-        /// <summary>
-        /// Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-        /// </summary>
-        [Input("unknownUserAction")]
-        public Input<string>? UnknownUserAction { get; set; }
+        [Input("type")]
+        public Input<string>? Type { get; set; }
 
         public PolicyRuleProfileEnrollmentState()
         {
