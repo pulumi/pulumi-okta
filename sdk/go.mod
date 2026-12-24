@@ -1,9 +1,10 @@
-module github.com/pulumi/pulumi-okta/sdk/v7
+module github.com/pulumi/pulumi-okta/sdk/v8
 
 go 1.26.6
 
 require (
 	github.com/blang/semver v3.5.1+incompatible
+	github.com/pulumi/pulumi-okta/sdk/v7 v7.1.1
 	github.com/pulumi/pulumi/sdk/v3 v3.283.0
 )
 
