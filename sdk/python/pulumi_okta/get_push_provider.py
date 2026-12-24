@@ -145,7 +145,7 @@ def get_push_provider(configuration: Optional[Union['GetPushProviderConfiguratio
         last_updated_date=pulumi.get(__ret__, 'last_updated_date'),
         name=pulumi.get(__ret__, 'name'),
         provider_type=pulumi.get(__ret__, 'provider_type'))
-def get_push_provider_output(configuration: pulumi.Input[Optional[Optional[Union['GetPushProviderConfigurationArgs', 'GetPushProviderConfigurationArgsDict', 'outputs.GetPushProviderConfigurationResult']]]] = None,
+def get_push_provider_output(configuration: pulumi.Input[Optional[Union['GetPushProviderConfigurationArgs', 'GetPushProviderConfigurationArgsDict', 'outputs.GetPushProviderConfigurationResult']]] = None,
                              id: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPushProviderResult]:
     """

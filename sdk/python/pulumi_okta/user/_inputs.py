@@ -161,27 +161,27 @@ class UserTypeArgs:
 
 
 class GetUserSearchArgsDict(TypedDict):
-    comparison: NotRequired[_builtins.str]
-    expression: NotRequired[_builtins.str]
+    comparison: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A raw search expression string. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Property name to search for. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
     """
-    value: NotRequired[_builtins.str]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetUserSearchArgs:
     def __init__(__self__, *,
-                 comparison: Optional[_builtins.str] = None,
-                 expression: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 value: Optional[_builtins.str] = None):
+                 comparison: pulumi.Input[Optional[_builtins.str]] = None,
+                 expression: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str expression: A raw search expression string. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
-        :param _builtins.str name: Property name to search for. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
+        :param pulumi.Input[_builtins.str] expression: A raw search expression string. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
+        :param pulumi.Input[_builtins.str] name: Property name to search for. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
         """
         if comparison is not None:
             pulumi.set(__self__, "comparison", comparison)
@@ -194,69 +194,69 @@ class GetUserSearchArgs:
 
     @_builtins.property
     @pulumi.getter
-    def comparison(self) -> Optional[_builtins.str]:
+    def comparison(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "comparison")
 
     @comparison.setter
-    def comparison(self, value: Optional[_builtins.str]):
+    def comparison(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "comparison", value)
 
     @_builtins.property
     @pulumi.getter
-    def expression(self) -> Optional[_builtins.str]:
+    def expression(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A raw search expression string. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
         """
         return pulumi.get(self, "expression")
 
     @expression.setter
-    def expression(self, value: Optional[_builtins.str]):
+    def expression(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "expression", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Property name to search for. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: Optional[_builtins.str]):
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
 
 
 class GetUsersSearchArgsDict(TypedDict):
-    comparison: NotRequired[_builtins.str]
-    expression: NotRequired[_builtins.str]
+    comparison: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A raw search expression string. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Property name to search for. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
     """
-    value: NotRequired[_builtins.str]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetUsersSearchArgs:
     def __init__(__self__, *,
-                 comparison: Optional[_builtins.str] = None,
-                 expression: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 value: Optional[_builtins.str] = None):
+                 comparison: pulumi.Input[Optional[_builtins.str]] = None,
+                 expression: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str expression: A raw search expression string. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
-        :param _builtins.str name: Property name to search for. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
+        :param pulumi.Input[_builtins.str] expression: A raw search expression string. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
+        :param pulumi.Input[_builtins.str] name: Property name to search for. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
         """
         if comparison is not None:
             pulumi.set(__self__, "comparison", comparison)
@@ -269,44 +269,44 @@ class GetUsersSearchArgs:
 
     @_builtins.property
     @pulumi.getter
-    def comparison(self) -> Optional[_builtins.str]:
+    def comparison(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "comparison")
 
     @comparison.setter
-    def comparison(self, value: Optional[_builtins.str]):
+    def comparison(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "comparison", value)
 
     @_builtins.property
     @pulumi.getter
-    def expression(self) -> Optional[_builtins.str]:
+    def expression(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A raw search expression string. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
         """
         return pulumi.get(self, "expression")
 
     @expression.setter
-    def expression(self, value: Optional[_builtins.str]):
+    def expression(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "expression", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Property name to search for. This requires the search feature be on. Please see Okta documentation on their filter API for users. https://developer.okta.com/docs/api/resources/users#list-users-with-search
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: Optional[_builtins.str]):
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
 
 

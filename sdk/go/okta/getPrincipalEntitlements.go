@@ -28,11 +28,11 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := okta.GetPrincipalEntitlements(ctx, &okta.GetPrincipalEntitlementsArgs{
-//				Parent: okta.GetPrincipalEntitlementsParent{
+//				Parent: &okta.GetPrincipalEntitlementsParent{
 //					ExternalId: "<resource_id>",
 //					Type:       "<resource_type>",
 //				},
-//				TargetPrincipal: okta.GetPrincipalEntitlementsTargetPrincipal{
+//				TargetPrincipal: &okta.GetPrincipalEntitlementsTargetPrincipal{
 //					ExternalId: "<principal_id>",
 //					Type:       "<principal_type>",
 //				},

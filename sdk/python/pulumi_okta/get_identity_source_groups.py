@@ -123,9 +123,9 @@ def get_identity_source_groups(external_id: Optional[_builtins.str] = None,
         identity_source_id=pulumi.get(__ret__, 'identity_source_id'),
         profile=pulumi.get(__ret__, 'profile'))
 def get_identity_source_groups_output(external_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      id: pulumi.Input[Optional[_builtins.str]] = None,
                                       identity_source_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      profile: pulumi.Input[Optional[Optional[Union['GetIdentitySourceGroupsProfileArgs', 'GetIdentitySourceGroupsProfileArgsDict', 'outputs.GetIdentitySourceGroupsProfileResult']]]] = None,
+                                      profile: pulumi.Input[Optional[Union['GetIdentitySourceGroupsProfileArgs', 'GetIdentitySourceGroupsProfileArgsDict', 'outputs.GetIdentitySourceGroupsProfileResult']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIdentitySourceGroupsResult]:
     """
     Retrieves a group record from an Okta Identity Source by external ID.

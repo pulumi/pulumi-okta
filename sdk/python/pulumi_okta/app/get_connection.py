@@ -139,10 +139,10 @@ def get_connection(auth_scheme: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         profile=pulumi.get(__ret__, 'profile'),
         status=pulumi.get(__ret__, 'status'))
-def get_connection_output(auth_scheme: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          base_url: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_connection_output(auth_scheme: pulumi.Input[Optional[_builtins.str]] = None,
+                          base_url: pulumi.Input[Optional[_builtins.str]] = None,
                           id: pulumi.Input[Optional[_builtins.str]] = None,
-                          profile: pulumi.Input[Optional[Optional[Union['GetConnectionProfileArgs', 'GetConnectionProfileArgsDict', 'outputs.GetConnectionProfileResult']]]] = None,
+                          profile: pulumi.Input[Optional[Union['GetConnectionProfileArgs', 'GetConnectionProfileArgsDict', 'outputs.GetConnectionProfileResult']]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectionResult]:
     """
     Retrieves the default provisioning connection for an app.

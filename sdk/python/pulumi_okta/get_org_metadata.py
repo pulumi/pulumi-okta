@@ -108,8 +108,8 @@ def get_org_metadata(domains: Optional[Union['GetOrgMetadataDomainsArgs', 'GetOr
         id=pulumi.get(__ret__, 'id'),
         pipeline=pulumi.get(__ret__, 'pipeline'),
         settings=pulumi.get(__ret__, 'settings'))
-def get_org_metadata_output(domains: pulumi.Input[Optional[Optional[Union['GetOrgMetadataDomainsArgs', 'GetOrgMetadataDomainsArgsDict', 'outputs.GetOrgMetadataDomainsResult']]]] = None,
-                            settings: pulumi.Input[Optional[Optional[Union['GetOrgMetadataSettingsArgs', 'GetOrgMetadataSettingsArgsDict', 'outputs.GetOrgMetadataSettingsResult']]]] = None,
+def get_org_metadata_output(domains: pulumi.Input[Optional[Union['GetOrgMetadataDomainsArgs', 'GetOrgMetadataDomainsArgsDict', 'outputs.GetOrgMetadataDomainsResult']]] = None,
+                            settings: pulumi.Input[Optional[Union['GetOrgMetadataSettingsArgs', 'GetOrgMetadataSettingsArgsDict', 'outputs.GetOrgMetadataSettingsResult']]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrgMetadataResult]:
     """
     Retrieves the well-known org metadata, which includes the id, configured custom domains, authentication pipeline, and various other org settings.

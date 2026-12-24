@@ -125,7 +125,7 @@ def get_identity_source_users(external_id: Optional[_builtins.str] = None,
         last_updated=pulumi.get(__ret__, 'last_updated'),
         profile=pulumi.get(__ret__, 'profile'))
 def get_identity_source_users_output(external_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     id: pulumi.Input[Optional[_builtins.str]] = None,
                                      identity_source_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIdentitySourceUsersResult]:
     """

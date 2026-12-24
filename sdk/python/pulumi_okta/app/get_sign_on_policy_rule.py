@@ -203,8 +203,8 @@ def get_sign_on_policy_rule(actions: Optional[Union['GetSignOnPolicyRuleActionsA
         priority=pulumi.get(__ret__, 'priority'),
         status=pulumi.get(__ret__, 'status'),
         system=pulumi.get(__ret__, 'system'))
-def get_sign_on_policy_rule_output(actions: pulumi.Input[Optional[Optional[Union['GetSignOnPolicyRuleActionsArgs', 'GetSignOnPolicyRuleActionsArgsDict', 'outputs.GetSignOnPolicyRuleActionsResult']]]] = None,
-                                   conditions: pulumi.Input[Optional[Optional[Union['GetSignOnPolicyRuleConditionsArgs', 'GetSignOnPolicyRuleConditionsArgsDict', 'outputs.GetSignOnPolicyRuleConditionsResult']]]] = None,
+def get_sign_on_policy_rule_output(actions: pulumi.Input[Optional[Union['GetSignOnPolicyRuleActionsArgs', 'GetSignOnPolicyRuleActionsArgsDict', 'outputs.GetSignOnPolicyRuleActionsResult']]] = None,
+                                   conditions: pulumi.Input[Optional[Union['GetSignOnPolicyRuleConditionsArgs', 'GetSignOnPolicyRuleConditionsArgsDict', 'outputs.GetSignOnPolicyRuleConditionsResult']]] = None,
                                    id: pulumi.Input[Optional[_builtins.str]] = None,
                                    policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSignOnPolicyRuleResult]:

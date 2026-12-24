@@ -285,7 +285,7 @@ def get_rule_password(id: Optional[_builtins.str] = None,
         users_excluded=pulumi.get(__ret__, 'users_excluded'),
         users_included=pulumi.get(__ret__, 'users_included'))
 def get_rule_password_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                             name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             name: pulumi.Input[Optional[_builtins.str]] = None,
                              policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRulePasswordResult]:
     """

@@ -260,9 +260,9 @@ def get_authenticator_method_webauthn(aaguid_groups: Optional[Sequence[Union['Ge
         status=pulumi.get(__ret__, 'status'),
         user_verification=pulumi.get(__ret__, 'user_verification'),
         user_verification_for_verify=pulumi.get(__ret__, 'user_verification_for_verify'))
-def get_authenticator_method_webauthn_output(aaguid_groups: pulumi.Input[Optional[Optional[Sequence[Union['GetAuthenticatorMethodWebauthnAaguidGroupArgs', 'GetAuthenticatorMethodWebauthnAaguidGroupArgsDict', 'outputs.GetAuthenticatorMethodWebauthnAaguidGroupResult']]]]] = None,
+def get_authenticator_method_webauthn_output(aaguid_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAuthenticatorMethodWebauthnAaguidGroupArgs', 'GetAuthenticatorMethodWebauthnAaguidGroupArgsDict', 'outputs.GetAuthenticatorMethodWebauthnAaguidGroupResult']]]]] = None,
                                              authenticator_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             rp_id: pulumi.Input[Optional[Optional[Union['GetAuthenticatorMethodWebauthnRpIdArgs', 'GetAuthenticatorMethodWebauthnRpIdArgsDict', 'outputs.GetAuthenticatorMethodWebauthnRpIdResult']]]] = None,
+                                             rp_id: pulumi.Input[Optional[Union['GetAuthenticatorMethodWebauthnRpIdArgs', 'GetAuthenticatorMethodWebauthnRpIdArgsDict', 'outputs.GetAuthenticatorMethodWebauthnRpIdResult']]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAuthenticatorMethodWebauthnResult]:
     """
     > **WARNING:** This feature is only available as a part of the Identity Engine. Contact support for further information.

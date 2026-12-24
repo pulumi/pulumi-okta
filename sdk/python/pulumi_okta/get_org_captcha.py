@@ -107,7 +107,7 @@ def get_org_captcha(id: Optional[_builtins.str] = None,
         captcha_id=pulumi.get(__ret__, 'captcha_id'),
         enabled_pages=pulumi.get(__ret__, 'enabled_pages'),
         id=pulumi.get(__ret__, 'id'))
-def get_org_captcha_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_org_captcha_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrgCaptchaResult]:
     """
     Retrieves the CAPTCHA settings object for your organization. > **Note**: If the current organization hasn't configured CAPTCHA Settings, the request returns an empty object.

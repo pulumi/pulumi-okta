@@ -109,7 +109,7 @@ def get_label(id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         values=pulumi.get(__ret__, 'values'))
 def get_label_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                     values: pulumi.Input[Optional[Optional[Sequence[Union['GetLabelValueArgs', 'GetLabelValueArgsDict', 'outputs.GetLabelValueResult']]]]] = None,
+                     values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetLabelValueArgs', 'GetLabelValueArgsDict', 'outputs.GetLabelValueResult']]]]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLabelResult]:
     """
     Retrieves a single label
