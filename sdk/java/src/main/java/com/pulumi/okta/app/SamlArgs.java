@@ -512,6 +512,21 @@ public final class SamlArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta&#39;s default is used.
+     * 
+     */
+    @Import(name="samlAssertionLifetimeSeconds")
+    private @Nullable Output<Integer> samlAssertionLifetimeSeconds;
+
+    /**
+     * @return Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta&#39;s default is used.
+     * 
+     */
+    public Optional<Output<Integer>> samlAssertionLifetimeSeconds() {
+        return Optional.ofNullable(this.samlAssertionLifetimeSeconds);
+    }
+
+    /**
      * SAML Signed Request enabled
      * 
      */
@@ -786,6 +801,7 @@ public final class SamlArgs extends com.pulumi.resources.ResourceArgs {
         this.recipient = $.recipient;
         this.requestCompressed = $.requestCompressed;
         this.responseSigned = $.responseSigned;
+        this.samlAssertionLifetimeSeconds = $.samlAssertionLifetimeSeconds;
         this.samlSignedRequestEnabled = $.samlSignedRequestEnabled;
         this.samlVersion = $.samlVersion;
         this.signatureAlgorithm = $.signatureAlgorithm;
@@ -1522,6 +1538,27 @@ public final class SamlArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder responseSigned(Boolean responseSigned) {
             return responseSigned(Output.of(responseSigned));
+        }
+
+        /**
+         * @param samlAssertionLifetimeSeconds Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta&#39;s default is used.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder samlAssertionLifetimeSeconds(@Nullable Output<Integer> samlAssertionLifetimeSeconds) {
+            $.samlAssertionLifetimeSeconds = samlAssertionLifetimeSeconds;
+            return this;
+        }
+
+        /**
+         * @param samlAssertionLifetimeSeconds Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta&#39;s default is used.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder samlAssertionLifetimeSeconds(Integer samlAssertionLifetimeSeconds) {
+            return samlAssertionLifetimeSeconds(Output.of(samlAssertionLifetimeSeconds));
         }
 
         /**

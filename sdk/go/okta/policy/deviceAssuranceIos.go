@@ -7,11 +7,27 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"errors"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Manages a device assurance policy for ios.
+// This resource allows you to create and configure an iOS Device Assurance Policy.
+//
+// > **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+//
+// ## Breaking Changes
+//
+// ### 1. Resource Name Unchanged
+// The resource type remains `policy.DeviceAssuranceIos`. No changes are required to your resource addressing (`resource "policy.DeviceAssuranceIos" "example" { ... }`).
+//
+// ### 2. Schema Changes
+// The resource now uses an updated API schema with the following changes:
+// - `platform` is now a **required** attribute and must be set to `"IOS"` (previously computed automatically)
+// - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute (previously a list of strings)
+// - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block (previously a plain string)
+// - `createdDate` and `lastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+// - New optional attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
 //
 // ## Example Usage
 //
@@ -20,27 +36,36 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/policy"
-//	"github.com/pulumi/pulumi-std/sdk/go/std"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/policy"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			invokeToset, err := std.Toset(ctx, map[string][]string{
-//				"input": []string{
-//					"BIOMETRIC",
-//				},
-//			}, nil)
+//			_, err := policy.NewDeviceAssuranceIos(ctx, "example", &policy.DeviceAssuranceIosArgs{
+//				Name:      pulumi.String("My iOS Policy"),
+//				Platform:  pulumi.String("IOS"),
+//				Jailbreak: pulumi.Bool(false),
+//			})
 //			if err != nil {
 //				return err
 //			}
-//			_, err = policy.NewDeviceAssuranceIos(ctx, "example", &policy.DeviceAssuranceIosArgs{
-//				Name:            pulumi.String("example"),
-//				OsVersion:       pulumi.String("12.4.5"),
-//				Jailbreak:       pulumi.Bool(false),
-//				ScreenlockTypes: invokeToset.Result.(pulumi.StringArray),
+//			_, err = policy.NewDeviceAssuranceIos(ctx, "example_with_providers", &policy.DeviceAssuranceIosArgs{
+//				Name:                   pulumi.String("My iOS Policy with Providers"),
+//				Platform:               pulumi.String("IOS"),
+//				Jailbreak:              pulumi.Bool(false),
+//				DisplayRemediationMode: pulumi.String("HIDE"),
+//				ThirdPartySignalProviders: &policy.DeviceAssuranceIosThirdPartySignalProvidersArgs{
+//					DevicePostureIdP: &policy.DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs{
+//						Compliant: pulumi.Bool(true),
+//						Managed:   pulumi.Bool(true),
+//					},
+//				},
+//				GracePeriod: &policy.DeviceAssuranceIosGracePeriodArgs{
+//					Type:   pulumi.String("BY_DURATION"),
+//					Expiry: pulumi.String("P30D"),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -54,38 +79,43 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import okta:policy/deviceAssuranceIos:DeviceAssuranceIos example <device_assurance_id>
+// $ pulumi import okta:policy/deviceAssuranceIos:DeviceAssuranceIos example <policy-id>
 // ```
 type DeviceAssuranceIos struct {
 	pulumi.CustomResourceState
 
-	// Created by of the device assurance polic
+	// CreatedBy
 	CreatedBy pulumi.StringOutput `pulumi:"createdBy"`
-	// Created date of the device assurance polic
-	CreatedDate pulumi.StringOutput `pulumi:"createdDate"`
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode pulumi.StringOutput `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod DeviceAssuranceIosGracePeriodPtrOutput `pulumi:"gracePeriod"`
 	// Is the device jailbroken in the device assurance policy.
-	Jailbreak pulumi.BoolPtrOutput `pulumi:"jailbreak"`
-	// Last update of the device assurance polic
-	LastUpdate pulumi.StringOutput `pulumi:"lastUpdate"`
-	// Last updated by of the device assurance polic
+	Jailbreak pulumi.BoolOutput `pulumi:"jailbreak"`
+	// LastUpdatedBy
 	LastUpdatedBy pulumi.StringOutput `pulumi:"lastUpdatedBy"`
-	// Name of the device assurance policy.
+	// Display name of the device assurance policy
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion pulumi.StringPtrOutput `pulumi:"osVersion"`
-	// Policy device assurance platform
+	// Specifies the OS version requirement.
+	OsVersion DeviceAssuranceIosOsVersionPtrOutput `pulumi:"osVersion"`
+	// Discriminator field identifying the variant type. Must be set to `"IOS"`.
 	Platform pulumi.StringOutput `pulumi:"platform"`
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes pulumi.StringArrayOutput `pulumi:"screenlockTypes"`
+	ScreenLockType DeviceAssuranceIosScreenLockTypePtrOutput `pulumi:"screenLockType"`
+	// Settings for third-party signal providers (based on the `IOS` platform)
+	ThirdPartySignalProviders DeviceAssuranceIosThirdPartySignalProvidersPtrOutput `pulumi:"thirdPartySignalProviders"`
 }
 
 // NewDeviceAssuranceIos registers a new resource with the given unique name, arguments, and options.
 func NewDeviceAssuranceIos(ctx *pulumi.Context,
 	name string, args *DeviceAssuranceIosArgs, opts ...pulumi.ResourceOption) (*DeviceAssuranceIos, error) {
 	if args == nil {
-		args = &DeviceAssuranceIosArgs{}
+		return nil, errors.New("missing one or more required arguments")
 	}
 
+	if args.Platform == nil {
+		return nil, errors.New("invalid value for required argument 'Platform'")
+	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource DeviceAssuranceIos
 	err := ctx.RegisterResource("okta:policy/deviceAssuranceIos:DeviceAssuranceIos", name, args, &resource, opts...)
@@ -109,45 +139,49 @@ func GetDeviceAssuranceIos(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DeviceAssuranceIos resources.
 type deviceAssuranceIosState struct {
-	// Created by of the device assurance polic
+	// CreatedBy
 	CreatedBy *string `pulumi:"createdBy"`
-	// Created date of the device assurance polic
-	CreatedDate *string `pulumi:"createdDate"`
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode *string `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod *DeviceAssuranceIosGracePeriod `pulumi:"gracePeriod"`
 	// Is the device jailbroken in the device assurance policy.
 	Jailbreak *bool `pulumi:"jailbreak"`
-	// Last update of the device assurance polic
-	LastUpdate *string `pulumi:"lastUpdate"`
-	// Last updated by of the device assurance polic
+	// LastUpdatedBy
 	LastUpdatedBy *string `pulumi:"lastUpdatedBy"`
-	// Name of the device assurance policy.
+	// Display name of the device assurance policy
 	Name *string `pulumi:"name"`
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion *string `pulumi:"osVersion"`
-	// Policy device assurance platform
+	// Specifies the OS version requirement.
+	OsVersion *DeviceAssuranceIosOsVersion `pulumi:"osVersion"`
+	// Discriminator field identifying the variant type. Must be set to `"IOS"`.
 	Platform *string `pulumi:"platform"`
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes []string `pulumi:"screenlockTypes"`
+	ScreenLockType *DeviceAssuranceIosScreenLockType `pulumi:"screenLockType"`
+	// Settings for third-party signal providers (based on the `IOS` platform)
+	ThirdPartySignalProviders *DeviceAssuranceIosThirdPartySignalProviders `pulumi:"thirdPartySignalProviders"`
 }
 
 type DeviceAssuranceIosState struct {
-	// Created by of the device assurance polic
+	// CreatedBy
 	CreatedBy pulumi.StringPtrInput
-	// Created date of the device assurance polic
-	CreatedDate pulumi.StringPtrInput
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode pulumi.StringPtrInput
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod DeviceAssuranceIosGracePeriodPtrInput
 	// Is the device jailbroken in the device assurance policy.
 	Jailbreak pulumi.BoolPtrInput
-	// Last update of the device assurance polic
-	LastUpdate pulumi.StringPtrInput
-	// Last updated by of the device assurance polic
+	// LastUpdatedBy
 	LastUpdatedBy pulumi.StringPtrInput
-	// Name of the device assurance policy.
+	// Display name of the device assurance policy
 	Name pulumi.StringPtrInput
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion pulumi.StringPtrInput
-	// Policy device assurance platform
+	// Specifies the OS version requirement.
+	OsVersion DeviceAssuranceIosOsVersionPtrInput
+	// Discriminator field identifying the variant type. Must be set to `"IOS"`.
 	Platform pulumi.StringPtrInput
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes pulumi.StringArrayInput
+	ScreenLockType DeviceAssuranceIosScreenLockTypePtrInput
+	// Settings for third-party signal providers (based on the `IOS` platform)
+	ThirdPartySignalProviders DeviceAssuranceIosThirdPartySignalProvidersPtrInput
 }
 
 func (DeviceAssuranceIosState) ElementType() reflect.Type {
@@ -161,26 +195,42 @@ func DeviceAssuranceIosExists(ctx *pulumi.Context,
 }
 
 type deviceAssuranceIosArgs struct {
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode *string `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod *DeviceAssuranceIosGracePeriod `pulumi:"gracePeriod"`
 	// Is the device jailbroken in the device assurance policy.
 	Jailbreak *bool `pulumi:"jailbreak"`
-	// Name of the device assurance policy.
+	// Display name of the device assurance policy
 	Name *string `pulumi:"name"`
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion *string `pulumi:"osVersion"`
+	// Specifies the OS version requirement.
+	OsVersion *DeviceAssuranceIosOsVersion `pulumi:"osVersion"`
+	// Discriminator field identifying the variant type. Must be set to `"IOS"`.
+	Platform string `pulumi:"platform"`
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes []string `pulumi:"screenlockTypes"`
+	ScreenLockType *DeviceAssuranceIosScreenLockType `pulumi:"screenLockType"`
+	// Settings for third-party signal providers (based on the `IOS` platform)
+	ThirdPartySignalProviders *DeviceAssuranceIosThirdPartySignalProviders `pulumi:"thirdPartySignalProviders"`
 }
 
 // The set of arguments for constructing a DeviceAssuranceIos resource.
 type DeviceAssuranceIosArgs struct {
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode pulumi.StringPtrInput
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod DeviceAssuranceIosGracePeriodPtrInput
 	// Is the device jailbroken in the device assurance policy.
 	Jailbreak pulumi.BoolPtrInput
-	// Name of the device assurance policy.
+	// Display name of the device assurance policy
 	Name pulumi.StringPtrInput
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion pulumi.StringPtrInput
+	// Specifies the OS version requirement.
+	OsVersion DeviceAssuranceIosOsVersionPtrInput
+	// Discriminator field identifying the variant type. Must be set to `"IOS"`.
+	Platform pulumi.StringInput
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes pulumi.StringArrayInput
+	ScreenLockType DeviceAssuranceIosScreenLockTypePtrInput
+	// Settings for third-party signal providers (based on the `IOS` platform)
+	ThirdPartySignalProviders DeviceAssuranceIosThirdPartySignalProvidersPtrInput
 }
 
 func (DeviceAssuranceIosArgs) ElementType() reflect.Type {
@@ -270,49 +320,56 @@ func (o DeviceAssuranceIosOutput) ToDeviceAssuranceIosOutputWithContext(ctx cont
 	return o
 }
 
-// Created by of the device assurance polic
+// CreatedBy
 func (o DeviceAssuranceIosOutput) CreatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceIos) pulumi.StringOutput { return v.CreatedBy }).(pulumi.StringOutput)
 }
 
-// Created date of the device assurance polic
-func (o DeviceAssuranceIosOutput) CreatedDate() pulumi.StringOutput {
-	return o.ApplyT(func(v *DeviceAssuranceIos) pulumi.StringOutput { return v.CreatedDate }).(pulumi.StringOutput)
+// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+func (o DeviceAssuranceIosOutput) DisplayRemediationMode() pulumi.StringOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIos) pulumi.StringOutput { return v.DisplayRemediationMode }).(pulumi.StringOutput)
+}
+
+// Represents the Grace Period configuration for the device assurance policy
+func (o DeviceAssuranceIosOutput) GracePeriod() DeviceAssuranceIosGracePeriodPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIos) DeviceAssuranceIosGracePeriodPtrOutput { return v.GracePeriod }).(DeviceAssuranceIosGracePeriodPtrOutput)
 }
 
 // Is the device jailbroken in the device assurance policy.
-func (o DeviceAssuranceIosOutput) Jailbreak() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceIos) pulumi.BoolPtrOutput { return v.Jailbreak }).(pulumi.BoolPtrOutput)
+func (o DeviceAssuranceIosOutput) Jailbreak() pulumi.BoolOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIos) pulumi.BoolOutput { return v.Jailbreak }).(pulumi.BoolOutput)
 }
 
-// Last update of the device assurance polic
-func (o DeviceAssuranceIosOutput) LastUpdate() pulumi.StringOutput {
-	return o.ApplyT(func(v *DeviceAssuranceIos) pulumi.StringOutput { return v.LastUpdate }).(pulumi.StringOutput)
-}
-
-// Last updated by of the device assurance polic
+// LastUpdatedBy
 func (o DeviceAssuranceIosOutput) LastUpdatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceIos) pulumi.StringOutput { return v.LastUpdatedBy }).(pulumi.StringOutput)
 }
 
-// Name of the device assurance policy.
+// Display name of the device assurance policy
 func (o DeviceAssuranceIosOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceIos) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Minimum os version of the device in the device assurance policy.
-func (o DeviceAssuranceIosOutput) OsVersion() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceIos) pulumi.StringPtrOutput { return v.OsVersion }).(pulumi.StringPtrOutput)
+// Specifies the OS version requirement.
+func (o DeviceAssuranceIosOutput) OsVersion() DeviceAssuranceIosOsVersionPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIos) DeviceAssuranceIosOsVersionPtrOutput { return v.OsVersion }).(DeviceAssuranceIosOsVersionPtrOutput)
 }
 
-// Policy device assurance platform
+// Discriminator field identifying the variant type. Must be set to `"IOS"`.
 func (o DeviceAssuranceIosOutput) Platform() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceIos) pulumi.StringOutput { return v.Platform }).(pulumi.StringOutput)
 }
 
 // List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-func (o DeviceAssuranceIosOutput) ScreenlockTypes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *DeviceAssuranceIos) pulumi.StringArrayOutput { return v.ScreenlockTypes }).(pulumi.StringArrayOutput)
+func (o DeviceAssuranceIosOutput) ScreenLockType() DeviceAssuranceIosScreenLockTypePtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIos) DeviceAssuranceIosScreenLockTypePtrOutput { return v.ScreenLockType }).(DeviceAssuranceIosScreenLockTypePtrOutput)
+}
+
+// Settings for third-party signal providers (based on the `IOS` platform)
+func (o DeviceAssuranceIosOutput) ThirdPartySignalProviders() DeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIos) DeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+		return v.ThirdPartySignalProviders
+	}).(DeviceAssuranceIosThirdPartySignalProvidersPtrOutput)
 }
 
 type DeviceAssuranceIosArrayOutput struct{ *pulumi.OutputState }

@@ -7,7 +7,7 @@ import (
 	"fmt"
 
 	"github.com/blang/semver"
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -21,14 +21,40 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "okta:index/a2aServersAuthorizationServer:A2aServersAuthorizationServer":
+		r = &A2aServersAuthorizationServer{}
 	case "okta:index/adminRoleCustom:AdminRoleCustom":
 		r = &AdminRoleCustom{}
 	case "okta:index/adminRoleCustomAssignments:AdminRoleCustomAssignments":
 		r = &AdminRoleCustomAssignments{}
 	case "okta:index/adminRoleTargets:AdminRoleTargets":
 		r = &AdminRoleTargets{}
+	case "okta:index/agentGateway:AgentGateway":
+		r = &AgentGateway{}
 	case "okta:index/agentPoolUpdate:AgentPoolUpdate":
 		r = &AgentPoolUpdate{}
+	case "okta:index/agentPoolsUpdatesSetting:AgentPoolsUpdatesSetting":
+		r = &AgentPoolsUpdatesSetting{}
+	case "okta:index/aiAgent:AiAgent":
+		r = &AiAgent{}
+	case "okta:index/aiAgentProvider:AiAgentProvider":
+		r = &AiAgentProvider{}
+	case "okta:index/aiAgentsCredentialsJwkEc:AiAgentsCredentialsJwkEc":
+		r = &AiAgentsCredentialsJwkEc{}
+	case "okta:index/aiAgentsCredentialsJwkRsa:AiAgentsCredentialsJwkRsa":
+		r = &AiAgentsCredentialsJwkRsa{}
+	case "okta:index/aiAgentsCredentialsJwksUri:AiAgentsCredentialsJwksUri":
+		r = &AiAgentsCredentialsJwksUri{}
+	case "okta:index/aiAgentsCredentialsPublicKeyMode:AiAgentsCredentialsPublicKeyMode":
+		r = &AiAgentsCredentialsPublicKeyMode{}
+	case "okta:index/aiAgentsCredentialsSecret:AiAgentsCredentialsSecret":
+		r = &AiAgentsCredentialsSecret{}
+	case "okta:index/aiAgentsSchemaDefault:AiAgentsSchemaDefault":
+		r = &AiAgentsSchemaDefault{}
+	case "okta:index/apiServer:ApiServer":
+		r = &ApiServer{}
+	case "okta:index/apiServersAuthorizationServer:ApiServersAuthorizationServer":
+		r = &ApiServersAuthorizationServer{}
 	case "okta:index/apiServiceIntegration:ApiServiceIntegration":
 		r = &ApiServiceIntegration{}
 	case "okta:index/apiToken:ApiToken":
@@ -49,30 +75,68 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AppUserBaseSchemaProperty{}
 	case "okta:index/appUserSchemaProperty:AppUserSchemaProperty":
 		r = &AppUserSchemaProperty{}
+	case "okta:index/attackProtectionAuthenticatorSettings:AttackProtectionAuthenticatorSettings":
+		r = &AttackProtectionAuthenticatorSettings{}
 	case "okta:index/authServerClaimDefault:AuthServerClaimDefault":
 		r = &AuthServerClaimDefault{}
 	case "okta:index/authServerDefault:AuthServerDefault":
 		r = &AuthServerDefault{}
 	case "okta:index/authenticator:Authenticator":
 		r = &Authenticator{}
+	case "okta:index/authenticatorAaguid:AuthenticatorAaguid":
+		r = &AuthenticatorAaguid{}
 	case "okta:index/authenticatorMethodWebauthn:AuthenticatorMethodWebauthn":
 		r = &AuthenticatorMethodWebauthn{}
+	case "okta:index/authenticatorTac:AuthenticatorTac":
+		r = &AuthenticatorTac{}
 	case "okta:index/authenticatorWebauthnCustomAaguid:AuthenticatorWebauthnCustomAaguid":
 		r = &AuthenticatorWebauthnCustomAaguid{}
+	case "okta:index/behaviorAnomalousDevice:BehaviorAnomalousDevice":
+		r = &BehaviorAnomalousDevice{}
+	case "okta:index/behaviorAnomalousIp:BehaviorAnomalousIp":
+		r = &BehaviorAnomalousIp{}
+	case "okta:index/behaviorAnomalousLocation:BehaviorAnomalousLocation":
+		r = &BehaviorAnomalousLocation{}
+	case "okta:index/behaviorNewAsn:BehaviorNewAsn":
+		r = &BehaviorNewAsn{}
+	case "okta:index/behaviorVelocity:BehaviorVelocity":
+		r = &BehaviorVelocity{}
 	case "okta:index/behaviour:Behaviour":
 		r = &Behaviour{}
+	case "okta:index/botProtection:BotProtection":
+		r = &BotProtection{}
 	case "okta:index/brand:Brand":
 		r = &Brand{}
+	case "okta:index/brandSignOutPage:BrandSignOutPage":
+		r = &BrandSignOutPage{}
+	case "okta:index/breachedCredentialProtection:BreachedCredentialProtection":
+		r = &BreachedCredentialProtection{}
 	case "okta:index/campaign:Campaign":
 		r = &Campaign{}
 	case "okta:index/captcha:Captcha":
 		r = &Captcha{}
 	case "okta:index/captchaOrgWideSettings:CaptchaOrgWideSettings":
 		r = &CaptchaOrgWideSettings{}
+	case "okta:index/certificateAuthorityMapping:CertificateAuthorityMapping":
+		r = &CertificateAuthorityMapping{}
+	case "okta:index/clientAuthSetting:ClientAuthSetting":
+		r = &ClientAuthSetting{}
+	case "okta:index/collection:Collection":
+		r = &Collection{}
+	case "okta:index/collectionsAssignment:CollectionsAssignment":
+		r = &CollectionsAssignment{}
+	case "okta:index/collectionsResource:CollectionsResource":
+		r = &CollectionsResource{}
+	case "okta:index/connection:Connection":
+		r = &Connection{}
 	case "okta:index/customizedSigninPage:CustomizedSigninPage":
 		r = &CustomizedSigninPage{}
+	case "okta:index/delegationLink:DelegationLink":
+		r = &DelegationLink{}
 	case "okta:index/device:Device":
 		r = &Device{}
+	case "okta:index/devicePostureCheck:DevicePostureCheck":
+		r = &DevicePostureCheck{}
 	case "okta:index/domain:Domain":
 		r = &Domain{}
 	case "okta:index/domainCertificate:DomainCertificate":
@@ -109,6 +173,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &FactorTotp{}
 	case "okta:index/feature:Feature":
 		r = &Feature{}
+	case "okta:index/firstPartyAppSettings:FirstPartyAppSettings":
+		r = &FirstPartyAppSettings{}
 	case "okta:index/groupMemberships:GroupMemberships":
 		r = &GroupMemberships{}
 	case "okta:index/groupSchemaProperty:GroupSchemaProperty":
@@ -131,6 +197,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &LinkValue{}
 	case "okta:index/logStream:LogStream":
 		r = &LogStream{}
+	case "okta:index/mcpServer:McpServer":
+		r = &McpServer{}
+	case "okta:index/mcpServersAuthorizationServer:McpServersAuthorizationServer":
+		r = &McpServersAuthorizationServer{}
 	case "okta:index/oauth2V1ClientsRoleAccessCertificationsAdmin:Oauth2V1ClientsRoleAccessCertificationsAdmin":
 		r = &Oauth2V1ClientsRoleAccessCertificationsAdmin{}
 	case "okta:index/oauth2V1ClientsRoleAccessRequestsAdmin:Oauth2V1ClientsRoleAccessRequestsAdmin":
@@ -272,6 +342,11 @@ func init() {
 	}
 	pulumi.RegisterResourceModule(
 		"okta",
+		"index/a2aServersAuthorizationServer",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
 		"index/adminRoleCustom",
 		&module{version},
 	)
@@ -287,7 +362,67 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"okta",
+		"index/agentGateway",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
 		"index/agentPoolUpdate",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/agentPoolsUpdatesSetting",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/aiAgent",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/aiAgentProvider",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/aiAgentsCredentialsJwkEc",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/aiAgentsCredentialsJwkRsa",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/aiAgentsCredentialsJwksUri",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/aiAgentsCredentialsPublicKeyMode",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/aiAgentsCredentialsSecret",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/aiAgentsSchemaDefault",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/apiServer",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/apiServersAuthorizationServer",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -342,6 +477,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"okta",
+		"index/attackProtectionAuthenticatorSettings",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
 		"index/authServerClaimDefault",
 		&module{version},
 	)
@@ -357,7 +497,17 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"okta",
+		"index/authenticatorAaguid",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
 		"index/authenticatorMethodWebauthn",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/authenticatorTac",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -367,12 +517,52 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"okta",
+		"index/behaviorAnomalousDevice",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/behaviorAnomalousIp",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/behaviorAnomalousLocation",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/behaviorNewAsn",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/behaviorVelocity",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
 		"index/behaviour",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"okta",
+		"index/botProtection",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
 		"index/brand",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/brandSignOutPage",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/breachedCredentialProtection",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -392,12 +582,52 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"okta",
+		"index/certificateAuthorityMapping",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/clientAuthSetting",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/collection",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/collectionsAssignment",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/collectionsResource",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/connection",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
 		"index/customizedSigninPage",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"okta",
+		"index/delegationLink",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
 		"index/device",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/devicePostureCheck",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -492,6 +722,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"okta",
+		"index/firstPartyAppSettings",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
 		"index/groupMemberships",
 		&module{version},
 	)
@@ -543,6 +778,16 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"okta",
 		"index/logStream",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/mcpServer",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"okta",
+		"index/mcpServersAuthorizationServer",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

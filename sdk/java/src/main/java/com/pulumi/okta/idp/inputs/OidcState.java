@@ -441,14 +441,14 @@ public final class OidcState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true.
+     * OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource&#39;s attribute), the check is deferred and runs again at apply time.
      * 
      */
     @Import(name="sloUrl")
     private @Nullable Output<String> sloUrl;
 
     /**
-     * @return OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true.
+     * @return OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource&#39;s attribute), the check is deferred and runs again at apply time.
      * 
      */
     public Optional<Output<String>> sloUrl() {
@@ -1322,7 +1322,7 @@ public final class OidcState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sloUrl OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true.
+         * @param sloUrl OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource&#39;s attribute), the check is deferred and runs again at apply time.
          * 
          * @return builder
          * 
@@ -1333,7 +1333,7 @@ public final class OidcState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sloUrl OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true.
+         * @param sloUrl OIDC IdP logout endpoint. Must be specified when `participateSlo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource&#39;s attribute), the check is deferred and runs again at apply time.
          * 
          * @return builder
          * 

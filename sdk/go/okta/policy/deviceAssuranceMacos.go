@@ -7,11 +7,29 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"errors"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Manages a device assurance policy for macos.
+// This resource allows you to create and configure a macOS Device Assurance Policy.
+//
+// > **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+//
+// ## Breaking Changes
+//
+// ### 1. Resource Name Unchanged
+// The resource type remains `policy.DeviceAssuranceMacos`. No changes are required to your resource addressing (`resource "policy.DeviceAssuranceMacos" "example" { ... }`).
+//
+// ### 2. Schema Changes
+// The resource now uses an updated API schema with the following changes:
+// - `platform` is now a **required** attribute and must be set to `"MACOS"` (previously computed automatically)
+// - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute (previously a list of strings)
+// - `diskEncryptionType` is now a nested block with an `include` attribute (previously a list of strings)
+// - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block (previously a plain string)
+// - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspOsFirewall`, `tpspBrowserVersion`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+// - `createdDate` and `lastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+// - New optional attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
 //
 // ## Example Usage
 //
@@ -20,51 +38,53 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/policy"
-//	"github.com/pulumi/pulumi-std/sdk/go/std"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/policy"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			invokeToset, err := std.Toset(ctx, map[string][]string{
-//				"input": []string{
-//					"ALL_INTERNAL_VOLUMES",
-//				},
-//			}, nil)
+//			_, err := policy.NewDeviceAssuranceMacos(ctx, "example", &policy.DeviceAssuranceMacosArgs{
+//				Name:                  pulumi.String("My macOS Policy"),
+//				Platform:              pulumi.String("MACOS"),
+//				SecureHardwarePresent: pulumi.Bool(true),
+//			})
 //			if err != nil {
 //				return err
 //			}
-//			invokeToset1, err := std.Toset(ctx, map[string][]string{
-//				"input": []string{
-//					"BIOMETRIC",
-//					"PASSCODE",
+//			_, err = policy.NewDeviceAssuranceMacos(ctx, "example_with_providers", &policy.DeviceAssuranceMacosArgs{
+//				Name:                   pulumi.String("My macOS Policy with Providers"),
+//				Platform:               pulumi.String("MACOS"),
+//				DisplayRemediationMode: pulumi.String("HIDE"),
+//				ThirdPartySignalProviders: &policy.DeviceAssuranceMacosThirdPartySignalProvidersArgs{
+//					DevicePostureIdP: &policy.DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs{
+//						Compliant: pulumi.Bool(true),
+//						Managed:   pulumi.Bool(true),
+//					},
+//					Dtc: &policy.DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs{
+//						BuiltInDnsClientEnabled:          pulumi.Bool(true),
+//						DiskEncrypted:                    pulumi.Bool(true),
+//						OsFirewall:                       pulumi.Bool(true),
+//						ScreenLockSecured:                pulumi.Bool(true),
+//						SiteIsolationEnabled:             pulumi.Bool(true),
+//						RealtimeUrlCheckMode:             pulumi.Bool(true),
+//						SafeBrowsingProtectionLevel:      pulumi.String("ENHANCED_PROTECTION"),
+//						PasswordProtectionWarningTrigger: pulumi.String("PASSWORD_PROTECTION_OFF"),
+//						DeviceEnrollmentDomain:           pulumi.String("example.com"),
+//						KeyTrustLevel:                    pulumi.String("CHROME_BROWSER_HW_KEY"),
+//						OsVersion: &policy.DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs{
+//							Minimum: pulumi.String("13"),
+//						},
+//						BrowserVersion: &policy.DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs{
+//							Minimum: pulumi.String("110"),
+//						},
+//					},
 //				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = policy.NewDeviceAssuranceMacos(ctx, "example", &policy.DeviceAssuranceMacosArgs{
-//				Name:                                  pulumi.String("example"),
-//				OsVersion:                             pulumi.String("12.4.6"),
-//				DiskEncryptionTypes:                   invokeToset.Result.(pulumi.StringArray),
-//				SecureHardwarePresent:                 pulumi.Bool(true),
-//				ScreenlockTypes:                       invokeToset1.Result.(pulumi.StringArray),
-//				ThirdPartySignalProviders:             pulumi.Bool(true),
-//				TpspBrowserVersion:                    pulumi.String("15393.27.0"),
-//				TpspBuiltinDnsClientEnabled:           pulumi.Bool(true),
-//				TpspChromeRemoteDesktopAppBlocked:     pulumi.Bool(true),
-//				TpspDeviceEnrollmentDomain:            pulumi.String("exampleDomain"),
-//				TpspDiskEncrypted:                     pulumi.Bool(true),
-//				TpspKeyTrustLevel:                     pulumi.String("CHROME_BROWSER_HW_KEY"),
-//				TpspOsFirewall:                        pulumi.Bool(true),
-//				TpspOsVersion:                         pulumi.String("10.0.19041"),
-//				TpspPasswordProctectionWarningTrigger: pulumi.String("PASSWORD_PROTECTION_OFF"),
-//				TpspRealtimeUrlCheckMode:              pulumi.Bool(true),
-//				TpspSafeBrowsingProtectionLevel:       pulumi.String("ENHANCED_PROTECTION"),
-//				TpspScreenLockSecured:                 pulumi.Bool(true),
-//				TpspSiteIsolationEnabled:              pulumi.Bool(true),
+//				GracePeriod: &policy.DeviceAssuranceMacosGracePeriodArgs{
+//					Type:   pulumi.String("BY_DURATION"),
+//					Expiry: pulumi.String("P30D"),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -78,68 +98,45 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import okta:policy/deviceAssuranceMacos:DeviceAssuranceMacos example <device_assurance_id>
+// $ pulumi import okta:policy/deviceAssuranceMacos:DeviceAssuranceMacos example <policy-id>
 // ```
 type DeviceAssuranceMacos struct {
 	pulumi.CustomResourceState
 
-	// Created by
+	// CreatedBy
 	CreatedBy pulumi.StringOutput `pulumi:"createdBy"`
-	// Created date
-	CreatedDate pulumi.StringOutput `pulumi:"createdDate"`
-	// List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-	DiskEncryptionTypes pulumi.StringArrayOutput `pulumi:"diskEncryptionTypes"`
-	// Last update
-	LastUpdate pulumi.StringOutput `pulumi:"lastUpdate"`
-	// Last updated by
+	// List of disk encryption type, can be `FULL`, `USER`
+	DiskEncryptionType DeviceAssuranceMacosDiskEncryptionTypePtrOutput `pulumi:"diskEncryptionType"`
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode pulumi.StringOutput `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod DeviceAssuranceMacosGracePeriodPtrOutput `pulumi:"gracePeriod"`
+	// LastUpdatedBy
 	LastUpdatedBy pulumi.StringOutput `pulumi:"lastUpdatedBy"`
-	// Name of the device assurance policy.
+	// Display name of the device assurance policy
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion pulumi.StringPtrOutput `pulumi:"osVersion"`
-	// Policy device assurance platform
+	// Specifies the OS version requirement.
+	OsVersion DeviceAssuranceMacosOsVersionPtrOutput `pulumi:"osVersion"`
+	// Discriminator field identifying the variant type. Must be set to `"MACOS"`.
 	Platform pulumi.StringOutput `pulumi:"platform"`
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes pulumi.StringArrayOutput `pulumi:"screenlockTypes"`
-	// Is the device secure with hardware in the device assurance policy.
+	ScreenLockType DeviceAssuranceMacosScreenLockTypePtrOutput `pulumi:"screenLockType"`
+	// Indicates if the device contains a secure hardware functionality
 	SecureHardwarePresent pulumi.BoolPtrOutput `pulumi:"secureHardwarePresent"`
-	// Check to include third party signal provider
-	ThirdPartySignalProviders pulumi.BoolPtrOutput `pulumi:"thirdPartySignalProviders"`
-	// Third party signal provider minimum browser version
-	TpspBrowserVersion pulumi.StringPtrOutput `pulumi:"tpspBrowserVersion"`
-	// Third party signal provider builtin dns client enable
-	TpspBuiltinDnsClientEnabled pulumi.BoolPtrOutput `pulumi:"tpspBuiltinDnsClientEnabled"`
-	// Third party signal provider chrome remote desktop app blocked
-	TpspChromeRemoteDesktopAppBlocked pulumi.BoolPtrOutput `pulumi:"tpspChromeRemoteDesktopAppBlocked"`
-	// Third party signal provider device enrollment domain
-	TpspDeviceEnrollmentDomain pulumi.StringPtrOutput `pulumi:"tpspDeviceEnrollmentDomain"`
-	// Third party signal provider disk encrypted
-	TpspDiskEncrypted pulumi.BoolPtrOutput `pulumi:"tpspDiskEncrypted"`
-	// Third party signal provider key trust level
-	TpspKeyTrustLevel pulumi.StringPtrOutput `pulumi:"tpspKeyTrustLevel"`
-	// Third party signal provider os firewall
-	TpspOsFirewall pulumi.BoolPtrOutput `pulumi:"tpspOsFirewall"`
-	// Third party signal provider minimum os version
-	TpspOsVersion pulumi.StringPtrOutput `pulumi:"tpspOsVersion"`
-	// Third party signal provider password protection warning trigger
-	TpspPasswordProctectionWarningTrigger pulumi.StringPtrOutput `pulumi:"tpspPasswordProctectionWarningTrigger"`
-	// Third party signal provider realtime url check mode
-	TpspRealtimeUrlCheckMode pulumi.BoolPtrOutput `pulumi:"tpspRealtimeUrlCheckMode"`
-	// Third party signal provider safe browsing protection level
-	TpspSafeBrowsingProtectionLevel pulumi.StringPtrOutput `pulumi:"tpspSafeBrowsingProtectionLevel"`
-	// Third party signal provider screen lock secure
-	TpspScreenLockSecured pulumi.BoolPtrOutput `pulumi:"tpspScreenLockSecured"`
-	// Third party signal provider site isolation enabled
-	TpspSiteIsolationEnabled pulumi.BoolPtrOutput `pulumi:"tpspSiteIsolationEnabled"`
+	// Settings for third-party signal providers (based on the `MACOS` platform)
+	ThirdPartySignalProviders DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput `pulumi:"thirdPartySignalProviders"`
 }
 
 // NewDeviceAssuranceMacos registers a new resource with the given unique name, arguments, and options.
 func NewDeviceAssuranceMacos(ctx *pulumi.Context,
 	name string, args *DeviceAssuranceMacosArgs, opts ...pulumi.ResourceOption) (*DeviceAssuranceMacos, error) {
 	if args == nil {
-		args = &DeviceAssuranceMacosArgs{}
+		return nil, errors.New("missing one or more required arguments")
 	}
 
+	if args.Platform == nil {
+		return nil, errors.New("invalid value for required argument 'Platform'")
+	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource DeviceAssuranceMacos
 	err := ctx.RegisterResource("okta:policy/deviceAssuranceMacos:DeviceAssuranceMacos", name, args, &resource, opts...)
@@ -163,105 +160,53 @@ func GetDeviceAssuranceMacos(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DeviceAssuranceMacos resources.
 type deviceAssuranceMacosState struct {
-	// Created by
+	// CreatedBy
 	CreatedBy *string `pulumi:"createdBy"`
-	// Created date
-	CreatedDate *string `pulumi:"createdDate"`
-	// List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-	DiskEncryptionTypes []string `pulumi:"diskEncryptionTypes"`
-	// Last update
-	LastUpdate *string `pulumi:"lastUpdate"`
-	// Last updated by
+	// List of disk encryption type, can be `FULL`, `USER`
+	DiskEncryptionType *DeviceAssuranceMacosDiskEncryptionType `pulumi:"diskEncryptionType"`
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode *string `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod *DeviceAssuranceMacosGracePeriod `pulumi:"gracePeriod"`
+	// LastUpdatedBy
 	LastUpdatedBy *string `pulumi:"lastUpdatedBy"`
-	// Name of the device assurance policy.
+	// Display name of the device assurance policy
 	Name *string `pulumi:"name"`
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion *string `pulumi:"osVersion"`
-	// Policy device assurance platform
+	// Specifies the OS version requirement.
+	OsVersion *DeviceAssuranceMacosOsVersion `pulumi:"osVersion"`
+	// Discriminator field identifying the variant type. Must be set to `"MACOS"`.
 	Platform *string `pulumi:"platform"`
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes []string `pulumi:"screenlockTypes"`
-	// Is the device secure with hardware in the device assurance policy.
+	ScreenLockType *DeviceAssuranceMacosScreenLockType `pulumi:"screenLockType"`
+	// Indicates if the device contains a secure hardware functionality
 	SecureHardwarePresent *bool `pulumi:"secureHardwarePresent"`
-	// Check to include third party signal provider
-	ThirdPartySignalProviders *bool `pulumi:"thirdPartySignalProviders"`
-	// Third party signal provider minimum browser version
-	TpspBrowserVersion *string `pulumi:"tpspBrowserVersion"`
-	// Third party signal provider builtin dns client enable
-	TpspBuiltinDnsClientEnabled *bool `pulumi:"tpspBuiltinDnsClientEnabled"`
-	// Third party signal provider chrome remote desktop app blocked
-	TpspChromeRemoteDesktopAppBlocked *bool `pulumi:"tpspChromeRemoteDesktopAppBlocked"`
-	// Third party signal provider device enrollment domain
-	TpspDeviceEnrollmentDomain *string `pulumi:"tpspDeviceEnrollmentDomain"`
-	// Third party signal provider disk encrypted
-	TpspDiskEncrypted *bool `pulumi:"tpspDiskEncrypted"`
-	// Third party signal provider key trust level
-	TpspKeyTrustLevel *string `pulumi:"tpspKeyTrustLevel"`
-	// Third party signal provider os firewall
-	TpspOsFirewall *bool `pulumi:"tpspOsFirewall"`
-	// Third party signal provider minimum os version
-	TpspOsVersion *string `pulumi:"tpspOsVersion"`
-	// Third party signal provider password protection warning trigger
-	TpspPasswordProctectionWarningTrigger *string `pulumi:"tpspPasswordProctectionWarningTrigger"`
-	// Third party signal provider realtime url check mode
-	TpspRealtimeUrlCheckMode *bool `pulumi:"tpspRealtimeUrlCheckMode"`
-	// Third party signal provider safe browsing protection level
-	TpspSafeBrowsingProtectionLevel *string `pulumi:"tpspSafeBrowsingProtectionLevel"`
-	// Third party signal provider screen lock secure
-	TpspScreenLockSecured *bool `pulumi:"tpspScreenLockSecured"`
-	// Third party signal provider site isolation enabled
-	TpspSiteIsolationEnabled *bool `pulumi:"tpspSiteIsolationEnabled"`
+	// Settings for third-party signal providers (based on the `MACOS` platform)
+	ThirdPartySignalProviders *DeviceAssuranceMacosThirdPartySignalProviders `pulumi:"thirdPartySignalProviders"`
 }
 
 type DeviceAssuranceMacosState struct {
-	// Created by
+	// CreatedBy
 	CreatedBy pulumi.StringPtrInput
-	// Created date
-	CreatedDate pulumi.StringPtrInput
-	// List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-	DiskEncryptionTypes pulumi.StringArrayInput
-	// Last update
-	LastUpdate pulumi.StringPtrInput
-	// Last updated by
+	// List of disk encryption type, can be `FULL`, `USER`
+	DiskEncryptionType DeviceAssuranceMacosDiskEncryptionTypePtrInput
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode pulumi.StringPtrInput
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod DeviceAssuranceMacosGracePeriodPtrInput
+	// LastUpdatedBy
 	LastUpdatedBy pulumi.StringPtrInput
-	// Name of the device assurance policy.
+	// Display name of the device assurance policy
 	Name pulumi.StringPtrInput
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion pulumi.StringPtrInput
-	// Policy device assurance platform
+	// Specifies the OS version requirement.
+	OsVersion DeviceAssuranceMacosOsVersionPtrInput
+	// Discriminator field identifying the variant type. Must be set to `"MACOS"`.
 	Platform pulumi.StringPtrInput
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes pulumi.StringArrayInput
-	// Is the device secure with hardware in the device assurance policy.
+	ScreenLockType DeviceAssuranceMacosScreenLockTypePtrInput
+	// Indicates if the device contains a secure hardware functionality
 	SecureHardwarePresent pulumi.BoolPtrInput
-	// Check to include third party signal provider
-	ThirdPartySignalProviders pulumi.BoolPtrInput
-	// Third party signal provider minimum browser version
-	TpspBrowserVersion pulumi.StringPtrInput
-	// Third party signal provider builtin dns client enable
-	TpspBuiltinDnsClientEnabled pulumi.BoolPtrInput
-	// Third party signal provider chrome remote desktop app blocked
-	TpspChromeRemoteDesktopAppBlocked pulumi.BoolPtrInput
-	// Third party signal provider device enrollment domain
-	TpspDeviceEnrollmentDomain pulumi.StringPtrInput
-	// Third party signal provider disk encrypted
-	TpspDiskEncrypted pulumi.BoolPtrInput
-	// Third party signal provider key trust level
-	TpspKeyTrustLevel pulumi.StringPtrInput
-	// Third party signal provider os firewall
-	TpspOsFirewall pulumi.BoolPtrInput
-	// Third party signal provider minimum os version
-	TpspOsVersion pulumi.StringPtrInput
-	// Third party signal provider password protection warning trigger
-	TpspPasswordProctectionWarningTrigger pulumi.StringPtrInput
-	// Third party signal provider realtime url check mode
-	TpspRealtimeUrlCheckMode pulumi.BoolPtrInput
-	// Third party signal provider safe browsing protection level
-	TpspSafeBrowsingProtectionLevel pulumi.StringPtrInput
-	// Third party signal provider screen lock secure
-	TpspScreenLockSecured pulumi.BoolPtrInput
-	// Third party signal provider site isolation enabled
-	TpspSiteIsolationEnabled pulumi.BoolPtrInput
+	// Settings for third-party signal providers (based on the `MACOS` platform)
+	ThirdPartySignalProviders DeviceAssuranceMacosThirdPartySignalProvidersPtrInput
 }
 
 func (DeviceAssuranceMacosState) ElementType() reflect.Type {
@@ -275,86 +220,46 @@ func DeviceAssuranceMacosExists(ctx *pulumi.Context,
 }
 
 type deviceAssuranceMacosArgs struct {
-	// List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-	DiskEncryptionTypes []string `pulumi:"diskEncryptionTypes"`
-	// Name of the device assurance policy.
+	// List of disk encryption type, can be `FULL`, `USER`
+	DiskEncryptionType *DeviceAssuranceMacosDiskEncryptionType `pulumi:"diskEncryptionType"`
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode *string `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod *DeviceAssuranceMacosGracePeriod `pulumi:"gracePeriod"`
+	// Display name of the device assurance policy
 	Name *string `pulumi:"name"`
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion *string `pulumi:"osVersion"`
+	// Specifies the OS version requirement.
+	OsVersion *DeviceAssuranceMacosOsVersion `pulumi:"osVersion"`
+	// Discriminator field identifying the variant type. Must be set to `"MACOS"`.
+	Platform string `pulumi:"platform"`
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes []string `pulumi:"screenlockTypes"`
-	// Is the device secure with hardware in the device assurance policy.
+	ScreenLockType *DeviceAssuranceMacosScreenLockType `pulumi:"screenLockType"`
+	// Indicates if the device contains a secure hardware functionality
 	SecureHardwarePresent *bool `pulumi:"secureHardwarePresent"`
-	// Check to include third party signal provider
-	ThirdPartySignalProviders *bool `pulumi:"thirdPartySignalProviders"`
-	// Third party signal provider minimum browser version
-	TpspBrowserVersion *string `pulumi:"tpspBrowserVersion"`
-	// Third party signal provider builtin dns client enable
-	TpspBuiltinDnsClientEnabled *bool `pulumi:"tpspBuiltinDnsClientEnabled"`
-	// Third party signal provider chrome remote desktop app blocked
-	TpspChromeRemoteDesktopAppBlocked *bool `pulumi:"tpspChromeRemoteDesktopAppBlocked"`
-	// Third party signal provider device enrollment domain
-	TpspDeviceEnrollmentDomain *string `pulumi:"tpspDeviceEnrollmentDomain"`
-	// Third party signal provider disk encrypted
-	TpspDiskEncrypted *bool `pulumi:"tpspDiskEncrypted"`
-	// Third party signal provider key trust level
-	TpspKeyTrustLevel *string `pulumi:"tpspKeyTrustLevel"`
-	// Third party signal provider os firewall
-	TpspOsFirewall *bool `pulumi:"tpspOsFirewall"`
-	// Third party signal provider minimum os version
-	TpspOsVersion *string `pulumi:"tpspOsVersion"`
-	// Third party signal provider password protection warning trigger
-	TpspPasswordProctectionWarningTrigger *string `pulumi:"tpspPasswordProctectionWarningTrigger"`
-	// Third party signal provider realtime url check mode
-	TpspRealtimeUrlCheckMode *bool `pulumi:"tpspRealtimeUrlCheckMode"`
-	// Third party signal provider safe browsing protection level
-	TpspSafeBrowsingProtectionLevel *string `pulumi:"tpspSafeBrowsingProtectionLevel"`
-	// Third party signal provider screen lock secure
-	TpspScreenLockSecured *bool `pulumi:"tpspScreenLockSecured"`
-	// Third party signal provider site isolation enabled
-	TpspSiteIsolationEnabled *bool `pulumi:"tpspSiteIsolationEnabled"`
+	// Settings for third-party signal providers (based on the `MACOS` platform)
+	ThirdPartySignalProviders *DeviceAssuranceMacosThirdPartySignalProviders `pulumi:"thirdPartySignalProviders"`
 }
 
 // The set of arguments for constructing a DeviceAssuranceMacos resource.
 type DeviceAssuranceMacosArgs struct {
-	// List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-	DiskEncryptionTypes pulumi.StringArrayInput
-	// Name of the device assurance policy.
+	// List of disk encryption type, can be `FULL`, `USER`
+	DiskEncryptionType DeviceAssuranceMacosDiskEncryptionTypePtrInput
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode pulumi.StringPtrInput
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod DeviceAssuranceMacosGracePeriodPtrInput
+	// Display name of the device assurance policy
 	Name pulumi.StringPtrInput
-	// Minimum os version of the device in the device assurance policy.
-	OsVersion pulumi.StringPtrInput
+	// Specifies the OS version requirement.
+	OsVersion DeviceAssuranceMacosOsVersionPtrInput
+	// Discriminator field identifying the variant type. Must be set to `"MACOS"`.
+	Platform pulumi.StringInput
 	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-	ScreenlockTypes pulumi.StringArrayInput
-	// Is the device secure with hardware in the device assurance policy.
+	ScreenLockType DeviceAssuranceMacosScreenLockTypePtrInput
+	// Indicates if the device contains a secure hardware functionality
 	SecureHardwarePresent pulumi.BoolPtrInput
-	// Check to include third party signal provider
-	ThirdPartySignalProviders pulumi.BoolPtrInput
-	// Third party signal provider minimum browser version
-	TpspBrowserVersion pulumi.StringPtrInput
-	// Third party signal provider builtin dns client enable
-	TpspBuiltinDnsClientEnabled pulumi.BoolPtrInput
-	// Third party signal provider chrome remote desktop app blocked
-	TpspChromeRemoteDesktopAppBlocked pulumi.BoolPtrInput
-	// Third party signal provider device enrollment domain
-	TpspDeviceEnrollmentDomain pulumi.StringPtrInput
-	// Third party signal provider disk encrypted
-	TpspDiskEncrypted pulumi.BoolPtrInput
-	// Third party signal provider key trust level
-	TpspKeyTrustLevel pulumi.StringPtrInput
-	// Third party signal provider os firewall
-	TpspOsFirewall pulumi.BoolPtrInput
-	// Third party signal provider minimum os version
-	TpspOsVersion pulumi.StringPtrInput
-	// Third party signal provider password protection warning trigger
-	TpspPasswordProctectionWarningTrigger pulumi.StringPtrInput
-	// Third party signal provider realtime url check mode
-	TpspRealtimeUrlCheckMode pulumi.BoolPtrInput
-	// Third party signal provider safe browsing protection level
-	TpspSafeBrowsingProtectionLevel pulumi.StringPtrInput
-	// Third party signal provider screen lock secure
-	TpspScreenLockSecured pulumi.BoolPtrInput
-	// Third party signal provider site isolation enabled
-	TpspSiteIsolationEnabled pulumi.BoolPtrInput
+	// Settings for third-party signal providers (based on the `MACOS` platform)
+	ThirdPartySignalProviders DeviceAssuranceMacosThirdPartySignalProvidersPtrInput
 }
 
 func (DeviceAssuranceMacosArgs) ElementType() reflect.Type {
@@ -444,124 +349,63 @@ func (o DeviceAssuranceMacosOutput) ToDeviceAssuranceMacosOutputWithContext(ctx 
 	return o
 }
 
-// Created by
+// CreatedBy
 func (o DeviceAssuranceMacosOutput) CreatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringOutput { return v.CreatedBy }).(pulumi.StringOutput)
 }
 
-// Created date
-func (o DeviceAssuranceMacosOutput) CreatedDate() pulumi.StringOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringOutput { return v.CreatedDate }).(pulumi.StringOutput)
+// List of disk encryption type, can be `FULL`, `USER`
+func (o DeviceAssuranceMacosOutput) DiskEncryptionType() DeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacos) DeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+		return v.DiskEncryptionType
+	}).(DeviceAssuranceMacosDiskEncryptionTypePtrOutput)
 }
 
-// List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-func (o DeviceAssuranceMacosOutput) DiskEncryptionTypes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringArrayOutput { return v.DiskEncryptionTypes }).(pulumi.StringArrayOutput)
+// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+func (o DeviceAssuranceMacosOutput) DisplayRemediationMode() pulumi.StringOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringOutput { return v.DisplayRemediationMode }).(pulumi.StringOutput)
 }
 
-// Last update
-func (o DeviceAssuranceMacosOutput) LastUpdate() pulumi.StringOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringOutput { return v.LastUpdate }).(pulumi.StringOutput)
+// Represents the Grace Period configuration for the device assurance policy
+func (o DeviceAssuranceMacosOutput) GracePeriod() DeviceAssuranceMacosGracePeriodPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacos) DeviceAssuranceMacosGracePeriodPtrOutput { return v.GracePeriod }).(DeviceAssuranceMacosGracePeriodPtrOutput)
 }
 
-// Last updated by
+// LastUpdatedBy
 func (o DeviceAssuranceMacosOutput) LastUpdatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringOutput { return v.LastUpdatedBy }).(pulumi.StringOutput)
 }
 
-// Name of the device assurance policy.
+// Display name of the device assurance policy
 func (o DeviceAssuranceMacosOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Minimum os version of the device in the device assurance policy.
-func (o DeviceAssuranceMacosOutput) OsVersion() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringPtrOutput { return v.OsVersion }).(pulumi.StringPtrOutput)
+// Specifies the OS version requirement.
+func (o DeviceAssuranceMacosOutput) OsVersion() DeviceAssuranceMacosOsVersionPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacos) DeviceAssuranceMacosOsVersionPtrOutput { return v.OsVersion }).(DeviceAssuranceMacosOsVersionPtrOutput)
 }
 
-// Policy device assurance platform
+// Discriminator field identifying the variant type. Must be set to `"MACOS"`.
 func (o DeviceAssuranceMacosOutput) Platform() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringOutput { return v.Platform }).(pulumi.StringOutput)
 }
 
 // List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-func (o DeviceAssuranceMacosOutput) ScreenlockTypes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringArrayOutput { return v.ScreenlockTypes }).(pulumi.StringArrayOutput)
+func (o DeviceAssuranceMacosOutput) ScreenLockType() DeviceAssuranceMacosScreenLockTypePtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacos) DeviceAssuranceMacosScreenLockTypePtrOutput { return v.ScreenLockType }).(DeviceAssuranceMacosScreenLockTypePtrOutput)
 }
 
-// Is the device secure with hardware in the device assurance policy.
+// Indicates if the device contains a secure hardware functionality
 func (o DeviceAssuranceMacosOutput) SecureHardwarePresent() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.BoolPtrOutput { return v.SecureHardwarePresent }).(pulumi.BoolPtrOutput)
 }
 
-// Check to include third party signal provider
-func (o DeviceAssuranceMacosOutput) ThirdPartySignalProviders() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.BoolPtrOutput { return v.ThirdPartySignalProviders }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider minimum browser version
-func (o DeviceAssuranceMacosOutput) TpspBrowserVersion() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringPtrOutput { return v.TpspBrowserVersion }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider builtin dns client enable
-func (o DeviceAssuranceMacosOutput) TpspBuiltinDnsClientEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.BoolPtrOutput { return v.TpspBuiltinDnsClientEnabled }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider chrome remote desktop app blocked
-func (o DeviceAssuranceMacosOutput) TpspChromeRemoteDesktopAppBlocked() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.BoolPtrOutput { return v.TpspChromeRemoteDesktopAppBlocked }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider device enrollment domain
-func (o DeviceAssuranceMacosOutput) TpspDeviceEnrollmentDomain() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringPtrOutput { return v.TpspDeviceEnrollmentDomain }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider disk encrypted
-func (o DeviceAssuranceMacosOutput) TpspDiskEncrypted() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.BoolPtrOutput { return v.TpspDiskEncrypted }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider key trust level
-func (o DeviceAssuranceMacosOutput) TpspKeyTrustLevel() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringPtrOutput { return v.TpspKeyTrustLevel }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider os firewall
-func (o DeviceAssuranceMacosOutput) TpspOsFirewall() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.BoolPtrOutput { return v.TpspOsFirewall }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider minimum os version
-func (o DeviceAssuranceMacosOutput) TpspOsVersion() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringPtrOutput { return v.TpspOsVersion }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider password protection warning trigger
-func (o DeviceAssuranceMacosOutput) TpspPasswordProctectionWarningTrigger() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringPtrOutput { return v.TpspPasswordProctectionWarningTrigger }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider realtime url check mode
-func (o DeviceAssuranceMacosOutput) TpspRealtimeUrlCheckMode() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.BoolPtrOutput { return v.TpspRealtimeUrlCheckMode }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider safe browsing protection level
-func (o DeviceAssuranceMacosOutput) TpspSafeBrowsingProtectionLevel() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.StringPtrOutput { return v.TpspSafeBrowsingProtectionLevel }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider screen lock secure
-func (o DeviceAssuranceMacosOutput) TpspScreenLockSecured() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.BoolPtrOutput { return v.TpspScreenLockSecured }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider site isolation enabled
-func (o DeviceAssuranceMacosOutput) TpspSiteIsolationEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceMacos) pulumi.BoolPtrOutput { return v.TpspSiteIsolationEnabled }).(pulumi.BoolPtrOutput)
+// Settings for third-party signal providers (based on the `MACOS` platform)
+func (o DeviceAssuranceMacosOutput) ThirdPartySignalProviders() DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacos) DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+		return v.ThirdPartySignalProviders
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput)
 }
 
 type DeviceAssuranceMacosArrayOutput struct{ *pulumi.OutputState }

@@ -18,6 +18,13 @@ import javax.annotation.Nullable;
 /**
  * This resource allows you to create and configure a behavior.
  * 
+ * &gt; **DEPRECATION WARNING: The `okta.Behaviour` resource is deprecated and will be removed in a future release. Users of this resource should consider migrating to the following resources:**
+ * 
+ * - `okta.BehaviorAnomalousDevice`
+ * - `okta.BehaviorAnomalousIp`
+ * - `okta.BehaviorAnomalousLocation`
+ * - `okta.BehaviorVelocity`
+ * 
  * ## Example Usage
  * 
  * <pre>

@@ -10,7 +10,21 @@ using Pulumi.Serialization;
 namespace Pulumi.Okta.Policy
 {
     /// <summary>
-    /// Manages a device assurance policy for chromeos.
+    /// This resource allows you to create and configure a ChromeOS Device Assurance Policy.
+    /// 
+    /// &gt; **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+    /// 
+    /// ## Breaking Changes
+    /// 
+    /// ### 1. Resource Name Unchanged
+    /// The resource type remains `okta.policy.DeviceAssuranceChromeos`. No changes are required to your resource addressing (`resource "okta.policy.DeviceAssuranceChromeos" "example" { ... }`).
+    /// 
+    /// ### 2. Schema Changes
+    /// The resource now uses an updated API schema with the following changes:
+    /// - `Platform` is now a **required** attribute and must be set to `"CHROMEOS"` (previously computed automatically)
+    /// - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `TpspDiskEncrypted`, `TpspOsFirewall`, `TpspBrowserVersion`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix (for example `DiskEncrypted`, `OsFirewall`, `BrowserVersion { minimum = ... }`)
+    /// - `CreatedDate` and `LastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+    /// - New optional attributes: `DisplayRemediationMode`, `GracePeriod` (`Type`, `Expiry`), and `third_party_signal_providers.device_posture_id_p` (`Compliant`, `Managed`)
     /// 
     /// ## Example Usage
     /// 
@@ -24,21 +38,57 @@ namespace Pulumi.Okta.Policy
     /// {
     ///     var example = new Okta.Policy.DeviceAssuranceChromeos("example", new()
     ///     {
-    ///         Name = "example",
-    ///         TpspAllowScreenLock = true,
-    ///         TpspBrowserVersion = "15393.27.0",
-    ///         TpspBuiltinDnsClientEnabled = true,
-    ///         TpspChromeRemoteDesktopAppBlocked = true,
-    ///         TpspDeviceEnrollmentDomain = "exampleDomain",
-    ///         TpspDiskEncrypted = true,
-    ///         TpspKeyTrustLevel = "CHROME_OS_VERIFIED_MODE",
-    ///         TpspOsFirewall = true,
-    ///         TpspOsVersion = "10.0.19041.1110",
-    ///         TpspPasswordProctectionWarningTrigger = "PASSWORD_PROTECTION_OFF",
-    ///         TpspRealtimeUrlCheckMode = true,
-    ///         TpspSafeBrowsingProtectionLevel = "ENHANCED_PROTECTION",
-    ///         TpspScreenLockSecured = true,
-    ///         TpspSiteIsolationEnabled = true,
+    ///         Name = "My ChromeOS Policy",
+    ///         Platform = "CHROMEOS",
+    ///         ThirdPartySignalProviders = new Okta.Policy.Inputs.DeviceAssuranceChromeosThirdPartySignalProvidersArgs
+    ///         {
+    ///             DevicePostureIdP = new Okta.Policy.Inputs.DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs
+    ///             {
+    ///                 Compliant = true,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleWithProviders = new Okta.Policy.DeviceAssuranceChromeos("example_with_providers", new()
+    ///     {
+    ///         Name = "My ChromeOS Policy with Providers",
+    ///         Platform = "CHROMEOS",
+    ///         DisplayRemediationMode = "HIDE",
+    ///         ThirdPartySignalProviders = new Okta.Policy.Inputs.DeviceAssuranceChromeosThirdPartySignalProvidersArgs
+    ///         {
+    ///             DevicePostureIdP = new Okta.Policy.Inputs.DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs
+    ///             {
+    ///                 Compliant = true,
+    ///                 Managed = true,
+    ///             },
+    ///             Dtc = new Okta.Policy.Inputs.DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs
+    ///             {
+    ///                 AllowScreenLock = true,
+    ///                 DiskEncrypted = true,
+    ///                 ManagedDevice = true,
+    ///                 OsFirewall = true,
+    ///                 ScreenLockSecured = true,
+    ///                 SiteIsolationEnabled = true,
+    ///                 RealtimeUrlCheckMode = true,
+    ///                 SafeBrowsingProtectionLevel = "ENHANCED_PROTECTION",
+    ///                 PasswordProtectionWarningTrigger = "PASSWORD_PROTECTION_OFF",
+    ///                 DeviceEnrollmentDomain = "example.com",
+    ///                 KeyTrustLevel = "CHROME_BROWSER_HW_KEY",
+    ///                 OsVersion = new Okta.Policy.Inputs.DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs
+    ///                 {
+    ///                     Minimum = "110",
+    ///                 },
+    ///                 BrowserVersion = new Okta.Policy.Inputs.DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs
+    ///                 {
+    ///                     Minimum = "110",
+    ///                 },
+    ///             },
+    ///         },
+    ///         GracePeriod = new Okta.Policy.Inputs.DeviceAssuranceChromeosGracePeriodArgs
+    ///         {
+    ///             Type = "BY_DURATION",
+    ///             Expiry = "P30D",
+    ///         },
     ///     });
     /// 
     /// });
@@ -47,131 +97,53 @@ namespace Pulumi.Okta.Policy
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos example &lt;device_assurance_id&gt;
+    /// $ pulumi import okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos example &lt;policy-id&gt;
     /// ```
     /// </summary>
     [OktaResourceType("okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos")]
     public partial class DeviceAssuranceChromeos : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Created by
+        /// CreatedBy
         /// </summary>
         [Output("createdBy")]
         public Output<string> CreatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// Created date
+        /// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
         /// </summary>
-        [Output("createdDate")]
-        public Output<string> CreatedDate { get; private set; } = null!;
+        [Output("displayRemediationMode")]
+        public Output<string> DisplayRemediationMode { get; private set; } = null!;
 
         /// <summary>
-        /// Last update
+        /// Represents the Grace Period configuration for the device assurance policy
         /// </summary>
-        [Output("lastUpdate")]
-        public Output<string> LastUpdate { get; private set; } = null!;
+        [Output("gracePeriod")]
+        public Output<Outputs.DeviceAssuranceChromeosGracePeriod?> GracePeriod { get; private set; } = null!;
 
         /// <summary>
-        /// Last updated by
+        /// LastUpdatedBy
         /// </summary>
         [Output("lastUpdatedBy")]
         public Output<string> LastUpdatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// Name of the device assurance policy.
+        /// Display name of the device assurance policy
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Policy device assurance platform
+        /// Discriminator field identifying the variant type. Must be set to "CHROMEOS".
         /// </summary>
         [Output("platform")]
         public Output<string> Platform { get; private set; } = null!;
 
         /// <summary>
-        /// Third party signal provider allow screen lock
+        /// Settings for third-party signal providers (based on the `CHROMEOS` platform)
         /// </summary>
-        [Output("tpspAllowScreenLock")]
-        public Output<bool?> TpspAllowScreenLock { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider minimum browser version
-        /// </summary>
-        [Output("tpspBrowserVersion")]
-        public Output<string?> TpspBrowserVersion { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider builtin dns client enabled
-        /// </summary>
-        [Output("tpspBuiltinDnsClientEnabled")]
-        public Output<bool?> TpspBuiltinDnsClientEnabled { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider chrome remote desktop app blocked
-        /// </summary>
-        [Output("tpspChromeRemoteDesktopAppBlocked")]
-        public Output<bool?> TpspChromeRemoteDesktopAppBlocked { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider device enrollment domain
-        /// </summary>
-        [Output("tpspDeviceEnrollmentDomain")]
-        public Output<string?> TpspDeviceEnrollmentDomain { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider disk encrypted
-        /// </summary>
-        [Output("tpspDiskEncrypted")]
-        public Output<bool?> TpspDiskEncrypted { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider key trust level
-        /// </summary>
-        [Output("tpspKeyTrustLevel")]
-        public Output<string?> TpspKeyTrustLevel { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider os firewall
-        /// </summary>
-        [Output("tpspOsFirewall")]
-        public Output<bool?> TpspOsFirewall { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider minimum os version
-        /// </summary>
-        [Output("tpspOsVersion")]
-        public Output<string?> TpspOsVersion { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider password protection warning trigger
-        /// </summary>
-        [Output("tpspPasswordProctectionWarningTrigger")]
-        public Output<string?> TpspPasswordProctectionWarningTrigger { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider realtime url check mode
-        /// </summary>
-        [Output("tpspRealtimeUrlCheckMode")]
-        public Output<bool?> TpspRealtimeUrlCheckMode { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider safe browsing protection level
-        /// </summary>
-        [Output("tpspSafeBrowsingProtectionLevel")]
-        public Output<string?> TpspSafeBrowsingProtectionLevel { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider screen lock secure
-        /// </summary>
-        [Output("tpspScreenLockSecured")]
-        public Output<bool?> TpspScreenLockSecured { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider site isolation enabled
-        /// </summary>
-        [Output("tpspSiteIsolationEnabled")]
-        public Output<bool?> TpspSiteIsolationEnabled { get; private set; } = null!;
+        [Output("thirdPartySignalProviders")]
+        public Output<Outputs.DeviceAssuranceChromeosThirdPartySignalProviders?> ThirdPartySignalProviders { get; private set; } = null!;
 
 
         /// <summary>
@@ -181,7 +153,7 @@ namespace Pulumi.Okta.Policy
         /// <param name="name">The unique name of the resource</param>
         /// <param name="args">The arguments used to populate this resource's properties</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
-        public DeviceAssuranceChromeos(string name, DeviceAssuranceChromeosArgs? args = null, CustomResourceOptions? options = null)
+        public DeviceAssuranceChromeos(string name, DeviceAssuranceChromeosArgs args, CustomResourceOptions? options = null)
             : base("okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos", name, args ?? new DeviceAssuranceChromeosArgs(), MakeResourceOptions(options, ""))
         {
         }
@@ -220,94 +192,34 @@ namespace Pulumi.Okta.Policy
     public sealed class DeviceAssuranceChromeosArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Name of the device assurance policy.
+        /// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+        /// </summary>
+        [Input("displayRemediationMode")]
+        public Input<string>? DisplayRemediationMode { get; set; }
+
+        /// <summary>
+        /// Represents the Grace Period configuration for the device assurance policy
+        /// </summary>
+        [Input("gracePeriod")]
+        public Input<Inputs.DeviceAssuranceChromeosGracePeriodArgs>? GracePeriod { get; set; }
+
+        /// <summary>
+        /// Display name of the device assurance policy
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Third party signal provider allow screen lock
+        /// Discriminator field identifying the variant type. Must be set to "CHROMEOS".
         /// </summary>
-        [Input("tpspAllowScreenLock")]
-        public Input<bool>? TpspAllowScreenLock { get; set; }
+        [Input("platform", required: true)]
+        public Input<string> Platform { get; set; } = null!;
 
         /// <summary>
-        /// Third party signal provider minimum browser version
+        /// Settings for third-party signal providers (based on the `CHROMEOS` platform)
         /// </summary>
-        [Input("tpspBrowserVersion")]
-        public Input<string>? TpspBrowserVersion { get; set; }
-
-        /// <summary>
-        /// Third party signal provider builtin dns client enabled
-        /// </summary>
-        [Input("tpspBuiltinDnsClientEnabled")]
-        public Input<bool>? TpspBuiltinDnsClientEnabled { get; set; }
-
-        /// <summary>
-        /// Third party signal provider chrome remote desktop app blocked
-        /// </summary>
-        [Input("tpspChromeRemoteDesktopAppBlocked")]
-        public Input<bool>? TpspChromeRemoteDesktopAppBlocked { get; set; }
-
-        /// <summary>
-        /// Third party signal provider device enrollment domain
-        /// </summary>
-        [Input("tpspDeviceEnrollmentDomain")]
-        public Input<string>? TpspDeviceEnrollmentDomain { get; set; }
-
-        /// <summary>
-        /// Third party signal provider disk encrypted
-        /// </summary>
-        [Input("tpspDiskEncrypted")]
-        public Input<bool>? TpspDiskEncrypted { get; set; }
-
-        /// <summary>
-        /// Third party signal provider key trust level
-        /// </summary>
-        [Input("tpspKeyTrustLevel")]
-        public Input<string>? TpspKeyTrustLevel { get; set; }
-
-        /// <summary>
-        /// Third party signal provider os firewall
-        /// </summary>
-        [Input("tpspOsFirewall")]
-        public Input<bool>? TpspOsFirewall { get; set; }
-
-        /// <summary>
-        /// Third party signal provider minimum os version
-        /// </summary>
-        [Input("tpspOsVersion")]
-        public Input<string>? TpspOsVersion { get; set; }
-
-        /// <summary>
-        /// Third party signal provider password protection warning trigger
-        /// </summary>
-        [Input("tpspPasswordProctectionWarningTrigger")]
-        public Input<string>? TpspPasswordProctectionWarningTrigger { get; set; }
-
-        /// <summary>
-        /// Third party signal provider realtime url check mode
-        /// </summary>
-        [Input("tpspRealtimeUrlCheckMode")]
-        public Input<bool>? TpspRealtimeUrlCheckMode { get; set; }
-
-        /// <summary>
-        /// Third party signal provider safe browsing protection level
-        /// </summary>
-        [Input("tpspSafeBrowsingProtectionLevel")]
-        public Input<string>? TpspSafeBrowsingProtectionLevel { get; set; }
-
-        /// <summary>
-        /// Third party signal provider screen lock secure
-        /// </summary>
-        [Input("tpspScreenLockSecured")]
-        public Input<bool>? TpspScreenLockSecured { get; set; }
-
-        /// <summary>
-        /// Third party signal provider site isolation enabled
-        /// </summary>
-        [Input("tpspSiteIsolationEnabled")]
-        public Input<bool>? TpspSiteIsolationEnabled { get; set; }
+        [Input("thirdPartySignalProviders")]
+        public Input<Inputs.DeviceAssuranceChromeosThirdPartySignalProvidersArgs>? ThirdPartySignalProviders { get; set; }
 
         public DeviceAssuranceChromeosArgs()
         {
@@ -318,124 +230,46 @@ namespace Pulumi.Okta.Policy
     public sealed class DeviceAssuranceChromeosState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Created by
+        /// CreatedBy
         /// </summary>
         [Input("createdBy")]
         public Input<string>? CreatedBy { get; set; }
 
         /// <summary>
-        /// Created date
+        /// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
         /// </summary>
-        [Input("createdDate")]
-        public Input<string>? CreatedDate { get; set; }
+        [Input("displayRemediationMode")]
+        public Input<string>? DisplayRemediationMode { get; set; }
 
         /// <summary>
-        /// Last update
+        /// Represents the Grace Period configuration for the device assurance policy
         /// </summary>
-        [Input("lastUpdate")]
-        public Input<string>? LastUpdate { get; set; }
+        [Input("gracePeriod")]
+        public Input<Inputs.DeviceAssuranceChromeosGracePeriodGetArgs>? GracePeriod { get; set; }
 
         /// <summary>
-        /// Last updated by
+        /// LastUpdatedBy
         /// </summary>
         [Input("lastUpdatedBy")]
         public Input<string>? LastUpdatedBy { get; set; }
 
         /// <summary>
-        /// Name of the device assurance policy.
+        /// Display name of the device assurance policy
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Policy device assurance platform
+        /// Discriminator field identifying the variant type. Must be set to "CHROMEOS".
         /// </summary>
         [Input("platform")]
         public Input<string>? Platform { get; set; }
 
         /// <summary>
-        /// Third party signal provider allow screen lock
+        /// Settings for third-party signal providers (based on the `CHROMEOS` platform)
         /// </summary>
-        [Input("tpspAllowScreenLock")]
-        public Input<bool>? TpspAllowScreenLock { get; set; }
-
-        /// <summary>
-        /// Third party signal provider minimum browser version
-        /// </summary>
-        [Input("tpspBrowserVersion")]
-        public Input<string>? TpspBrowserVersion { get; set; }
-
-        /// <summary>
-        /// Third party signal provider builtin dns client enabled
-        /// </summary>
-        [Input("tpspBuiltinDnsClientEnabled")]
-        public Input<bool>? TpspBuiltinDnsClientEnabled { get; set; }
-
-        /// <summary>
-        /// Third party signal provider chrome remote desktop app blocked
-        /// </summary>
-        [Input("tpspChromeRemoteDesktopAppBlocked")]
-        public Input<bool>? TpspChromeRemoteDesktopAppBlocked { get; set; }
-
-        /// <summary>
-        /// Third party signal provider device enrollment domain
-        /// </summary>
-        [Input("tpspDeviceEnrollmentDomain")]
-        public Input<string>? TpspDeviceEnrollmentDomain { get; set; }
-
-        /// <summary>
-        /// Third party signal provider disk encrypted
-        /// </summary>
-        [Input("tpspDiskEncrypted")]
-        public Input<bool>? TpspDiskEncrypted { get; set; }
-
-        /// <summary>
-        /// Third party signal provider key trust level
-        /// </summary>
-        [Input("tpspKeyTrustLevel")]
-        public Input<string>? TpspKeyTrustLevel { get; set; }
-
-        /// <summary>
-        /// Third party signal provider os firewall
-        /// </summary>
-        [Input("tpspOsFirewall")]
-        public Input<bool>? TpspOsFirewall { get; set; }
-
-        /// <summary>
-        /// Third party signal provider minimum os version
-        /// </summary>
-        [Input("tpspOsVersion")]
-        public Input<string>? TpspOsVersion { get; set; }
-
-        /// <summary>
-        /// Third party signal provider password protection warning trigger
-        /// </summary>
-        [Input("tpspPasswordProctectionWarningTrigger")]
-        public Input<string>? TpspPasswordProctectionWarningTrigger { get; set; }
-
-        /// <summary>
-        /// Third party signal provider realtime url check mode
-        /// </summary>
-        [Input("tpspRealtimeUrlCheckMode")]
-        public Input<bool>? TpspRealtimeUrlCheckMode { get; set; }
-
-        /// <summary>
-        /// Third party signal provider safe browsing protection level
-        /// </summary>
-        [Input("tpspSafeBrowsingProtectionLevel")]
-        public Input<string>? TpspSafeBrowsingProtectionLevel { get; set; }
-
-        /// <summary>
-        /// Third party signal provider screen lock secure
-        /// </summary>
-        [Input("tpspScreenLockSecured")]
-        public Input<bool>? TpspScreenLockSecured { get; set; }
-
-        /// <summary>
-        /// Third party signal provider site isolation enabled
-        /// </summary>
-        [Input("tpspSiteIsolationEnabled")]
-        public Input<bool>? TpspSiteIsolationEnabled { get; set; }
+        [Input("thirdPartySignalProviders")]
+        public Input<Inputs.DeviceAssuranceChromeosThirdPartySignalProvidersGetArgs>? ThirdPartySignalProviders { get; set; }
 
         public DeviceAssuranceChromeosState()
         {

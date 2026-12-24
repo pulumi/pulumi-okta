@@ -22,56 +22,45 @@ __all__ = ['PolicyRuleProfileEnrollmentArgs', 'PolicyRuleProfileEnrollment']
 class PolicyRuleProfileEnrollmentArgs:
     def __init__(__self__, *,
                  policy_id: pulumi.Input[_builtins.str],
-                 unknown_user_action: pulumi.Input[_builtins.str],
-                 access: pulumi.Input[Optional[_builtins.str]] = None,
-                 email_verification: pulumi.Input[Optional[_builtins.bool]] = None,
-                 enroll_authenticator_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 inline_hook_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 profile_attributes: pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentProfileAttributeArgs']]]] = None,
-                 progressive_profiling_action: pulumi.Input[Optional[_builtins.str]] = None,
-                 target_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 ui_schema_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 type: pulumi.Input[_builtins.str],
+                 actions: pulumi.Input[Optional['PolicyRuleProfileEnrollmentActionsArgs']] = None,
+                 conditions: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 system: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a PolicyRuleProfileEnrollment resource.
 
-        :param pulumi.Input[_builtins.str] policy_id: ID of the policy
-        :param pulumi.Input[_builtins.str] unknown_user_action: Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-        :param pulumi.Input[_builtins.str] access: Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
-        :param pulumi.Input[_builtins.bool] email_verification: Indicates whether email verification should occur before access is granted. Default: `true`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enroll_authenticator_types: Enrolls authenticator types
-        :param pulumi.Input[_builtins.str] inline_hook_id: ID of a Registration Inline Hook
-        :param pulumi.Input[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentProfileAttributeArgs']]] profile_attributes: A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-               	- 'label' - (Required) A display-friendly label for this property
-               	- 'name' - (Required) The name of a User Profile property
-               	- 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
-        :param pulumi.Input[_builtins.str] progressive_profiling_action: Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-        :param pulumi.Input[_builtins.str] target_group_id: The ID of a Group that this User should be added to
-        :param pulumi.Input[_builtins.str] ui_schema_id: Value created by the backend. If present all policy updates must include this attribute/value.
+        :param pulumi.Input[_builtins.str] policy_id: `id` of the policy. Changing this forces a new resource.
+        :param pulumi.Input[_builtins.str] type: Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
+        :param pulumi.Input['PolicyRuleProfileEnrollmentActionsArgs'] actions: Wraps the `profile_enrollment` block, which holds the rule's profile enrollment settings
+        :param pulumi.Input[_builtins.str] conditions: Policy rule conditions aren't supported for this policy type. Leave it unset.
+        :param pulumi.Input[_builtins.str] name: Name of the rule. The default rule is named `Catch-all Rule`.
+        :param pulumi.Input[_builtins.int] priority: Priority of the rule. The default Catch-all Rule reports `99`.
+        :param pulumi.Input[_builtins.str] status: Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
+        :param pulumi.Input[_builtins.bool] system: Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
         """
         pulumi.set(__self__, "policy_id", policy_id)
-        pulumi.set(__self__, "unknown_user_action", unknown_user_action)
-        if access is not None:
-            pulumi.set(__self__, "access", access)
-        if email_verification is not None:
-            pulumi.set(__self__, "email_verification", email_verification)
-        if enroll_authenticator_types is not None:
-            pulumi.set(__self__, "enroll_authenticator_types", enroll_authenticator_types)
-        if inline_hook_id is not None:
-            pulumi.set(__self__, "inline_hook_id", inline_hook_id)
-        if profile_attributes is not None:
-            pulumi.set(__self__, "profile_attributes", profile_attributes)
-        if progressive_profiling_action is not None:
-            pulumi.set(__self__, "progressive_profiling_action", progressive_profiling_action)
-        if target_group_id is not None:
-            pulumi.set(__self__, "target_group_id", target_group_id)
-        if ui_schema_id is not None:
-            pulumi.set(__self__, "ui_schema_id", ui_schema_id)
+        pulumi.set(__self__, "type", type)
+        if actions is not None:
+            pulumi.set(__self__, "actions", actions)
+        if conditions is not None:
+            pulumi.set(__self__, "conditions", conditions)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if priority is not None:
+            pulumi.set(__self__, "priority", priority)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if system is not None:
+            pulumi.set(__self__, "system", system)
 
     @_builtins.property
     @pulumi.getter(name="policyId")
     def policy_id(self) -> pulumi.Input[_builtins.str]:
         """
-        ID of the policy
+        `id` of the policy. Changing this forces a new resource.
         """
         return pulumi.get(self, "policy_id")
 
@@ -80,229 +69,159 @@ class PolicyRuleProfileEnrollmentArgs:
         pulumi.set(self, "policy_id", value)
 
     @_builtins.property
-    @pulumi.getter(name="unknownUserAction")
-    def unknown_user_action(self) -> pulumi.Input[_builtins.str]:
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
+        Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
         """
-        return pulumi.get(self, "unknown_user_action")
+        return pulumi.get(self, "type")
 
-    @unknown_user_action.setter
-    def unknown_user_action(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "unknown_user_action", value)
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def access(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def actions(self) -> pulumi.Input[Optional['PolicyRuleProfileEnrollmentActionsArgs']]:
         """
-        Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
+        Wraps the `profile_enrollment` block, which holds the rule's profile enrollment settings
         """
-        return pulumi.get(self, "access")
+        return pulumi.get(self, "actions")
 
-    @access.setter
-    def access(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "access", value)
-
-    @_builtins.property
-    @pulumi.getter(name="emailVerification")
-    def email_verification(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Indicates whether email verification should occur before access is granted. Default: `true`.
-        """
-        return pulumi.get(self, "email_verification")
-
-    @email_verification.setter
-    def email_verification(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "email_verification", value)
-
-    @_builtins.property
-    @pulumi.getter(name="enrollAuthenticatorTypes")
-    def enroll_authenticator_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        Enrolls authenticator types
-        """
-        return pulumi.get(self, "enroll_authenticator_types")
-
-    @enroll_authenticator_types.setter
-    def enroll_authenticator_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "enroll_authenticator_types", value)
-
-    @_builtins.property
-    @pulumi.getter(name="inlineHookId")
-    def inline_hook_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        ID of a Registration Inline Hook
-        """
-        return pulumi.get(self, "inline_hook_id")
-
-    @inline_hook_id.setter
-    def inline_hook_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "inline_hook_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="profileAttributes")
-    def profile_attributes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentProfileAttributeArgs']]]]:
-        """
-        A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-        	- 'label' - (Required) A display-friendly label for this property
-        	- 'name' - (Required) The name of a User Profile property
-        	- 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
-        """
-        return pulumi.get(self, "profile_attributes")
-
-    @profile_attributes.setter
-    def profile_attributes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentProfileAttributeArgs']]]]):
-        pulumi.set(self, "profile_attributes", value)
-
-    @_builtins.property
-    @pulumi.getter(name="progressiveProfilingAction")
-    def progressive_profiling_action(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-        """
-        return pulumi.get(self, "progressive_profiling_action")
-
-    @progressive_profiling_action.setter
-    def progressive_profiling_action(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "progressive_profiling_action", value)
-
-    @_builtins.property
-    @pulumi.getter(name="targetGroupId")
-    def target_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The ID of a Group that this User should be added to
-        """
-        return pulumi.get(self, "target_group_id")
-
-    @target_group_id.setter
-    def target_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "target_group_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="uiSchemaId")
-    def ui_schema_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Value created by the backend. If present all policy updates must include this attribute/value.
-        """
-        return pulumi.get(self, "ui_schema_id")
-
-    @ui_schema_id.setter
-    def ui_schema_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "ui_schema_id", value)
-
-
-@pulumi.input_type
-class _PolicyRuleProfileEnrollmentState:
-    def __init__(__self__, *,
-                 access: pulumi.Input[Optional[_builtins.str]] = None,
-                 email_verification: pulumi.Input[Optional[_builtins.bool]] = None,
-                 enroll_authenticator_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 inline_hook_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 policy_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 profile_attributes: pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentProfileAttributeArgs']]]] = None,
-                 progressive_profiling_action: pulumi.Input[Optional[_builtins.str]] = None,
-                 status: pulumi.Input[Optional[_builtins.str]] = None,
-                 target_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 ui_schema_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 unknown_user_action: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        Input properties used for looking up and filtering PolicyRuleProfileEnrollment resources.
-
-        :param pulumi.Input[_builtins.str] access: Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
-        :param pulumi.Input[_builtins.bool] email_verification: Indicates whether email verification should occur before access is granted. Default: `true`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enroll_authenticator_types: Enrolls authenticator types
-        :param pulumi.Input[_builtins.str] inline_hook_id: ID of a Registration Inline Hook
-        :param pulumi.Input[_builtins.str] name: Name of the rule
-        :param pulumi.Input[_builtins.str] policy_id: ID of the policy
-        :param pulumi.Input[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentProfileAttributeArgs']]] profile_attributes: A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-               	- 'label' - (Required) A display-friendly label for this property
-               	- 'name' - (Required) The name of a User Profile property
-               	- 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
-        :param pulumi.Input[_builtins.str] progressive_profiling_action: Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-        :param pulumi.Input[_builtins.str] status: Status of the rule
-        :param pulumi.Input[_builtins.str] target_group_id: The ID of a Group that this User should be added to
-        :param pulumi.Input[_builtins.str] ui_schema_id: Value created by the backend. If present all policy updates must include this attribute/value.
-        :param pulumi.Input[_builtins.str] unknown_user_action: Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-        """
-        if access is not None:
-            pulumi.set(__self__, "access", access)
-        if email_verification is not None:
-            pulumi.set(__self__, "email_verification", email_verification)
-        if enroll_authenticator_types is not None:
-            pulumi.set(__self__, "enroll_authenticator_types", enroll_authenticator_types)
-        if inline_hook_id is not None:
-            pulumi.set(__self__, "inline_hook_id", inline_hook_id)
-        if name is not None:
-            pulumi.set(__self__, "name", name)
-        if policy_id is not None:
-            pulumi.set(__self__, "policy_id", policy_id)
-        if profile_attributes is not None:
-            pulumi.set(__self__, "profile_attributes", profile_attributes)
-        if progressive_profiling_action is not None:
-            pulumi.set(__self__, "progressive_profiling_action", progressive_profiling_action)
-        if status is not None:
-            pulumi.set(__self__, "status", status)
-        if target_group_id is not None:
-            pulumi.set(__self__, "target_group_id", target_group_id)
-        if ui_schema_id is not None:
-            pulumi.set(__self__, "ui_schema_id", ui_schema_id)
-        if unknown_user_action is not None:
-            pulumi.set(__self__, "unknown_user_action", unknown_user_action)
+    @actions.setter
+    def actions(self, value: pulumi.Input[Optional['PolicyRuleProfileEnrollmentActionsArgs']]):
+        pulumi.set(self, "actions", value)
 
     @_builtins.property
     @pulumi.getter
-    def access(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def conditions(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
+        Policy rule conditions aren't supported for this policy type. Leave it unset.
         """
-        return pulumi.get(self, "access")
+        return pulumi.get(self, "conditions")
 
-    @access.setter
-    def access(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "access", value)
-
-    @_builtins.property
-    @pulumi.getter(name="emailVerification")
-    def email_verification(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Indicates whether email verification should occur before access is granted. Default: `true`.
-        """
-        return pulumi.get(self, "email_verification")
-
-    @email_verification.setter
-    def email_verification(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "email_verification", value)
-
-    @_builtins.property
-    @pulumi.getter(name="enrollAuthenticatorTypes")
-    def enroll_authenticator_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        Enrolls authenticator types
-        """
-        return pulumi.get(self, "enroll_authenticator_types")
-
-    @enroll_authenticator_types.setter
-    def enroll_authenticator_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "enroll_authenticator_types", value)
-
-    @_builtins.property
-    @pulumi.getter(name="inlineHookId")
-    def inline_hook_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        ID of a Registration Inline Hook
-        """
-        return pulumi.get(self, "inline_hook_id")
-
-    @inline_hook_id.setter
-    def inline_hook_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "inline_hook_id", value)
+    @conditions.setter
+    def conditions(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "conditions", value)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the rule
+        Name of the rule. The default rule is named `Catch-all Rule`.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Priority of the rule. The default Catch-all Rule reports `99`.
+        """
+        return pulumi.get(self, "priority")
+
+    @priority.setter
+    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "priority", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def system(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
+        """
+        return pulumi.get(self, "system")
+
+    @system.setter
+    def system(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "system", value)
+
+
+@pulumi.input_type
+class _PolicyRuleProfileEnrollmentState:
+    def __init__(__self__, *,
+                 actions: pulumi.Input[Optional['PolicyRuleProfileEnrollmentActionsArgs']] = None,
+                 conditions: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 system: pulumi.Input[Optional[_builtins.bool]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        Input properties used for looking up and filtering PolicyRuleProfileEnrollment resources.
+
+        :param pulumi.Input['PolicyRuleProfileEnrollmentActionsArgs'] actions: Wraps the `profile_enrollment` block, which holds the rule's profile enrollment settings
+        :param pulumi.Input[_builtins.str] conditions: Policy rule conditions aren't supported for this policy type. Leave it unset.
+        :param pulumi.Input[_builtins.str] name: Name of the rule. The default rule is named `Catch-all Rule`.
+        :param pulumi.Input[_builtins.str] policy_id: `id` of the policy. Changing this forces a new resource.
+        :param pulumi.Input[_builtins.int] priority: Priority of the rule. The default Catch-all Rule reports `99`.
+        :param pulumi.Input[_builtins.str] status: Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
+        :param pulumi.Input[_builtins.bool] system: Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
+        :param pulumi.Input[_builtins.str] type: Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
+        """
+        if actions is not None:
+            pulumi.set(__self__, "actions", actions)
+        if conditions is not None:
+            pulumi.set(__self__, "conditions", conditions)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if policy_id is not None:
+            pulumi.set(__self__, "policy_id", policy_id)
+        if priority is not None:
+            pulumi.set(__self__, "priority", priority)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if system is not None:
+            pulumi.set(__self__, "system", system)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def actions(self) -> pulumi.Input[Optional['PolicyRuleProfileEnrollmentActionsArgs']]:
+        """
+        Wraps the `profile_enrollment` block, which holds the rule's profile enrollment settings
+        """
+        return pulumi.get(self, "actions")
+
+    @actions.setter
+    def actions(self, value: pulumi.Input[Optional['PolicyRuleProfileEnrollmentActionsArgs']]):
+        pulumi.set(self, "actions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def conditions(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Policy rule conditions aren't supported for this policy type. Leave it unset.
+        """
+        return pulumi.get(self, "conditions")
+
+    @conditions.setter
+    def conditions(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "conditions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the rule. The default rule is named `Catch-all Rule`.
         """
         return pulumi.get(self, "name")
 
@@ -314,7 +233,7 @@ class _PolicyRuleProfileEnrollmentState:
     @pulumi.getter(name="policyId")
     def policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the policy
+        `id` of the policy. Changing this forces a new resource.
         """
         return pulumi.get(self, "policy_id")
 
@@ -323,37 +242,22 @@ class _PolicyRuleProfileEnrollmentState:
         pulumi.set(self, "policy_id", value)
 
     @_builtins.property
-    @pulumi.getter(name="profileAttributes")
-    def profile_attributes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentProfileAttributeArgs']]]]:
+    @pulumi.getter
+    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-        	- 'label' - (Required) A display-friendly label for this property
-        	- 'name' - (Required) The name of a User Profile property
-        	- 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
+        Priority of the rule. The default Catch-all Rule reports `99`.
         """
-        return pulumi.get(self, "profile_attributes")
+        return pulumi.get(self, "priority")
 
-    @profile_attributes.setter
-    def profile_attributes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentProfileAttributeArgs']]]]):
-        pulumi.set(self, "profile_attributes", value)
-
-    @_builtins.property
-    @pulumi.getter(name="progressiveProfilingAction")
-    def progressive_profiling_action(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-        """
-        return pulumi.get(self, "progressive_profiling_action")
-
-    @progressive_profiling_action.setter
-    def progressive_profiling_action(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "progressive_profiling_action", value)
+    @priority.setter
+    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "priority", value)
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status of the rule
+        Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
         """
         return pulumi.get(self, "status")
 
@@ -362,40 +266,28 @@ class _PolicyRuleProfileEnrollmentState:
         pulumi.set(self, "status", value)
 
     @_builtins.property
-    @pulumi.getter(name="targetGroupId")
-    def target_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+    @pulumi.getter
+    def system(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The ID of a Group that this User should be added to
+        Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
         """
-        return pulumi.get(self, "target_group_id")
+        return pulumi.get(self, "system")
 
-    @target_group_id.setter
-    def target_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "target_group_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="uiSchemaId")
-    def ui_schema_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Value created by the backend. If present all policy updates must include this attribute/value.
-        """
-        return pulumi.get(self, "ui_schema_id")
-
-    @ui_schema_id.setter
-    def ui_schema_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "ui_schema_id", value)
+    @system.setter
+    def system(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "system", value)
 
     @_builtins.property
-    @pulumi.getter(name="unknownUserAction")
-    def unknown_user_action(self) -> pulumi.Input[Optional[_builtins.str]]:
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
+        Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
         """
-        return pulumi.get(self, "unknown_user_action")
+        return pulumi.get(self, "type")
 
-    @unknown_user_action.setter
-    def unknown_user_action(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "unknown_user_action", value)
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
 
 
 @pulumi.type_token("okta:index/policyRuleProfileEnrollment:PolicyRuleProfileEnrollment")
@@ -404,25 +296,27 @@ class PolicyRuleProfileEnrollment(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 access: pulumi.Input[Optional[_builtins.str]] = None,
-                 email_verification: pulumi.Input[Optional[_builtins.bool]] = None,
-                 enroll_authenticator_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 inline_hook_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 actions: pulumi.Input[Optional[Union['PolicyRuleProfileEnrollmentActionsArgs', 'PolicyRuleProfileEnrollmentActionsArgsDict', 'outputs.PolicyRuleProfileEnrollmentActions']]] = None,
+                 conditions: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 profile_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyRuleProfileEnrollmentProfileAttributeArgs', 'PolicyRuleProfileEnrollmentProfileAttributeArgsDict', 'outputs.PolicyRuleProfileEnrollmentProfileAttribute']]]]] = None,
-                 progressive_profiling_action: pulumi.Input[Optional[_builtins.str]] = None,
-                 target_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 ui_schema_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 unknown_user_action: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 system: pulumi.Input[Optional[_builtins.bool]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Creates a Profile Enrollment Policy Rule.
+        Manages a Profile Enrollment Policy Rule.
 
         > **WARNING:** This feature is only available as a part of the Identity Engine. Contact support for further information.
         A [profile enrollment
         policy](https://developer.okta.com/docs/reference/api/policy/#profile-enrollment-policy)
-        is limited to one default rule. This resource does not create a rule for an
-        enrollment policy, it allows the default policy rule to be updated.
+        is limited to one default rule (the Catch-all Rule). Use this resource to manage that rule.
+
+        > **BREAKING CHANGE:** This resource has been rewritten on the Terraform Plugin Framework and its schema now follows the
+        [Okta Policy Rule API](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Policy/#tag/Policy/operation/createPolicyRule)
+        object. Most rule settings moved from top-level attributes into an `actions { profile_enrollment { ... } }` block.
+        Configurations written for earlier versions of this resource must be updated. See Migrating from the previous schema.
 
         ## Example Usage
 
@@ -430,7 +324,9 @@ class PolicyRuleProfileEnrollment(pulumi.CustomResource):
         import pulumi
         import pulumi_okta as okta
 
-        example = okta.PolicyProfileEnrollment("example", name="My Enrollment Policy")
+        example = okta.PolicyProfileEnrollment("example",
+            name="My Enrollment Policy",
+            status="ACTIVE")
         example_hook = okta.inline.Hook("example",
             name="My Inline Hook",
             status="ACTIVE",
@@ -447,29 +343,127 @@ class PolicyRuleProfileEnrollment(pulumi.CustomResource):
             description="Group of some users")
         example_policy_rule_profile_enrollment = okta.PolicyRuleProfileEnrollment("example",
             policy_id=example.id,
-            inline_hook_id=example_hook.id,
-            target_group_id=example_group.id,
-            unknown_user_action="REGISTER",
-            email_verification=True,
-            access="ALLOW",
-            profile_attributes=[
-                {
-                    "name": "email",
-                    "label": "Email",
-                    "required": True,
+            type="PROFILE_ENROLLMENT",
+            name="Catch-all Rule",
+            status="ACTIVE",
+            priority=99,
+            system=True,
+            actions={
+                "profile_enrollment": {
+                    "access": "ALLOW",
+                    "allowed_identifiers": ["login"],
+                    "target_group_ids": [example_group.id],
+                    "unknown_user_action": "REGISTER",
+                    "progressive_profiling_action": "ENABLED",
+                    "ui_schema_id": "<ui_schema_id>",
+                    "pre_registration_inline_hooks": [{
+                        "inline_hook_id": example_hook.id,
+                        "scopes": [
+                            "SELF_SERVICE_REGISTRATION",
+                            "PROGRESSIVE_PROFILING",
+                        ],
+                    }],
+                    "activation_requirements": {
+                        "email_verification": True,
+                    },
+                    "profile_attributes": [
+                        {
+                            "name": "email",
+                            "label": "Email",
+                            "required": True,
+                        },
+                        {
+                            "name": "firstName",
+                            "label": "First Name",
+                            "required": True,
+                        },
+                        {
+                            "name": "lastName",
+                            "label": "Last Name",
+                            "required": False,
+                        },
+                    ],
                 },
-                {
-                    "name": "name",
-                    "label": "Name",
-                    "required": True,
-                },
-                {
-                    "name": "t-shirt",
-                    "label": "T-Shirt Size",
-                    "required": False,
-                },
-            ])
+            })
         ```
+
+        ## Migrating from the previous schema
+
+        ### Attribute mapping
+
+        | Previous attribute | New location | Notes |
+        |--------------------|--------------|-------|
+        | `policy_id` | `policy_id` | Unchanged. |
+        | `name` (Computed) | `name` | Now Optional. Set it to the rule's existing name (`Catch-all Rule`). |
+        | `status` (Computed) | `status` | Now Optional. |
+        | `inline_hook_id` | `actions.profile_enrollment.pre_registration_inline_hooks[*].inline_hook_id` | Now a block. You can also set `scopes`. |
+        | `target_group_id` | `actions.profile_enrollment.target_group_ids` | Now a list with at most one entry: `[<group_id>]`. |
+        | `unknown_user_action` | `actions.profile_enrollment.unknown_user_action` | Was Required; now Optional. |
+        | `access` | `actions.profile_enrollment.access` | Previous default `ALLOW` is gone. |
+        | `email_verification` | `actions.profile_enrollment.activation_requirements.email_verification` | Now in a nested block. Previous default `true` is gone. |
+        | `progressive_profiling_action` | `actions.profile_enrollment.progressive_profiling_action` | Previous default `DISABLED` is gone. |
+        | `ui_schema_id` | `actions.profile_enrollment.ui_schema_id` | Moved. |
+        | `profile_attributes` | `actions.profile_enrollment.profile_attributes` | Moved. `label` and `name` are now Optional. `required` has no provider-side default. |
+        | `enroll_authenticator_types` (Set) | `actions.profile_enrollment.enroll_authenticator_types` (List) | Moved; now an ordered list. |
+        | — | `type`, `priority`, `system`, `conditions`, `allowed_identifiers`, `pre_registration_inline_hooks.scopes` | New. See Schema. |
+
+        ### Behavior changes
+
+        - **No provider-side defaults.** The old resource quietly sent `access = "ALLOW"`, `email_verification = true`, `progressive_profiling_action = "DISABLED"`, and `profile_attributes.required = false` when you left them out. The new resource sends only what you configure. Unset attributes stay `null` in state, so Terraform doesn't track drift on them. To keep managing a value, set it explicitly.
+        - **Create calls the API's create endpoint.** The old resource never created a rule; it found the policy's single default rule and updated it in place. A profile enrollment policy allows only one rule, so bring the existing Catch-all Rule under management with `pulumi import` (shown below). Don't rely on `create`.
+        - **Delete calls the API's delete endpoint.** The old `destroy` only removed the rule from state. The new one asks Okta to delete the rule. To stop managing the default rule without touching it, use `pulumi state rm` instead of `terraform destroy`.
+        - **`policy_id` and `type` force replacement** when changed.
+        - **Inline hook scopes are now managed.** The old resource kept whatever scopes the hook already had. If you set `scopes` (for example only `PROGRESSIVE_PROFILING`), any other scopes on the rule are removed.
+
+        ### Migration Steps
+
+        1. **Back up your state.**
+           
+           After:
+
+        ```python
+        import pulumi
+        import pulumi_okta as okta
+
+        example = okta.PolicyRuleProfileEnrollment("example",
+         policy_id=example_okta_policy_profile_enrollment["id"],
+         type="PROFILE_ENROLLMENT",
+         name="Catch-all Rule",
+         status="ACTIVE",
+         priority=99,
+         system=True,
+         actions={
+             "profile_enrollment": {
+                 "access": "ALLOW",
+                 "allowed_identifiers": ["login"],
+                 "target_group_ids": [example_okta_group["id"]],
+                 "unknown_user_action": "REGISTER",
+                 "progressive_profiling_action": "ENABLED",
+                 "ui_schema_id": "<ui_schema_id>",
+                 "pre_registration_inline_hooks": [{
+                     "inline_hook_id": example_okta_inline_hook["id"],
+                     "scopes": [
+                         "SELF_SERVICE_REGISTRATION",
+                         "PROGRESSIVE_PROFILING",
+                     ],
+                 }],
+                 "activation_requirements": {
+                     "email_verification": True,
+                 },
+                 "profile_attributes": [{
+                     "label": "Email",
+                     "name": "email",
+                     "required": True,
+                 }],
+             },
+         })
+        ```
+
+        4. **Remove the old state entry and re-import the rule** so that state is rebuilt in the new shape:
+           
+           Ideally you see `No changes`. If the plan proposes updates, adjust the configuration to match the values from step 2, unless the change is intended. Watch especially for `scopes`, `allowed_identifiers`, and `ui_schema_id`. Make sure the plan doesn't replace or destroy the rule.
+
+        5. **Apply** once the plan only shows changes you intend.
 
         ## Import
 
@@ -480,19 +474,14 @@ class PolicyRuleProfileEnrollment(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] access: Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
-        :param pulumi.Input[_builtins.bool] email_verification: Indicates whether email verification should occur before access is granted. Default: `true`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enroll_authenticator_types: Enrolls authenticator types
-        :param pulumi.Input[_builtins.str] inline_hook_id: ID of a Registration Inline Hook
-        :param pulumi.Input[_builtins.str] policy_id: ID of the policy
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyRuleProfileEnrollmentProfileAttributeArgs', 'PolicyRuleProfileEnrollmentProfileAttributeArgsDict', 'outputs.PolicyRuleProfileEnrollmentProfileAttribute']]]] profile_attributes: A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-               	- 'label' - (Required) A display-friendly label for this property
-               	- 'name' - (Required) The name of a User Profile property
-               	- 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
-        :param pulumi.Input[_builtins.str] progressive_profiling_action: Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-        :param pulumi.Input[_builtins.str] target_group_id: The ID of a Group that this User should be added to
-        :param pulumi.Input[_builtins.str] ui_schema_id: Value created by the backend. If present all policy updates must include this attribute/value.
-        :param pulumi.Input[_builtins.str] unknown_user_action: Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
+        :param pulumi.Input[Union['PolicyRuleProfileEnrollmentActionsArgs', 'PolicyRuleProfileEnrollmentActionsArgsDict', 'outputs.PolicyRuleProfileEnrollmentActions']] actions: Wraps the `profile_enrollment` block, which holds the rule's profile enrollment settings
+        :param pulumi.Input[_builtins.str] conditions: Policy rule conditions aren't supported for this policy type. Leave it unset.
+        :param pulumi.Input[_builtins.str] name: Name of the rule. The default rule is named `Catch-all Rule`.
+        :param pulumi.Input[_builtins.str] policy_id: `id` of the policy. Changing this forces a new resource.
+        :param pulumi.Input[_builtins.int] priority: Priority of the rule. The default Catch-all Rule reports `99`.
+        :param pulumi.Input[_builtins.str] status: Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
+        :param pulumi.Input[_builtins.bool] system: Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
+        :param pulumi.Input[_builtins.str] type: Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
         """
         ...
     @overload
@@ -501,13 +490,17 @@ class PolicyRuleProfileEnrollment(pulumi.CustomResource):
                  args: PolicyRuleProfileEnrollmentArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates a Profile Enrollment Policy Rule.
+        Manages a Profile Enrollment Policy Rule.
 
         > **WARNING:** This feature is only available as a part of the Identity Engine. Contact support for further information.
         A [profile enrollment
         policy](https://developer.okta.com/docs/reference/api/policy/#profile-enrollment-policy)
-        is limited to one default rule. This resource does not create a rule for an
-        enrollment policy, it allows the default policy rule to be updated.
+        is limited to one default rule (the Catch-all Rule). Use this resource to manage that rule.
+
+        > **BREAKING CHANGE:** This resource has been rewritten on the Terraform Plugin Framework and its schema now follows the
+        [Okta Policy Rule API](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Policy/#tag/Policy/operation/createPolicyRule)
+        object. Most rule settings moved from top-level attributes into an `actions { profile_enrollment { ... } }` block.
+        Configurations written for earlier versions of this resource must be updated. See Migrating from the previous schema.
 
         ## Example Usage
 
@@ -515,7 +508,9 @@ class PolicyRuleProfileEnrollment(pulumi.CustomResource):
         import pulumi
         import pulumi_okta as okta
 
-        example = okta.PolicyProfileEnrollment("example", name="My Enrollment Policy")
+        example = okta.PolicyProfileEnrollment("example",
+            name="My Enrollment Policy",
+            status="ACTIVE")
         example_hook = okta.inline.Hook("example",
             name="My Inline Hook",
             status="ACTIVE",
@@ -532,29 +527,127 @@ class PolicyRuleProfileEnrollment(pulumi.CustomResource):
             description="Group of some users")
         example_policy_rule_profile_enrollment = okta.PolicyRuleProfileEnrollment("example",
             policy_id=example.id,
-            inline_hook_id=example_hook.id,
-            target_group_id=example_group.id,
-            unknown_user_action="REGISTER",
-            email_verification=True,
-            access="ALLOW",
-            profile_attributes=[
-                {
-                    "name": "email",
-                    "label": "Email",
-                    "required": True,
+            type="PROFILE_ENROLLMENT",
+            name="Catch-all Rule",
+            status="ACTIVE",
+            priority=99,
+            system=True,
+            actions={
+                "profile_enrollment": {
+                    "access": "ALLOW",
+                    "allowed_identifiers": ["login"],
+                    "target_group_ids": [example_group.id],
+                    "unknown_user_action": "REGISTER",
+                    "progressive_profiling_action": "ENABLED",
+                    "ui_schema_id": "<ui_schema_id>",
+                    "pre_registration_inline_hooks": [{
+                        "inline_hook_id": example_hook.id,
+                        "scopes": [
+                            "SELF_SERVICE_REGISTRATION",
+                            "PROGRESSIVE_PROFILING",
+                        ],
+                    }],
+                    "activation_requirements": {
+                        "email_verification": True,
+                    },
+                    "profile_attributes": [
+                        {
+                            "name": "email",
+                            "label": "Email",
+                            "required": True,
+                        },
+                        {
+                            "name": "firstName",
+                            "label": "First Name",
+                            "required": True,
+                        },
+                        {
+                            "name": "lastName",
+                            "label": "Last Name",
+                            "required": False,
+                        },
+                    ],
                 },
-                {
-                    "name": "name",
-                    "label": "Name",
-                    "required": True,
-                },
-                {
-                    "name": "t-shirt",
-                    "label": "T-Shirt Size",
-                    "required": False,
-                },
-            ])
+            })
         ```
+
+        ## Migrating from the previous schema
+
+        ### Attribute mapping
+
+        | Previous attribute | New location | Notes |
+        |--------------------|--------------|-------|
+        | `policy_id` | `policy_id` | Unchanged. |
+        | `name` (Computed) | `name` | Now Optional. Set it to the rule's existing name (`Catch-all Rule`). |
+        | `status` (Computed) | `status` | Now Optional. |
+        | `inline_hook_id` | `actions.profile_enrollment.pre_registration_inline_hooks[*].inline_hook_id` | Now a block. You can also set `scopes`. |
+        | `target_group_id` | `actions.profile_enrollment.target_group_ids` | Now a list with at most one entry: `[<group_id>]`. |
+        | `unknown_user_action` | `actions.profile_enrollment.unknown_user_action` | Was Required; now Optional. |
+        | `access` | `actions.profile_enrollment.access` | Previous default `ALLOW` is gone. |
+        | `email_verification` | `actions.profile_enrollment.activation_requirements.email_verification` | Now in a nested block. Previous default `true` is gone. |
+        | `progressive_profiling_action` | `actions.profile_enrollment.progressive_profiling_action` | Previous default `DISABLED` is gone. |
+        | `ui_schema_id` | `actions.profile_enrollment.ui_schema_id` | Moved. |
+        | `profile_attributes` | `actions.profile_enrollment.profile_attributes` | Moved. `label` and `name` are now Optional. `required` has no provider-side default. |
+        | `enroll_authenticator_types` (Set) | `actions.profile_enrollment.enroll_authenticator_types` (List) | Moved; now an ordered list. |
+        | — | `type`, `priority`, `system`, `conditions`, `allowed_identifiers`, `pre_registration_inline_hooks.scopes` | New. See Schema. |
+
+        ### Behavior changes
+
+        - **No provider-side defaults.** The old resource quietly sent `access = "ALLOW"`, `email_verification = true`, `progressive_profiling_action = "DISABLED"`, and `profile_attributes.required = false` when you left them out. The new resource sends only what you configure. Unset attributes stay `null` in state, so Terraform doesn't track drift on them. To keep managing a value, set it explicitly.
+        - **Create calls the API's create endpoint.** The old resource never created a rule; it found the policy's single default rule and updated it in place. A profile enrollment policy allows only one rule, so bring the existing Catch-all Rule under management with `pulumi import` (shown below). Don't rely on `create`.
+        - **Delete calls the API's delete endpoint.** The old `destroy` only removed the rule from state. The new one asks Okta to delete the rule. To stop managing the default rule without touching it, use `pulumi state rm` instead of `terraform destroy`.
+        - **`policy_id` and `type` force replacement** when changed.
+        - **Inline hook scopes are now managed.** The old resource kept whatever scopes the hook already had. If you set `scopes` (for example only `PROGRESSIVE_PROFILING`), any other scopes on the rule are removed.
+
+        ### Migration Steps
+
+        1. **Back up your state.**
+           
+           After:
+
+        ```python
+        import pulumi
+        import pulumi_okta as okta
+
+        example = okta.PolicyRuleProfileEnrollment("example",
+         policy_id=example_okta_policy_profile_enrollment["id"],
+         type="PROFILE_ENROLLMENT",
+         name="Catch-all Rule",
+         status="ACTIVE",
+         priority=99,
+         system=True,
+         actions={
+             "profile_enrollment": {
+                 "access": "ALLOW",
+                 "allowed_identifiers": ["login"],
+                 "target_group_ids": [example_okta_group["id"]],
+                 "unknown_user_action": "REGISTER",
+                 "progressive_profiling_action": "ENABLED",
+                 "ui_schema_id": "<ui_schema_id>",
+                 "pre_registration_inline_hooks": [{
+                     "inline_hook_id": example_okta_inline_hook["id"],
+                     "scopes": [
+                         "SELF_SERVICE_REGISTRATION",
+                         "PROGRESSIVE_PROFILING",
+                     ],
+                 }],
+                 "activation_requirements": {
+                     "email_verification": True,
+                 },
+                 "profile_attributes": [{
+                     "label": "Email",
+                     "name": "email",
+                     "required": True,
+                 }],
+             },
+         })
+        ```
+
+        4. **Remove the old state entry and re-import the rule** so that state is rebuilt in the new shape:
+           
+           Ideally you see `No changes`. If the plan proposes updates, adjust the configuration to match the values from step 2, unless the change is intended. Watch especially for `scopes`, `allowed_identifiers`, and `ui_schema_id`. Make sure the plan doesn't replace or destroy the rule.
+
+        5. **Apply** once the plan only shows changes you intend.
 
         ## Import
 
@@ -578,16 +671,14 @@ class PolicyRuleProfileEnrollment(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 access: pulumi.Input[Optional[_builtins.str]] = None,
-                 email_verification: pulumi.Input[Optional[_builtins.bool]] = None,
-                 enroll_authenticator_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 inline_hook_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 actions: pulumi.Input[Optional[Union['PolicyRuleProfileEnrollmentActionsArgs', 'PolicyRuleProfileEnrollmentActionsArgsDict', 'outputs.PolicyRuleProfileEnrollmentActions']]] = None,
+                 conditions: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 profile_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyRuleProfileEnrollmentProfileAttributeArgs', 'PolicyRuleProfileEnrollmentProfileAttributeArgsDict', 'outputs.PolicyRuleProfileEnrollmentProfileAttribute']]]]] = None,
-                 progressive_profiling_action: pulumi.Input[Optional[_builtins.str]] = None,
-                 target_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 ui_schema_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 unknown_user_action: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 system: pulumi.Input[Optional[_builtins.bool]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -597,22 +688,18 @@ class PolicyRuleProfileEnrollment(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = PolicyRuleProfileEnrollmentArgs.__new__(PolicyRuleProfileEnrollmentArgs)
 
-            __props__.__dict__["access"] = access
-            __props__.__dict__["email_verification"] = email_verification
-            __props__.__dict__["enroll_authenticator_types"] = enroll_authenticator_types
-            __props__.__dict__["inline_hook_id"] = inline_hook_id
+            __props__.__dict__["actions"] = actions
+            __props__.__dict__["conditions"] = conditions
+            __props__.__dict__["name"] = name
             if policy_id is None and not opts.urn:
                 raise TypeError("Missing required property 'policy_id'")
             __props__.__dict__["policy_id"] = policy_id
-            __props__.__dict__["profile_attributes"] = profile_attributes
-            __props__.__dict__["progressive_profiling_action"] = progressive_profiling_action
-            __props__.__dict__["target_group_id"] = target_group_id
-            __props__.__dict__["ui_schema_id"] = ui_schema_id
-            if unknown_user_action is None and not opts.urn:
-                raise TypeError("Missing required property 'unknown_user_action'")
-            __props__.__dict__["unknown_user_action"] = unknown_user_action
-            __props__.__dict__["name"] = None
-            __props__.__dict__["status"] = None
+            __props__.__dict__["priority"] = priority
+            __props__.__dict__["status"] = status
+            __props__.__dict__["system"] = system
+            if type is None and not opts.urn:
+                raise TypeError("Missing required property 'type'")
+            __props__.__dict__["type"] = type
         super(PolicyRuleProfileEnrollment, __self__).__init__(
             'okta:index/policyRuleProfileEnrollment:PolicyRuleProfileEnrollment',
             resource_name,
@@ -623,18 +710,14 @@ class PolicyRuleProfileEnrollment(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            access: pulumi.Input[Optional[_builtins.str]] = None,
-            email_verification: pulumi.Input[Optional[_builtins.bool]] = None,
-            enroll_authenticator_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            inline_hook_id: pulumi.Input[Optional[_builtins.str]] = None,
+            actions: pulumi.Input[Optional[Union['PolicyRuleProfileEnrollmentActionsArgs', 'PolicyRuleProfileEnrollmentActionsArgsDict', 'outputs.PolicyRuleProfileEnrollmentActions']]] = None,
+            conditions: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             policy_id: pulumi.Input[Optional[_builtins.str]] = None,
-            profile_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyRuleProfileEnrollmentProfileAttributeArgs', 'PolicyRuleProfileEnrollmentProfileAttributeArgsDict', 'outputs.PolicyRuleProfileEnrollmentProfileAttribute']]]]] = None,
-            progressive_profiling_action: pulumi.Input[Optional[_builtins.str]] = None,
+            priority: pulumi.Input[Optional[_builtins.int]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
-            target_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-            ui_schema_id: pulumi.Input[Optional[_builtins.str]] = None,
-            unknown_user_action: pulumi.Input[Optional[_builtins.str]] = None) -> 'PolicyRuleProfileEnrollment':
+            system: pulumi.Input[Optional[_builtins.bool]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None) -> 'PolicyRuleProfileEnrollment':
         """
         Get an existing PolicyRuleProfileEnrollment resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -642,107 +725,72 @@ class PolicyRuleProfileEnrollment(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] access: Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
-        :param pulumi.Input[_builtins.bool] email_verification: Indicates whether email verification should occur before access is granted. Default: `true`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enroll_authenticator_types: Enrolls authenticator types
-        :param pulumi.Input[_builtins.str] inline_hook_id: ID of a Registration Inline Hook
-        :param pulumi.Input[_builtins.str] name: Name of the rule
-        :param pulumi.Input[_builtins.str] policy_id: ID of the policy
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyRuleProfileEnrollmentProfileAttributeArgs', 'PolicyRuleProfileEnrollmentProfileAttributeArgsDict', 'outputs.PolicyRuleProfileEnrollmentProfileAttribute']]]] profile_attributes: A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-               	- 'label' - (Required) A display-friendly label for this property
-               	- 'name' - (Required) The name of a User Profile property
-               	- 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
-        :param pulumi.Input[_builtins.str] progressive_profiling_action: Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-        :param pulumi.Input[_builtins.str] status: Status of the rule
-        :param pulumi.Input[_builtins.str] target_group_id: The ID of a Group that this User should be added to
-        :param pulumi.Input[_builtins.str] ui_schema_id: Value created by the backend. If present all policy updates must include this attribute/value.
-        :param pulumi.Input[_builtins.str] unknown_user_action: Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
+        :param pulumi.Input[Union['PolicyRuleProfileEnrollmentActionsArgs', 'PolicyRuleProfileEnrollmentActionsArgsDict', 'outputs.PolicyRuleProfileEnrollmentActions']] actions: Wraps the `profile_enrollment` block, which holds the rule's profile enrollment settings
+        :param pulumi.Input[_builtins.str] conditions: Policy rule conditions aren't supported for this policy type. Leave it unset.
+        :param pulumi.Input[_builtins.str] name: Name of the rule. The default rule is named `Catch-all Rule`.
+        :param pulumi.Input[_builtins.str] policy_id: `id` of the policy. Changing this forces a new resource.
+        :param pulumi.Input[_builtins.int] priority: Priority of the rule. The default Catch-all Rule reports `99`.
+        :param pulumi.Input[_builtins.str] status: Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
+        :param pulumi.Input[_builtins.bool] system: Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
+        :param pulumi.Input[_builtins.str] type: Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _PolicyRuleProfileEnrollmentState.__new__(_PolicyRuleProfileEnrollmentState)
 
-        __props__.__dict__["access"] = access
-        __props__.__dict__["email_verification"] = email_verification
-        __props__.__dict__["enroll_authenticator_types"] = enroll_authenticator_types
-        __props__.__dict__["inline_hook_id"] = inline_hook_id
+        __props__.__dict__["actions"] = actions
+        __props__.__dict__["conditions"] = conditions
         __props__.__dict__["name"] = name
         __props__.__dict__["policy_id"] = policy_id
-        __props__.__dict__["profile_attributes"] = profile_attributes
-        __props__.__dict__["progressive_profiling_action"] = progressive_profiling_action
+        __props__.__dict__["priority"] = priority
         __props__.__dict__["status"] = status
-        __props__.__dict__["target_group_id"] = target_group_id
-        __props__.__dict__["ui_schema_id"] = ui_schema_id
-        __props__.__dict__["unknown_user_action"] = unknown_user_action
+        __props__.__dict__["system"] = system
+        __props__.__dict__["type"] = type
         return PolicyRuleProfileEnrollment(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            access: pulumi.Input[Optional[_builtins.str]] = None,
-            email_verification: pulumi.Input[Optional[_builtins.bool]] = None,
-            enroll_authenticator_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            inline_hook_id: pulumi.Input[Optional[_builtins.str]] = None,
+            actions: pulumi.Input[Optional[Union['PolicyRuleProfileEnrollmentActionsArgs', 'PolicyRuleProfileEnrollmentActionsArgsDict', 'outputs.PolicyRuleProfileEnrollmentActions']]] = None,
+            conditions: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             policy_id: pulumi.Input[Optional[_builtins.str]] = None,
-            profile_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyRuleProfileEnrollmentProfileAttributeArgs', 'PolicyRuleProfileEnrollmentProfileAttributeArgsDict', 'outputs.PolicyRuleProfileEnrollmentProfileAttribute']]]]] = None,
-            progressive_profiling_action: pulumi.Input[Optional[_builtins.str]] = None,
+            priority: pulumi.Input[Optional[_builtins.int]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
-            target_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-            ui_schema_id: pulumi.Input[Optional[_builtins.str]] = None,
-            unknown_user_action: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            system: pulumi.Input[Optional[_builtins.bool]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
-        __props__["access"] = access
-        __props__["emailVerification"] = email_verification
-        __props__["enrollAuthenticatorTypes"] = enroll_authenticator_types
-        __props__["inlineHookId"] = inline_hook_id
+        __props__["actions"] = actions
+        __props__["conditions"] = conditions
         __props__["name"] = name
         __props__["policyId"] = policy_id
-        __props__["profileAttributes"] = profile_attributes
-        __props__["progressiveProfilingAction"] = progressive_profiling_action
+        __props__["priority"] = priority
         __props__["status"] = status
-        __props__["targetGroupId"] = target_group_id
-        __props__["uiSchemaId"] = ui_schema_id
-        __props__["unknownUserAction"] = unknown_user_action
+        __props__["system"] = system
+        __props__["type"] = type
         return pulumi.runtime.exists_resource(None, 'okta:index/policyRuleProfileEnrollment:PolicyRuleProfileEnrollment', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter
-    def access(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def actions(self) -> pulumi.Output[Optional['outputs.PolicyRuleProfileEnrollmentActions']]:
         """
-        Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
+        Wraps the `profile_enrollment` block, which holds the rule's profile enrollment settings
         """
-        return pulumi.get(self, "access")
+        return pulumi.get(self, "actions")
 
     @_builtins.property
-    @pulumi.getter(name="emailVerification")
-    def email_verification(self) -> pulumi.Output[Optional[_builtins.bool]]:
+    @pulumi.getter
+    def conditions(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Indicates whether email verification should occur before access is granted. Default: `true`.
+        Policy rule conditions aren't supported for this policy type. Leave it unset.
         """
-        return pulumi.get(self, "email_verification")
-
-    @_builtins.property
-    @pulumi.getter(name="enrollAuthenticatorTypes")
-    def enroll_authenticator_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
-        """
-        Enrolls authenticator types
-        """
-        return pulumi.get(self, "enroll_authenticator_types")
-
-    @_builtins.property
-    @pulumi.getter(name="inlineHookId")
-    def inline_hook_id(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        ID of a Registration Inline Hook
-        """
-        return pulumi.get(self, "inline_hook_id")
+        return pulumi.get(self, "conditions")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of the rule
+        Name of the rule. The default rule is named `Catch-all Rule`.
         """
         return pulumi.get(self, "name")
 
@@ -750,58 +798,39 @@ class PolicyRuleProfileEnrollment(pulumi.CustomResource):
     @pulumi.getter(name="policyId")
     def policy_id(self) -> pulumi.Output[_builtins.str]:
         """
-        ID of the policy
+        `id` of the policy. Changing this forces a new resource.
         """
         return pulumi.get(self, "policy_id")
 
     @_builtins.property
-    @pulumi.getter(name="profileAttributes")
-    def profile_attributes(self) -> pulumi.Output[Optional[Sequence['outputs.PolicyRuleProfileEnrollmentProfileAttribute']]]:
+    @pulumi.getter
+    def priority(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-        	- 'label' - (Required) A display-friendly label for this property
-        	- 'name' - (Required) The name of a User Profile property
-        	- 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
+        Priority of the rule. The default Catch-all Rule reports `99`.
         """
-        return pulumi.get(self, "profile_attributes")
-
-    @_builtins.property
-    @pulumi.getter(name="progressiveProfilingAction")
-    def progressive_profiling_action(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-        """
-        return pulumi.get(self, "progressive_profiling_action")
+        return pulumi.get(self, "priority")
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> pulumi.Output[_builtins.str]:
+    def status(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Status of the rule
+        Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
         """
         return pulumi.get(self, "status")
 
     @_builtins.property
-    @pulumi.getter(name="targetGroupId")
-    def target_group_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+    @pulumi.getter
+    def system(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        The ID of a Group that this User should be added to
+        Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
         """
-        return pulumi.get(self, "target_group_id")
+        return pulumi.get(self, "system")
 
     @_builtins.property
-    @pulumi.getter(name="uiSchemaId")
-    def ui_schema_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+    @pulumi.getter
+    def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Value created by the backend. If present all policy updates must include this attribute/value.
+        Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
         """
-        return pulumi.get(self, "ui_schema_id")
-
-    @_builtins.property
-    @pulumi.getter(name="unknownUserAction")
-    def unknown_user_action(self) -> pulumi.Output[_builtins.str]:
-        """
-        Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-        """
-        return pulumi.get(self, "unknown_user_action")
+        return pulumi.get(self, "type")
 

@@ -53,6 +53,7 @@ class SamlArgs:
                  recipient: pulumi.Input[Optional[_builtins.str]] = None,
                  request_compressed: pulumi.Input[Optional[_builtins.bool]] = None,
                  response_signed: pulumi.Input[Optional[_builtins.bool]] = None,
+                 saml_assertion_lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  saml_signed_request_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  saml_version: pulumi.Input[Optional[_builtins.str]] = None,
                  signature_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
@@ -112,6 +113,7 @@ class SamlArgs:
         :param pulumi.Input[_builtins.str] recipient: The location where the app may present the SAML assertion
         :param pulumi.Input[_builtins.bool] request_compressed: Denotes whether the request is compressed or not.
         :param pulumi.Input[_builtins.bool] response_signed: Determines whether the SAML auth response message is digitally signed
+        :param pulumi.Input[_builtins.int] saml_assertion_lifetime_seconds: Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
         :param pulumi.Input[_builtins.bool] saml_signed_request_enabled: SAML Signed Request enabled
         :param pulumi.Input[_builtins.str] saml_version: SAML version for the app's sign-on mode. Valid values are: `2.0` or `1.1`. Default is `2.0`
         :param pulumi.Input[_builtins.str] signature_algorithm: Signature algorithm used to digitally sign the assertion and response
@@ -192,6 +194,8 @@ class SamlArgs:
             pulumi.set(__self__, "request_compressed", request_compressed)
         if response_signed is not None:
             pulumi.set(__self__, "response_signed", response_signed)
+        if saml_assertion_lifetime_seconds is not None:
+            pulumi.set(__self__, "saml_assertion_lifetime_seconds", saml_assertion_lifetime_seconds)
         if saml_signed_request_enabled is not None:
             pulumi.set(__self__, "saml_signed_request_enabled", saml_signed_request_enabled)
         if saml_version is not None:
@@ -616,6 +620,18 @@ class SamlArgs:
         pulumi.set(self, "response_signed", value)
 
     @_builtins.property
+    @pulumi.getter(name="samlAssertionLifetimeSeconds")
+    def saml_assertion_lifetime_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
+        """
+        return pulumi.get(self, "saml_assertion_lifetime_seconds")
+
+    @saml_assertion_lifetime_seconds.setter
+    def saml_assertion_lifetime_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "saml_assertion_lifetime_seconds", value)
+
+    @_builtins.property
     @pulumi.getter(name="samlSignedRequestEnabled")
     def saml_signed_request_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -856,6 +872,7 @@ class _SamlState:
                  recipient: pulumi.Input[Optional[_builtins.str]] = None,
                  request_compressed: pulumi.Input[Optional[_builtins.bool]] = None,
                  response_signed: pulumi.Input[Optional[_builtins.bool]] = None,
+                 saml_assertion_lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  saml_signed_request_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  saml_version: pulumi.Input[Optional[_builtins.str]] = None,
                  sign_on_mode: pulumi.Input[Optional[_builtins.str]] = None,
@@ -929,6 +946,7 @@ class _SamlState:
         :param pulumi.Input[_builtins.str] recipient: The location where the app may present the SAML assertion
         :param pulumi.Input[_builtins.bool] request_compressed: Denotes whether the request is compressed or not.
         :param pulumi.Input[_builtins.bool] response_signed: Determines whether the SAML auth response message is digitally signed
+        :param pulumi.Input[_builtins.int] saml_assertion_lifetime_seconds: Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
         :param pulumi.Input[_builtins.bool] saml_signed_request_enabled: SAML Signed Request enabled
         :param pulumi.Input[_builtins.str] saml_version: SAML version for the app's sign-on mode. Valid values are: `2.0` or `1.1`. Default is `2.0`
         :param pulumi.Input[_builtins.str] sign_on_mode: Sign on mode of application.
@@ -1037,6 +1055,8 @@ class _SamlState:
             pulumi.set(__self__, "request_compressed", request_compressed)
         if response_signed is not None:
             pulumi.set(__self__, "response_signed", response_signed)
+        if saml_assertion_lifetime_seconds is not None:
+            pulumi.set(__self__, "saml_assertion_lifetime_seconds", saml_assertion_lifetime_seconds)
         if saml_signed_request_enabled is not None:
             pulumi.set(__self__, "saml_signed_request_enabled", saml_signed_request_enabled)
         if saml_version is not None:
@@ -1619,6 +1639,18 @@ class _SamlState:
         pulumi.set(self, "response_signed", value)
 
     @_builtins.property
+    @pulumi.getter(name="samlAssertionLifetimeSeconds")
+    def saml_assertion_lifetime_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
+        """
+        return pulumi.get(self, "saml_assertion_lifetime_seconds")
+
+    @saml_assertion_lifetime_seconds.setter
+    def saml_assertion_lifetime_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "saml_assertion_lifetime_seconds", value)
+
+    @_builtins.property
     @pulumi.getter(name="samlSignedRequestEnabled")
     def saml_signed_request_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -1861,6 +1893,7 @@ class Saml(pulumi.CustomResource):
                  recipient: pulumi.Input[Optional[_builtins.str]] = None,
                  request_compressed: pulumi.Input[Optional[_builtins.bool]] = None,
                  response_signed: pulumi.Input[Optional[_builtins.bool]] = None,
+                 saml_assertion_lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  saml_signed_request_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  saml_version: pulumi.Input[Optional[_builtins.str]] = None,
                  signature_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1937,6 +1970,7 @@ class Saml(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] recipient: The location where the app may present the SAML assertion
         :param pulumi.Input[_builtins.bool] request_compressed: Denotes whether the request is compressed or not.
         :param pulumi.Input[_builtins.bool] response_signed: Determines whether the SAML auth response message is digitally signed
+        :param pulumi.Input[_builtins.int] saml_assertion_lifetime_seconds: Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
         :param pulumi.Input[_builtins.bool] saml_signed_request_enabled: SAML Signed Request enabled
         :param pulumi.Input[_builtins.str] saml_version: SAML version for the app's sign-on mode. Valid values are: `2.0` or `1.1`. Default is `2.0`
         :param pulumi.Input[_builtins.str] signature_algorithm: Signature algorithm used to digitally sign the assertion and response
@@ -2024,6 +2058,7 @@ class Saml(pulumi.CustomResource):
                  recipient: pulumi.Input[Optional[_builtins.str]] = None,
                  request_compressed: pulumi.Input[Optional[_builtins.bool]] = None,
                  response_signed: pulumi.Input[Optional[_builtins.bool]] = None,
+                 saml_assertion_lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  saml_signed_request_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  saml_version: pulumi.Input[Optional[_builtins.str]] = None,
                  signature_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2083,6 +2118,7 @@ class Saml(pulumi.CustomResource):
             __props__.__dict__["recipient"] = recipient
             __props__.__dict__["request_compressed"] = request_compressed
             __props__.__dict__["response_signed"] = response_signed
+            __props__.__dict__["saml_assertion_lifetime_seconds"] = saml_assertion_lifetime_seconds
             __props__.__dict__["saml_signed_request_enabled"] = saml_signed_request_enabled
             __props__.__dict__["saml_version"] = saml_version
             __props__.__dict__["signature_algorithm"] = signature_algorithm
@@ -2168,6 +2204,7 @@ class Saml(pulumi.CustomResource):
             recipient: pulumi.Input[Optional[_builtins.str]] = None,
             request_compressed: pulumi.Input[Optional[_builtins.bool]] = None,
             response_signed: pulumi.Input[Optional[_builtins.bool]] = None,
+            saml_assertion_lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
             saml_signed_request_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             saml_version: pulumi.Input[Optional[_builtins.str]] = None,
             sign_on_mode: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2245,6 +2282,7 @@ class Saml(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] recipient: The location where the app may present the SAML assertion
         :param pulumi.Input[_builtins.bool] request_compressed: Denotes whether the request is compressed or not.
         :param pulumi.Input[_builtins.bool] response_signed: Determines whether the SAML auth response message is digitally signed
+        :param pulumi.Input[_builtins.int] saml_assertion_lifetime_seconds: Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
         :param pulumi.Input[_builtins.bool] saml_signed_request_enabled: SAML Signed Request enabled
         :param pulumi.Input[_builtins.str] saml_version: SAML version for the app's sign-on mode. Valid values are: `2.0` or `1.1`. Default is `2.0`
         :param pulumi.Input[_builtins.str] sign_on_mode: Sign on mode of application.
@@ -2312,6 +2350,7 @@ class Saml(pulumi.CustomResource):
         __props__.__dict__["recipient"] = recipient
         __props__.__dict__["request_compressed"] = request_compressed
         __props__.__dict__["response_signed"] = response_signed
+        __props__.__dict__["saml_assertion_lifetime_seconds"] = saml_assertion_lifetime_seconds
         __props__.__dict__["saml_signed_request_enabled"] = saml_signed_request_enabled
         __props__.__dict__["saml_version"] = saml_version
         __props__.__dict__["sign_on_mode"] = sign_on_mode
@@ -2379,6 +2418,7 @@ class Saml(pulumi.CustomResource):
             recipient: pulumi.Input[Optional[_builtins.str]] = None,
             request_compressed: pulumi.Input[Optional[_builtins.bool]] = None,
             response_signed: pulumi.Input[Optional[_builtins.bool]] = None,
+            saml_assertion_lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
             saml_signed_request_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             saml_version: pulumi.Input[Optional[_builtins.str]] = None,
             sign_on_mode: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2442,6 +2482,7 @@ class Saml(pulumi.CustomResource):
         __props__["recipient"] = recipient
         __props__["requestCompressed"] = request_compressed
         __props__["responseSigned"] = response_signed
+        __props__["samlAssertionLifetimeSeconds"] = saml_assertion_lifetime_seconds
         __props__["samlSignedRequestEnabled"] = saml_signed_request_enabled
         __props__["samlVersion"] = saml_version
         __props__["signOnMode"] = sign_on_mode
@@ -2826,6 +2867,14 @@ class Saml(pulumi.CustomResource):
         Determines whether the SAML auth response message is digitally signed
         """
         return pulumi.get(self, "response_signed")
+
+    @_builtins.property
+    @pulumi.getter(name="samlAssertionLifetimeSeconds")
+    def saml_assertion_lifetime_seconds(self) -> pulumi.Output[_builtins.int]:
+        """
+        Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
+        """
+        return pulumi.get(self, "saml_assertion_lifetime_seconds")
 
     @_builtins.property
     @pulumi.getter(name="samlSignedRequestEnabled")

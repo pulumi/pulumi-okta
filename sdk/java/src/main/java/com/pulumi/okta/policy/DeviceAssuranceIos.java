@@ -10,14 +10,32 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.okta.Utilities;
 import com.pulumi.okta.policy.DeviceAssuranceIosArgs;
 import com.pulumi.okta.policy.inputs.DeviceAssuranceIosState;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceIosGracePeriod;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceIosOsVersion;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceIosScreenLockType;
+import com.pulumi.okta.policy.outputs.DeviceAssuranceIosThirdPartySignalProviders;
 import java.lang.Boolean;
 import java.lang.String;
-import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Manages a device assurance policy for ios.
+ * This resource allows you to create and configure an iOS Device Assurance Policy.
+ * 
+ * &gt; **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+ * 
+ * ## Breaking Changes
+ * 
+ * ### 1. Resource Name Unchanged
+ * The resource type remains `okta.policy.DeviceAssuranceIos`. No changes are required to your resource addressing (`resource &#34;okta.policy.DeviceAssuranceIos&#34; &#34;example&#34; { ... }`).
+ * 
+ * ### 2. Schema Changes
+ * The resource now uses an updated API schema with the following changes:
+ * - `platform` is now a **required** attribute and must be set to `&#34;IOS&#34;` (previously computed automatically)
+ * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute (previously a list of strings)
+ * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block (previously a plain string)
+ * - `createdDate` and `lastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+ * - New optional attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
  * 
  * ## Example Usage
  * 
@@ -30,7 +48,9 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.okta.policy.DeviceAssuranceIos;
  * import com.pulumi.okta.policy.DeviceAssuranceIosArgs;
- * import com.pulumi.std.StdFunctions;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceIosThirdPartySignalProvidersArgs;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs;
+ * import com.pulumi.okta.policy.inputs.DeviceAssuranceIosGracePeriodArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -45,10 +65,26 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new DeviceAssuranceIos("example", DeviceAssuranceIosArgs.builder()
- *             .name("example")
- *             .osVersion("12.4.5")
+ *             .name("My iOS Policy")
+ *             .platform("IOS")
  *             .jailbreak(false)
- *             .screenlockTypes(StdFunctions.toset(Map.of("input", Arrays.asList("BIOMETRIC"))).get("result"))
+ *             .build());
+ * 
+ *         var exampleWithProviders = new DeviceAssuranceIos("exampleWithProviders", DeviceAssuranceIosArgs.builder()
+ *             .name("My iOS Policy with Providers")
+ *             .platform("IOS")
+ *             .jailbreak(false)
+ *             .displayRemediationMode("HIDE")
+ *             .thirdPartySignalProviders(DeviceAssuranceIosThirdPartySignalProvidersArgs.builder()
+ *                 .devicePostureIdP(DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs.builder()
+ *                     .compliant(true)
+ *                     .managed(true)
+ *                     .build())
+ *                 .build())
+ *             .gracePeriod(DeviceAssuranceIosGracePeriodArgs.builder()
+ *                 .type("BY_DURATION")
+ *                 .expiry("P30D")
+ *                 .build())
  *             .build());
  * 
  *     }
@@ -59,119 +95,119 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import okta:policy/deviceAssuranceIos:DeviceAssuranceIos example &lt;device_assurance_id&gt;
+ * $ pulumi import okta:policy/deviceAssuranceIos:DeviceAssuranceIos example &lt;policy-id&gt;
  * ```
  * 
  */
 @ResourceType(type="okta:policy/deviceAssuranceIos:DeviceAssuranceIos")
 public class DeviceAssuranceIos extends com.pulumi.resources.CustomResource {
     /**
-     * Created by of the device assurance polic
+     * CreatedBy
      * 
      */
     @Export(name="createdBy", refs={String.class}, tree="[0]")
     private Output<String> createdBy;
 
     /**
-     * @return Created by of the device assurance polic
+     * @return CreatedBy
      * 
      */
     public Output<String> createdBy() {
         return this.createdBy;
     }
     /**
-     * Created date of the device assurance polic
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
      * 
      */
-    @Export(name="createdDate", refs={String.class}, tree="[0]")
-    private Output<String> createdDate;
+    @Export(name="displayRemediationMode", refs={String.class}, tree="[0]")
+    private Output<String> displayRemediationMode;
 
     /**
-     * @return Created date of the device assurance polic
+     * @return Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
      * 
      */
-    public Output<String> createdDate() {
-        return this.createdDate;
+    public Output<String> displayRemediationMode() {
+        return this.displayRemediationMode;
+    }
+    /**
+     * Represents the Grace Period configuration for the device assurance policy
+     * 
+     */
+    @Export(name="gracePeriod", refs={DeviceAssuranceIosGracePeriod.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceIosGracePeriod> gracePeriod;
+
+    /**
+     * @return Represents the Grace Period configuration for the device assurance policy
+     * 
+     */
+    public Output<Optional<DeviceAssuranceIosGracePeriod>> gracePeriod() {
+        return Codegen.optional(this.gracePeriod);
     }
     /**
      * Is the device jailbroken in the device assurance policy.
      * 
      */
     @Export(name="jailbreak", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> jailbreak;
+    private Output<Boolean> jailbreak;
 
     /**
      * @return Is the device jailbroken in the device assurance policy.
      * 
      */
-    public Output<Optional<Boolean>> jailbreak() {
-        return Codegen.optional(this.jailbreak);
+    public Output<Boolean> jailbreak() {
+        return this.jailbreak;
     }
     /**
-     * Last update of the device assurance polic
-     * 
-     */
-    @Export(name="lastUpdate", refs={String.class}, tree="[0]")
-    private Output<String> lastUpdate;
-
-    /**
-     * @return Last update of the device assurance polic
-     * 
-     */
-    public Output<String> lastUpdate() {
-        return this.lastUpdate;
-    }
-    /**
-     * Last updated by of the device assurance polic
+     * LastUpdatedBy
      * 
      */
     @Export(name="lastUpdatedBy", refs={String.class}, tree="[0]")
     private Output<String> lastUpdatedBy;
 
     /**
-     * @return Last updated by of the device assurance polic
+     * @return LastUpdatedBy
      * 
      */
     public Output<String> lastUpdatedBy() {
         return this.lastUpdatedBy;
     }
     /**
-     * Name of the device assurance policy.
+     * Display name of the device assurance policy
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return Name of the device assurance policy.
+     * @return Display name of the device assurance policy
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * Minimum os version of the device in the device assurance policy.
+     * Specifies the OS version requirement.
      * 
      */
-    @Export(name="osVersion", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> osVersion;
+    @Export(name="osVersion", refs={DeviceAssuranceIosOsVersion.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceIosOsVersion> osVersion;
 
     /**
-     * @return Minimum os version of the device in the device assurance policy.
+     * @return Specifies the OS version requirement.
      * 
      */
-    public Output<Optional<String>> osVersion() {
+    public Output<Optional<DeviceAssuranceIosOsVersion>> osVersion() {
         return Codegen.optional(this.osVersion);
     }
     /**
-     * Policy device assurance platform
+     * Discriminator field identifying the variant type. Must be set to `&#34;IOS&#34;`.
      * 
      */
     @Export(name="platform", refs={String.class}, tree="[0]")
     private Output<String> platform;
 
     /**
-     * @return Policy device assurance platform
+     * @return Discriminator field identifying the variant type. Must be set to `&#34;IOS&#34;`.
      * 
      */
     public Output<String> platform() {
@@ -181,15 +217,29 @@ public class DeviceAssuranceIos extends com.pulumi.resources.CustomResource {
      * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      * 
      */
-    @Export(name="screenlockTypes", refs={List.class,String.class}, tree="[0,1]")
-    private Output</* @Nullable */ List<String>> screenlockTypes;
+    @Export(name="screenLockType", refs={DeviceAssuranceIosScreenLockType.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceIosScreenLockType> screenLockType;
 
     /**
      * @return List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      * 
      */
-    public Output<Optional<List<String>>> screenlockTypes() {
-        return Codegen.optional(this.screenlockTypes);
+    public Output<Optional<DeviceAssuranceIosScreenLockType>> screenLockType() {
+        return Codegen.optional(this.screenLockType);
+    }
+    /**
+     * Settings for third-party signal providers (based on the `IOS` platform)
+     * 
+     */
+    @Export(name="thirdPartySignalProviders", refs={DeviceAssuranceIosThirdPartySignalProviders.class}, tree="[0]")
+    private Output</* @Nullable */ DeviceAssuranceIosThirdPartySignalProviders> thirdPartySignalProviders;
+
+    /**
+     * @return Settings for third-party signal providers (based on the `IOS` platform)
+     * 
+     */
+    public Output<Optional<DeviceAssuranceIosThirdPartySignalProviders>> thirdPartySignalProviders() {
+        return Codegen.optional(this.thirdPartySignalProviders);
     }
 
     /**
@@ -204,7 +254,7 @@ public class DeviceAssuranceIos extends com.pulumi.resources.CustomResource {
      * @param name The _unique_ name of the resulting resource.
      * @param args The arguments to use to populate this resource's properties.
      */
-    public DeviceAssuranceIos(java.lang.String name, @Nullable DeviceAssuranceIosArgs args) {
+    public DeviceAssuranceIos(java.lang.String name, DeviceAssuranceIosArgs args) {
         this(name, args, null);
     }
     /**
@@ -213,7 +263,7 @@ public class DeviceAssuranceIos extends com.pulumi.resources.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param options A bag of options that control this resource's behavior.
      */
-    public DeviceAssuranceIos(java.lang.String name, @Nullable DeviceAssuranceIosArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    public DeviceAssuranceIos(java.lang.String name, DeviceAssuranceIosArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         super("okta:policy/deviceAssuranceIos:DeviceAssuranceIos", name, makeArgs(args, options), makeResourceOptions(options, Codegen.empty()), false);
     }
 
@@ -221,7 +271,7 @@ public class DeviceAssuranceIos extends com.pulumi.resources.CustomResource {
         super("okta:policy/deviceAssuranceIos:DeviceAssuranceIos", name, state, makeResourceOptions(options, id), false);
     }
 
-    private static DeviceAssuranceIosArgs makeArgs(@Nullable DeviceAssuranceIosArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    private static DeviceAssuranceIosArgs makeArgs(DeviceAssuranceIosArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         if (options != null && options.getUrn().isPresent()) {
             return null;
         }

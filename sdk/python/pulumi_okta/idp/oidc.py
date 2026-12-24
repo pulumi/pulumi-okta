@@ -92,7 +92,7 @@ class OidcArgs:
         :param pulumi.Input[_builtins.str] provisioning_action: Provisioning action for an IdP user during authentication. Default: `AUTO`
         :param pulumi.Input[_builtins.str] request_signature_algorithm: The HMAC Signature Algorithm used when signing an authorization request. Defaults to `HS256`. It can be `HS256`, `HS384`, `HS512`, `SHA-256`. `RS256`, `RS384`, or `RS512`. NOTE: `SHA-256` an undocumented legacy value and not continue to be valid. See API docs https://developer.okta.com/docs/reference/api/idps/#oidc-request-signature-algorithm-object
         :param pulumi.Input[_builtins.str] request_signature_scope: Specifies whether to digitally sign an AuthnRequest messages to the IdP. Defaults to `REQUEST`. It can be `REQUEST` or `NONE`.
-        :param pulumi.Input[_builtins.str] slo_url: OIDC IdP logout endpoint. Must be specified when `participate_slo` is set to true.
+        :param pulumi.Input[_builtins.str] slo_url: OIDC IdP logout endpoint. Must be specified when `participate_slo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
         :param pulumi.Input[_builtins.str] status: Default to `ACTIVE`
         :param pulumi.Input[_builtins.str] subject_match_attribute: Okta user profile attribute for matching transformed IdP username. Only for matchType `CUSTOM_ATTRIBUTE`.
         :param pulumi.Input[_builtins.str] subject_match_type: Determines the Okta user profile attribute match conditions for account linking and authentication of the transformed IdP username. By default, it is set to `USERNAME`. It can be set to `USERNAME`, `EMAIL`, `USERNAME_OR_EMAIL` or `CUSTOM_ATTRIBUTE`.
@@ -536,7 +536,7 @@ class OidcArgs:
     @pulumi.getter(name="sloUrl")
     def slo_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        OIDC IdP logout endpoint. Must be specified when `participate_slo` is set to true.
+        OIDC IdP logout endpoint. Must be specified when `participate_slo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
         """
         return pulumi.get(self, "slo_url")
 
@@ -714,7 +714,7 @@ class _OidcState:
         :param pulumi.Input[_builtins.str] request_signature_algorithm: The HMAC Signature Algorithm used when signing an authorization request. Defaults to `HS256`. It can be `HS256`, `HS384`, `HS512`, `SHA-256`. `RS256`, `RS384`, or `RS512`. NOTE: `SHA-256` an undocumented legacy value and not continue to be valid. See API docs https://developer.okta.com/docs/reference/api/idps/#oidc-request-signature-algorithm-object
         :param pulumi.Input[_builtins.str] request_signature_scope: Specifies whether to digitally sign an AuthnRequest messages to the IdP. Defaults to `REQUEST`. It can be `REQUEST` or `NONE`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The scopes of the IdP.
-        :param pulumi.Input[_builtins.str] slo_url: OIDC IdP logout endpoint. Must be specified when `participate_slo` is set to true.
+        :param pulumi.Input[_builtins.str] slo_url: OIDC IdP logout endpoint. Must be specified when `participate_slo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
         :param pulumi.Input[_builtins.str] status: Default to `ACTIVE`
         :param pulumi.Input[_builtins.str] subject_match_attribute: Okta user profile attribute for matching transformed IdP username. Only for matchType `CUSTOM_ATTRIBUTE`.
         :param pulumi.Input[_builtins.str] subject_match_type: Determines the Okta user profile attribute match conditions for account linking and authentication of the transformed IdP username. By default, it is set to `USERNAME`. It can be set to `USERNAME`, `EMAIL`, `USERNAME_OR_EMAIL` or `CUSTOM_ATTRIBUTE`.
@@ -1151,7 +1151,7 @@ class _OidcState:
     @pulumi.getter(name="sloUrl")
     def slo_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        OIDC IdP logout endpoint. Must be specified when `participate_slo` is set to true.
+        OIDC IdP logout endpoint. Must be specified when `participate_slo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
         """
         return pulumi.get(self, "slo_url")
 
@@ -1411,7 +1411,7 @@ class Oidc(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] request_signature_algorithm: The HMAC Signature Algorithm used when signing an authorization request. Defaults to `HS256`. It can be `HS256`, `HS384`, `HS512`, `SHA-256`. `RS256`, `RS384`, or `RS512`. NOTE: `SHA-256` an undocumented legacy value and not continue to be valid. See API docs https://developer.okta.com/docs/reference/api/idps/#oidc-request-signature-algorithm-object
         :param pulumi.Input[_builtins.str] request_signature_scope: Specifies whether to digitally sign an AuthnRequest messages to the IdP. Defaults to `REQUEST`. It can be `REQUEST` or `NONE`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The scopes of the IdP.
-        :param pulumi.Input[_builtins.str] slo_url: OIDC IdP logout endpoint. Must be specified when `participate_slo` is set to true.
+        :param pulumi.Input[_builtins.str] slo_url: OIDC IdP logout endpoint. Must be specified when `participate_slo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
         :param pulumi.Input[_builtins.str] status: Default to `ACTIVE`
         :param pulumi.Input[_builtins.str] subject_match_attribute: Okta user profile attribute for matching transformed IdP username. Only for matchType `CUSTOM_ATTRIBUTE`.
         :param pulumi.Input[_builtins.str] subject_match_type: Determines the Okta user profile attribute match conditions for account linking and authentication of the transformed IdP username. By default, it is set to `USERNAME`. It can be set to `USERNAME`, `EMAIL`, `USERNAME_OR_EMAIL` or `CUSTOM_ATTRIBUTE`.
@@ -1672,7 +1672,7 @@ class Oidc(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] request_signature_algorithm: The HMAC Signature Algorithm used when signing an authorization request. Defaults to `HS256`. It can be `HS256`, `HS384`, `HS512`, `SHA-256`. `RS256`, `RS384`, or `RS512`. NOTE: `SHA-256` an undocumented legacy value and not continue to be valid. See API docs https://developer.okta.com/docs/reference/api/idps/#oidc-request-signature-algorithm-object
         :param pulumi.Input[_builtins.str] request_signature_scope: Specifies whether to digitally sign an AuthnRequest messages to the IdP. Defaults to `REQUEST`. It can be `REQUEST` or `NONE`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The scopes of the IdP.
-        :param pulumi.Input[_builtins.str] slo_url: OIDC IdP logout endpoint. Must be specified when `participate_slo` is set to true.
+        :param pulumi.Input[_builtins.str] slo_url: OIDC IdP logout endpoint. Must be specified when `participate_slo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
         :param pulumi.Input[_builtins.str] status: Default to `ACTIVE`
         :param pulumi.Input[_builtins.str] subject_match_attribute: Okta user profile attribute for matching transformed IdP username. Only for matchType `CUSTOM_ATTRIBUTE`.
         :param pulumi.Input[_builtins.str] subject_match_type: Determines the Okta user profile attribute match conditions for account linking and authentication of the transformed IdP username. By default, it is set to `USERNAME`. It can be set to `USERNAME`, `EMAIL`, `USERNAME_OR_EMAIL` or `CUSTOM_ATTRIBUTE`.
@@ -2049,7 +2049,7 @@ class Oidc(pulumi.CustomResource):
     @pulumi.getter(name="sloUrl")
     def slo_url(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        OIDC IdP logout endpoint. Must be specified when `participate_slo` is set to true.
+        OIDC IdP logout endpoint. Must be specified when `participate_slo` is set to true. If either value is unknown at validation time (for example, it comes from a variable, module input or another resource's attribute), the check is deferred and runs again at apply time.
         """
         return pulumi.get(self, "slo_url")
 

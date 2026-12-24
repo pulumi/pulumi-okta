@@ -6,6 +6,7 @@ package com.pulumi.okta.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -78,6 +79,21 @@ public final class PostAuthSessionPolicyRuleState extends com.pulumi.resources.R
     }
 
     /**
+     * Priority of the rule. If not set, the rule keeps its current priority.
+     * 
+     */
+    @Import(name="priority")
+    private @Nullable Output<Integer> priority;
+
+    /**
+     * @return Priority of the rule. If not set, the rule keeps its current priority.
+     * 
+     */
+    public Optional<Output<Integer>> priority() {
+        return Optional.ofNullable(this.priority);
+    }
+
+    /**
      * Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
      * 
      */
@@ -144,6 +160,7 @@ public final class PostAuthSessionPolicyRuleState extends com.pulumi.resources.R
         this.groupsIncluded = $.groupsIncluded;
         this.name = $.name;
         this.policyId = $.policyId;
+        this.priority = $.priority;
         this.status = $.status;
         this.terminateSession = $.terminateSession;
         this.usersExcluded = $.usersExcluded;
@@ -270,6 +287,27 @@ public final class PostAuthSessionPolicyRuleState extends com.pulumi.resources.R
          */
         public Builder policyId(String policyId) {
             return policyId(Output.of(policyId));
+        }
+
+        /**
+         * @param priority Priority of the rule. If not set, the rule keeps its current priority.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder priority(@Nullable Output<Integer> priority) {
+            $.priority = priority;
+            return this;
+        }
+
+        /**
+         * @param priority Priority of the rule. If not set, the rule keeps its current priority.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder priority(Integer priority) {
+            return priority(Output.of(priority));
         }
 
         /**

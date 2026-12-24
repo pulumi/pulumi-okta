@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -23,7 +23,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -79,7 +79,7 @@ type SessionViolationPolicyRule struct {
 	PolicyEvaluationEnabled pulumi.BoolOutput `pulumi:"policyEvaluationEnabled"`
 	// ID of the Session Violation Detection Policy. Use the `getSessionViolationPolicy` data source to get this ID.
 	PolicyId pulumi.StringOutput `pulumi:"policyId"`
-	// Priority of the rule. Rules are evaluated in priority order.
+	// Priority of the rule. If not set, the rule keeps its current priority.
 	Priority pulumi.IntOutput `pulumi:"priority"`
 	// Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
 	Status pulumi.StringOutput `pulumi:"status"`
@@ -135,7 +135,7 @@ type sessionViolationPolicyRuleState struct {
 	PolicyEvaluationEnabled *bool `pulumi:"policyEvaluationEnabled"`
 	// ID of the Session Violation Detection Policy. Use the `getSessionViolationPolicy` data source to get this ID.
 	PolicyId *string `pulumi:"policyId"`
-	// Priority of the rule. Rules are evaluated in priority order.
+	// Priority of the rule. If not set, the rule keeps its current priority.
 	Priority *int `pulumi:"priority"`
 	// Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
 	Status *string `pulumi:"status"`
@@ -156,7 +156,7 @@ type SessionViolationPolicyRuleState struct {
 	PolicyEvaluationEnabled pulumi.BoolPtrInput
 	// ID of the Session Violation Detection Policy. Use the `getSessionViolationPolicy` data source to get this ID.
 	PolicyId pulumi.StringPtrInput
-	// Priority of the rule. Rules are evaluated in priority order.
+	// Priority of the rule. If not set, the rule keeps its current priority.
 	Priority pulumi.IntPtrInput
 	// Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
 	Status pulumi.StringPtrInput
@@ -187,7 +187,7 @@ type sessionViolationPolicyRuleArgs struct {
 	PolicyEvaluationEnabled *bool `pulumi:"policyEvaluationEnabled"`
 	// ID of the Session Violation Detection Policy. Use the `getSessionViolationPolicy` data source to get this ID.
 	PolicyId string `pulumi:"policyId"`
-	// Priority of the rule. Rules are evaluated in priority order.
+	// Priority of the rule. If not set, the rule keeps its current priority.
 	Priority *int `pulumi:"priority"`
 	// Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
 	Status *string `pulumi:"status"`
@@ -209,7 +209,7 @@ type SessionViolationPolicyRuleArgs struct {
 	PolicyEvaluationEnabled pulumi.BoolPtrInput
 	// ID of the Session Violation Detection Policy. Use the `getSessionViolationPolicy` data source to get this ID.
 	PolicyId pulumi.StringInput
-	// Priority of the rule. Rules are evaluated in priority order.
+	// Priority of the rule. If not set, the rule keeps its current priority.
 	Priority pulumi.IntPtrInput
 	// Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
 	Status pulumi.StringPtrInput
@@ -337,7 +337,7 @@ func (o SessionViolationPolicyRuleOutput) PolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SessionViolationPolicyRule) pulumi.StringOutput { return v.PolicyId }).(pulumi.StringOutput)
 }
 
-// Priority of the rule. Rules are evaluated in priority order.
+// Priority of the rule. If not set, the rule keeps its current priority.
 func (o SessionViolationPolicyRuleOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v *SessionViolationPolicyRule) pulumi.IntOutput { return v.Priority }).(pulumi.IntOutput)
 }

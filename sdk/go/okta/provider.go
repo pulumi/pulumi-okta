@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -72,6 +72,8 @@ type providerArgs struct {
 	AccessToken *string `pulumi:"accessToken"`
 	// API Token granting privileges to Okta API.
 	ApiToken *string `pulumi:"apiToken"`
+	// Share paginated app assignment and push-mapping reads during refresh. Enable for configurations managing many groups per app. Defaults to false; collection reads may cost more for apps with few managed groups. Cached collections expire after 30 seconds and are bypassed after management writes.
+	AppReadBatching *bool `pulumi:"appReadBatching"`
 	// Use exponential back off strategy for rate limits.
 	Backoff *bool `pulumi:"backoff"`
 	// The Okta url. (Use 'oktapreview.com' for Okta testing)
@@ -110,6 +112,8 @@ type ProviderArgs struct {
 	AccessToken pulumi.StringPtrInput
 	// API Token granting privileges to Okta API.
 	ApiToken pulumi.StringPtrInput
+	// Share paginated app assignment and push-mapping reads during refresh. Enable for configurations managing many groups per app. Defaults to false; collection reads may cost more for apps with few managed groups. Cached collections expire after 30 seconds and are bypassed after management writes.
+	AppReadBatching pulumi.BoolPtrInput
 	// Use exponential back off strategy for rate limits.
 	Backoff pulumi.BoolPtrInput
 	// The Okta url. (Use 'oktapreview.com' for Okta testing)

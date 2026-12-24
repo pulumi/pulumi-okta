@@ -49,6 +49,21 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Share paginated app assignment and push-mapping reads during refresh. Enable for configurations managing many groups per app. Defaults to false; collection reads may cost more for apps with few managed groups. Cached collections expire after 30 seconds and are bypassed after management writes.
+     * 
+     */
+    @Import(name="appReadBatching", json=true)
+    private @Nullable Output<Boolean> appReadBatching;
+
+    /**
+     * @return Share paginated app assignment and push-mapping reads during refresh. Enable for configurations managing many groups per app. Defaults to false; collection reads may cost more for apps with few managed groups. Cached collections expire after 30 seconds and are bypassed after management writes.
+     * 
+     */
+    public Optional<Output<Boolean>> appReadBatching() {
+        return Optional.ofNullable(this.appReadBatching);
+    }
+
+    /**
      * Use exponential back off strategy for rate limits.
      * 
      */
@@ -278,6 +293,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     private ProviderArgs(ProviderArgs $) {
         this.accessToken = $.accessToken;
         this.apiToken = $.apiToken;
+        this.appReadBatching = $.appReadBatching;
         this.backoff = $.backoff;
         this.baseUrl = $.baseUrl;
         this.clientId = $.clientId;
@@ -353,6 +369,27 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder apiToken(String apiToken) {
             return apiToken(Output.of(apiToken));
+        }
+
+        /**
+         * @param appReadBatching Share paginated app assignment and push-mapping reads during refresh. Enable for configurations managing many groups per app. Defaults to false; collection reads may cost more for apps with few managed groups. Cached collections expire after 30 seconds and are bypassed after management writes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder appReadBatching(@Nullable Output<Boolean> appReadBatching) {
+            $.appReadBatching = appReadBatching;
+            return this;
+        }
+
+        /**
+         * @param appReadBatching Share paginated app assignment and push-mapping reads during refresh. Enable for configurations managing many groups per app. Defaults to false; collection reads may cost more for apps with few managed groups. Cached collections expire after 30 seconds and are bypassed after management writes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder appReadBatching(Boolean appReadBatching) {
+            return appReadBatching(Output.of(appReadBatching));
         }
 
         /**

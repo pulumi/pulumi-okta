@@ -2,32 +2,61 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "../types/input";
+import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * Manages a device assurance policy for ios.
+ * This resource allows you to create and configure an iOS Device Assurance Policy.
+ *
+ * > **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+ *
+ * ## Breaking Changes
+ *
+ * ### 1. Resource Name Unchanged
+ * The resource type remains `okta.policy.DeviceAssuranceIos`. No changes are required to your resource addressing (`resource "okta.policy.DeviceAssuranceIos" "example" { ... }`).
+ *
+ * ### 2. Schema Changes
+ * The resource now uses an updated API schema with the following changes:
+ * - `platform` is now a **required** attribute and must be set to `"IOS"` (previously computed automatically)
+ * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute (previously a list of strings)
+ * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block (previously a plain string)
+ * - `createdDate` and `lastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+ * - New optional attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
  *
  * ## Example Usage
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as okta from "@pulumi/okta";
- * import * as std from "@pulumi/std";
  *
  * const example = new okta.policy.DeviceAssuranceIos("example", {
- *     name: "example",
- *     osVersion: "12.4.5",
+ *     name: "My iOS Policy",
+ *     platform: "IOS",
  *     jailbreak: false,
- *     screenlockTypes: std.toset({
- *         input: ["BIOMETRIC"],
- *     }).result,
+ * });
+ * const exampleWithProviders = new okta.policy.DeviceAssuranceIos("example_with_providers", {
+ *     name: "My iOS Policy with Providers",
+ *     platform: "IOS",
+ *     jailbreak: false,
+ *     displayRemediationMode: "HIDE",
+ *     thirdPartySignalProviders: {
+ *         devicePostureIdP: {
+ *             compliant: true,
+ *             managed: true,
+ *         },
+ *     },
+ *     gracePeriod: {
+ *         type: "BY_DURATION",
+ *         expiry: "P30D",
+ *     },
  * });
  * ```
  *
  * ## Import
  *
  * ```sh
- * $ pulumi import okta:policy/deviceAssuranceIos:DeviceAssuranceIos example <device_assurance_id>
+ * $ pulumi import okta:policy/deviceAssuranceIos:DeviceAssuranceIos example <policy-id>
  * ```
  */
 export class DeviceAssuranceIos extends pulumi.CustomResource {
@@ -70,41 +99,45 @@ export class DeviceAssuranceIos extends pulumi.CustomResource {
     }
 
     /**
-     * Created by of the device assurance polic
+     * CreatedBy
      */
     declare public /*out*/ readonly createdBy: pulumi.Output<string>;
     /**
-     * Created date of the device assurance polic
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
      */
-    declare public /*out*/ readonly createdDate: pulumi.Output<string>;
+    declare public readonly displayRemediationMode: pulumi.Output<string>;
+    /**
+     * Represents the Grace Period configuration for the device assurance policy
+     */
+    declare public readonly gracePeriod: pulumi.Output<outputs.policy.DeviceAssuranceIosGracePeriod | undefined>;
     /**
      * Is the device jailbroken in the device assurance policy.
      */
-    declare public readonly jailbreak: pulumi.Output<boolean | undefined>;
+    declare public readonly jailbreak: pulumi.Output<boolean>;
     /**
-     * Last update of the device assurance polic
-     */
-    declare public /*out*/ readonly lastUpdate: pulumi.Output<string>;
-    /**
-     * Last updated by of the device assurance polic
+     * LastUpdatedBy
      */
     declare public /*out*/ readonly lastUpdatedBy: pulumi.Output<string>;
     /**
-     * Name of the device assurance policy.
+     * Display name of the device assurance policy
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Minimum os version of the device in the device assurance policy.
+     * Specifies the OS version requirement.
      */
-    declare public readonly osVersion: pulumi.Output<string | undefined>;
+    declare public readonly osVersion: pulumi.Output<outputs.policy.DeviceAssuranceIosOsVersion | undefined>;
     /**
-     * Policy device assurance platform
+     * Discriminator field identifying the variant type. Must be set to `"IOS"`.
      */
-    declare public /*out*/ readonly platform: pulumi.Output<string>;
+    declare public readonly platform: pulumi.Output<string>;
     /**
      * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      */
-    declare public readonly screenlockTypes: pulumi.Output<string[] | undefined>;
+    declare public readonly screenLockType: pulumi.Output<outputs.policy.DeviceAssuranceIosScreenLockType | undefined>;
+    /**
+     * Settings for third-party signal providers (based on the `IOS` platform)
+     */
+    declare public readonly thirdPartySignalProviders: pulumi.Output<outputs.policy.DeviceAssuranceIosThirdPartySignalProviders | undefined>;
 
     /**
      * Create a DeviceAssuranceIos resource with the given unique name, arguments, and options.
@@ -113,32 +146,37 @@ export class DeviceAssuranceIos extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    constructor(name: string, args?: DeviceAssuranceIosArgs, opts?: pulumi.CustomResourceOptions)
+    constructor(name: string, args: DeviceAssuranceIosArgs, opts?: pulumi.CustomResourceOptions)
     constructor(name: string, argsOrState?: DeviceAssuranceIosArgs | DeviceAssuranceIosState, opts?: pulumi.CustomResourceOptions) {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DeviceAssuranceIosState | undefined;
             resourceInputs["createdBy"] = state?.createdBy;
-            resourceInputs["createdDate"] = state?.createdDate;
+            resourceInputs["displayRemediationMode"] = state?.displayRemediationMode;
+            resourceInputs["gracePeriod"] = state?.gracePeriod;
             resourceInputs["jailbreak"] = state?.jailbreak;
-            resourceInputs["lastUpdate"] = state?.lastUpdate;
             resourceInputs["lastUpdatedBy"] = state?.lastUpdatedBy;
             resourceInputs["name"] = state?.name;
             resourceInputs["osVersion"] = state?.osVersion;
             resourceInputs["platform"] = state?.platform;
-            resourceInputs["screenlockTypes"] = state?.screenlockTypes;
+            resourceInputs["screenLockType"] = state?.screenLockType;
+            resourceInputs["thirdPartySignalProviders"] = state?.thirdPartySignalProviders;
         } else {
             const args = argsOrState as DeviceAssuranceIosArgs | undefined;
+            if (args?.platform === undefined && !opts.urn) {
+                throw new Error("Missing required property 'platform'");
+            }
+            resourceInputs["displayRemediationMode"] = args?.displayRemediationMode;
+            resourceInputs["gracePeriod"] = args?.gracePeriod;
             resourceInputs["jailbreak"] = args?.jailbreak;
             resourceInputs["name"] = args?.name;
             resourceInputs["osVersion"] = args?.osVersion;
-            resourceInputs["screenlockTypes"] = args?.screenlockTypes;
+            resourceInputs["platform"] = args?.platform;
+            resourceInputs["screenLockType"] = args?.screenLockType;
+            resourceInputs["thirdPartySignalProviders"] = args?.thirdPartySignalProviders;
             resourceInputs["createdBy"] = undefined /*out*/;
-            resourceInputs["createdDate"] = undefined /*out*/;
-            resourceInputs["lastUpdate"] = undefined /*out*/;
             resourceInputs["lastUpdatedBy"] = undefined /*out*/;
-            resourceInputs["platform"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(DeviceAssuranceIos.__pulumiType, name, resourceInputs, opts);
@@ -150,41 +188,45 @@ export class DeviceAssuranceIos extends pulumi.CustomResource {
  */
 export interface DeviceAssuranceIosState {
     /**
-     * Created by of the device assurance polic
+     * CreatedBy
      */
     createdBy?: pulumi.Input<string | undefined>;
     /**
-     * Created date of the device assurance polic
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
      */
-    createdDate?: pulumi.Input<string | undefined>;
+    displayRemediationMode?: pulumi.Input<string | undefined>;
+    /**
+     * Represents the Grace Period configuration for the device assurance policy
+     */
+    gracePeriod?: pulumi.Input<inputs.policy.DeviceAssuranceIosGracePeriod | undefined>;
     /**
      * Is the device jailbroken in the device assurance policy.
      */
     jailbreak?: pulumi.Input<boolean | undefined>;
     /**
-     * Last update of the device assurance polic
-     */
-    lastUpdate?: pulumi.Input<string | undefined>;
-    /**
-     * Last updated by of the device assurance polic
+     * LastUpdatedBy
      */
     lastUpdatedBy?: pulumi.Input<string | undefined>;
     /**
-     * Name of the device assurance policy.
+     * Display name of the device assurance policy
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Minimum os version of the device in the device assurance policy.
+     * Specifies the OS version requirement.
      */
-    osVersion?: pulumi.Input<string | undefined>;
+    osVersion?: pulumi.Input<inputs.policy.DeviceAssuranceIosOsVersion | undefined>;
     /**
-     * Policy device assurance platform
+     * Discriminator field identifying the variant type. Must be set to `"IOS"`.
      */
     platform?: pulumi.Input<string | undefined>;
     /**
      * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      */
-    screenlockTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    screenLockType?: pulumi.Input<inputs.policy.DeviceAssuranceIosScreenLockType | undefined>;
+    /**
+     * Settings for third-party signal providers (based on the `IOS` platform)
+     */
+    thirdPartySignalProviders?: pulumi.Input<inputs.policy.DeviceAssuranceIosThirdPartySignalProviders | undefined>;
 }
 
 /**
@@ -192,19 +234,35 @@ export interface DeviceAssuranceIosState {
  */
 export interface DeviceAssuranceIosArgs {
     /**
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+     */
+    displayRemediationMode?: pulumi.Input<string | undefined>;
+    /**
+     * Represents the Grace Period configuration for the device assurance policy
+     */
+    gracePeriod?: pulumi.Input<inputs.policy.DeviceAssuranceIosGracePeriod | undefined>;
+    /**
      * Is the device jailbroken in the device assurance policy.
      */
     jailbreak?: pulumi.Input<boolean | undefined>;
     /**
-     * Name of the device assurance policy.
+     * Display name of the device assurance policy
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Minimum os version of the device in the device assurance policy.
+     * Specifies the OS version requirement.
      */
-    osVersion?: pulumi.Input<string | undefined>;
+    osVersion?: pulumi.Input<inputs.policy.DeviceAssuranceIosOsVersion | undefined>;
+    /**
+     * Discriminator field identifying the variant type. Must be set to `"IOS"`.
+     */
+    platform: pulumi.Input<string>;
     /**
      * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      */
-    screenlockTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    screenLockType?: pulumi.Input<inputs.policy.DeviceAssuranceIosScreenLockType | undefined>;
+    /**
+     * Settings for third-party signal providers (based on the `IOS` platform)
+     */
+    thirdPartySignalProviders?: pulumi.Input<inputs.policy.DeviceAssuranceIosThirdPartySignalProviders | undefined>;
 }

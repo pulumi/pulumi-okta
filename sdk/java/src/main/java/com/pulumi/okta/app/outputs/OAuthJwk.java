@@ -18,10 +18,10 @@ public final class OAuthJwk {
      */
     private @Nullable String e;
     /**
-     * @return Key ID
+     * @return Key ID. May be omitted, as Okta accepts keys without a key ID.
      * 
      */
-    private String kid;
+    private @Nullable String kid;
     /**
      * @return Key type
      * 
@@ -32,6 +32,11 @@ public final class OAuthJwk {
      * 
      */
     private @Nullable String n;
+    /**
+     * @return Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = &#34;sig&#34;` explicitly to change an encryption key into a signing key.
+     * 
+     */
+    private @Nullable String use;
     /**
      * @return X coordinate of the elliptic curve point
      * 
@@ -52,11 +57,11 @@ public final class OAuthJwk {
         return Optional.ofNullable(this.e);
     }
     /**
-     * @return Key ID
+     * @return Key ID. May be omitted, as Okta accepts keys without a key ID.
      * 
      */
-    public String kid() {
-        return this.kid;
+    public Optional<String> kid() {
+        return Optional.ofNullable(this.kid);
     }
     /**
      * @return Key type
@@ -71,6 +76,13 @@ public final class OAuthJwk {
      */
     public Optional<String> n() {
         return Optional.ofNullable(this.n);
+    }
+    /**
+     * @return Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = &#34;sig&#34;` explicitly to change an encryption key into a signing key.
+     * 
+     */
+    public Optional<String> use() {
+        return Optional.ofNullable(this.use);
     }
     /**
      * @return X coordinate of the elliptic curve point
@@ -97,9 +109,10 @@ public final class OAuthJwk {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String e;
-        private String kid;
+        private @Nullable String kid;
         private String kty;
         private @Nullable String n;
+        private @Nullable String use;
         private @Nullable String x;
         private @Nullable String y;
         public Builder() {}
@@ -109,6 +122,7 @@ public final class OAuthJwk {
     	      this.kid = defaults.kid;
     	      this.kty = defaults.kty;
     	      this.n = defaults.n;
+    	      this.use = defaults.use;
     	      this.x = defaults.x;
     	      this.y = defaults.y;
         }
@@ -120,10 +134,8 @@ public final class OAuthJwk {
             return this;
         }
         @CustomType.Setter
-        public Builder kid(String kid) {
-            if (kid == null) {
-              throw new MissingRequiredPropertyException("OAuthJwk", "kid");
-            }
+        public Builder kid(@Nullable String kid) {
+
             this.kid = kid;
             return this;
         }
@@ -139,6 +151,12 @@ public final class OAuthJwk {
         public Builder n(@Nullable String n) {
 
             this.n = n;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder use(@Nullable String use) {
+
+            this.use = use;
             return this;
         }
         @CustomType.Setter
@@ -159,6 +177,7 @@ public final class OAuthJwk {
             _resultValue.kid = kid;
             _resultValue.kty = kty;
             _resultValue.n = n;
+            _resultValue.use = use;
             _resultValue.x = x;
             _resultValue.y = y;
             return _resultValue;

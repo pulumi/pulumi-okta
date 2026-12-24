@@ -21,6 +21,7 @@ class ProviderArgs:
     def __init__(__self__, *,
                  access_token: pulumi.Input[Optional[_builtins.str]] = None,
                  api_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 app_read_batching: pulumi.Input[Optional[_builtins.bool]] = None,
                  backoff: pulumi.Input[Optional[_builtins.bool]] = None,
                  base_url: pulumi.Input[Optional[_builtins.str]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -41,6 +42,7 @@ class ProviderArgs:
 
         :param pulumi.Input[_builtins.str] access_token: Bearer token granting privileges to Okta API.
         :param pulumi.Input[_builtins.str] api_token: API Token granting privileges to Okta API.
+        :param pulumi.Input[_builtins.bool] app_read_batching: Share paginated app assignment and push-mapping reads during refresh. Enable for configurations managing many groups per app. Defaults to false; collection reads may cost more for apps with few managed groups. Cached collections expire after 30 seconds and are bypassed after management writes.
         :param pulumi.Input[_builtins.bool] backoff: Use exponential back off strategy for rate limits.
         :param pulumi.Input[_builtins.str] base_url: The Okta url. (Use 'oktapreview.com' for Okta testing)
         :param pulumi.Input[_builtins.str] client_id: API Token granting privileges to Okta API.
@@ -61,6 +63,8 @@ class ProviderArgs:
             pulumi.set(__self__, "access_token", access_token)
         if api_token is not None:
             pulumi.set(__self__, "api_token", api_token)
+        if app_read_batching is not None:
+            pulumi.set(__self__, "app_read_batching", app_read_batching)
         if backoff is not None:
             pulumi.set(__self__, "backoff", backoff)
         if base_url is not None:
@@ -115,6 +119,18 @@ class ProviderArgs:
     @api_token.setter
     def api_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "api_token", value)
+
+    @_builtins.property
+    @pulumi.getter(name="appReadBatching")
+    def app_read_batching(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Share paginated app assignment and push-mapping reads during refresh. Enable for configurations managing many groups per app. Defaults to false; collection reads may cost more for apps with few managed groups. Cached collections expire after 30 seconds and are bypassed after management writes.
+        """
+        return pulumi.get(self, "app_read_batching")
+
+    @app_read_batching.setter
+    def app_read_batching(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "app_read_batching", value)
 
     @_builtins.property
     @pulumi.getter
@@ -305,6 +321,7 @@ class Provider(pulumi.ProviderResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  access_token: pulumi.Input[Optional[_builtins.str]] = None,
                  api_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 app_read_batching: pulumi.Input[Optional[_builtins.bool]] = None,
                  backoff: pulumi.Input[Optional[_builtins.bool]] = None,
                  base_url: pulumi.Input[Optional[_builtins.str]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -332,6 +349,7 @@ class Provider(pulumi.ProviderResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_token: Bearer token granting privileges to Okta API.
         :param pulumi.Input[_builtins.str] api_token: API Token granting privileges to Okta API.
+        :param pulumi.Input[_builtins.bool] app_read_batching: Share paginated app assignment and push-mapping reads during refresh. Enable for configurations managing many groups per app. Defaults to false; collection reads may cost more for apps with few managed groups. Cached collections expire after 30 seconds and are bypassed after management writes.
         :param pulumi.Input[_builtins.bool] backoff: Use exponential back off strategy for rate limits.
         :param pulumi.Input[_builtins.str] base_url: The Okta url. (Use 'oktapreview.com' for Okta testing)
         :param pulumi.Input[_builtins.str] client_id: API Token granting privileges to Okta API.
@@ -378,6 +396,7 @@ class Provider(pulumi.ProviderResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  access_token: pulumi.Input[Optional[_builtins.str]] = None,
                  api_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 app_read_batching: pulumi.Input[Optional[_builtins.bool]] = None,
                  backoff: pulumi.Input[Optional[_builtins.bool]] = None,
                  base_url: pulumi.Input[Optional[_builtins.str]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -404,6 +423,7 @@ class Provider(pulumi.ProviderResource):
 
             __props__.__dict__["access_token"] = None if access_token is None else pulumi.Output.secret(access_token)
             __props__.__dict__["api_token"] = None if api_token is None else pulumi.Output.secret(api_token)
+            __props__.__dict__["app_read_batching"] = pulumi.Output.from_input(app_read_batching).apply(pulumi.runtime.to_json) if app_read_batching is not None else None
             __props__.__dict__["backoff"] = pulumi.Output.from_input(backoff).apply(pulumi.runtime.to_json) if backoff is not None else None
             __props__.__dict__["base_url"] = base_url
             __props__.__dict__["client_id"] = client_id

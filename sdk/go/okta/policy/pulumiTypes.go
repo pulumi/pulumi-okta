@@ -7,11 +7,7120 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
 var _ = internal.GetEnvOrDefault
+
+type DeviceAssuranceAndroidDiskEncryptionType struct {
+	// Include
+	Includes []string `pulumi:"includes"`
+}
+
+// DeviceAssuranceAndroidDiskEncryptionTypeInput is an input type that accepts DeviceAssuranceAndroidDiskEncryptionTypeArgs and DeviceAssuranceAndroidDiskEncryptionTypeOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidDiskEncryptionTypeInput` via:
+//
+//	DeviceAssuranceAndroidDiskEncryptionTypeArgs{...}
+type DeviceAssuranceAndroidDiskEncryptionTypeInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidDiskEncryptionTypeOutput() DeviceAssuranceAndroidDiskEncryptionTypeOutput
+	ToDeviceAssuranceAndroidDiskEncryptionTypeOutputWithContext(context.Context) DeviceAssuranceAndroidDiskEncryptionTypeOutput
+}
+
+type DeviceAssuranceAndroidDiskEncryptionTypeArgs struct {
+	// Include
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (DeviceAssuranceAndroidDiskEncryptionTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidDiskEncryptionType)(nil)).Elem()
+}
+
+func (i DeviceAssuranceAndroidDiskEncryptionTypeArgs) ToDeviceAssuranceAndroidDiskEncryptionTypeOutput() DeviceAssuranceAndroidDiskEncryptionTypeOutput {
+	return i.ToDeviceAssuranceAndroidDiskEncryptionTypeOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidDiskEncryptionTypeArgs) ToDeviceAssuranceAndroidDiskEncryptionTypeOutputWithContext(ctx context.Context) DeviceAssuranceAndroidDiskEncryptionTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidDiskEncryptionTypeOutput)
+}
+
+func (i DeviceAssuranceAndroidDiskEncryptionTypeArgs) ToDeviceAssuranceAndroidDiskEncryptionTypePtrOutput() DeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return i.ToDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidDiskEncryptionTypeArgs) ToDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidDiskEncryptionTypeOutput).ToDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceAndroidDiskEncryptionTypePtrInput is an input type that accepts DeviceAssuranceAndroidDiskEncryptionTypeArgs, DeviceAssuranceAndroidDiskEncryptionTypePtr and DeviceAssuranceAndroidDiskEncryptionTypePtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidDiskEncryptionTypePtrInput` via:
+//
+//	        DeviceAssuranceAndroidDiskEncryptionTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceAndroidDiskEncryptionTypePtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidDiskEncryptionTypePtrOutput() DeviceAssuranceAndroidDiskEncryptionTypePtrOutput
+	ToDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(context.Context) DeviceAssuranceAndroidDiskEncryptionTypePtrOutput
+}
+
+type deviceAssuranceAndroidDiskEncryptionTypePtrType DeviceAssuranceAndroidDiskEncryptionTypeArgs
+
+func DeviceAssuranceAndroidDiskEncryptionTypePtr(v *DeviceAssuranceAndroidDiskEncryptionTypeArgs) DeviceAssuranceAndroidDiskEncryptionTypePtrInput {
+	return (*deviceAssuranceAndroidDiskEncryptionTypePtrType)(v)
+}
+
+func (*deviceAssuranceAndroidDiskEncryptionTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidDiskEncryptionType)(nil)).Elem()
+}
+
+func (i *deviceAssuranceAndroidDiskEncryptionTypePtrType) ToDeviceAssuranceAndroidDiskEncryptionTypePtrOutput() DeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return i.ToDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceAndroidDiskEncryptionTypePtrType) ToDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidDiskEncryptionTypePtrOutput)
+}
+
+type DeviceAssuranceAndroidDiskEncryptionTypeOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidDiskEncryptionTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidDiskEncryptionType)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidDiskEncryptionTypeOutput) ToDeviceAssuranceAndroidDiskEncryptionTypeOutput() DeviceAssuranceAndroidDiskEncryptionTypeOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidDiskEncryptionTypeOutput) ToDeviceAssuranceAndroidDiskEncryptionTypeOutputWithContext(ctx context.Context) DeviceAssuranceAndroidDiskEncryptionTypeOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidDiskEncryptionTypeOutput) ToDeviceAssuranceAndroidDiskEncryptionTypePtrOutput() DeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return o.ToDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceAndroidDiskEncryptionTypeOutput) ToDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceAndroidDiskEncryptionType) *DeviceAssuranceAndroidDiskEncryptionType {
+		return &v
+	}).(DeviceAssuranceAndroidDiskEncryptionTypePtrOutput)
+}
+
+// Include
+func (o DeviceAssuranceAndroidDiskEncryptionTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidDiskEncryptionType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type DeviceAssuranceAndroidDiskEncryptionTypePtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidDiskEncryptionTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidDiskEncryptionType)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidDiskEncryptionTypePtrOutput) ToDeviceAssuranceAndroidDiskEncryptionTypePtrOutput() DeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidDiskEncryptionTypePtrOutput) ToDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidDiskEncryptionTypePtrOutput) Elem() DeviceAssuranceAndroidDiskEncryptionTypeOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidDiskEncryptionType) DeviceAssuranceAndroidDiskEncryptionType {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceAndroidDiskEncryptionType
+		return ret
+	}).(DeviceAssuranceAndroidDiskEncryptionTypeOutput)
+}
+
+// Include
+func (o DeviceAssuranceAndroidDiskEncryptionTypePtrOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidDiskEncryptionType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Includes
+	}).(pulumi.StringArrayOutput)
+}
+
+type DeviceAssuranceAndroidGracePeriod struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry *string `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type *string `pulumi:"type"`
+}
+
+// DeviceAssuranceAndroidGracePeriodInput is an input type that accepts DeviceAssuranceAndroidGracePeriodArgs and DeviceAssuranceAndroidGracePeriodOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidGracePeriodInput` via:
+//
+//	DeviceAssuranceAndroidGracePeriodArgs{...}
+type DeviceAssuranceAndroidGracePeriodInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidGracePeriodOutput() DeviceAssuranceAndroidGracePeriodOutput
+	ToDeviceAssuranceAndroidGracePeriodOutputWithContext(context.Context) DeviceAssuranceAndroidGracePeriodOutput
+}
+
+type DeviceAssuranceAndroidGracePeriodArgs struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry pulumi.StringPtrInput `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (DeviceAssuranceAndroidGracePeriodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidGracePeriod)(nil)).Elem()
+}
+
+func (i DeviceAssuranceAndroidGracePeriodArgs) ToDeviceAssuranceAndroidGracePeriodOutput() DeviceAssuranceAndroidGracePeriodOutput {
+	return i.ToDeviceAssuranceAndroidGracePeriodOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidGracePeriodArgs) ToDeviceAssuranceAndroidGracePeriodOutputWithContext(ctx context.Context) DeviceAssuranceAndroidGracePeriodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidGracePeriodOutput)
+}
+
+func (i DeviceAssuranceAndroidGracePeriodArgs) ToDeviceAssuranceAndroidGracePeriodPtrOutput() DeviceAssuranceAndroidGracePeriodPtrOutput {
+	return i.ToDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidGracePeriodArgs) ToDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidGracePeriodOutput).ToDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceAndroidGracePeriodPtrInput is an input type that accepts DeviceAssuranceAndroidGracePeriodArgs, DeviceAssuranceAndroidGracePeriodPtr and DeviceAssuranceAndroidGracePeriodPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidGracePeriodPtrInput` via:
+//
+//	        DeviceAssuranceAndroidGracePeriodArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceAndroidGracePeriodPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidGracePeriodPtrOutput() DeviceAssuranceAndroidGracePeriodPtrOutput
+	ToDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(context.Context) DeviceAssuranceAndroidGracePeriodPtrOutput
+}
+
+type deviceAssuranceAndroidGracePeriodPtrType DeviceAssuranceAndroidGracePeriodArgs
+
+func DeviceAssuranceAndroidGracePeriodPtr(v *DeviceAssuranceAndroidGracePeriodArgs) DeviceAssuranceAndroidGracePeriodPtrInput {
+	return (*deviceAssuranceAndroidGracePeriodPtrType)(v)
+}
+
+func (*deviceAssuranceAndroidGracePeriodPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidGracePeriod)(nil)).Elem()
+}
+
+func (i *deviceAssuranceAndroidGracePeriodPtrType) ToDeviceAssuranceAndroidGracePeriodPtrOutput() DeviceAssuranceAndroidGracePeriodPtrOutput {
+	return i.ToDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceAndroidGracePeriodPtrType) ToDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidGracePeriodPtrOutput)
+}
+
+type DeviceAssuranceAndroidGracePeriodOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidGracePeriodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidGracePeriod)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidGracePeriodOutput) ToDeviceAssuranceAndroidGracePeriodOutput() DeviceAssuranceAndroidGracePeriodOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidGracePeriodOutput) ToDeviceAssuranceAndroidGracePeriodOutputWithContext(ctx context.Context) DeviceAssuranceAndroidGracePeriodOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidGracePeriodOutput) ToDeviceAssuranceAndroidGracePeriodPtrOutput() DeviceAssuranceAndroidGracePeriodPtrOutput {
+	return o.ToDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceAndroidGracePeriodOutput) ToDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidGracePeriodPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceAndroidGracePeriod) *DeviceAssuranceAndroidGracePeriod {
+		return &v
+	}).(DeviceAssuranceAndroidGracePeriodPtrOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o DeviceAssuranceAndroidGracePeriodOutput) Expiry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidGracePeriod) *string { return v.Expiry }).(pulumi.StringPtrOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o DeviceAssuranceAndroidGracePeriodOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidGracePeriod) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceAndroidGracePeriodPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidGracePeriodPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidGracePeriod)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidGracePeriodPtrOutput) ToDeviceAssuranceAndroidGracePeriodPtrOutput() DeviceAssuranceAndroidGracePeriodPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidGracePeriodPtrOutput) ToDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidGracePeriodPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidGracePeriodPtrOutput) Elem() DeviceAssuranceAndroidGracePeriodOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidGracePeriod) DeviceAssuranceAndroidGracePeriod {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceAndroidGracePeriod
+		return ret
+	}).(DeviceAssuranceAndroidGracePeriodOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o DeviceAssuranceAndroidGracePeriodPtrOutput) Expiry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Expiry
+	}).(pulumi.StringPtrOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o DeviceAssuranceAndroidGracePeriodPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceAndroidOsVersion struct {
+	// Contains the necessary properties for a dynamic OS version requirement
+	DynamicVersionRequirement *DeviceAssuranceAndroidOsVersionDynamicVersionRequirement `pulumi:"dynamicVersionRequirement"`
+	// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+	Minimum *string `pulumi:"minimum"`
+}
+
+// DeviceAssuranceAndroidOsVersionInput is an input type that accepts DeviceAssuranceAndroidOsVersionArgs and DeviceAssuranceAndroidOsVersionOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidOsVersionInput` via:
+//
+//	DeviceAssuranceAndroidOsVersionArgs{...}
+type DeviceAssuranceAndroidOsVersionInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidOsVersionOutput() DeviceAssuranceAndroidOsVersionOutput
+	ToDeviceAssuranceAndroidOsVersionOutputWithContext(context.Context) DeviceAssuranceAndroidOsVersionOutput
+}
+
+type DeviceAssuranceAndroidOsVersionArgs struct {
+	// Contains the necessary properties for a dynamic OS version requirement
+	DynamicVersionRequirement DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrInput `pulumi:"dynamicVersionRequirement"`
+	// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+	Minimum pulumi.StringPtrInput `pulumi:"minimum"`
+}
+
+func (DeviceAssuranceAndroidOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidOsVersion)(nil)).Elem()
+}
+
+func (i DeviceAssuranceAndroidOsVersionArgs) ToDeviceAssuranceAndroidOsVersionOutput() DeviceAssuranceAndroidOsVersionOutput {
+	return i.ToDeviceAssuranceAndroidOsVersionOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidOsVersionArgs) ToDeviceAssuranceAndroidOsVersionOutputWithContext(ctx context.Context) DeviceAssuranceAndroidOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidOsVersionOutput)
+}
+
+func (i DeviceAssuranceAndroidOsVersionArgs) ToDeviceAssuranceAndroidOsVersionPtrOutput() DeviceAssuranceAndroidOsVersionPtrOutput {
+	return i.ToDeviceAssuranceAndroidOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidOsVersionArgs) ToDeviceAssuranceAndroidOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidOsVersionOutput).ToDeviceAssuranceAndroidOsVersionPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceAndroidOsVersionPtrInput is an input type that accepts DeviceAssuranceAndroidOsVersionArgs, DeviceAssuranceAndroidOsVersionPtr and DeviceAssuranceAndroidOsVersionPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidOsVersionPtrInput` via:
+//
+//	        DeviceAssuranceAndroidOsVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceAndroidOsVersionPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidOsVersionPtrOutput() DeviceAssuranceAndroidOsVersionPtrOutput
+	ToDeviceAssuranceAndroidOsVersionPtrOutputWithContext(context.Context) DeviceAssuranceAndroidOsVersionPtrOutput
+}
+
+type deviceAssuranceAndroidOsVersionPtrType DeviceAssuranceAndroidOsVersionArgs
+
+func DeviceAssuranceAndroidOsVersionPtr(v *DeviceAssuranceAndroidOsVersionArgs) DeviceAssuranceAndroidOsVersionPtrInput {
+	return (*deviceAssuranceAndroidOsVersionPtrType)(v)
+}
+
+func (*deviceAssuranceAndroidOsVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidOsVersion)(nil)).Elem()
+}
+
+func (i *deviceAssuranceAndroidOsVersionPtrType) ToDeviceAssuranceAndroidOsVersionPtrOutput() DeviceAssuranceAndroidOsVersionPtrOutput {
+	return i.ToDeviceAssuranceAndroidOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceAndroidOsVersionPtrType) ToDeviceAssuranceAndroidOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidOsVersionPtrOutput)
+}
+
+type DeviceAssuranceAndroidOsVersionOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidOsVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidOsVersionOutput) ToDeviceAssuranceAndroidOsVersionOutput() DeviceAssuranceAndroidOsVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidOsVersionOutput) ToDeviceAssuranceAndroidOsVersionOutputWithContext(ctx context.Context) DeviceAssuranceAndroidOsVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidOsVersionOutput) ToDeviceAssuranceAndroidOsVersionPtrOutput() DeviceAssuranceAndroidOsVersionPtrOutput {
+	return o.ToDeviceAssuranceAndroidOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceAndroidOsVersionOutput) ToDeviceAssuranceAndroidOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidOsVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceAndroidOsVersion) *DeviceAssuranceAndroidOsVersion {
+		return &v
+	}).(DeviceAssuranceAndroidOsVersionPtrOutput)
+}
+
+// Contains the necessary properties for a dynamic OS version requirement
+func (o DeviceAssuranceAndroidOsVersionOutput) DynamicVersionRequirement() DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidOsVersion) *DeviceAssuranceAndroidOsVersionDynamicVersionRequirement {
+		return v.DynamicVersionRequirement
+	}).(DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+func (o DeviceAssuranceAndroidOsVersionOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidOsVersion) *string { return v.Minimum }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceAndroidOsVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidOsVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidOsVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidOsVersionPtrOutput) ToDeviceAssuranceAndroidOsVersionPtrOutput() DeviceAssuranceAndroidOsVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidOsVersionPtrOutput) ToDeviceAssuranceAndroidOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidOsVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidOsVersionPtrOutput) Elem() DeviceAssuranceAndroidOsVersionOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidOsVersion) DeviceAssuranceAndroidOsVersion {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceAndroidOsVersion
+		return ret
+	}).(DeviceAssuranceAndroidOsVersionOutput)
+}
+
+// Contains the necessary properties for a dynamic OS version requirement
+func (o DeviceAssuranceAndroidOsVersionPtrOutput) DynamicVersionRequirement() DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidOsVersion) *DeviceAssuranceAndroidOsVersionDynamicVersionRequirement {
+		if v == nil {
+			return nil
+		}
+		return v.DynamicVersionRequirement
+	}).(DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+func (o DeviceAssuranceAndroidOsVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidOsVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceAndroidOsVersionDynamicVersionRequirement struct {
+	// Indicates the distance from the latest major version
+	DistanceFromLatestMajor *int `pulumi:"distanceFromLatestMajor"`
+	// Indicates whether the device needs to be on the latest security patch
+	LatestSecurityPatch *bool `pulumi:"latestSecurityPatch"`
+	// Indicates the type of the dynamic OS version requirement
+	Type *string `pulumi:"type"`
+}
+
+// DeviceAssuranceAndroidOsVersionDynamicVersionRequirementInput is an input type that accepts DeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs and DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidOsVersionDynamicVersionRequirementInput` via:
+//
+//	DeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs{...}
+type DeviceAssuranceAndroidOsVersionDynamicVersionRequirementInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput() DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput
+	ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutputWithContext(context.Context) DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput
+}
+
+type DeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs struct {
+	// Indicates the distance from the latest major version
+	DistanceFromLatestMajor pulumi.IntPtrInput `pulumi:"distanceFromLatestMajor"`
+	// Indicates whether the device needs to be on the latest security patch
+	LatestSecurityPatch pulumi.BoolPtrInput `pulumi:"latestSecurityPatch"`
+	// Indicates the type of the dynamic OS version requirement
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (DeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i DeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs) ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput() DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput {
+	return i.ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs) ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutputWithContext(ctx context.Context) DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput)
+}
+
+func (i DeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs) ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput() DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return i.ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs) ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput).ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrInput is an input type that accepts DeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs, DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtr and DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrInput` via:
+//
+//	        DeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput() DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput
+	ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Context) DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput
+}
+
+type deviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrType DeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs
+
+func DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtr(v *DeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs) DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrInput {
+	return (*deviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrType)(v)
+}
+
+func (*deviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i *deviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrType) ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput() DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return i.ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrType) ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+type DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput() DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutputWithContext(ctx context.Context) DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput() DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceAndroidOsVersionDynamicVersionRequirement) *DeviceAssuranceAndroidOsVersionDynamicVersionRequirement {
+		return &v
+	}).(DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// Indicates the distance from the latest major version
+func (o DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) DistanceFromLatestMajor() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidOsVersionDynamicVersionRequirement) *int {
+		return v.DistanceFromLatestMajor
+	}).(pulumi.IntPtrOutput)
+}
+
+// Indicates whether the device needs to be on the latest security patch
+func (o DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) LatestSecurityPatch() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidOsVersionDynamicVersionRequirement) *bool { return v.LatestSecurityPatch }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates the type of the dynamic OS version requirement
+func (o DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidOsVersionDynamicVersionRequirement) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput) ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput() DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput) ToDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput) Elem() DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidOsVersionDynamicVersionRequirement) DeviceAssuranceAndroidOsVersionDynamicVersionRequirement {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceAndroidOsVersionDynamicVersionRequirement
+		return ret
+	}).(DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput)
+}
+
+// Indicates the distance from the latest major version
+func (o DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput) DistanceFromLatestMajor() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidOsVersionDynamicVersionRequirement) *int {
+		if v == nil {
+			return nil
+		}
+		return v.DistanceFromLatestMajor
+	}).(pulumi.IntPtrOutput)
+}
+
+// Indicates whether the device needs to be on the latest security patch
+func (o DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput) LatestSecurityPatch() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidOsVersionDynamicVersionRequirement) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.LatestSecurityPatch
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates the type of the dynamic OS version requirement
+func (o DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidOsVersionDynamicVersionRequirement) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceAndroidScreenLockType struct {
+	// Include
+	Includes []string `pulumi:"includes"`
+}
+
+// DeviceAssuranceAndroidScreenLockTypeInput is an input type that accepts DeviceAssuranceAndroidScreenLockTypeArgs and DeviceAssuranceAndroidScreenLockTypeOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidScreenLockTypeInput` via:
+//
+//	DeviceAssuranceAndroidScreenLockTypeArgs{...}
+type DeviceAssuranceAndroidScreenLockTypeInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidScreenLockTypeOutput() DeviceAssuranceAndroidScreenLockTypeOutput
+	ToDeviceAssuranceAndroidScreenLockTypeOutputWithContext(context.Context) DeviceAssuranceAndroidScreenLockTypeOutput
+}
+
+type DeviceAssuranceAndroidScreenLockTypeArgs struct {
+	// Include
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (DeviceAssuranceAndroidScreenLockTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidScreenLockType)(nil)).Elem()
+}
+
+func (i DeviceAssuranceAndroidScreenLockTypeArgs) ToDeviceAssuranceAndroidScreenLockTypeOutput() DeviceAssuranceAndroidScreenLockTypeOutput {
+	return i.ToDeviceAssuranceAndroidScreenLockTypeOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidScreenLockTypeArgs) ToDeviceAssuranceAndroidScreenLockTypeOutputWithContext(ctx context.Context) DeviceAssuranceAndroidScreenLockTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidScreenLockTypeOutput)
+}
+
+func (i DeviceAssuranceAndroidScreenLockTypeArgs) ToDeviceAssuranceAndroidScreenLockTypePtrOutput() DeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return i.ToDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidScreenLockTypeArgs) ToDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidScreenLockTypeOutput).ToDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceAndroidScreenLockTypePtrInput is an input type that accepts DeviceAssuranceAndroidScreenLockTypeArgs, DeviceAssuranceAndroidScreenLockTypePtr and DeviceAssuranceAndroidScreenLockTypePtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidScreenLockTypePtrInput` via:
+//
+//	        DeviceAssuranceAndroidScreenLockTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceAndroidScreenLockTypePtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidScreenLockTypePtrOutput() DeviceAssuranceAndroidScreenLockTypePtrOutput
+	ToDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(context.Context) DeviceAssuranceAndroidScreenLockTypePtrOutput
+}
+
+type deviceAssuranceAndroidScreenLockTypePtrType DeviceAssuranceAndroidScreenLockTypeArgs
+
+func DeviceAssuranceAndroidScreenLockTypePtr(v *DeviceAssuranceAndroidScreenLockTypeArgs) DeviceAssuranceAndroidScreenLockTypePtrInput {
+	return (*deviceAssuranceAndroidScreenLockTypePtrType)(v)
+}
+
+func (*deviceAssuranceAndroidScreenLockTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidScreenLockType)(nil)).Elem()
+}
+
+func (i *deviceAssuranceAndroidScreenLockTypePtrType) ToDeviceAssuranceAndroidScreenLockTypePtrOutput() DeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return i.ToDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceAndroidScreenLockTypePtrType) ToDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidScreenLockTypePtrOutput)
+}
+
+type DeviceAssuranceAndroidScreenLockTypeOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidScreenLockTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidScreenLockType)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidScreenLockTypeOutput) ToDeviceAssuranceAndroidScreenLockTypeOutput() DeviceAssuranceAndroidScreenLockTypeOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidScreenLockTypeOutput) ToDeviceAssuranceAndroidScreenLockTypeOutputWithContext(ctx context.Context) DeviceAssuranceAndroidScreenLockTypeOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidScreenLockTypeOutput) ToDeviceAssuranceAndroidScreenLockTypePtrOutput() DeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return o.ToDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceAndroidScreenLockTypeOutput) ToDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceAndroidScreenLockType) *DeviceAssuranceAndroidScreenLockType {
+		return &v
+	}).(DeviceAssuranceAndroidScreenLockTypePtrOutput)
+}
+
+// Include
+func (o DeviceAssuranceAndroidScreenLockTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidScreenLockType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type DeviceAssuranceAndroidScreenLockTypePtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidScreenLockTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidScreenLockType)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidScreenLockTypePtrOutput) ToDeviceAssuranceAndroidScreenLockTypePtrOutput() DeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidScreenLockTypePtrOutput) ToDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidScreenLockTypePtrOutput) Elem() DeviceAssuranceAndroidScreenLockTypeOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidScreenLockType) DeviceAssuranceAndroidScreenLockType {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceAndroidScreenLockType
+		return ret
+	}).(DeviceAssuranceAndroidScreenLockTypeOutput)
+}
+
+// Include
+func (o DeviceAssuranceAndroidScreenLockTypePtrOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidScreenLockType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Includes
+	}).(pulumi.StringArrayOutput)
+}
+
+type DeviceAssuranceAndroidThirdPartySignalProviders struct {
+	// Android Device Trust integration provider
+	AndroidDeviceTrust *DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust `pulumi:"androidDeviceTrust"`
+	// Device Posture IdP provider
+	DevicePostureIdP *DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP `pulumi:"devicePostureIdP"`
+}
+
+// DeviceAssuranceAndroidThirdPartySignalProvidersInput is an input type that accepts DeviceAssuranceAndroidThirdPartySignalProvidersArgs and DeviceAssuranceAndroidThirdPartySignalProvidersOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidThirdPartySignalProvidersInput` via:
+//
+//	DeviceAssuranceAndroidThirdPartySignalProvidersArgs{...}
+type DeviceAssuranceAndroidThirdPartySignalProvidersInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidThirdPartySignalProvidersOutput() DeviceAssuranceAndroidThirdPartySignalProvidersOutput
+	ToDeviceAssuranceAndroidThirdPartySignalProvidersOutputWithContext(context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersOutput
+}
+
+type DeviceAssuranceAndroidThirdPartySignalProvidersArgs struct {
+	// Android Device Trust integration provider
+	AndroidDeviceTrust DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrInput `pulumi:"androidDeviceTrust"`
+	// Device Posture IdP provider
+	DevicePostureIdP DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrInput `pulumi:"devicePostureIdP"`
+}
+
+func (DeviceAssuranceAndroidThirdPartySignalProvidersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i DeviceAssuranceAndroidThirdPartySignalProvidersArgs) ToDeviceAssuranceAndroidThirdPartySignalProvidersOutput() DeviceAssuranceAndroidThirdPartySignalProvidersOutput {
+	return i.ToDeviceAssuranceAndroidThirdPartySignalProvidersOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidThirdPartySignalProvidersArgs) ToDeviceAssuranceAndroidThirdPartySignalProvidersOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidThirdPartySignalProvidersOutput)
+}
+
+func (i DeviceAssuranceAndroidThirdPartySignalProvidersArgs) ToDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput() DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return i.ToDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidThirdPartySignalProvidersArgs) ToDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidThirdPartySignalProvidersOutput).ToDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceAndroidThirdPartySignalProvidersPtrInput is an input type that accepts DeviceAssuranceAndroidThirdPartySignalProvidersArgs, DeviceAssuranceAndroidThirdPartySignalProvidersPtr and DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidThirdPartySignalProvidersPtrInput` via:
+//
+//	        DeviceAssuranceAndroidThirdPartySignalProvidersArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceAndroidThirdPartySignalProvidersPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput() DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput
+	ToDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput
+}
+
+type deviceAssuranceAndroidThirdPartySignalProvidersPtrType DeviceAssuranceAndroidThirdPartySignalProvidersArgs
+
+func DeviceAssuranceAndroidThirdPartySignalProvidersPtr(v *DeviceAssuranceAndroidThirdPartySignalProvidersArgs) DeviceAssuranceAndroidThirdPartySignalProvidersPtrInput {
+	return (*deviceAssuranceAndroidThirdPartySignalProvidersPtrType)(v)
+}
+
+func (*deviceAssuranceAndroidThirdPartySignalProvidersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i *deviceAssuranceAndroidThirdPartySignalProvidersPtrType) ToDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput() DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return i.ToDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceAndroidThirdPartySignalProvidersPtrType) ToDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput)
+}
+
+type DeviceAssuranceAndroidThirdPartySignalProvidersOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidThirdPartySignalProvidersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersOutput() DeviceAssuranceAndroidThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput() DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return o.ToDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceAndroidThirdPartySignalProviders) *DeviceAssuranceAndroidThirdPartySignalProviders {
+		return &v
+	}).(DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput)
+}
+
+// Android Device Trust integration provider
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersOutput) AndroidDeviceTrust() DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidThirdPartySignalProviders) *DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust {
+		return v.AndroidDeviceTrust
+	}).(DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput)
+}
+
+// Device Posture IdP provider
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersOutput) DevicePostureIdP() DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidThirdPartySignalProviders) *DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP {
+		return v.DevicePostureIdP
+	}).(DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput() DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput) Elem() DeviceAssuranceAndroidThirdPartySignalProvidersOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidThirdPartySignalProviders) DeviceAssuranceAndroidThirdPartySignalProviders {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceAndroidThirdPartySignalProviders
+		return ret
+	}).(DeviceAssuranceAndroidThirdPartySignalProvidersOutput)
+}
+
+// Android Device Trust integration provider
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput) AndroidDeviceTrust() DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidThirdPartySignalProviders) *DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust {
+		if v == nil {
+			return nil
+		}
+		return v.AndroidDeviceTrust
+	}).(DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput)
+}
+
+// Device Posture IdP provider
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput) DevicePostureIdP() DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidThirdPartySignalProviders) *DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP {
+		if v == nil {
+			return nil
+		}
+		return v.DevicePostureIdP
+	}).(DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust struct {
+	// Indicates how well a device can enforce app integrity
+	DeviceIntegrityLevel *string `pulumi:"deviceIntegrityLevel"`
+	// Indicates whether a device has a network proxy disabled
+	NetworkProxyDisabled *bool `pulumi:"networkProxyDisabled"`
+	// Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+	PlayProtectVerdict *string `pulumi:"playProtectVerdict"`
+	// Indicates whether the device needs to be on the latest major version available to the device. **Note:** This option requires an `osVersion`.
+	RequireMajorVersionUpdate *bool `pulumi:"requireMajorVersionUpdate"`
+	// Indicates whether a device has a screen lock set, and the type or complexity of the screen lock. **Note:** This option requires a `screenLockType`.
+	ScreenLockComplexity *string `pulumi:"screenLockComplexity"`
+	// Indicates whether Android Debug Bridge (adb) over USB is disabled
+	UsbDebuggingDisabled *bool `pulumi:"usbDebuggingDisabled"`
+	// Indicates whether a device is on a password-protected Wi-Fi network
+	WifiSecured *bool `pulumi:"wifiSecured"`
+}
+
+// DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustInput is an input type that accepts DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs and DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustInput` via:
+//
+//	DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs{...}
+type DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput() DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput
+	ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutputWithContext(context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput
+}
+
+type DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs struct {
+	// Indicates how well a device can enforce app integrity
+	DeviceIntegrityLevel pulumi.StringPtrInput `pulumi:"deviceIntegrityLevel"`
+	// Indicates whether a device has a network proxy disabled
+	NetworkProxyDisabled pulumi.BoolPtrInput `pulumi:"networkProxyDisabled"`
+	// Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+	PlayProtectVerdict pulumi.StringPtrInput `pulumi:"playProtectVerdict"`
+	// Indicates whether the device needs to be on the latest major version available to the device. **Note:** This option requires an `osVersion`.
+	RequireMajorVersionUpdate pulumi.BoolPtrInput `pulumi:"requireMajorVersionUpdate"`
+	// Indicates whether a device has a screen lock set, and the type or complexity of the screen lock. **Note:** This option requires a `screenLockType`.
+	ScreenLockComplexity pulumi.StringPtrInput `pulumi:"screenLockComplexity"`
+	// Indicates whether Android Debug Bridge (adb) over USB is disabled
+	UsbDebuggingDisabled pulumi.BoolPtrInput `pulumi:"usbDebuggingDisabled"`
+	// Indicates whether a device is on a password-protected Wi-Fi network
+	WifiSecured pulumi.BoolPtrInput `pulumi:"wifiSecured"`
+}
+
+func (DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust)(nil)).Elem()
+}
+
+func (i DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs) ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput() DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput {
+	return i.ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs) ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput)
+}
+
+func (i DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs) ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput() DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return i.ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs) ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput).ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrInput is an input type that accepts DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs, DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtr and DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrInput` via:
+//
+//	        DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput() DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput
+	ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput
+}
+
+type deviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrType DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs
+
+func DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtr(v *DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs) DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrInput {
+	return (*deviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrType)(v)
+}
+
+func (*deviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust)(nil)).Elem()
+}
+
+func (i *deviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrType) ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput() DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return i.ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrType) ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput)
+}
+
+type DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput() DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput() DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return o.ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust {
+		return &v
+	}).(DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput)
+}
+
+// Indicates how well a device can enforce app integrity
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) DeviceIntegrityLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *string {
+		return v.DeviceIntegrityLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether a device has a network proxy disabled
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) NetworkProxyDisabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *bool {
+		return v.NetworkProxyDisabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) PlayProtectVerdict() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *string {
+		return v.PlayProtectVerdict
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the device needs to be on the latest major version available to the device. **Note:** This option requires an `osVersion`.
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) RequireMajorVersionUpdate() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *bool {
+		return v.RequireMajorVersionUpdate
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether a device has a screen lock set, and the type or complexity of the screen lock. **Note:** This option requires a `screenLockType`.
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) ScreenLockComplexity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *string {
+		return v.ScreenLockComplexity
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether Android Debug Bridge (adb) over USB is disabled
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) UsbDebuggingDisabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *bool {
+		return v.UsbDebuggingDisabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether a device is on a password-protected Wi-Fi network
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) WifiSecured() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *bool { return v.WifiSecured }).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput() DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) Elem() DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust
+		return ret
+	}).(DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput)
+}
+
+// Indicates how well a device can enforce app integrity
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) DeviceIntegrityLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DeviceIntegrityLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether a device has a network proxy disabled
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) NetworkProxyDisabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.NetworkProxyDisabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) PlayProtectVerdict() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PlayProtectVerdict
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the device needs to be on the latest major version available to the device. **Note:** This option requires an `osVersion`.
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) RequireMajorVersionUpdate() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.RequireMajorVersionUpdate
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether a device has a screen lock set, and the type or complexity of the screen lock. **Note:** This option requires a `screenLockType`.
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) ScreenLockComplexity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ScreenLockComplexity
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether Android Debug Bridge (adb) over USB is disabled
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) UsbDebuggingDisabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UsbDebuggingDisabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether a device is on a password-protected Wi-Fi network
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) WifiSecured() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.WifiSecured
+	}).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant *bool `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed *bool `pulumi:"managed"`
+}
+
+// DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPInput is an input type that accepts DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs and DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPInput` via:
+//
+//	DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs{...}
+type DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput() DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput
+	ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput
+}
+
+type DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant pulumi.BoolPtrInput `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed pulumi.BoolPtrInput `pulumi:"managed"`
+}
+
+func (DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput() DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput {
+	return i.ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+func (i DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput).ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrInput is an input type that accepts DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs, DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtr and DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrInput` via:
+//
+//	        DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput
+	ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput
+}
+
+type deviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrType DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs
+
+func DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtr(v *DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs) DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrInput {
+	return (*deviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrType)(v)
+}
+
+func (*deviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i *deviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrType) ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrType) ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput() DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP) *DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP {
+		return &v
+	}).(DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput) Compliant() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP) *bool { return v.Compliant }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput) Managed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP) *bool { return v.Managed }).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput) Elem() DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP) DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP
+		return ret
+	}).(DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput) Compliant() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Compliant
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput) Managed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Managed
+	}).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceChromeosGracePeriod struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry *string `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type *string `pulumi:"type"`
+}
+
+// DeviceAssuranceChromeosGracePeriodInput is an input type that accepts DeviceAssuranceChromeosGracePeriodArgs and DeviceAssuranceChromeosGracePeriodOutput values.
+// You can construct a concrete instance of `DeviceAssuranceChromeosGracePeriodInput` via:
+//
+//	DeviceAssuranceChromeosGracePeriodArgs{...}
+type DeviceAssuranceChromeosGracePeriodInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceChromeosGracePeriodOutput() DeviceAssuranceChromeosGracePeriodOutput
+	ToDeviceAssuranceChromeosGracePeriodOutputWithContext(context.Context) DeviceAssuranceChromeosGracePeriodOutput
+}
+
+type DeviceAssuranceChromeosGracePeriodArgs struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry pulumi.StringPtrInput `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (DeviceAssuranceChromeosGracePeriodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceChromeosGracePeriod)(nil)).Elem()
+}
+
+func (i DeviceAssuranceChromeosGracePeriodArgs) ToDeviceAssuranceChromeosGracePeriodOutput() DeviceAssuranceChromeosGracePeriodOutput {
+	return i.ToDeviceAssuranceChromeosGracePeriodOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceChromeosGracePeriodArgs) ToDeviceAssuranceChromeosGracePeriodOutputWithContext(ctx context.Context) DeviceAssuranceChromeosGracePeriodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosGracePeriodOutput)
+}
+
+func (i DeviceAssuranceChromeosGracePeriodArgs) ToDeviceAssuranceChromeosGracePeriodPtrOutput() DeviceAssuranceChromeosGracePeriodPtrOutput {
+	return i.ToDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceChromeosGracePeriodArgs) ToDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosGracePeriodOutput).ToDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceChromeosGracePeriodPtrInput is an input type that accepts DeviceAssuranceChromeosGracePeriodArgs, DeviceAssuranceChromeosGracePeriodPtr and DeviceAssuranceChromeosGracePeriodPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceChromeosGracePeriodPtrInput` via:
+//
+//	        DeviceAssuranceChromeosGracePeriodArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceChromeosGracePeriodPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceChromeosGracePeriodPtrOutput() DeviceAssuranceChromeosGracePeriodPtrOutput
+	ToDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(context.Context) DeviceAssuranceChromeosGracePeriodPtrOutput
+}
+
+type deviceAssuranceChromeosGracePeriodPtrType DeviceAssuranceChromeosGracePeriodArgs
+
+func DeviceAssuranceChromeosGracePeriodPtr(v *DeviceAssuranceChromeosGracePeriodArgs) DeviceAssuranceChromeosGracePeriodPtrInput {
+	return (*deviceAssuranceChromeosGracePeriodPtrType)(v)
+}
+
+func (*deviceAssuranceChromeosGracePeriodPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceChromeosGracePeriod)(nil)).Elem()
+}
+
+func (i *deviceAssuranceChromeosGracePeriodPtrType) ToDeviceAssuranceChromeosGracePeriodPtrOutput() DeviceAssuranceChromeosGracePeriodPtrOutput {
+	return i.ToDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceChromeosGracePeriodPtrType) ToDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosGracePeriodPtrOutput)
+}
+
+type DeviceAssuranceChromeosGracePeriodOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceChromeosGracePeriodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceChromeosGracePeriod)(nil)).Elem()
+}
+
+func (o DeviceAssuranceChromeosGracePeriodOutput) ToDeviceAssuranceChromeosGracePeriodOutput() DeviceAssuranceChromeosGracePeriodOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosGracePeriodOutput) ToDeviceAssuranceChromeosGracePeriodOutputWithContext(ctx context.Context) DeviceAssuranceChromeosGracePeriodOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosGracePeriodOutput) ToDeviceAssuranceChromeosGracePeriodPtrOutput() DeviceAssuranceChromeosGracePeriodPtrOutput {
+	return o.ToDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceChromeosGracePeriodOutput) ToDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosGracePeriodPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceChromeosGracePeriod) *DeviceAssuranceChromeosGracePeriod {
+		return &v
+	}).(DeviceAssuranceChromeosGracePeriodPtrOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o DeviceAssuranceChromeosGracePeriodOutput) Expiry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosGracePeriod) *string { return v.Expiry }).(pulumi.StringPtrOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o DeviceAssuranceChromeosGracePeriodOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosGracePeriod) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceChromeosGracePeriodPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceChromeosGracePeriodPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceChromeosGracePeriod)(nil)).Elem()
+}
+
+func (o DeviceAssuranceChromeosGracePeriodPtrOutput) ToDeviceAssuranceChromeosGracePeriodPtrOutput() DeviceAssuranceChromeosGracePeriodPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosGracePeriodPtrOutput) ToDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosGracePeriodPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosGracePeriodPtrOutput) Elem() DeviceAssuranceChromeosGracePeriodOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosGracePeriod) DeviceAssuranceChromeosGracePeriod {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceChromeosGracePeriod
+		return ret
+	}).(DeviceAssuranceChromeosGracePeriodOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o DeviceAssuranceChromeosGracePeriodPtrOutput) Expiry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Expiry
+	}).(pulumi.StringPtrOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o DeviceAssuranceChromeosGracePeriodPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProviders struct {
+	// Device Posture IdP provider
+	DevicePostureIdP *DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP `pulumi:"devicePostureIdP"`
+	// Google Chrome Device Trust Connector provider
+	Dtc *DeviceAssuranceChromeosThirdPartySignalProvidersDtc `pulumi:"dtc"`
+}
+
+// DeviceAssuranceChromeosThirdPartySignalProvidersInput is an input type that accepts DeviceAssuranceChromeosThirdPartySignalProvidersArgs and DeviceAssuranceChromeosThirdPartySignalProvidersOutput values.
+// You can construct a concrete instance of `DeviceAssuranceChromeosThirdPartySignalProvidersInput` via:
+//
+//	DeviceAssuranceChromeosThirdPartySignalProvidersArgs{...}
+type DeviceAssuranceChromeosThirdPartySignalProvidersInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersOutput() DeviceAssuranceChromeosThirdPartySignalProvidersOutput
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersOutputWithContext(context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersOutput
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersArgs struct {
+	// Device Posture IdP provider
+	DevicePostureIdP DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrInput `pulumi:"devicePostureIdP"`
+	// Google Chrome Device Trust Connector provider
+	Dtc DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrInput `pulumi:"dtc"`
+}
+
+func (DeviceAssuranceChromeosThirdPartySignalProvidersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersOutput() DeviceAssuranceChromeosThirdPartySignalProvidersOutput {
+	return i.ToDeviceAssuranceChromeosThirdPartySignalProvidersOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosThirdPartySignalProvidersOutput)
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return i.ToDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosThirdPartySignalProvidersOutput).ToDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceChromeosThirdPartySignalProvidersPtrInput is an input type that accepts DeviceAssuranceChromeosThirdPartySignalProvidersArgs, DeviceAssuranceChromeosThirdPartySignalProvidersPtr and DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceChromeosThirdPartySignalProvidersPtrInput` via:
+//
+//	        DeviceAssuranceChromeosThirdPartySignalProvidersArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceChromeosThirdPartySignalProvidersPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput
+}
+
+type deviceAssuranceChromeosThirdPartySignalProvidersPtrType DeviceAssuranceChromeosThirdPartySignalProvidersArgs
+
+func DeviceAssuranceChromeosThirdPartySignalProvidersPtr(v *DeviceAssuranceChromeosThirdPartySignalProvidersArgs) DeviceAssuranceChromeosThirdPartySignalProvidersPtrInput {
+	return (*deviceAssuranceChromeosThirdPartySignalProvidersPtrType)(v)
+}
+
+func (*deviceAssuranceChromeosThirdPartySignalProvidersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceChromeosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i *deviceAssuranceChromeosThirdPartySignalProvidersPtrType) ToDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return i.ToDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceChromeosThirdPartySignalProvidersPtrType) ToDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput)
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceChromeosThirdPartySignalProvidersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersOutput() DeviceAssuranceChromeosThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return o.ToDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceChromeosThirdPartySignalProviders) *DeviceAssuranceChromeosThirdPartySignalProviders {
+		return &v
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput)
+}
+
+// Device Posture IdP provider
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersOutput) DevicePostureIdP() DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProviders) *DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP {
+		return v.DevicePostureIdP
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Google Chrome Device Trust Connector provider
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersOutput) Dtc() DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProviders) *DeviceAssuranceChromeosThirdPartySignalProvidersDtc {
+		return v.Dtc
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceChromeosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput) Elem() DeviceAssuranceChromeosThirdPartySignalProvidersOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProviders) DeviceAssuranceChromeosThirdPartySignalProviders {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceChromeosThirdPartySignalProviders
+		return ret
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersOutput)
+}
+
+// Device Posture IdP provider
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput) DevicePostureIdP() DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProviders) *DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP {
+		if v == nil {
+			return nil
+		}
+		return v.DevicePostureIdP
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Google Chrome Device Trust Connector provider
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput) Dtc() DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProviders) *DeviceAssuranceChromeosThirdPartySignalProvidersDtc {
+		if v == nil {
+			return nil
+		}
+		return v.Dtc
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant *bool `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed *bool `pulumi:"managed"`
+}
+
+// DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPInput is an input type that accepts DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs and DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput values.
+// You can construct a concrete instance of `DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPInput` via:
+//
+//	DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs{...}
+type DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant pulumi.BoolPtrInput `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed pulumi.BoolPtrInput `pulumi:"managed"`
+}
+
+func (DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return i.ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput).ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrInput is an input type that accepts DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs, DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtr and DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrInput` via:
+//
+//	        DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput
+}
+
+type deviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrType DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs
+
+func DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtr(v *DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs) DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrInput {
+	return (*deviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrType)(v)
+}
+
+func (*deviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i *deviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrType) ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrType) ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP) *DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP {
+		return &v
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput) Compliant() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP) *bool { return v.Compliant }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput) Managed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP) *bool { return v.Managed }).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Elem() DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP) DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP
+		return ret
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Compliant() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Compliant
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Managed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Managed
+	}).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtc struct {
+	// Indicates whether the AllowScreenLock enterprise policy is enabled
+	AllowScreenLock *bool `pulumi:"allowScreenLock"`
+	// Current version of the Chrome Browser
+	BrowserVersion *DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion `pulumi:"browserVersion"`
+	// Indicates if a software stack is used to communicate with the DNS server
+	BuiltInDnsClientEnabled *bool `pulumi:"builtInDnsClientEnabled"`
+	// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+	ChromeRemoteDesktopAppBlocked *bool `pulumi:"chromeRemoteDesktopAppBlocked"`
+	// Enrollment domain of the customer that is currently managing the device
+	DeviceEnrollmentDomain *string `pulumi:"deviceEnrollmentDomain"`
+	// Indicates whether the main disk is encrypted
+	DiskEncrypted *bool `pulumi:"diskEncrypted"`
+	// Represents the attestation strength used by the Chrome Verified Access API
+	KeyTrustLevel *string `pulumi:"keyTrustLevel"`
+	// Indicates whether the device is enrolled in ChromeOS device management
+	ManagedDevice *bool `pulumi:"managedDevice"`
+	// Indicates whether a firewall is enabled at the OS-level on the device
+	OsFirewall *bool `pulumi:"osFirewall"`
+	// Current version of the operating system (maximum of four components in the versioning scheme)
+	OsVersion *DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion `pulumi:"osVersion"`
+	// Indicates whether the Password Protection Warning feature is enabled
+	PasswordProtectionWarningTrigger *string `pulumi:"passwordProtectionWarningTrigger"`
+	// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+	RealtimeUrlCheckMode *bool `pulumi:"realtimeUrlCheckMode"`
+	// Represents the current value of the Safe Browsing protection level
+	SafeBrowsingProtectionLevel *string `pulumi:"safeBrowsingProtectionLevel"`
+	// Indicates whether the device is password-protected
+	ScreenLockSecured *bool `pulumi:"screenLockSecured"`
+	// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+	SiteIsolationEnabled *bool `pulumi:"siteIsolationEnabled"`
+}
+
+// DeviceAssuranceChromeosThirdPartySignalProvidersDtcInput is an input type that accepts DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs and DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput values.
+// You can construct a concrete instance of `DeviceAssuranceChromeosThirdPartySignalProvidersDtcInput` via:
+//
+//	DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs{...}
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutputWithContext(context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs struct {
+	// Indicates whether the AllowScreenLock enterprise policy is enabled
+	AllowScreenLock pulumi.BoolPtrInput `pulumi:"allowScreenLock"`
+	// Current version of the Chrome Browser
+	BrowserVersion DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrInput `pulumi:"browserVersion"`
+	// Indicates if a software stack is used to communicate with the DNS server
+	BuiltInDnsClientEnabled pulumi.BoolPtrInput `pulumi:"builtInDnsClientEnabled"`
+	// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+	ChromeRemoteDesktopAppBlocked pulumi.BoolPtrInput `pulumi:"chromeRemoteDesktopAppBlocked"`
+	// Enrollment domain of the customer that is currently managing the device
+	DeviceEnrollmentDomain pulumi.StringPtrInput `pulumi:"deviceEnrollmentDomain"`
+	// Indicates whether the main disk is encrypted
+	DiskEncrypted pulumi.BoolPtrInput `pulumi:"diskEncrypted"`
+	// Represents the attestation strength used by the Chrome Verified Access API
+	KeyTrustLevel pulumi.StringPtrInput `pulumi:"keyTrustLevel"`
+	// Indicates whether the device is enrolled in ChromeOS device management
+	ManagedDevice pulumi.BoolPtrInput `pulumi:"managedDevice"`
+	// Indicates whether a firewall is enabled at the OS-level on the device
+	OsFirewall pulumi.BoolPtrInput `pulumi:"osFirewall"`
+	// Current version of the operating system (maximum of four components in the versioning scheme)
+	OsVersion DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrInput `pulumi:"osVersion"`
+	// Indicates whether the Password Protection Warning feature is enabled
+	PasswordProtectionWarningTrigger pulumi.StringPtrInput `pulumi:"passwordProtectionWarningTrigger"`
+	// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+	RealtimeUrlCheckMode pulumi.BoolPtrInput `pulumi:"realtimeUrlCheckMode"`
+	// Represents the current value of the Safe Browsing protection level
+	SafeBrowsingProtectionLevel pulumi.StringPtrInput `pulumi:"safeBrowsingProtectionLevel"`
+	// Indicates whether the device is password-protected
+	ScreenLockSecured pulumi.BoolPtrInput `pulumi:"screenLockSecured"`
+	// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+	SiteIsolationEnabled pulumi.BoolPtrInput `pulumi:"siteIsolationEnabled"`
+}
+
+func (DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput {
+	return i.ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput)
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return i.ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput).ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrInput is an input type that accepts DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs, DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtr and DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrInput` via:
+//
+//	        DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput
+}
+
+type deviceAssuranceChromeosThirdPartySignalProvidersDtcPtrType DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs
+
+func DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtr(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs) DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrInput {
+	return (*deviceAssuranceChromeosThirdPartySignalProvidersDtcPtrType)(v)
+}
+
+func (*deviceAssuranceChromeosThirdPartySignalProvidersDtcPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceChromeosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (i *deviceAssuranceChromeosThirdPartySignalProvidersDtcPtrType) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return i.ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceChromeosThirdPartySignalProvidersDtcPtrType) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *DeviceAssuranceChromeosThirdPartySignalProvidersDtc {
+		return &v
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+// Indicates whether the AllowScreenLock enterprise policy is enabled
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) AllowScreenLock() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool { return v.AllowScreenLock }).(pulumi.BoolPtrOutput)
+}
+
+// Current version of the Chrome Browser
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) BrowserVersion() DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion {
+		return v.BrowserVersion
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Indicates if a software stack is used to communicate with the DNS server
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) BuiltInDnsClientEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool { return v.BuiltInDnsClientEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ChromeRemoteDesktopAppBlocked() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		return v.ChromeRemoteDesktopAppBlocked
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Enrollment domain of the customer that is currently managing the device
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) DeviceEnrollmentDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *string { return v.DeviceEnrollmentDomain }).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the main disk is encrypted
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) DiskEncrypted() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool { return v.DiskEncrypted }).(pulumi.BoolPtrOutput)
+}
+
+// Represents the attestation strength used by the Chrome Verified Access API
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) KeyTrustLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *string { return v.KeyTrustLevel }).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the device is enrolled in ChromeOS device management
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ManagedDevice() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool { return v.ManagedDevice }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether a firewall is enabled at the OS-level on the device
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) OsFirewall() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool { return v.OsFirewall }).(pulumi.BoolPtrOutput)
+}
+
+// Current version of the operating system (maximum of four components in the versioning scheme)
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) OsVersion() DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion {
+		return v.OsVersion
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Indicates whether the Password Protection Warning feature is enabled
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) PasswordProtectionWarningTrigger() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *string {
+		return v.PasswordProtectionWarningTrigger
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) RealtimeUrlCheckMode() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool { return v.RealtimeUrlCheckMode }).(pulumi.BoolPtrOutput)
+}
+
+// Represents the current value of the Safe Browsing protection level
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) SafeBrowsingProtectionLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *string {
+		return v.SafeBrowsingProtectionLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the device is password-protected
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ScreenLockSecured() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool { return v.ScreenLockSecured }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) SiteIsolationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool { return v.SiteIsolationEnabled }).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceChromeosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) Elem() DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) DeviceAssuranceChromeosThirdPartySignalProvidersDtc {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceChromeosThirdPartySignalProvidersDtc
+		return ret
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput)
+}
+
+// Indicates whether the AllowScreenLock enterprise policy is enabled
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) AllowScreenLock() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowScreenLock
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Current version of the Chrome Browser
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) BrowserVersion() DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion {
+		if v == nil {
+			return nil
+		}
+		return v.BrowserVersion
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Indicates if a software stack is used to communicate with the DNS server
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) BuiltInDnsClientEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.BuiltInDnsClientEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) ChromeRemoteDesktopAppBlocked() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ChromeRemoteDesktopAppBlocked
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Enrollment domain of the customer that is currently managing the device
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) DeviceEnrollmentDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DeviceEnrollmentDomain
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the main disk is encrypted
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) DiskEncrypted() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DiskEncrypted
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Represents the attestation strength used by the Chrome Verified Access API
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) KeyTrustLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.KeyTrustLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the device is enrolled in ChromeOS device management
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) ManagedDevice() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ManagedDevice
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether a firewall is enabled at the OS-level on the device
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) OsFirewall() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.OsFirewall
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Current version of the operating system (maximum of four components in the versioning scheme)
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) OsVersion() DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion {
+		if v == nil {
+			return nil
+		}
+		return v.OsVersion
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Indicates whether the Password Protection Warning feature is enabled
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) PasswordProtectionWarningTrigger() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PasswordProtectionWarningTrigger
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) RealtimeUrlCheckMode() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.RealtimeUrlCheckMode
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Represents the current value of the Safe Browsing protection level
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) SafeBrowsingProtectionLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SafeBrowsingProtectionLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the device is password-protected
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) ScreenLockSecured() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ScreenLockSecured
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) SiteIsolationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SiteIsolationEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion struct {
+	// Minimum
+	Minimum *string `pulumi:"minimum"`
+}
+
+// DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionInput is an input type that accepts DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs and DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput values.
+// You can construct a concrete instance of `DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionInput` via:
+//
+//	DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs{...}
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs struct {
+	// Minimum
+	Minimum pulumi.StringPtrInput `pulumi:"minimum"`
+}
+
+func (DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return i.ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput)
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return i.ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput).ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrInput is an input type that accepts DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs, DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtr and DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrInput` via:
+//
+//	        DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput
+}
+
+type deviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrType DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs
+
+func DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtr(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs) DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrInput {
+	return (*deviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrType)(v)
+}
+
+func (*deviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (i *deviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrType) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return i.ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrType) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion) *DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion {
+		return &v
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Minimum
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion) *string { return v.Minimum }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) Elem() DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion) DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion
+		return ret
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput)
+}
+
+// Minimum
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion struct {
+	// Minimum
+	Minimum *string `pulumi:"minimum"`
+}
+
+// DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionInput is an input type that accepts DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs and DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput values.
+// You can construct a concrete instance of `DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionInput` via:
+//
+//	DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs{...}
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutputWithContext(context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs struct {
+	// Minimum
+	Minimum pulumi.StringPtrInput `pulumi:"minimum"`
+}
+
+func (DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput {
+	return i.ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput)
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return i.ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput).ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrInput is an input type that accepts DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs, DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtr and DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrInput` via:
+//
+//	        DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput
+	ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput
+}
+
+type deviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrType DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs
+
+func DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtr(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs) DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrInput {
+	return (*deviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrType)(v)
+}
+
+func (*deviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (i *deviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrType) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return i.ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrType) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion) *DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion {
+		return &v
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Minimum
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion) *string { return v.Minimum }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput() DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput) ToDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput) Elem() DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion) DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion
+		return ret
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput)
+}
+
+// Minimum
+func (o DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceIosGracePeriod struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry *string `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type *string `pulumi:"type"`
+}
+
+// DeviceAssuranceIosGracePeriodInput is an input type that accepts DeviceAssuranceIosGracePeriodArgs and DeviceAssuranceIosGracePeriodOutput values.
+// You can construct a concrete instance of `DeviceAssuranceIosGracePeriodInput` via:
+//
+//	DeviceAssuranceIosGracePeriodArgs{...}
+type DeviceAssuranceIosGracePeriodInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceIosGracePeriodOutput() DeviceAssuranceIosGracePeriodOutput
+	ToDeviceAssuranceIosGracePeriodOutputWithContext(context.Context) DeviceAssuranceIosGracePeriodOutput
+}
+
+type DeviceAssuranceIosGracePeriodArgs struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry pulumi.StringPtrInput `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (DeviceAssuranceIosGracePeriodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceIosGracePeriod)(nil)).Elem()
+}
+
+func (i DeviceAssuranceIosGracePeriodArgs) ToDeviceAssuranceIosGracePeriodOutput() DeviceAssuranceIosGracePeriodOutput {
+	return i.ToDeviceAssuranceIosGracePeriodOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceIosGracePeriodArgs) ToDeviceAssuranceIosGracePeriodOutputWithContext(ctx context.Context) DeviceAssuranceIosGracePeriodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosGracePeriodOutput)
+}
+
+func (i DeviceAssuranceIosGracePeriodArgs) ToDeviceAssuranceIosGracePeriodPtrOutput() DeviceAssuranceIosGracePeriodPtrOutput {
+	return i.ToDeviceAssuranceIosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceIosGracePeriodArgs) ToDeviceAssuranceIosGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosGracePeriodOutput).ToDeviceAssuranceIosGracePeriodPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceIosGracePeriodPtrInput is an input type that accepts DeviceAssuranceIosGracePeriodArgs, DeviceAssuranceIosGracePeriodPtr and DeviceAssuranceIosGracePeriodPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceIosGracePeriodPtrInput` via:
+//
+//	        DeviceAssuranceIosGracePeriodArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceIosGracePeriodPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceIosGracePeriodPtrOutput() DeviceAssuranceIosGracePeriodPtrOutput
+	ToDeviceAssuranceIosGracePeriodPtrOutputWithContext(context.Context) DeviceAssuranceIosGracePeriodPtrOutput
+}
+
+type deviceAssuranceIosGracePeriodPtrType DeviceAssuranceIosGracePeriodArgs
+
+func DeviceAssuranceIosGracePeriodPtr(v *DeviceAssuranceIosGracePeriodArgs) DeviceAssuranceIosGracePeriodPtrInput {
+	return (*deviceAssuranceIosGracePeriodPtrType)(v)
+}
+
+func (*deviceAssuranceIosGracePeriodPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceIosGracePeriod)(nil)).Elem()
+}
+
+func (i *deviceAssuranceIosGracePeriodPtrType) ToDeviceAssuranceIosGracePeriodPtrOutput() DeviceAssuranceIosGracePeriodPtrOutput {
+	return i.ToDeviceAssuranceIosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceIosGracePeriodPtrType) ToDeviceAssuranceIosGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosGracePeriodPtrOutput)
+}
+
+type DeviceAssuranceIosGracePeriodOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceIosGracePeriodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceIosGracePeriod)(nil)).Elem()
+}
+
+func (o DeviceAssuranceIosGracePeriodOutput) ToDeviceAssuranceIosGracePeriodOutput() DeviceAssuranceIosGracePeriodOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosGracePeriodOutput) ToDeviceAssuranceIosGracePeriodOutputWithContext(ctx context.Context) DeviceAssuranceIosGracePeriodOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosGracePeriodOutput) ToDeviceAssuranceIosGracePeriodPtrOutput() DeviceAssuranceIosGracePeriodPtrOutput {
+	return o.ToDeviceAssuranceIosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceIosGracePeriodOutput) ToDeviceAssuranceIosGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosGracePeriodPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceIosGracePeriod) *DeviceAssuranceIosGracePeriod {
+		return &v
+	}).(DeviceAssuranceIosGracePeriodPtrOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o DeviceAssuranceIosGracePeriodOutput) Expiry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceIosGracePeriod) *string { return v.Expiry }).(pulumi.StringPtrOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o DeviceAssuranceIosGracePeriodOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceIosGracePeriod) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceIosGracePeriodPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceIosGracePeriodPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceIosGracePeriod)(nil)).Elem()
+}
+
+func (o DeviceAssuranceIosGracePeriodPtrOutput) ToDeviceAssuranceIosGracePeriodPtrOutput() DeviceAssuranceIosGracePeriodPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosGracePeriodPtrOutput) ToDeviceAssuranceIosGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosGracePeriodPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosGracePeriodPtrOutput) Elem() DeviceAssuranceIosGracePeriodOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosGracePeriod) DeviceAssuranceIosGracePeriod {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceIosGracePeriod
+		return ret
+	}).(DeviceAssuranceIosGracePeriodOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o DeviceAssuranceIosGracePeriodPtrOutput) Expiry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Expiry
+	}).(pulumi.StringPtrOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o DeviceAssuranceIosGracePeriodPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceIosOsVersion struct {
+	// Contains the necessary properties for a dynamic OS version requirement
+	DynamicVersionRequirement *DeviceAssuranceIosOsVersionDynamicVersionRequirement `pulumi:"dynamicVersionRequirement"`
+	// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+	Minimum *string `pulumi:"minimum"`
+}
+
+// DeviceAssuranceIosOsVersionInput is an input type that accepts DeviceAssuranceIosOsVersionArgs and DeviceAssuranceIosOsVersionOutput values.
+// You can construct a concrete instance of `DeviceAssuranceIosOsVersionInput` via:
+//
+//	DeviceAssuranceIosOsVersionArgs{...}
+type DeviceAssuranceIosOsVersionInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceIosOsVersionOutput() DeviceAssuranceIosOsVersionOutput
+	ToDeviceAssuranceIosOsVersionOutputWithContext(context.Context) DeviceAssuranceIosOsVersionOutput
+}
+
+type DeviceAssuranceIosOsVersionArgs struct {
+	// Contains the necessary properties for a dynamic OS version requirement
+	DynamicVersionRequirement DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrInput `pulumi:"dynamicVersionRequirement"`
+	// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+	Minimum pulumi.StringPtrInput `pulumi:"minimum"`
+}
+
+func (DeviceAssuranceIosOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceIosOsVersion)(nil)).Elem()
+}
+
+func (i DeviceAssuranceIosOsVersionArgs) ToDeviceAssuranceIosOsVersionOutput() DeviceAssuranceIosOsVersionOutput {
+	return i.ToDeviceAssuranceIosOsVersionOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceIosOsVersionArgs) ToDeviceAssuranceIosOsVersionOutputWithContext(ctx context.Context) DeviceAssuranceIosOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosOsVersionOutput)
+}
+
+func (i DeviceAssuranceIosOsVersionArgs) ToDeviceAssuranceIosOsVersionPtrOutput() DeviceAssuranceIosOsVersionPtrOutput {
+	return i.ToDeviceAssuranceIosOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceIosOsVersionArgs) ToDeviceAssuranceIosOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosOsVersionOutput).ToDeviceAssuranceIosOsVersionPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceIosOsVersionPtrInput is an input type that accepts DeviceAssuranceIosOsVersionArgs, DeviceAssuranceIosOsVersionPtr and DeviceAssuranceIosOsVersionPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceIosOsVersionPtrInput` via:
+//
+//	        DeviceAssuranceIosOsVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceIosOsVersionPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceIosOsVersionPtrOutput() DeviceAssuranceIosOsVersionPtrOutput
+	ToDeviceAssuranceIosOsVersionPtrOutputWithContext(context.Context) DeviceAssuranceIosOsVersionPtrOutput
+}
+
+type deviceAssuranceIosOsVersionPtrType DeviceAssuranceIosOsVersionArgs
+
+func DeviceAssuranceIosOsVersionPtr(v *DeviceAssuranceIosOsVersionArgs) DeviceAssuranceIosOsVersionPtrInput {
+	return (*deviceAssuranceIosOsVersionPtrType)(v)
+}
+
+func (*deviceAssuranceIosOsVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceIosOsVersion)(nil)).Elem()
+}
+
+func (i *deviceAssuranceIosOsVersionPtrType) ToDeviceAssuranceIosOsVersionPtrOutput() DeviceAssuranceIosOsVersionPtrOutput {
+	return i.ToDeviceAssuranceIosOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceIosOsVersionPtrType) ToDeviceAssuranceIosOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosOsVersionPtrOutput)
+}
+
+type DeviceAssuranceIosOsVersionOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceIosOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceIosOsVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceIosOsVersionOutput) ToDeviceAssuranceIosOsVersionOutput() DeviceAssuranceIosOsVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosOsVersionOutput) ToDeviceAssuranceIosOsVersionOutputWithContext(ctx context.Context) DeviceAssuranceIosOsVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosOsVersionOutput) ToDeviceAssuranceIosOsVersionPtrOutput() DeviceAssuranceIosOsVersionPtrOutput {
+	return o.ToDeviceAssuranceIosOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceIosOsVersionOutput) ToDeviceAssuranceIosOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosOsVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceIosOsVersion) *DeviceAssuranceIosOsVersion {
+		return &v
+	}).(DeviceAssuranceIosOsVersionPtrOutput)
+}
+
+// Contains the necessary properties for a dynamic OS version requirement
+func (o DeviceAssuranceIosOsVersionOutput) DynamicVersionRequirement() DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceIosOsVersion) *DeviceAssuranceIosOsVersionDynamicVersionRequirement {
+		return v.DynamicVersionRequirement
+	}).(DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+func (o DeviceAssuranceIosOsVersionOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceIosOsVersion) *string { return v.Minimum }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceIosOsVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceIosOsVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceIosOsVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceIosOsVersionPtrOutput) ToDeviceAssuranceIosOsVersionPtrOutput() DeviceAssuranceIosOsVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosOsVersionPtrOutput) ToDeviceAssuranceIosOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosOsVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosOsVersionPtrOutput) Elem() DeviceAssuranceIosOsVersionOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosOsVersion) DeviceAssuranceIosOsVersion {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceIosOsVersion
+		return ret
+	}).(DeviceAssuranceIosOsVersionOutput)
+}
+
+// Contains the necessary properties for a dynamic OS version requirement
+func (o DeviceAssuranceIosOsVersionPtrOutput) DynamicVersionRequirement() DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosOsVersion) *DeviceAssuranceIosOsVersionDynamicVersionRequirement {
+		if v == nil {
+			return nil
+		}
+		return v.DynamicVersionRequirement
+	}).(DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+func (o DeviceAssuranceIosOsVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosOsVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceIosOsVersionDynamicVersionRequirement struct {
+	// Indicates the distance from the latest major version
+	DistanceFromLatestMajor *int `pulumi:"distanceFromLatestMajor"`
+	// Indicates whether the device needs to be on the latest security patch
+	LatestSecurityPatch *bool `pulumi:"latestSecurityPatch"`
+	// Indicates the type of the dynamic OS version requirement
+	Type *string `pulumi:"type"`
+}
+
+// DeviceAssuranceIosOsVersionDynamicVersionRequirementInput is an input type that accepts DeviceAssuranceIosOsVersionDynamicVersionRequirementArgs and DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput values.
+// You can construct a concrete instance of `DeviceAssuranceIosOsVersionDynamicVersionRequirementInput` via:
+//
+//	DeviceAssuranceIosOsVersionDynamicVersionRequirementArgs{...}
+type DeviceAssuranceIosOsVersionDynamicVersionRequirementInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput() DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput
+	ToDeviceAssuranceIosOsVersionDynamicVersionRequirementOutputWithContext(context.Context) DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput
+}
+
+type DeviceAssuranceIosOsVersionDynamicVersionRequirementArgs struct {
+	// Indicates the distance from the latest major version
+	DistanceFromLatestMajor pulumi.IntPtrInput `pulumi:"distanceFromLatestMajor"`
+	// Indicates whether the device needs to be on the latest security patch
+	LatestSecurityPatch pulumi.BoolPtrInput `pulumi:"latestSecurityPatch"`
+	// Indicates the type of the dynamic OS version requirement
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (DeviceAssuranceIosOsVersionDynamicVersionRequirementArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceIosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i DeviceAssuranceIosOsVersionDynamicVersionRequirementArgs) ToDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput() DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput {
+	return i.ToDeviceAssuranceIosOsVersionDynamicVersionRequirementOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceIosOsVersionDynamicVersionRequirementArgs) ToDeviceAssuranceIosOsVersionDynamicVersionRequirementOutputWithContext(ctx context.Context) DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput)
+}
+
+func (i DeviceAssuranceIosOsVersionDynamicVersionRequirementArgs) ToDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput() DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return i.ToDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceIosOsVersionDynamicVersionRequirementArgs) ToDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput).ToDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrInput is an input type that accepts DeviceAssuranceIosOsVersionDynamicVersionRequirementArgs, DeviceAssuranceIosOsVersionDynamicVersionRequirementPtr and DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrInput` via:
+//
+//	        DeviceAssuranceIosOsVersionDynamicVersionRequirementArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput() DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput
+	ToDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Context) DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput
+}
+
+type deviceAssuranceIosOsVersionDynamicVersionRequirementPtrType DeviceAssuranceIosOsVersionDynamicVersionRequirementArgs
+
+func DeviceAssuranceIosOsVersionDynamicVersionRequirementPtr(v *DeviceAssuranceIosOsVersionDynamicVersionRequirementArgs) DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrInput {
+	return (*deviceAssuranceIosOsVersionDynamicVersionRequirementPtrType)(v)
+}
+
+func (*deviceAssuranceIosOsVersionDynamicVersionRequirementPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceIosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i *deviceAssuranceIosOsVersionDynamicVersionRequirementPtrType) ToDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput() DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return i.ToDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceIosOsVersionDynamicVersionRequirementPtrType) ToDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+type DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceIosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) ToDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput() DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) ToDeviceAssuranceIosOsVersionDynamicVersionRequirementOutputWithContext(ctx context.Context) DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) ToDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput() DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ToDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) ToDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceIosOsVersionDynamicVersionRequirement) *DeviceAssuranceIosOsVersionDynamicVersionRequirement {
+		return &v
+	}).(DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// Indicates the distance from the latest major version
+func (o DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) DistanceFromLatestMajor() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceIosOsVersionDynamicVersionRequirement) *int { return v.DistanceFromLatestMajor }).(pulumi.IntPtrOutput)
+}
+
+// Indicates whether the device needs to be on the latest security patch
+func (o DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) LatestSecurityPatch() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceIosOsVersionDynamicVersionRequirement) *bool { return v.LatestSecurityPatch }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates the type of the dynamic OS version requirement
+func (o DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceIosOsVersionDynamicVersionRequirement) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceIosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput) ToDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput() DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput) ToDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput) Elem() DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosOsVersionDynamicVersionRequirement) DeviceAssuranceIosOsVersionDynamicVersionRequirement {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceIosOsVersionDynamicVersionRequirement
+		return ret
+	}).(DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput)
+}
+
+// Indicates the distance from the latest major version
+func (o DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput) DistanceFromLatestMajor() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosOsVersionDynamicVersionRequirement) *int {
+		if v == nil {
+			return nil
+		}
+		return v.DistanceFromLatestMajor
+	}).(pulumi.IntPtrOutput)
+}
+
+// Indicates whether the device needs to be on the latest security patch
+func (o DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput) LatestSecurityPatch() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosOsVersionDynamicVersionRequirement) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.LatestSecurityPatch
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates the type of the dynamic OS version requirement
+func (o DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosOsVersionDynamicVersionRequirement) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceIosScreenLockType struct {
+	// Include
+	Includes []string `pulumi:"includes"`
+}
+
+// DeviceAssuranceIosScreenLockTypeInput is an input type that accepts DeviceAssuranceIosScreenLockTypeArgs and DeviceAssuranceIosScreenLockTypeOutput values.
+// You can construct a concrete instance of `DeviceAssuranceIosScreenLockTypeInput` via:
+//
+//	DeviceAssuranceIosScreenLockTypeArgs{...}
+type DeviceAssuranceIosScreenLockTypeInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceIosScreenLockTypeOutput() DeviceAssuranceIosScreenLockTypeOutput
+	ToDeviceAssuranceIosScreenLockTypeOutputWithContext(context.Context) DeviceAssuranceIosScreenLockTypeOutput
+}
+
+type DeviceAssuranceIosScreenLockTypeArgs struct {
+	// Include
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (DeviceAssuranceIosScreenLockTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceIosScreenLockType)(nil)).Elem()
+}
+
+func (i DeviceAssuranceIosScreenLockTypeArgs) ToDeviceAssuranceIosScreenLockTypeOutput() DeviceAssuranceIosScreenLockTypeOutput {
+	return i.ToDeviceAssuranceIosScreenLockTypeOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceIosScreenLockTypeArgs) ToDeviceAssuranceIosScreenLockTypeOutputWithContext(ctx context.Context) DeviceAssuranceIosScreenLockTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosScreenLockTypeOutput)
+}
+
+func (i DeviceAssuranceIosScreenLockTypeArgs) ToDeviceAssuranceIosScreenLockTypePtrOutput() DeviceAssuranceIosScreenLockTypePtrOutput {
+	return i.ToDeviceAssuranceIosScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceIosScreenLockTypeArgs) ToDeviceAssuranceIosScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceIosScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosScreenLockTypeOutput).ToDeviceAssuranceIosScreenLockTypePtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceIosScreenLockTypePtrInput is an input type that accepts DeviceAssuranceIosScreenLockTypeArgs, DeviceAssuranceIosScreenLockTypePtr and DeviceAssuranceIosScreenLockTypePtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceIosScreenLockTypePtrInput` via:
+//
+//	        DeviceAssuranceIosScreenLockTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceIosScreenLockTypePtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceIosScreenLockTypePtrOutput() DeviceAssuranceIosScreenLockTypePtrOutput
+	ToDeviceAssuranceIosScreenLockTypePtrOutputWithContext(context.Context) DeviceAssuranceIosScreenLockTypePtrOutput
+}
+
+type deviceAssuranceIosScreenLockTypePtrType DeviceAssuranceIosScreenLockTypeArgs
+
+func DeviceAssuranceIosScreenLockTypePtr(v *DeviceAssuranceIosScreenLockTypeArgs) DeviceAssuranceIosScreenLockTypePtrInput {
+	return (*deviceAssuranceIosScreenLockTypePtrType)(v)
+}
+
+func (*deviceAssuranceIosScreenLockTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceIosScreenLockType)(nil)).Elem()
+}
+
+func (i *deviceAssuranceIosScreenLockTypePtrType) ToDeviceAssuranceIosScreenLockTypePtrOutput() DeviceAssuranceIosScreenLockTypePtrOutput {
+	return i.ToDeviceAssuranceIosScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceIosScreenLockTypePtrType) ToDeviceAssuranceIosScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceIosScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosScreenLockTypePtrOutput)
+}
+
+type DeviceAssuranceIosScreenLockTypeOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceIosScreenLockTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceIosScreenLockType)(nil)).Elem()
+}
+
+func (o DeviceAssuranceIosScreenLockTypeOutput) ToDeviceAssuranceIosScreenLockTypeOutput() DeviceAssuranceIosScreenLockTypeOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosScreenLockTypeOutput) ToDeviceAssuranceIosScreenLockTypeOutputWithContext(ctx context.Context) DeviceAssuranceIosScreenLockTypeOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosScreenLockTypeOutput) ToDeviceAssuranceIosScreenLockTypePtrOutput() DeviceAssuranceIosScreenLockTypePtrOutput {
+	return o.ToDeviceAssuranceIosScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceIosScreenLockTypeOutput) ToDeviceAssuranceIosScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceIosScreenLockTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceIosScreenLockType) *DeviceAssuranceIosScreenLockType {
+		return &v
+	}).(DeviceAssuranceIosScreenLockTypePtrOutput)
+}
+
+// Include
+func (o DeviceAssuranceIosScreenLockTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DeviceAssuranceIosScreenLockType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type DeviceAssuranceIosScreenLockTypePtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceIosScreenLockTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceIosScreenLockType)(nil)).Elem()
+}
+
+func (o DeviceAssuranceIosScreenLockTypePtrOutput) ToDeviceAssuranceIosScreenLockTypePtrOutput() DeviceAssuranceIosScreenLockTypePtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosScreenLockTypePtrOutput) ToDeviceAssuranceIosScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceIosScreenLockTypePtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosScreenLockTypePtrOutput) Elem() DeviceAssuranceIosScreenLockTypeOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosScreenLockType) DeviceAssuranceIosScreenLockType {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceIosScreenLockType
+		return ret
+	}).(DeviceAssuranceIosScreenLockTypeOutput)
+}
+
+// Include
+func (o DeviceAssuranceIosScreenLockTypePtrOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosScreenLockType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Includes
+	}).(pulumi.StringArrayOutput)
+}
+
+type DeviceAssuranceIosThirdPartySignalProviders struct {
+	// Device Posture IdP provider
+	DevicePostureIdP *DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP `pulumi:"devicePostureIdP"`
+}
+
+// DeviceAssuranceIosThirdPartySignalProvidersInput is an input type that accepts DeviceAssuranceIosThirdPartySignalProvidersArgs and DeviceAssuranceIosThirdPartySignalProvidersOutput values.
+// You can construct a concrete instance of `DeviceAssuranceIosThirdPartySignalProvidersInput` via:
+//
+//	DeviceAssuranceIosThirdPartySignalProvidersArgs{...}
+type DeviceAssuranceIosThirdPartySignalProvidersInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceIosThirdPartySignalProvidersOutput() DeviceAssuranceIosThirdPartySignalProvidersOutput
+	ToDeviceAssuranceIosThirdPartySignalProvidersOutputWithContext(context.Context) DeviceAssuranceIosThirdPartySignalProvidersOutput
+}
+
+type DeviceAssuranceIosThirdPartySignalProvidersArgs struct {
+	// Device Posture IdP provider
+	DevicePostureIdP DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrInput `pulumi:"devicePostureIdP"`
+}
+
+func (DeviceAssuranceIosThirdPartySignalProvidersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceIosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i DeviceAssuranceIosThirdPartySignalProvidersArgs) ToDeviceAssuranceIosThirdPartySignalProvidersOutput() DeviceAssuranceIosThirdPartySignalProvidersOutput {
+	return i.ToDeviceAssuranceIosThirdPartySignalProvidersOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceIosThirdPartySignalProvidersArgs) ToDeviceAssuranceIosThirdPartySignalProvidersOutputWithContext(ctx context.Context) DeviceAssuranceIosThirdPartySignalProvidersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosThirdPartySignalProvidersOutput)
+}
+
+func (i DeviceAssuranceIosThirdPartySignalProvidersArgs) ToDeviceAssuranceIosThirdPartySignalProvidersPtrOutput() DeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return i.ToDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceIosThirdPartySignalProvidersArgs) ToDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosThirdPartySignalProvidersOutput).ToDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceIosThirdPartySignalProvidersPtrInput is an input type that accepts DeviceAssuranceIosThirdPartySignalProvidersArgs, DeviceAssuranceIosThirdPartySignalProvidersPtr and DeviceAssuranceIosThirdPartySignalProvidersPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceIosThirdPartySignalProvidersPtrInput` via:
+//
+//	        DeviceAssuranceIosThirdPartySignalProvidersArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceIosThirdPartySignalProvidersPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceIosThirdPartySignalProvidersPtrOutput() DeviceAssuranceIosThirdPartySignalProvidersPtrOutput
+	ToDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(context.Context) DeviceAssuranceIosThirdPartySignalProvidersPtrOutput
+}
+
+type deviceAssuranceIosThirdPartySignalProvidersPtrType DeviceAssuranceIosThirdPartySignalProvidersArgs
+
+func DeviceAssuranceIosThirdPartySignalProvidersPtr(v *DeviceAssuranceIosThirdPartySignalProvidersArgs) DeviceAssuranceIosThirdPartySignalProvidersPtrInput {
+	return (*deviceAssuranceIosThirdPartySignalProvidersPtrType)(v)
+}
+
+func (*deviceAssuranceIosThirdPartySignalProvidersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceIosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i *deviceAssuranceIosThirdPartySignalProvidersPtrType) ToDeviceAssuranceIosThirdPartySignalProvidersPtrOutput() DeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return i.ToDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceIosThirdPartySignalProvidersPtrType) ToDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosThirdPartySignalProvidersPtrOutput)
+}
+
+type DeviceAssuranceIosThirdPartySignalProvidersOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceIosThirdPartySignalProvidersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceIosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o DeviceAssuranceIosThirdPartySignalProvidersOutput) ToDeviceAssuranceIosThirdPartySignalProvidersOutput() DeviceAssuranceIosThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosThirdPartySignalProvidersOutput) ToDeviceAssuranceIosThirdPartySignalProvidersOutputWithContext(ctx context.Context) DeviceAssuranceIosThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosThirdPartySignalProvidersOutput) ToDeviceAssuranceIosThirdPartySignalProvidersPtrOutput() DeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return o.ToDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceIosThirdPartySignalProvidersOutput) ToDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceIosThirdPartySignalProviders) *DeviceAssuranceIosThirdPartySignalProviders {
+		return &v
+	}).(DeviceAssuranceIosThirdPartySignalProvidersPtrOutput)
+}
+
+// Device Posture IdP provider
+func (o DeviceAssuranceIosThirdPartySignalProvidersOutput) DevicePostureIdP() DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceIosThirdPartySignalProviders) *DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP {
+		return v.DevicePostureIdP
+	}).(DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type DeviceAssuranceIosThirdPartySignalProvidersPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceIosThirdPartySignalProvidersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceIosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o DeviceAssuranceIosThirdPartySignalProvidersPtrOutput) ToDeviceAssuranceIosThirdPartySignalProvidersPtrOutput() DeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosThirdPartySignalProvidersPtrOutput) ToDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosThirdPartySignalProvidersPtrOutput) Elem() DeviceAssuranceIosThirdPartySignalProvidersOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosThirdPartySignalProviders) DeviceAssuranceIosThirdPartySignalProviders {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceIosThirdPartySignalProviders
+		return ret
+	}).(DeviceAssuranceIosThirdPartySignalProvidersOutput)
+}
+
+// Device Posture IdP provider
+func (o DeviceAssuranceIosThirdPartySignalProvidersPtrOutput) DevicePostureIdP() DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosThirdPartySignalProviders) *DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP {
+		if v == nil {
+			return nil
+		}
+		return v.DevicePostureIdP
+	}).(DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant *bool `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed *bool `pulumi:"managed"`
+}
+
+// DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPInput is an input type that accepts DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs and DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput values.
+// You can construct a concrete instance of `DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPInput` via:
+//
+//	DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs{...}
+type DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput() DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput
+	ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Context) DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput
+}
+
+type DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant pulumi.BoolPtrInput `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed pulumi.BoolPtrInput `pulumi:"managed"`
+}
+
+func (DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput() DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return i.ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+func (i DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput).ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrInput is an input type that accepts DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs, DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtr and DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrInput` via:
+//
+//	        DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput
+	ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Context) DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput
+}
+
+type deviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrType DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs
+
+func DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtr(v *DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs) DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrInput {
+	return (*deviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrType)(v)
+}
+
+func (*deviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i *deviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrType) ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrType) ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput() DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP) *DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP {
+		return &v
+	}).(DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput) Compliant() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP) *bool { return v.Compliant }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput) Managed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP) *bool { return v.Managed }).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Elem() DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP) DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP
+		return ret
+	}).(DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Compliant() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Compliant
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Managed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Managed
+	}).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceMacosDiskEncryptionType struct {
+	// Include
+	Includes []string `pulumi:"includes"`
+}
+
+// DeviceAssuranceMacosDiskEncryptionTypeInput is an input type that accepts DeviceAssuranceMacosDiskEncryptionTypeArgs and DeviceAssuranceMacosDiskEncryptionTypeOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosDiskEncryptionTypeInput` via:
+//
+//	DeviceAssuranceMacosDiskEncryptionTypeArgs{...}
+type DeviceAssuranceMacosDiskEncryptionTypeInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosDiskEncryptionTypeOutput() DeviceAssuranceMacosDiskEncryptionTypeOutput
+	ToDeviceAssuranceMacosDiskEncryptionTypeOutputWithContext(context.Context) DeviceAssuranceMacosDiskEncryptionTypeOutput
+}
+
+type DeviceAssuranceMacosDiskEncryptionTypeArgs struct {
+	// Include
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (DeviceAssuranceMacosDiskEncryptionTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosDiskEncryptionType)(nil)).Elem()
+}
+
+func (i DeviceAssuranceMacosDiskEncryptionTypeArgs) ToDeviceAssuranceMacosDiskEncryptionTypeOutput() DeviceAssuranceMacosDiskEncryptionTypeOutput {
+	return i.ToDeviceAssuranceMacosDiskEncryptionTypeOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosDiskEncryptionTypeArgs) ToDeviceAssuranceMacosDiskEncryptionTypeOutputWithContext(ctx context.Context) DeviceAssuranceMacosDiskEncryptionTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosDiskEncryptionTypeOutput)
+}
+
+func (i DeviceAssuranceMacosDiskEncryptionTypeArgs) ToDeviceAssuranceMacosDiskEncryptionTypePtrOutput() DeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return i.ToDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosDiskEncryptionTypeArgs) ToDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosDiskEncryptionTypeOutput).ToDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceMacosDiskEncryptionTypePtrInput is an input type that accepts DeviceAssuranceMacosDiskEncryptionTypeArgs, DeviceAssuranceMacosDiskEncryptionTypePtr and DeviceAssuranceMacosDiskEncryptionTypePtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosDiskEncryptionTypePtrInput` via:
+//
+//	        DeviceAssuranceMacosDiskEncryptionTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceMacosDiskEncryptionTypePtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosDiskEncryptionTypePtrOutput() DeviceAssuranceMacosDiskEncryptionTypePtrOutput
+	ToDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(context.Context) DeviceAssuranceMacosDiskEncryptionTypePtrOutput
+}
+
+type deviceAssuranceMacosDiskEncryptionTypePtrType DeviceAssuranceMacosDiskEncryptionTypeArgs
+
+func DeviceAssuranceMacosDiskEncryptionTypePtr(v *DeviceAssuranceMacosDiskEncryptionTypeArgs) DeviceAssuranceMacosDiskEncryptionTypePtrInput {
+	return (*deviceAssuranceMacosDiskEncryptionTypePtrType)(v)
+}
+
+func (*deviceAssuranceMacosDiskEncryptionTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosDiskEncryptionType)(nil)).Elem()
+}
+
+func (i *deviceAssuranceMacosDiskEncryptionTypePtrType) ToDeviceAssuranceMacosDiskEncryptionTypePtrOutput() DeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return i.ToDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceMacosDiskEncryptionTypePtrType) ToDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosDiskEncryptionTypePtrOutput)
+}
+
+type DeviceAssuranceMacosDiskEncryptionTypeOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosDiskEncryptionTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosDiskEncryptionType)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosDiskEncryptionTypeOutput) ToDeviceAssuranceMacosDiskEncryptionTypeOutput() DeviceAssuranceMacosDiskEncryptionTypeOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosDiskEncryptionTypeOutput) ToDeviceAssuranceMacosDiskEncryptionTypeOutputWithContext(ctx context.Context) DeviceAssuranceMacosDiskEncryptionTypeOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosDiskEncryptionTypeOutput) ToDeviceAssuranceMacosDiskEncryptionTypePtrOutput() DeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return o.ToDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceMacosDiskEncryptionTypeOutput) ToDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceMacosDiskEncryptionType) *DeviceAssuranceMacosDiskEncryptionType {
+		return &v
+	}).(DeviceAssuranceMacosDiskEncryptionTypePtrOutput)
+}
+
+// Include
+func (o DeviceAssuranceMacosDiskEncryptionTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosDiskEncryptionType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type DeviceAssuranceMacosDiskEncryptionTypePtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosDiskEncryptionTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosDiskEncryptionType)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosDiskEncryptionTypePtrOutput) ToDeviceAssuranceMacosDiskEncryptionTypePtrOutput() DeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosDiskEncryptionTypePtrOutput) ToDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosDiskEncryptionTypePtrOutput) Elem() DeviceAssuranceMacosDiskEncryptionTypeOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosDiskEncryptionType) DeviceAssuranceMacosDiskEncryptionType {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceMacosDiskEncryptionType
+		return ret
+	}).(DeviceAssuranceMacosDiskEncryptionTypeOutput)
+}
+
+// Include
+func (o DeviceAssuranceMacosDiskEncryptionTypePtrOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosDiskEncryptionType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Includes
+	}).(pulumi.StringArrayOutput)
+}
+
+type DeviceAssuranceMacosGracePeriod struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry *string `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type *string `pulumi:"type"`
+}
+
+// DeviceAssuranceMacosGracePeriodInput is an input type that accepts DeviceAssuranceMacosGracePeriodArgs and DeviceAssuranceMacosGracePeriodOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosGracePeriodInput` via:
+//
+//	DeviceAssuranceMacosGracePeriodArgs{...}
+type DeviceAssuranceMacosGracePeriodInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosGracePeriodOutput() DeviceAssuranceMacosGracePeriodOutput
+	ToDeviceAssuranceMacosGracePeriodOutputWithContext(context.Context) DeviceAssuranceMacosGracePeriodOutput
+}
+
+type DeviceAssuranceMacosGracePeriodArgs struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry pulumi.StringPtrInput `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (DeviceAssuranceMacosGracePeriodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosGracePeriod)(nil)).Elem()
+}
+
+func (i DeviceAssuranceMacosGracePeriodArgs) ToDeviceAssuranceMacosGracePeriodOutput() DeviceAssuranceMacosGracePeriodOutput {
+	return i.ToDeviceAssuranceMacosGracePeriodOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosGracePeriodArgs) ToDeviceAssuranceMacosGracePeriodOutputWithContext(ctx context.Context) DeviceAssuranceMacosGracePeriodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosGracePeriodOutput)
+}
+
+func (i DeviceAssuranceMacosGracePeriodArgs) ToDeviceAssuranceMacosGracePeriodPtrOutput() DeviceAssuranceMacosGracePeriodPtrOutput {
+	return i.ToDeviceAssuranceMacosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosGracePeriodArgs) ToDeviceAssuranceMacosGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosGracePeriodOutput).ToDeviceAssuranceMacosGracePeriodPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceMacosGracePeriodPtrInput is an input type that accepts DeviceAssuranceMacosGracePeriodArgs, DeviceAssuranceMacosGracePeriodPtr and DeviceAssuranceMacosGracePeriodPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosGracePeriodPtrInput` via:
+//
+//	        DeviceAssuranceMacosGracePeriodArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceMacosGracePeriodPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosGracePeriodPtrOutput() DeviceAssuranceMacosGracePeriodPtrOutput
+	ToDeviceAssuranceMacosGracePeriodPtrOutputWithContext(context.Context) DeviceAssuranceMacosGracePeriodPtrOutput
+}
+
+type deviceAssuranceMacosGracePeriodPtrType DeviceAssuranceMacosGracePeriodArgs
+
+func DeviceAssuranceMacosGracePeriodPtr(v *DeviceAssuranceMacosGracePeriodArgs) DeviceAssuranceMacosGracePeriodPtrInput {
+	return (*deviceAssuranceMacosGracePeriodPtrType)(v)
+}
+
+func (*deviceAssuranceMacosGracePeriodPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosGracePeriod)(nil)).Elem()
+}
+
+func (i *deviceAssuranceMacosGracePeriodPtrType) ToDeviceAssuranceMacosGracePeriodPtrOutput() DeviceAssuranceMacosGracePeriodPtrOutput {
+	return i.ToDeviceAssuranceMacosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceMacosGracePeriodPtrType) ToDeviceAssuranceMacosGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosGracePeriodPtrOutput)
+}
+
+type DeviceAssuranceMacosGracePeriodOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosGracePeriodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosGracePeriod)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosGracePeriodOutput) ToDeviceAssuranceMacosGracePeriodOutput() DeviceAssuranceMacosGracePeriodOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosGracePeriodOutput) ToDeviceAssuranceMacosGracePeriodOutputWithContext(ctx context.Context) DeviceAssuranceMacosGracePeriodOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosGracePeriodOutput) ToDeviceAssuranceMacosGracePeriodPtrOutput() DeviceAssuranceMacosGracePeriodPtrOutput {
+	return o.ToDeviceAssuranceMacosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceMacosGracePeriodOutput) ToDeviceAssuranceMacosGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosGracePeriodPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceMacosGracePeriod) *DeviceAssuranceMacosGracePeriod {
+		return &v
+	}).(DeviceAssuranceMacosGracePeriodPtrOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o DeviceAssuranceMacosGracePeriodOutput) Expiry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosGracePeriod) *string { return v.Expiry }).(pulumi.StringPtrOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o DeviceAssuranceMacosGracePeriodOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosGracePeriod) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceMacosGracePeriodPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosGracePeriodPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosGracePeriod)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosGracePeriodPtrOutput) ToDeviceAssuranceMacosGracePeriodPtrOutput() DeviceAssuranceMacosGracePeriodPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosGracePeriodPtrOutput) ToDeviceAssuranceMacosGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosGracePeriodPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosGracePeriodPtrOutput) Elem() DeviceAssuranceMacosGracePeriodOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosGracePeriod) DeviceAssuranceMacosGracePeriod {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceMacosGracePeriod
+		return ret
+	}).(DeviceAssuranceMacosGracePeriodOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o DeviceAssuranceMacosGracePeriodPtrOutput) Expiry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Expiry
+	}).(pulumi.StringPtrOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o DeviceAssuranceMacosGracePeriodPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceMacosOsVersion struct {
+	// Contains the necessary properties for a dynamic OS version requirement
+	DynamicVersionRequirement *DeviceAssuranceMacosOsVersionDynamicVersionRequirement `pulumi:"dynamicVersionRequirement"`
+	// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+	Minimum *string `pulumi:"minimum"`
+}
+
+// DeviceAssuranceMacosOsVersionInput is an input type that accepts DeviceAssuranceMacosOsVersionArgs and DeviceAssuranceMacosOsVersionOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosOsVersionInput` via:
+//
+//	DeviceAssuranceMacosOsVersionArgs{...}
+type DeviceAssuranceMacosOsVersionInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosOsVersionOutput() DeviceAssuranceMacosOsVersionOutput
+	ToDeviceAssuranceMacosOsVersionOutputWithContext(context.Context) DeviceAssuranceMacosOsVersionOutput
+}
+
+type DeviceAssuranceMacosOsVersionArgs struct {
+	// Contains the necessary properties for a dynamic OS version requirement
+	DynamicVersionRequirement DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrInput `pulumi:"dynamicVersionRequirement"`
+	// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+	Minimum pulumi.StringPtrInput `pulumi:"minimum"`
+}
+
+func (DeviceAssuranceMacosOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosOsVersion)(nil)).Elem()
+}
+
+func (i DeviceAssuranceMacosOsVersionArgs) ToDeviceAssuranceMacosOsVersionOutput() DeviceAssuranceMacosOsVersionOutput {
+	return i.ToDeviceAssuranceMacosOsVersionOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosOsVersionArgs) ToDeviceAssuranceMacosOsVersionOutputWithContext(ctx context.Context) DeviceAssuranceMacosOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosOsVersionOutput)
+}
+
+func (i DeviceAssuranceMacosOsVersionArgs) ToDeviceAssuranceMacosOsVersionPtrOutput() DeviceAssuranceMacosOsVersionPtrOutput {
+	return i.ToDeviceAssuranceMacosOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosOsVersionArgs) ToDeviceAssuranceMacosOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosOsVersionOutput).ToDeviceAssuranceMacosOsVersionPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceMacosOsVersionPtrInput is an input type that accepts DeviceAssuranceMacosOsVersionArgs, DeviceAssuranceMacosOsVersionPtr and DeviceAssuranceMacosOsVersionPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosOsVersionPtrInput` via:
+//
+//	        DeviceAssuranceMacosOsVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceMacosOsVersionPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosOsVersionPtrOutput() DeviceAssuranceMacosOsVersionPtrOutput
+	ToDeviceAssuranceMacosOsVersionPtrOutputWithContext(context.Context) DeviceAssuranceMacosOsVersionPtrOutput
+}
+
+type deviceAssuranceMacosOsVersionPtrType DeviceAssuranceMacosOsVersionArgs
+
+func DeviceAssuranceMacosOsVersionPtr(v *DeviceAssuranceMacosOsVersionArgs) DeviceAssuranceMacosOsVersionPtrInput {
+	return (*deviceAssuranceMacosOsVersionPtrType)(v)
+}
+
+func (*deviceAssuranceMacosOsVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosOsVersion)(nil)).Elem()
+}
+
+func (i *deviceAssuranceMacosOsVersionPtrType) ToDeviceAssuranceMacosOsVersionPtrOutput() DeviceAssuranceMacosOsVersionPtrOutput {
+	return i.ToDeviceAssuranceMacosOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceMacosOsVersionPtrType) ToDeviceAssuranceMacosOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosOsVersionPtrOutput)
+}
+
+type DeviceAssuranceMacosOsVersionOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosOsVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosOsVersionOutput) ToDeviceAssuranceMacosOsVersionOutput() DeviceAssuranceMacosOsVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosOsVersionOutput) ToDeviceAssuranceMacosOsVersionOutputWithContext(ctx context.Context) DeviceAssuranceMacosOsVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosOsVersionOutput) ToDeviceAssuranceMacosOsVersionPtrOutput() DeviceAssuranceMacosOsVersionPtrOutput {
+	return o.ToDeviceAssuranceMacosOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceMacosOsVersionOutput) ToDeviceAssuranceMacosOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosOsVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceMacosOsVersion) *DeviceAssuranceMacosOsVersion {
+		return &v
+	}).(DeviceAssuranceMacosOsVersionPtrOutput)
+}
+
+// Contains the necessary properties for a dynamic OS version requirement
+func (o DeviceAssuranceMacosOsVersionOutput) DynamicVersionRequirement() DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosOsVersion) *DeviceAssuranceMacosOsVersionDynamicVersionRequirement {
+		return v.DynamicVersionRequirement
+	}).(DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+func (o DeviceAssuranceMacosOsVersionOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosOsVersion) *string { return v.Minimum }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceMacosOsVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosOsVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosOsVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosOsVersionPtrOutput) ToDeviceAssuranceMacosOsVersionPtrOutput() DeviceAssuranceMacosOsVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosOsVersionPtrOutput) ToDeviceAssuranceMacosOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosOsVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosOsVersionPtrOutput) Elem() DeviceAssuranceMacosOsVersionOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosOsVersion) DeviceAssuranceMacosOsVersion {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceMacosOsVersion
+		return ret
+	}).(DeviceAssuranceMacosOsVersionOutput)
+}
+
+// Contains the necessary properties for a dynamic OS version requirement
+func (o DeviceAssuranceMacosOsVersionPtrOutput) DynamicVersionRequirement() DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosOsVersion) *DeviceAssuranceMacosOsVersionDynamicVersionRequirement {
+		if v == nil {
+			return nil
+		}
+		return v.DynamicVersionRequirement
+	}).(DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+func (o DeviceAssuranceMacosOsVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosOsVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceMacosOsVersionDynamicVersionRequirement struct {
+	// Indicates the distance from the latest major version
+	DistanceFromLatestMajor *int `pulumi:"distanceFromLatestMajor"`
+	// Indicates whether the device needs to be on the latest security patch
+	LatestSecurityPatch *bool `pulumi:"latestSecurityPatch"`
+	// Indicates the type of the dynamic OS version requirement
+	Type *string `pulumi:"type"`
+}
+
+// DeviceAssuranceMacosOsVersionDynamicVersionRequirementInput is an input type that accepts DeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs and DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosOsVersionDynamicVersionRequirementInput` via:
+//
+//	DeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs{...}
+type DeviceAssuranceMacosOsVersionDynamicVersionRequirementInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput() DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput
+	ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutputWithContext(context.Context) DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput
+}
+
+type DeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs struct {
+	// Indicates the distance from the latest major version
+	DistanceFromLatestMajor pulumi.IntPtrInput `pulumi:"distanceFromLatestMajor"`
+	// Indicates whether the device needs to be on the latest security patch
+	LatestSecurityPatch pulumi.BoolPtrInput `pulumi:"latestSecurityPatch"`
+	// Indicates the type of the dynamic OS version requirement
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (DeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i DeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs) ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput() DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput {
+	return i.ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs) ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutputWithContext(ctx context.Context) DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput)
+}
+
+func (i DeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs) ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput() DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return i.ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs) ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput).ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrInput is an input type that accepts DeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs, DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtr and DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrInput` via:
+//
+//	        DeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput() DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput
+	ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Context) DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput
+}
+
+type deviceAssuranceMacosOsVersionDynamicVersionRequirementPtrType DeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs
+
+func DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtr(v *DeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs) DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrInput {
+	return (*deviceAssuranceMacosOsVersionDynamicVersionRequirementPtrType)(v)
+}
+
+func (*deviceAssuranceMacosOsVersionDynamicVersionRequirementPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i *deviceAssuranceMacosOsVersionDynamicVersionRequirementPtrType) ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput() DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return i.ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceMacosOsVersionDynamicVersionRequirementPtrType) ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+type DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput() DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutputWithContext(ctx context.Context) DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput() DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceMacosOsVersionDynamicVersionRequirement) *DeviceAssuranceMacosOsVersionDynamicVersionRequirement {
+		return &v
+	}).(DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// Indicates the distance from the latest major version
+func (o DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) DistanceFromLatestMajor() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosOsVersionDynamicVersionRequirement) *int { return v.DistanceFromLatestMajor }).(pulumi.IntPtrOutput)
+}
+
+// Indicates whether the device needs to be on the latest security patch
+func (o DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) LatestSecurityPatch() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosOsVersionDynamicVersionRequirement) *bool { return v.LatestSecurityPatch }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates the type of the dynamic OS version requirement
+func (o DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosOsVersionDynamicVersionRequirement) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput) ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput() DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput) ToDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput) Elem() DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosOsVersionDynamicVersionRequirement) DeviceAssuranceMacosOsVersionDynamicVersionRequirement {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceMacosOsVersionDynamicVersionRequirement
+		return ret
+	}).(DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput)
+}
+
+// Indicates the distance from the latest major version
+func (o DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput) DistanceFromLatestMajor() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosOsVersionDynamicVersionRequirement) *int {
+		if v == nil {
+			return nil
+		}
+		return v.DistanceFromLatestMajor
+	}).(pulumi.IntPtrOutput)
+}
+
+// Indicates whether the device needs to be on the latest security patch
+func (o DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput) LatestSecurityPatch() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosOsVersionDynamicVersionRequirement) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.LatestSecurityPatch
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates the type of the dynamic OS version requirement
+func (o DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosOsVersionDynamicVersionRequirement) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceMacosScreenLockType struct {
+	// Include
+	Includes []string `pulumi:"includes"`
+}
+
+// DeviceAssuranceMacosScreenLockTypeInput is an input type that accepts DeviceAssuranceMacosScreenLockTypeArgs and DeviceAssuranceMacosScreenLockTypeOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosScreenLockTypeInput` via:
+//
+//	DeviceAssuranceMacosScreenLockTypeArgs{...}
+type DeviceAssuranceMacosScreenLockTypeInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosScreenLockTypeOutput() DeviceAssuranceMacosScreenLockTypeOutput
+	ToDeviceAssuranceMacosScreenLockTypeOutputWithContext(context.Context) DeviceAssuranceMacosScreenLockTypeOutput
+}
+
+type DeviceAssuranceMacosScreenLockTypeArgs struct {
+	// Include
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (DeviceAssuranceMacosScreenLockTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosScreenLockType)(nil)).Elem()
+}
+
+func (i DeviceAssuranceMacosScreenLockTypeArgs) ToDeviceAssuranceMacosScreenLockTypeOutput() DeviceAssuranceMacosScreenLockTypeOutput {
+	return i.ToDeviceAssuranceMacosScreenLockTypeOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosScreenLockTypeArgs) ToDeviceAssuranceMacosScreenLockTypeOutputWithContext(ctx context.Context) DeviceAssuranceMacosScreenLockTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosScreenLockTypeOutput)
+}
+
+func (i DeviceAssuranceMacosScreenLockTypeArgs) ToDeviceAssuranceMacosScreenLockTypePtrOutput() DeviceAssuranceMacosScreenLockTypePtrOutput {
+	return i.ToDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosScreenLockTypeArgs) ToDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosScreenLockTypeOutput).ToDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceMacosScreenLockTypePtrInput is an input type that accepts DeviceAssuranceMacosScreenLockTypeArgs, DeviceAssuranceMacosScreenLockTypePtr and DeviceAssuranceMacosScreenLockTypePtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosScreenLockTypePtrInput` via:
+//
+//	        DeviceAssuranceMacosScreenLockTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceMacosScreenLockTypePtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosScreenLockTypePtrOutput() DeviceAssuranceMacosScreenLockTypePtrOutput
+	ToDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(context.Context) DeviceAssuranceMacosScreenLockTypePtrOutput
+}
+
+type deviceAssuranceMacosScreenLockTypePtrType DeviceAssuranceMacosScreenLockTypeArgs
+
+func DeviceAssuranceMacosScreenLockTypePtr(v *DeviceAssuranceMacosScreenLockTypeArgs) DeviceAssuranceMacosScreenLockTypePtrInput {
+	return (*deviceAssuranceMacosScreenLockTypePtrType)(v)
+}
+
+func (*deviceAssuranceMacosScreenLockTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosScreenLockType)(nil)).Elem()
+}
+
+func (i *deviceAssuranceMacosScreenLockTypePtrType) ToDeviceAssuranceMacosScreenLockTypePtrOutput() DeviceAssuranceMacosScreenLockTypePtrOutput {
+	return i.ToDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceMacosScreenLockTypePtrType) ToDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosScreenLockTypePtrOutput)
+}
+
+type DeviceAssuranceMacosScreenLockTypeOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosScreenLockTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosScreenLockType)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosScreenLockTypeOutput) ToDeviceAssuranceMacosScreenLockTypeOutput() DeviceAssuranceMacosScreenLockTypeOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosScreenLockTypeOutput) ToDeviceAssuranceMacosScreenLockTypeOutputWithContext(ctx context.Context) DeviceAssuranceMacosScreenLockTypeOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosScreenLockTypeOutput) ToDeviceAssuranceMacosScreenLockTypePtrOutput() DeviceAssuranceMacosScreenLockTypePtrOutput {
+	return o.ToDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceMacosScreenLockTypeOutput) ToDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosScreenLockTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceMacosScreenLockType) *DeviceAssuranceMacosScreenLockType {
+		return &v
+	}).(DeviceAssuranceMacosScreenLockTypePtrOutput)
+}
+
+// Include
+func (o DeviceAssuranceMacosScreenLockTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosScreenLockType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type DeviceAssuranceMacosScreenLockTypePtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosScreenLockTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosScreenLockType)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosScreenLockTypePtrOutput) ToDeviceAssuranceMacosScreenLockTypePtrOutput() DeviceAssuranceMacosScreenLockTypePtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosScreenLockTypePtrOutput) ToDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosScreenLockTypePtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosScreenLockTypePtrOutput) Elem() DeviceAssuranceMacosScreenLockTypeOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosScreenLockType) DeviceAssuranceMacosScreenLockType {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceMacosScreenLockType
+		return ret
+	}).(DeviceAssuranceMacosScreenLockTypeOutput)
+}
+
+// Include
+func (o DeviceAssuranceMacosScreenLockTypePtrOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosScreenLockType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Includes
+	}).(pulumi.StringArrayOutput)
+}
+
+type DeviceAssuranceMacosThirdPartySignalProviders struct {
+	// Device Posture IdP provider
+	DevicePostureIdP *DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP `pulumi:"devicePostureIdP"`
+	// Google Chrome Device Trust Connector provider
+	Dtc *DeviceAssuranceMacosThirdPartySignalProvidersDtc `pulumi:"dtc"`
+}
+
+// DeviceAssuranceMacosThirdPartySignalProvidersInput is an input type that accepts DeviceAssuranceMacosThirdPartySignalProvidersArgs and DeviceAssuranceMacosThirdPartySignalProvidersOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosThirdPartySignalProvidersInput` via:
+//
+//	DeviceAssuranceMacosThirdPartySignalProvidersArgs{...}
+type DeviceAssuranceMacosThirdPartySignalProvidersInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosThirdPartySignalProvidersOutput() DeviceAssuranceMacosThirdPartySignalProvidersOutput
+	ToDeviceAssuranceMacosThirdPartySignalProvidersOutputWithContext(context.Context) DeviceAssuranceMacosThirdPartySignalProvidersOutput
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersArgs struct {
+	// Device Posture IdP provider
+	DevicePostureIdP DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrInput `pulumi:"devicePostureIdP"`
+	// Google Chrome Device Trust Connector provider
+	Dtc DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrInput `pulumi:"dtc"`
+}
+
+func (DeviceAssuranceMacosThirdPartySignalProvidersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersOutput() DeviceAssuranceMacosThirdPartySignalProvidersOutput {
+	return i.ToDeviceAssuranceMacosThirdPartySignalProvidersOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosThirdPartySignalProvidersOutput)
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return i.ToDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosThirdPartySignalProvidersOutput).ToDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceMacosThirdPartySignalProvidersPtrInput is an input type that accepts DeviceAssuranceMacosThirdPartySignalProvidersArgs, DeviceAssuranceMacosThirdPartySignalProvidersPtr and DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosThirdPartySignalProvidersPtrInput` via:
+//
+//	        DeviceAssuranceMacosThirdPartySignalProvidersArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceMacosThirdPartySignalProvidersPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput
+	ToDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(context.Context) DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput
+}
+
+type deviceAssuranceMacosThirdPartySignalProvidersPtrType DeviceAssuranceMacosThirdPartySignalProvidersArgs
+
+func DeviceAssuranceMacosThirdPartySignalProvidersPtr(v *DeviceAssuranceMacosThirdPartySignalProvidersArgs) DeviceAssuranceMacosThirdPartySignalProvidersPtrInput {
+	return (*deviceAssuranceMacosThirdPartySignalProvidersPtrType)(v)
+}
+
+func (*deviceAssuranceMacosThirdPartySignalProvidersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i *deviceAssuranceMacosThirdPartySignalProvidersPtrType) ToDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return i.ToDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceMacosThirdPartySignalProvidersPtrType) ToDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput)
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosThirdPartySignalProvidersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersOutput() DeviceAssuranceMacosThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return o.ToDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceMacosThirdPartySignalProviders) *DeviceAssuranceMacosThirdPartySignalProviders {
+		return &v
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput)
+}
+
+// Device Posture IdP provider
+func (o DeviceAssuranceMacosThirdPartySignalProvidersOutput) DevicePostureIdP() DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProviders) *DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP {
+		return v.DevicePostureIdP
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Google Chrome Device Trust Connector provider
+func (o DeviceAssuranceMacosThirdPartySignalProvidersOutput) Dtc() DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProviders) *DeviceAssuranceMacosThirdPartySignalProvidersDtc {
+		return v.Dtc
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput) Elem() DeviceAssuranceMacosThirdPartySignalProvidersOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProviders) DeviceAssuranceMacosThirdPartySignalProviders {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceMacosThirdPartySignalProviders
+		return ret
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersOutput)
+}
+
+// Device Posture IdP provider
+func (o DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput) DevicePostureIdP() DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProviders) *DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP {
+		if v == nil {
+			return nil
+		}
+		return v.DevicePostureIdP
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Google Chrome Device Trust Connector provider
+func (o DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput) Dtc() DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProviders) *DeviceAssuranceMacosThirdPartySignalProvidersDtc {
+		if v == nil {
+			return nil
+		}
+		return v.Dtc
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant *bool `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed *bool `pulumi:"managed"`
+}
+
+// DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPInput is an input type that accepts DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs and DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPInput` via:
+//
+//	DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs{...}
+type DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput() DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant pulumi.BoolPtrInput `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed pulumi.BoolPtrInput `pulumi:"managed"`
+}
+
+func (DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput() DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return i.ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput).ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrInput is an input type that accepts DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs, DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtr and DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrInput` via:
+//
+//	        DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput
+}
+
+type deviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrType DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs
+
+func DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtr(v *DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs) DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrInput {
+	return (*deviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrType)(v)
+}
+
+func (*deviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i *deviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrType) ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrType) ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput() DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP) *DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP {
+		return &v
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput) Compliant() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP) *bool { return v.Compliant }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput) Managed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP) *bool { return v.Managed }).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Elem() DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP) DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP
+		return ret
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Compliant() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Compliant
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Managed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Managed
+	}).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDtc struct {
+	// Current version of the Chrome Browser
+	BrowserVersion *DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion `pulumi:"browserVersion"`
+	// Indicates if a software stack is used to communicate with the DNS server
+	BuiltInDnsClientEnabled *bool `pulumi:"builtInDnsClientEnabled"`
+	// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+	ChromeRemoteDesktopAppBlocked *bool `pulumi:"chromeRemoteDesktopAppBlocked"`
+	// Enrollment domain of the customer that is currently managing the device
+	DeviceEnrollmentDomain *string `pulumi:"deviceEnrollmentDomain"`
+	// Indicates whether the main disk is encrypted
+	DiskEncrypted *bool `pulumi:"diskEncrypted"`
+	// Represents the attestation strength used by the Chrome Verified Access API
+	KeyTrustLevel *string `pulumi:"keyTrustLevel"`
+	// Indicates whether a firewall is enabled at the OS-level on the device
+	OsFirewall *bool `pulumi:"osFirewall"`
+	// Current version of the operating system (maximum of three components in the versioning scheme)
+	OsVersion *DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion `pulumi:"osVersion"`
+	// Indicates whether the Password Protection Warning feature is enabled
+	PasswordProtectionWarningTrigger *string `pulumi:"passwordProtectionWarningTrigger"`
+	// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+	RealtimeUrlCheckMode *bool `pulumi:"realtimeUrlCheckMode"`
+	// Represents the current value of the Safe Browsing protection level
+	SafeBrowsingProtectionLevel *string `pulumi:"safeBrowsingProtectionLevel"`
+	// Indicates whether the device is password-protected
+	ScreenLockSecured *bool `pulumi:"screenLockSecured"`
+	// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+	SiteIsolationEnabled *bool `pulumi:"siteIsolationEnabled"`
+}
+
+// DeviceAssuranceMacosThirdPartySignalProvidersDtcInput is an input type that accepts DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs and DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosThirdPartySignalProvidersDtcInput` via:
+//
+//	DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs{...}
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOutputWithContext(context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs struct {
+	// Current version of the Chrome Browser
+	BrowserVersion DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrInput `pulumi:"browserVersion"`
+	// Indicates if a software stack is used to communicate with the DNS server
+	BuiltInDnsClientEnabled pulumi.BoolPtrInput `pulumi:"builtInDnsClientEnabled"`
+	// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+	ChromeRemoteDesktopAppBlocked pulumi.BoolPtrInput `pulumi:"chromeRemoteDesktopAppBlocked"`
+	// Enrollment domain of the customer that is currently managing the device
+	DeviceEnrollmentDomain pulumi.StringPtrInput `pulumi:"deviceEnrollmentDomain"`
+	// Indicates whether the main disk is encrypted
+	DiskEncrypted pulumi.BoolPtrInput `pulumi:"diskEncrypted"`
+	// Represents the attestation strength used by the Chrome Verified Access API
+	KeyTrustLevel pulumi.StringPtrInput `pulumi:"keyTrustLevel"`
+	// Indicates whether a firewall is enabled at the OS-level on the device
+	OsFirewall pulumi.BoolPtrInput `pulumi:"osFirewall"`
+	// Current version of the operating system (maximum of three components in the versioning scheme)
+	OsVersion DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrInput `pulumi:"osVersion"`
+	// Indicates whether the Password Protection Warning feature is enabled
+	PasswordProtectionWarningTrigger pulumi.StringPtrInput `pulumi:"passwordProtectionWarningTrigger"`
+	// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+	RealtimeUrlCheckMode pulumi.BoolPtrInput `pulumi:"realtimeUrlCheckMode"`
+	// Represents the current value of the Safe Browsing protection level
+	SafeBrowsingProtectionLevel pulumi.StringPtrInput `pulumi:"safeBrowsingProtectionLevel"`
+	// Indicates whether the device is password-protected
+	ScreenLockSecured pulumi.BoolPtrInput `pulumi:"screenLockSecured"`
+	// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+	SiteIsolationEnabled pulumi.BoolPtrInput `pulumi:"siteIsolationEnabled"`
+}
+
+func (DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput {
+	return i.ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput)
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return i.ToDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput).ToDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrInput is an input type that accepts DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs, DeviceAssuranceMacosThirdPartySignalProvidersDtcPtr and DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrInput` via:
+//
+//	        DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput
+}
+
+type deviceAssuranceMacosThirdPartySignalProvidersDtcPtrType DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs
+
+func DeviceAssuranceMacosThirdPartySignalProvidersDtcPtr(v *DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs) DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrInput {
+	return (*deviceAssuranceMacosThirdPartySignalProvidersDtcPtrType)(v)
+}
+
+func (*deviceAssuranceMacosThirdPartySignalProvidersDtcPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (i *deviceAssuranceMacosThirdPartySignalProvidersDtcPtrType) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return i.ToDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceMacosThirdPartySignalProvidersDtcPtrType) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ToDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceMacosThirdPartySignalProvidersDtc) *DeviceAssuranceMacosThirdPartySignalProvidersDtc {
+		return &v
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+// Current version of the Chrome Browser
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) BrowserVersion() DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDtc) *DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion {
+		return v.BrowserVersion
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Indicates if a software stack is used to communicate with the DNS server
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) BuiltInDnsClientEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool { return v.BuiltInDnsClientEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) ChromeRemoteDesktopAppBlocked() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool { return v.ChromeRemoteDesktopAppBlocked }).(pulumi.BoolPtrOutput)
+}
+
+// Enrollment domain of the customer that is currently managing the device
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) DeviceEnrollmentDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDtc) *string { return v.DeviceEnrollmentDomain }).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the main disk is encrypted
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) DiskEncrypted() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool { return v.DiskEncrypted }).(pulumi.BoolPtrOutput)
+}
+
+// Represents the attestation strength used by the Chrome Verified Access API
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) KeyTrustLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDtc) *string { return v.KeyTrustLevel }).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether a firewall is enabled at the OS-level on the device
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) OsFirewall() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool { return v.OsFirewall }).(pulumi.BoolPtrOutput)
+}
+
+// Current version of the operating system (maximum of three components in the versioning scheme)
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) OsVersion() DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDtc) *DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion {
+		return v.OsVersion
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Indicates whether the Password Protection Warning feature is enabled
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) PasswordProtectionWarningTrigger() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDtc) *string {
+		return v.PasswordProtectionWarningTrigger
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) RealtimeUrlCheckMode() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool { return v.RealtimeUrlCheckMode }).(pulumi.BoolPtrOutput)
+}
+
+// Represents the current value of the Safe Browsing protection level
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) SafeBrowsingProtectionLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDtc) *string { return v.SafeBrowsingProtectionLevel }).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the device is password-protected
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) ScreenLockSecured() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool { return v.ScreenLockSecured }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) SiteIsolationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool { return v.SiteIsolationEnabled }).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) Elem() DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtc) DeviceAssuranceMacosThirdPartySignalProvidersDtc {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceMacosThirdPartySignalProvidersDtc
+		return ret
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput)
+}
+
+// Current version of the Chrome Browser
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) BrowserVersion() DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtc) *DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion {
+		if v == nil {
+			return nil
+		}
+		return v.BrowserVersion
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Indicates if a software stack is used to communicate with the DNS server
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) BuiltInDnsClientEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.BuiltInDnsClientEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) ChromeRemoteDesktopAppBlocked() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ChromeRemoteDesktopAppBlocked
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Enrollment domain of the customer that is currently managing the device
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) DeviceEnrollmentDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DeviceEnrollmentDomain
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the main disk is encrypted
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) DiskEncrypted() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DiskEncrypted
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Represents the attestation strength used by the Chrome Verified Access API
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) KeyTrustLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.KeyTrustLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether a firewall is enabled at the OS-level on the device
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) OsFirewall() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.OsFirewall
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Current version of the operating system (maximum of three components in the versioning scheme)
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) OsVersion() DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtc) *DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion {
+		if v == nil {
+			return nil
+		}
+		return v.OsVersion
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Indicates whether the Password Protection Warning feature is enabled
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) PasswordProtectionWarningTrigger() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PasswordProtectionWarningTrigger
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) RealtimeUrlCheckMode() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.RealtimeUrlCheckMode
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Represents the current value of the Safe Browsing protection level
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) SafeBrowsingProtectionLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SafeBrowsingProtectionLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the device is password-protected
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) ScreenLockSecured() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ScreenLockSecured
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) SiteIsolationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SiteIsolationEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion struct {
+	// Minimum
+	Minimum *string `pulumi:"minimum"`
+}
+
+// DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionInput is an input type that accepts DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs and DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionInput` via:
+//
+//	DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs{...}
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs struct {
+	// Minimum
+	Minimum pulumi.StringPtrInput `pulumi:"minimum"`
+}
+
+func (DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return i.ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput)
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return i.ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput).ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrInput is an input type that accepts DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs, DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtr and DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrInput` via:
+//
+//	        DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput
+}
+
+type deviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrType DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs
+
+func DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtr(v *DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs) DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrInput {
+	return (*deviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrType)(v)
+}
+
+func (*deviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (i *deviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrType) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return i.ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrType) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion) *DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion {
+		return &v
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Minimum
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion) *string { return v.Minimum }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) Elem() DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion) DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion
+		return ret
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput)
+}
+
+// Minimum
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion struct {
+	// Minimum
+	Minimum *string `pulumi:"minimum"`
+}
+
+// DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionInput is an input type that accepts DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs and DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionInput` via:
+//
+//	DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs{...}
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutputWithContext(context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs struct {
+	// Minimum
+	Minimum pulumi.StringPtrInput `pulumi:"minimum"`
+}
+
+func (DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput {
+	return i.ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput)
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return i.ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput).ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrInput is an input type that accepts DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs, DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtr and DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrInput` via:
+//
+//	        DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput
+	ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput
+}
+
+type deviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrType DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs
+
+func DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtr(v *DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs) DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrInput {
+	return (*deviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrType)(v)
+}
+
+func (*deviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (i *deviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrType) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return i.ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrType) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion) *DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion {
+		return &v
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Minimum
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion) *string { return v.Minimum }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput() DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput) ToDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput) Elem() DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion) DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion
+		return ret
+	}).(DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput)
+}
+
+// Minimum
+func (o DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceWindowsDiskEncryptionType struct {
+	// Include
+	Includes []string `pulumi:"includes"`
+}
+
+// DeviceAssuranceWindowsDiskEncryptionTypeInput is an input type that accepts DeviceAssuranceWindowsDiskEncryptionTypeArgs and DeviceAssuranceWindowsDiskEncryptionTypeOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsDiskEncryptionTypeInput` via:
+//
+//	DeviceAssuranceWindowsDiskEncryptionTypeArgs{...}
+type DeviceAssuranceWindowsDiskEncryptionTypeInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsDiskEncryptionTypeOutput() DeviceAssuranceWindowsDiskEncryptionTypeOutput
+	ToDeviceAssuranceWindowsDiskEncryptionTypeOutputWithContext(context.Context) DeviceAssuranceWindowsDiskEncryptionTypeOutput
+}
+
+type DeviceAssuranceWindowsDiskEncryptionTypeArgs struct {
+	// Include
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (DeviceAssuranceWindowsDiskEncryptionTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsDiskEncryptionType)(nil)).Elem()
+}
+
+func (i DeviceAssuranceWindowsDiskEncryptionTypeArgs) ToDeviceAssuranceWindowsDiskEncryptionTypeOutput() DeviceAssuranceWindowsDiskEncryptionTypeOutput {
+	return i.ToDeviceAssuranceWindowsDiskEncryptionTypeOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsDiskEncryptionTypeArgs) ToDeviceAssuranceWindowsDiskEncryptionTypeOutputWithContext(ctx context.Context) DeviceAssuranceWindowsDiskEncryptionTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsDiskEncryptionTypeOutput)
+}
+
+func (i DeviceAssuranceWindowsDiskEncryptionTypeArgs) ToDeviceAssuranceWindowsDiskEncryptionTypePtrOutput() DeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return i.ToDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsDiskEncryptionTypeArgs) ToDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsDiskEncryptionTypeOutput).ToDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceWindowsDiskEncryptionTypePtrInput is an input type that accepts DeviceAssuranceWindowsDiskEncryptionTypeArgs, DeviceAssuranceWindowsDiskEncryptionTypePtr and DeviceAssuranceWindowsDiskEncryptionTypePtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsDiskEncryptionTypePtrInput` via:
+//
+//	        DeviceAssuranceWindowsDiskEncryptionTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceWindowsDiskEncryptionTypePtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsDiskEncryptionTypePtrOutput() DeviceAssuranceWindowsDiskEncryptionTypePtrOutput
+	ToDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(context.Context) DeviceAssuranceWindowsDiskEncryptionTypePtrOutput
+}
+
+type deviceAssuranceWindowsDiskEncryptionTypePtrType DeviceAssuranceWindowsDiskEncryptionTypeArgs
+
+func DeviceAssuranceWindowsDiskEncryptionTypePtr(v *DeviceAssuranceWindowsDiskEncryptionTypeArgs) DeviceAssuranceWindowsDiskEncryptionTypePtrInput {
+	return (*deviceAssuranceWindowsDiskEncryptionTypePtrType)(v)
+}
+
+func (*deviceAssuranceWindowsDiskEncryptionTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsDiskEncryptionType)(nil)).Elem()
+}
+
+func (i *deviceAssuranceWindowsDiskEncryptionTypePtrType) ToDeviceAssuranceWindowsDiskEncryptionTypePtrOutput() DeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return i.ToDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceWindowsDiskEncryptionTypePtrType) ToDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsDiskEncryptionTypePtrOutput)
+}
+
+type DeviceAssuranceWindowsDiskEncryptionTypeOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsDiskEncryptionTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsDiskEncryptionType)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsDiskEncryptionTypeOutput) ToDeviceAssuranceWindowsDiskEncryptionTypeOutput() DeviceAssuranceWindowsDiskEncryptionTypeOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsDiskEncryptionTypeOutput) ToDeviceAssuranceWindowsDiskEncryptionTypeOutputWithContext(ctx context.Context) DeviceAssuranceWindowsDiskEncryptionTypeOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsDiskEncryptionTypeOutput) ToDeviceAssuranceWindowsDiskEncryptionTypePtrOutput() DeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return o.ToDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceWindowsDiskEncryptionTypeOutput) ToDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceWindowsDiskEncryptionType) *DeviceAssuranceWindowsDiskEncryptionType {
+		return &v
+	}).(DeviceAssuranceWindowsDiskEncryptionTypePtrOutput)
+}
+
+// Include
+func (o DeviceAssuranceWindowsDiskEncryptionTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsDiskEncryptionType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type DeviceAssuranceWindowsDiskEncryptionTypePtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsDiskEncryptionTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsDiskEncryptionType)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsDiskEncryptionTypePtrOutput) ToDeviceAssuranceWindowsDiskEncryptionTypePtrOutput() DeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsDiskEncryptionTypePtrOutput) ToDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsDiskEncryptionTypePtrOutput) Elem() DeviceAssuranceWindowsDiskEncryptionTypeOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsDiskEncryptionType) DeviceAssuranceWindowsDiskEncryptionType {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceWindowsDiskEncryptionType
+		return ret
+	}).(DeviceAssuranceWindowsDiskEncryptionTypeOutput)
+}
+
+// Include
+func (o DeviceAssuranceWindowsDiskEncryptionTypePtrOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsDiskEncryptionType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Includes
+	}).(pulumi.StringArrayOutput)
+}
+
+type DeviceAssuranceWindowsGracePeriod struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry *string `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type *string `pulumi:"type"`
+}
+
+// DeviceAssuranceWindowsGracePeriodInput is an input type that accepts DeviceAssuranceWindowsGracePeriodArgs and DeviceAssuranceWindowsGracePeriodOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsGracePeriodInput` via:
+//
+//	DeviceAssuranceWindowsGracePeriodArgs{...}
+type DeviceAssuranceWindowsGracePeriodInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsGracePeriodOutput() DeviceAssuranceWindowsGracePeriodOutput
+	ToDeviceAssuranceWindowsGracePeriodOutputWithContext(context.Context) DeviceAssuranceWindowsGracePeriodOutput
+}
+
+type DeviceAssuranceWindowsGracePeriodArgs struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry pulumi.StringPtrInput `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (DeviceAssuranceWindowsGracePeriodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsGracePeriod)(nil)).Elem()
+}
+
+func (i DeviceAssuranceWindowsGracePeriodArgs) ToDeviceAssuranceWindowsGracePeriodOutput() DeviceAssuranceWindowsGracePeriodOutput {
+	return i.ToDeviceAssuranceWindowsGracePeriodOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsGracePeriodArgs) ToDeviceAssuranceWindowsGracePeriodOutputWithContext(ctx context.Context) DeviceAssuranceWindowsGracePeriodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsGracePeriodOutput)
+}
+
+func (i DeviceAssuranceWindowsGracePeriodArgs) ToDeviceAssuranceWindowsGracePeriodPtrOutput() DeviceAssuranceWindowsGracePeriodPtrOutput {
+	return i.ToDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsGracePeriodArgs) ToDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsGracePeriodOutput).ToDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceWindowsGracePeriodPtrInput is an input type that accepts DeviceAssuranceWindowsGracePeriodArgs, DeviceAssuranceWindowsGracePeriodPtr and DeviceAssuranceWindowsGracePeriodPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsGracePeriodPtrInput` via:
+//
+//	        DeviceAssuranceWindowsGracePeriodArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceWindowsGracePeriodPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsGracePeriodPtrOutput() DeviceAssuranceWindowsGracePeriodPtrOutput
+	ToDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(context.Context) DeviceAssuranceWindowsGracePeriodPtrOutput
+}
+
+type deviceAssuranceWindowsGracePeriodPtrType DeviceAssuranceWindowsGracePeriodArgs
+
+func DeviceAssuranceWindowsGracePeriodPtr(v *DeviceAssuranceWindowsGracePeriodArgs) DeviceAssuranceWindowsGracePeriodPtrInput {
+	return (*deviceAssuranceWindowsGracePeriodPtrType)(v)
+}
+
+func (*deviceAssuranceWindowsGracePeriodPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsGracePeriod)(nil)).Elem()
+}
+
+func (i *deviceAssuranceWindowsGracePeriodPtrType) ToDeviceAssuranceWindowsGracePeriodPtrOutput() DeviceAssuranceWindowsGracePeriodPtrOutput {
+	return i.ToDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceWindowsGracePeriodPtrType) ToDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsGracePeriodPtrOutput)
+}
+
+type DeviceAssuranceWindowsGracePeriodOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsGracePeriodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsGracePeriod)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsGracePeriodOutput) ToDeviceAssuranceWindowsGracePeriodOutput() DeviceAssuranceWindowsGracePeriodOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsGracePeriodOutput) ToDeviceAssuranceWindowsGracePeriodOutputWithContext(ctx context.Context) DeviceAssuranceWindowsGracePeriodOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsGracePeriodOutput) ToDeviceAssuranceWindowsGracePeriodPtrOutput() DeviceAssuranceWindowsGracePeriodPtrOutput {
+	return o.ToDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceWindowsGracePeriodOutput) ToDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsGracePeriodPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceWindowsGracePeriod) *DeviceAssuranceWindowsGracePeriod {
+		return &v
+	}).(DeviceAssuranceWindowsGracePeriodPtrOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o DeviceAssuranceWindowsGracePeriodOutput) Expiry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsGracePeriod) *string { return v.Expiry }).(pulumi.StringPtrOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o DeviceAssuranceWindowsGracePeriodOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsGracePeriod) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceWindowsGracePeriodPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsGracePeriodPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsGracePeriod)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsGracePeriodPtrOutput) ToDeviceAssuranceWindowsGracePeriodPtrOutput() DeviceAssuranceWindowsGracePeriodPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsGracePeriodPtrOutput) ToDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsGracePeriodPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsGracePeriodPtrOutput) Elem() DeviceAssuranceWindowsGracePeriodOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsGracePeriod) DeviceAssuranceWindowsGracePeriod {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceWindowsGracePeriod
+		return ret
+	}).(DeviceAssuranceWindowsGracePeriodOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o DeviceAssuranceWindowsGracePeriodPtrOutput) Expiry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Expiry
+	}).(pulumi.StringPtrOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o DeviceAssuranceWindowsGracePeriodPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceWindowsOsVersion struct {
+	// Minimum
+	Minimum *string `pulumi:"minimum"`
+}
+
+// DeviceAssuranceWindowsOsVersionInput is an input type that accepts DeviceAssuranceWindowsOsVersionArgs and DeviceAssuranceWindowsOsVersionOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsOsVersionInput` via:
+//
+//	DeviceAssuranceWindowsOsVersionArgs{...}
+type DeviceAssuranceWindowsOsVersionInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsOsVersionOutput() DeviceAssuranceWindowsOsVersionOutput
+	ToDeviceAssuranceWindowsOsVersionOutputWithContext(context.Context) DeviceAssuranceWindowsOsVersionOutput
+}
+
+type DeviceAssuranceWindowsOsVersionArgs struct {
+	// Minimum
+	Minimum pulumi.StringPtrInput `pulumi:"minimum"`
+}
+
+func (DeviceAssuranceWindowsOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsOsVersion)(nil)).Elem()
+}
+
+func (i DeviceAssuranceWindowsOsVersionArgs) ToDeviceAssuranceWindowsOsVersionOutput() DeviceAssuranceWindowsOsVersionOutput {
+	return i.ToDeviceAssuranceWindowsOsVersionOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsOsVersionArgs) ToDeviceAssuranceWindowsOsVersionOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsOsVersionOutput)
+}
+
+func (i DeviceAssuranceWindowsOsVersionArgs) ToDeviceAssuranceWindowsOsVersionPtrOutput() DeviceAssuranceWindowsOsVersionPtrOutput {
+	return i.ToDeviceAssuranceWindowsOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsOsVersionArgs) ToDeviceAssuranceWindowsOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsOsVersionOutput).ToDeviceAssuranceWindowsOsVersionPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceWindowsOsVersionPtrInput is an input type that accepts DeviceAssuranceWindowsOsVersionArgs, DeviceAssuranceWindowsOsVersionPtr and DeviceAssuranceWindowsOsVersionPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsOsVersionPtrInput` via:
+//
+//	        DeviceAssuranceWindowsOsVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceWindowsOsVersionPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsOsVersionPtrOutput() DeviceAssuranceWindowsOsVersionPtrOutput
+	ToDeviceAssuranceWindowsOsVersionPtrOutputWithContext(context.Context) DeviceAssuranceWindowsOsVersionPtrOutput
+}
+
+type deviceAssuranceWindowsOsVersionPtrType DeviceAssuranceWindowsOsVersionArgs
+
+func DeviceAssuranceWindowsOsVersionPtr(v *DeviceAssuranceWindowsOsVersionArgs) DeviceAssuranceWindowsOsVersionPtrInput {
+	return (*deviceAssuranceWindowsOsVersionPtrType)(v)
+}
+
+func (*deviceAssuranceWindowsOsVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsOsVersion)(nil)).Elem()
+}
+
+func (i *deviceAssuranceWindowsOsVersionPtrType) ToDeviceAssuranceWindowsOsVersionPtrOutput() DeviceAssuranceWindowsOsVersionPtrOutput {
+	return i.ToDeviceAssuranceWindowsOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceWindowsOsVersionPtrType) ToDeviceAssuranceWindowsOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsOsVersionPtrOutput)
+}
+
+type DeviceAssuranceWindowsOsVersionOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsOsVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsOsVersionOutput) ToDeviceAssuranceWindowsOsVersionOutput() DeviceAssuranceWindowsOsVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsOsVersionOutput) ToDeviceAssuranceWindowsOsVersionOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsOsVersionOutput) ToDeviceAssuranceWindowsOsVersionPtrOutput() DeviceAssuranceWindowsOsVersionPtrOutput {
+	return o.ToDeviceAssuranceWindowsOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceWindowsOsVersionOutput) ToDeviceAssuranceWindowsOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceWindowsOsVersion) *DeviceAssuranceWindowsOsVersion {
+		return &v
+	}).(DeviceAssuranceWindowsOsVersionPtrOutput)
+}
+
+// Minimum
+func (o DeviceAssuranceWindowsOsVersionOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsOsVersion) *string { return v.Minimum }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceWindowsOsVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsOsVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsOsVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsOsVersionPtrOutput) ToDeviceAssuranceWindowsOsVersionPtrOutput() DeviceAssuranceWindowsOsVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsOsVersionPtrOutput) ToDeviceAssuranceWindowsOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsOsVersionPtrOutput) Elem() DeviceAssuranceWindowsOsVersionOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsOsVersion) DeviceAssuranceWindowsOsVersion {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceWindowsOsVersion
+		return ret
+	}).(DeviceAssuranceWindowsOsVersionOutput)
+}
+
+// Minimum
+func (o DeviceAssuranceWindowsOsVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsOsVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceWindowsOsVersionConstraint struct {
+	// Contains the necessary properties for a dynamic OS version requirement
+	DynamicVersionRequirement *DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement `pulumi:"dynamicVersionRequirement"`
+	// Indicates the major OS version
+	MajorVersionConstraint *string `pulumi:"majorVersionConstraint"`
+	// The device version must be equal to or newer than the specified version
+	Minimum *string `pulumi:"minimum"`
+}
+
+// DeviceAssuranceWindowsOsVersionConstraintInput is an input type that accepts DeviceAssuranceWindowsOsVersionConstraintArgs and DeviceAssuranceWindowsOsVersionConstraintOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsOsVersionConstraintInput` via:
+//
+//	DeviceAssuranceWindowsOsVersionConstraintArgs{...}
+type DeviceAssuranceWindowsOsVersionConstraintInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsOsVersionConstraintOutput() DeviceAssuranceWindowsOsVersionConstraintOutput
+	ToDeviceAssuranceWindowsOsVersionConstraintOutputWithContext(context.Context) DeviceAssuranceWindowsOsVersionConstraintOutput
+}
+
+type DeviceAssuranceWindowsOsVersionConstraintArgs struct {
+	// Contains the necessary properties for a dynamic OS version requirement
+	DynamicVersionRequirement DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrInput `pulumi:"dynamicVersionRequirement"`
+	// Indicates the major OS version
+	MajorVersionConstraint pulumi.StringPtrInput `pulumi:"majorVersionConstraint"`
+	// The device version must be equal to or newer than the specified version
+	Minimum pulumi.StringPtrInput `pulumi:"minimum"`
+}
+
+func (DeviceAssuranceWindowsOsVersionConstraintArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsOsVersionConstraint)(nil)).Elem()
+}
+
+func (i DeviceAssuranceWindowsOsVersionConstraintArgs) ToDeviceAssuranceWindowsOsVersionConstraintOutput() DeviceAssuranceWindowsOsVersionConstraintOutput {
+	return i.ToDeviceAssuranceWindowsOsVersionConstraintOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsOsVersionConstraintArgs) ToDeviceAssuranceWindowsOsVersionConstraintOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionConstraintOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsOsVersionConstraintOutput)
+}
+
+// DeviceAssuranceWindowsOsVersionConstraintArrayInput is an input type that accepts DeviceAssuranceWindowsOsVersionConstraintArray and DeviceAssuranceWindowsOsVersionConstraintArrayOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsOsVersionConstraintArrayInput` via:
+//
+//	DeviceAssuranceWindowsOsVersionConstraintArray{ DeviceAssuranceWindowsOsVersionConstraintArgs{...} }
+type DeviceAssuranceWindowsOsVersionConstraintArrayInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsOsVersionConstraintArrayOutput() DeviceAssuranceWindowsOsVersionConstraintArrayOutput
+	ToDeviceAssuranceWindowsOsVersionConstraintArrayOutputWithContext(context.Context) DeviceAssuranceWindowsOsVersionConstraintArrayOutput
+}
+
+type DeviceAssuranceWindowsOsVersionConstraintArray []DeviceAssuranceWindowsOsVersionConstraintInput
+
+func (DeviceAssuranceWindowsOsVersionConstraintArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DeviceAssuranceWindowsOsVersionConstraint)(nil)).Elem()
+}
+
+func (i DeviceAssuranceWindowsOsVersionConstraintArray) ToDeviceAssuranceWindowsOsVersionConstraintArrayOutput() DeviceAssuranceWindowsOsVersionConstraintArrayOutput {
+	return i.ToDeviceAssuranceWindowsOsVersionConstraintArrayOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsOsVersionConstraintArray) ToDeviceAssuranceWindowsOsVersionConstraintArrayOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionConstraintArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsOsVersionConstraintArrayOutput)
+}
+
+type DeviceAssuranceWindowsOsVersionConstraintOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsOsVersionConstraintOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsOsVersionConstraint)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsOsVersionConstraintOutput) ToDeviceAssuranceWindowsOsVersionConstraintOutput() DeviceAssuranceWindowsOsVersionConstraintOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsOsVersionConstraintOutput) ToDeviceAssuranceWindowsOsVersionConstraintOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionConstraintOutput {
+	return o
+}
+
+// Contains the necessary properties for a dynamic OS version requirement
+func (o DeviceAssuranceWindowsOsVersionConstraintOutput) DynamicVersionRequirement() DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsOsVersionConstraint) *DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement {
+		return v.DynamicVersionRequirement
+	}).(DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput)
+}
+
+// Indicates the major OS version
+func (o DeviceAssuranceWindowsOsVersionConstraintOutput) MajorVersionConstraint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsOsVersionConstraint) *string { return v.MajorVersionConstraint }).(pulumi.StringPtrOutput)
+}
+
+// The device version must be equal to or newer than the specified version
+func (o DeviceAssuranceWindowsOsVersionConstraintOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsOsVersionConstraint) *string { return v.Minimum }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceWindowsOsVersionConstraintArrayOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsOsVersionConstraintArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DeviceAssuranceWindowsOsVersionConstraint)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsOsVersionConstraintArrayOutput) ToDeviceAssuranceWindowsOsVersionConstraintArrayOutput() DeviceAssuranceWindowsOsVersionConstraintArrayOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsOsVersionConstraintArrayOutput) ToDeviceAssuranceWindowsOsVersionConstraintArrayOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionConstraintArrayOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsOsVersionConstraintArrayOutput) Index(i pulumi.IntInput) DeviceAssuranceWindowsOsVersionConstraintOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DeviceAssuranceWindowsOsVersionConstraint {
+		return vs[0].([]DeviceAssuranceWindowsOsVersionConstraint)[vs[1].(int)]
+	}).(DeviceAssuranceWindowsOsVersionConstraintOutput)
+}
+
+type DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement struct {
+	// Indicates the distance from the latest major version
+	DistanceFromLatestMajor *int `pulumi:"distanceFromLatestMajor"`
+	// Indicates whether the device needs to be on the latest security patch
+	LatestSecurityPatch *bool `pulumi:"latestSecurityPatch"`
+	// Indicates the type of the dynamic OS version requirement
+	Type *string `pulumi:"type"`
+}
+
+// DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementInput is an input type that accepts DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementArgs and DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementInput` via:
+//
+//	DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementArgs{...}
+type DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput() DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput
+	ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutputWithContext(context.Context) DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput
+}
+
+type DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementArgs struct {
+	// Indicates the distance from the latest major version
+	DistanceFromLatestMajor pulumi.IntPtrInput `pulumi:"distanceFromLatestMajor"`
+	// Indicates whether the device needs to be on the latest security patch
+	LatestSecurityPatch pulumi.BoolPtrInput `pulumi:"latestSecurityPatch"`
+	// Indicates the type of the dynamic OS version requirement
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementArgs) ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput() DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput {
+	return i.ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementArgs) ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput)
+}
+
+func (i DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementArgs) ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput() DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput {
+	return i.ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementArgs) ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput).ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrInput is an input type that accepts DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementArgs, DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtr and DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrInput` via:
+//
+//	        DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput() DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput
+	ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutputWithContext(context.Context) DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput
+}
+
+type deviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrType DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementArgs
+
+func DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtr(v *DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementArgs) DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrInput {
+	return (*deviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrType)(v)
+}
+
+func (*deviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i *deviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrType) ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput() DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput {
+	return i.ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrType) ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput)
+}
+
+type DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput) ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput() DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput) ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput) ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput() DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput {
+	return o.ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput) ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement) *DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement {
+		return &v
+	}).(DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput)
+}
+
+// Indicates the distance from the latest major version
+func (o DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput) DistanceFromLatestMajor() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement) *int {
+		return v.DistanceFromLatestMajor
+	}).(pulumi.IntPtrOutput)
+}
+
+// Indicates whether the device needs to be on the latest security patch
+func (o DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput) LatestSecurityPatch() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement) *bool {
+		return v.LatestSecurityPatch
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates the type of the dynamic OS version requirement
+func (o DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput) ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput() DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput) ToDeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput) Elem() DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement) DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement
+		return ret
+	}).(DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput)
+}
+
+// Indicates the distance from the latest major version
+func (o DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput) DistanceFromLatestMajor() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement) *int {
+		if v == nil {
+			return nil
+		}
+		return v.DistanceFromLatestMajor
+	}).(pulumi.IntPtrOutput)
+}
+
+// Indicates whether the device needs to be on the latest security patch
+func (o DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput) LatestSecurityPatch() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.LatestSecurityPatch
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates the type of the dynamic OS version requirement
+func (o DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceWindowsScreenLockType struct {
+	// Include
+	Includes []string `pulumi:"includes"`
+}
+
+// DeviceAssuranceWindowsScreenLockTypeInput is an input type that accepts DeviceAssuranceWindowsScreenLockTypeArgs and DeviceAssuranceWindowsScreenLockTypeOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsScreenLockTypeInput` via:
+//
+//	DeviceAssuranceWindowsScreenLockTypeArgs{...}
+type DeviceAssuranceWindowsScreenLockTypeInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsScreenLockTypeOutput() DeviceAssuranceWindowsScreenLockTypeOutput
+	ToDeviceAssuranceWindowsScreenLockTypeOutputWithContext(context.Context) DeviceAssuranceWindowsScreenLockTypeOutput
+}
+
+type DeviceAssuranceWindowsScreenLockTypeArgs struct {
+	// Include
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (DeviceAssuranceWindowsScreenLockTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsScreenLockType)(nil)).Elem()
+}
+
+func (i DeviceAssuranceWindowsScreenLockTypeArgs) ToDeviceAssuranceWindowsScreenLockTypeOutput() DeviceAssuranceWindowsScreenLockTypeOutput {
+	return i.ToDeviceAssuranceWindowsScreenLockTypeOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsScreenLockTypeArgs) ToDeviceAssuranceWindowsScreenLockTypeOutputWithContext(ctx context.Context) DeviceAssuranceWindowsScreenLockTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsScreenLockTypeOutput)
+}
+
+func (i DeviceAssuranceWindowsScreenLockTypeArgs) ToDeviceAssuranceWindowsScreenLockTypePtrOutput() DeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return i.ToDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsScreenLockTypeArgs) ToDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsScreenLockTypeOutput).ToDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceWindowsScreenLockTypePtrInput is an input type that accepts DeviceAssuranceWindowsScreenLockTypeArgs, DeviceAssuranceWindowsScreenLockTypePtr and DeviceAssuranceWindowsScreenLockTypePtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsScreenLockTypePtrInput` via:
+//
+//	        DeviceAssuranceWindowsScreenLockTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceWindowsScreenLockTypePtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsScreenLockTypePtrOutput() DeviceAssuranceWindowsScreenLockTypePtrOutput
+	ToDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(context.Context) DeviceAssuranceWindowsScreenLockTypePtrOutput
+}
+
+type deviceAssuranceWindowsScreenLockTypePtrType DeviceAssuranceWindowsScreenLockTypeArgs
+
+func DeviceAssuranceWindowsScreenLockTypePtr(v *DeviceAssuranceWindowsScreenLockTypeArgs) DeviceAssuranceWindowsScreenLockTypePtrInput {
+	return (*deviceAssuranceWindowsScreenLockTypePtrType)(v)
+}
+
+func (*deviceAssuranceWindowsScreenLockTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsScreenLockType)(nil)).Elem()
+}
+
+func (i *deviceAssuranceWindowsScreenLockTypePtrType) ToDeviceAssuranceWindowsScreenLockTypePtrOutput() DeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return i.ToDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceWindowsScreenLockTypePtrType) ToDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsScreenLockTypePtrOutput)
+}
+
+type DeviceAssuranceWindowsScreenLockTypeOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsScreenLockTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsScreenLockType)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsScreenLockTypeOutput) ToDeviceAssuranceWindowsScreenLockTypeOutput() DeviceAssuranceWindowsScreenLockTypeOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsScreenLockTypeOutput) ToDeviceAssuranceWindowsScreenLockTypeOutputWithContext(ctx context.Context) DeviceAssuranceWindowsScreenLockTypeOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsScreenLockTypeOutput) ToDeviceAssuranceWindowsScreenLockTypePtrOutput() DeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return o.ToDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceWindowsScreenLockTypeOutput) ToDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceWindowsScreenLockType) *DeviceAssuranceWindowsScreenLockType {
+		return &v
+	}).(DeviceAssuranceWindowsScreenLockTypePtrOutput)
+}
+
+// Include
+func (o DeviceAssuranceWindowsScreenLockTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsScreenLockType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type DeviceAssuranceWindowsScreenLockTypePtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsScreenLockTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsScreenLockType)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsScreenLockTypePtrOutput) ToDeviceAssuranceWindowsScreenLockTypePtrOutput() DeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsScreenLockTypePtrOutput) ToDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsScreenLockTypePtrOutput) Elem() DeviceAssuranceWindowsScreenLockTypeOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsScreenLockType) DeviceAssuranceWindowsScreenLockType {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceWindowsScreenLockType
+		return ret
+	}).(DeviceAssuranceWindowsScreenLockTypeOutput)
+}
+
+// Include
+func (o DeviceAssuranceWindowsScreenLockTypePtrOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsScreenLockType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Includes
+	}).(pulumi.StringArrayOutput)
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProviders struct {
+	// Device Posture IdP provider
+	DevicePostureIdP *DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP `pulumi:"devicePostureIdP"`
+	// Google Chrome Device Trust Connector provider
+	Dtc *DeviceAssuranceWindowsThirdPartySignalProvidersDtc `pulumi:"dtc"`
+}
+
+// DeviceAssuranceWindowsThirdPartySignalProvidersInput is an input type that accepts DeviceAssuranceWindowsThirdPartySignalProvidersArgs and DeviceAssuranceWindowsThirdPartySignalProvidersOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsThirdPartySignalProvidersInput` via:
+//
+//	DeviceAssuranceWindowsThirdPartySignalProvidersArgs{...}
+type DeviceAssuranceWindowsThirdPartySignalProvidersInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersOutput() DeviceAssuranceWindowsThirdPartySignalProvidersOutput
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersOutputWithContext(context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersOutput
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersArgs struct {
+	// Device Posture IdP provider
+	DevicePostureIdP DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrInput `pulumi:"devicePostureIdP"`
+	// Google Chrome Device Trust Connector provider
+	Dtc DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrInput `pulumi:"dtc"`
+}
+
+func (DeviceAssuranceWindowsThirdPartySignalProvidersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersOutput() DeviceAssuranceWindowsThirdPartySignalProvidersOutput {
+	return i.ToDeviceAssuranceWindowsThirdPartySignalProvidersOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsThirdPartySignalProvidersOutput)
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return i.ToDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsThirdPartySignalProvidersOutput).ToDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceWindowsThirdPartySignalProvidersPtrInput is an input type that accepts DeviceAssuranceWindowsThirdPartySignalProvidersArgs, DeviceAssuranceWindowsThirdPartySignalProvidersPtr and DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsThirdPartySignalProvidersPtrInput` via:
+//
+//	        DeviceAssuranceWindowsThirdPartySignalProvidersArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceWindowsThirdPartySignalProvidersPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput
+}
+
+type deviceAssuranceWindowsThirdPartySignalProvidersPtrType DeviceAssuranceWindowsThirdPartySignalProvidersArgs
+
+func DeviceAssuranceWindowsThirdPartySignalProvidersPtr(v *DeviceAssuranceWindowsThirdPartySignalProvidersArgs) DeviceAssuranceWindowsThirdPartySignalProvidersPtrInput {
+	return (*deviceAssuranceWindowsThirdPartySignalProvidersPtrType)(v)
+}
+
+func (*deviceAssuranceWindowsThirdPartySignalProvidersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i *deviceAssuranceWindowsThirdPartySignalProvidersPtrType) ToDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return i.ToDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceWindowsThirdPartySignalProvidersPtrType) ToDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput)
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsThirdPartySignalProvidersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersOutput() DeviceAssuranceWindowsThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return o.ToDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceWindowsThirdPartySignalProviders) *DeviceAssuranceWindowsThirdPartySignalProviders {
+		return &v
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput)
+}
+
+// Device Posture IdP provider
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersOutput) DevicePostureIdP() DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProviders) *DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP {
+		return v.DevicePostureIdP
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Google Chrome Device Trust Connector provider
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersOutput) Dtc() DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProviders) *DeviceAssuranceWindowsThirdPartySignalProvidersDtc {
+		return v.Dtc
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput) Elem() DeviceAssuranceWindowsThirdPartySignalProvidersOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProviders) DeviceAssuranceWindowsThirdPartySignalProviders {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceWindowsThirdPartySignalProviders
+		return ret
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersOutput)
+}
+
+// Device Posture IdP provider
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput) DevicePostureIdP() DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProviders) *DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP {
+		if v == nil {
+			return nil
+		}
+		return v.DevicePostureIdP
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Google Chrome Device Trust Connector provider
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput) Dtc() DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProviders) *DeviceAssuranceWindowsThirdPartySignalProvidersDtc {
+		if v == nil {
+			return nil
+		}
+		return v.Dtc
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant *bool `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed *bool `pulumi:"managed"`
+}
+
+// DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPInput is an input type that accepts DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs and DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPInput` via:
+//
+//	DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs{...}
+type DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant pulumi.BoolPtrInput `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed pulumi.BoolPtrInput `pulumi:"managed"`
+}
+
+func (DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput {
+	return i.ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput).ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrInput is an input type that accepts DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs, DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtr and DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrInput` via:
+//
+//	        DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput
+}
+
+type deviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrType DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs
+
+func DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtr(v *DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs) DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrInput {
+	return (*deviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrType)(v)
+}
+
+func (*deviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i *deviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrType) ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrType) ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP) *DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP {
+		return &v
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput) Compliant() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP) *bool { return v.Compliant }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput) Managed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP) *bool { return v.Managed }).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput) Elem() DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP) DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP
+		return ret
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput) Compliant() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Compliant
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput) Managed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Managed
+	}).(pulumi.BoolPtrOutput)
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtc struct {
+	// Indicates whether antivirus software is enabled
+	AntivirusEnabled *bool `pulumi:"antivirusEnabled"`
+	// Current version of the Chrome Browser
+	BrowserVersion *DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion `pulumi:"browserVersion"`
+	// Indicates if a software stack is used to communicate with the DNS server
+	BuiltInDnsClientEnabled *bool `pulumi:"builtInDnsClientEnabled"`
+	// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+	ChromeRemoteDesktopAppBlocked *bool `pulumi:"chromeRemoteDesktopAppBlocked"`
+	// Agent ID of an installed CrowdStrike agent
+	CrowdStrikeAgentId *string `pulumi:"crowdStrikeAgentId"`
+	// Customer ID of an installed CrowdStrike agent
+	CrowdStrikeCustomerId *string `pulumi:"crowdStrikeCustomerId"`
+	// Enrollment domain of the customer that is currently managing the device
+	DeviceEnrollmentDomain *string `pulumi:"deviceEnrollmentDomain"`
+	// Indicates whether the main disk is encrypted
+	DiskEncrypted *bool `pulumi:"diskEncrypted"`
+	// Represents the attestation strength used by the Chrome Verified Access API
+	KeyTrustLevel *string `pulumi:"keyTrustLevel"`
+	// Indicates whether a firewall is enabled at the OS-level on the device
+	OsFirewall *bool `pulumi:"osFirewall"`
+	// Current version of the operating system (maximum of four components in the versioning scheme)
+	OsVersion *DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion `pulumi:"osVersion"`
+	// Indicates whether the Password Protection Warning feature is enabled
+	PasswordProtectionWarningTrigger *string `pulumi:"passwordProtectionWarningTrigger"`
+	// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+	RealtimeUrlCheckMode *bool `pulumi:"realtimeUrlCheckMode"`
+	// Represents the current value of the Safe Browsing protection level
+	SafeBrowsingProtectionLevel *string `pulumi:"safeBrowsingProtectionLevel"`
+	// Indicates whether the device is password-protected
+	ScreenLockSecured *bool `pulumi:"screenLockSecured"`
+	// Indicates whether the device's startup software has its Secure Boot feature enabled
+	SecureBootEnabled *bool `pulumi:"secureBootEnabled"`
+	// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+	SiteIsolationEnabled *bool `pulumi:"siteIsolationEnabled"`
+	// Indicates whether Chrome is blocking third-party software injection
+	ThirdPartyBlockingEnabled *bool `pulumi:"thirdPartyBlockingEnabled"`
+	// Windows domain that the current machine has joined
+	WindowsMachineDomain *string `pulumi:"windowsMachineDomain"`
+	// Windows domain for the current OS user
+	WindowsUserDomain *string `pulumi:"windowsUserDomain"`
+}
+
+// DeviceAssuranceWindowsThirdPartySignalProvidersDtcInput is an input type that accepts DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs and DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsThirdPartySignalProvidersDtcInput` via:
+//
+//	DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs{...}
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutputWithContext(context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs struct {
+	// Indicates whether antivirus software is enabled
+	AntivirusEnabled pulumi.BoolPtrInput `pulumi:"antivirusEnabled"`
+	// Current version of the Chrome Browser
+	BrowserVersion DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrInput `pulumi:"browserVersion"`
+	// Indicates if a software stack is used to communicate with the DNS server
+	BuiltInDnsClientEnabled pulumi.BoolPtrInput `pulumi:"builtInDnsClientEnabled"`
+	// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+	ChromeRemoteDesktopAppBlocked pulumi.BoolPtrInput `pulumi:"chromeRemoteDesktopAppBlocked"`
+	// Agent ID of an installed CrowdStrike agent
+	CrowdStrikeAgentId pulumi.StringPtrInput `pulumi:"crowdStrikeAgentId"`
+	// Customer ID of an installed CrowdStrike agent
+	CrowdStrikeCustomerId pulumi.StringPtrInput `pulumi:"crowdStrikeCustomerId"`
+	// Enrollment domain of the customer that is currently managing the device
+	DeviceEnrollmentDomain pulumi.StringPtrInput `pulumi:"deviceEnrollmentDomain"`
+	// Indicates whether the main disk is encrypted
+	DiskEncrypted pulumi.BoolPtrInput `pulumi:"diskEncrypted"`
+	// Represents the attestation strength used by the Chrome Verified Access API
+	KeyTrustLevel pulumi.StringPtrInput `pulumi:"keyTrustLevel"`
+	// Indicates whether a firewall is enabled at the OS-level on the device
+	OsFirewall pulumi.BoolPtrInput `pulumi:"osFirewall"`
+	// Current version of the operating system (maximum of four components in the versioning scheme)
+	OsVersion DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrInput `pulumi:"osVersion"`
+	// Indicates whether the Password Protection Warning feature is enabled
+	PasswordProtectionWarningTrigger pulumi.StringPtrInput `pulumi:"passwordProtectionWarningTrigger"`
+	// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+	RealtimeUrlCheckMode pulumi.BoolPtrInput `pulumi:"realtimeUrlCheckMode"`
+	// Represents the current value of the Safe Browsing protection level
+	SafeBrowsingProtectionLevel pulumi.StringPtrInput `pulumi:"safeBrowsingProtectionLevel"`
+	// Indicates whether the device is password-protected
+	ScreenLockSecured pulumi.BoolPtrInput `pulumi:"screenLockSecured"`
+	// Indicates whether the device's startup software has its Secure Boot feature enabled
+	SecureBootEnabled pulumi.BoolPtrInput `pulumi:"secureBootEnabled"`
+	// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+	SiteIsolationEnabled pulumi.BoolPtrInput `pulumi:"siteIsolationEnabled"`
+	// Indicates whether Chrome is blocking third-party software injection
+	ThirdPartyBlockingEnabled pulumi.BoolPtrInput `pulumi:"thirdPartyBlockingEnabled"`
+	// Windows domain that the current machine has joined
+	WindowsMachineDomain pulumi.StringPtrInput `pulumi:"windowsMachineDomain"`
+	// Windows domain for the current OS user
+	WindowsUserDomain pulumi.StringPtrInput `pulumi:"windowsUserDomain"`
+}
+
+func (DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput {
+	return i.ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput)
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return i.ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput).ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrInput is an input type that accepts DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs, DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtr and DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrInput` via:
+//
+//	        DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput
+}
+
+type deviceAssuranceWindowsThirdPartySignalProvidersDtcPtrType DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs
+
+func DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtr(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs) DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrInput {
+	return (*deviceAssuranceWindowsThirdPartySignalProvidersDtcPtrType)(v)
+}
+
+func (*deviceAssuranceWindowsThirdPartySignalProvidersDtcPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (i *deviceAssuranceWindowsThirdPartySignalProvidersDtcPtrType) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return i.ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceWindowsThirdPartySignalProvidersDtcPtrType) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return o.ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *DeviceAssuranceWindowsThirdPartySignalProvidersDtc {
+		return &v
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput)
+}
+
+// Indicates whether antivirus software is enabled
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) AntivirusEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool { return v.AntivirusEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Current version of the Chrome Browser
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) BrowserVersion() DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion {
+		return v.BrowserVersion
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Indicates if a software stack is used to communicate with the DNS server
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) BuiltInDnsClientEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool { return v.BuiltInDnsClientEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ChromeRemoteDesktopAppBlocked() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		return v.ChromeRemoteDesktopAppBlocked
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Agent ID of an installed CrowdStrike agent
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) CrowdStrikeAgentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string { return v.CrowdStrikeAgentId }).(pulumi.StringPtrOutput)
+}
+
+// Customer ID of an installed CrowdStrike agent
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) CrowdStrikeCustomerId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string { return v.CrowdStrikeCustomerId }).(pulumi.StringPtrOutput)
+}
+
+// Enrollment domain of the customer that is currently managing the device
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) DeviceEnrollmentDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string { return v.DeviceEnrollmentDomain }).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the main disk is encrypted
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) DiskEncrypted() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool { return v.DiskEncrypted }).(pulumi.BoolPtrOutput)
+}
+
+// Represents the attestation strength used by the Chrome Verified Access API
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) KeyTrustLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string { return v.KeyTrustLevel }).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether a firewall is enabled at the OS-level on the device
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) OsFirewall() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool { return v.OsFirewall }).(pulumi.BoolPtrOutput)
+}
+
+// Current version of the operating system (maximum of four components in the versioning scheme)
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) OsVersion() DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion {
+		return v.OsVersion
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Indicates whether the Password Protection Warning feature is enabled
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) PasswordProtectionWarningTrigger() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		return v.PasswordProtectionWarningTrigger
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) RealtimeUrlCheckMode() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool { return v.RealtimeUrlCheckMode }).(pulumi.BoolPtrOutput)
+}
+
+// Represents the current value of the Safe Browsing protection level
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) SafeBrowsingProtectionLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		return v.SafeBrowsingProtectionLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the device is password-protected
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ScreenLockSecured() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool { return v.ScreenLockSecured }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device's startup software has its Secure Boot feature enabled
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) SecureBootEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool { return v.SecureBootEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) SiteIsolationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool { return v.SiteIsolationEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether Chrome is blocking third-party software injection
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ThirdPartyBlockingEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool { return v.ThirdPartyBlockingEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Windows domain that the current machine has joined
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) WindowsMachineDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string { return v.WindowsMachineDomain }).(pulumi.StringPtrOutput)
+}
+
+// Windows domain for the current OS user
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) WindowsUserDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string { return v.WindowsUserDomain }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) Elem() DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) DeviceAssuranceWindowsThirdPartySignalProvidersDtc {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceWindowsThirdPartySignalProvidersDtc
+		return ret
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput)
+}
+
+// Indicates whether antivirus software is enabled
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) AntivirusEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AntivirusEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Current version of the Chrome Browser
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) BrowserVersion() DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion {
+		if v == nil {
+			return nil
+		}
+		return v.BrowserVersion
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Indicates if a software stack is used to communicate with the DNS server
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) BuiltInDnsClientEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.BuiltInDnsClientEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) ChromeRemoteDesktopAppBlocked() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ChromeRemoteDesktopAppBlocked
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Agent ID of an installed CrowdStrike agent
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) CrowdStrikeAgentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CrowdStrikeAgentId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Customer ID of an installed CrowdStrike agent
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) CrowdStrikeCustomerId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CrowdStrikeCustomerId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Enrollment domain of the customer that is currently managing the device
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) DeviceEnrollmentDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DeviceEnrollmentDomain
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the main disk is encrypted
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) DiskEncrypted() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DiskEncrypted
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Represents the attestation strength used by the Chrome Verified Access API
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) KeyTrustLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.KeyTrustLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether a firewall is enabled at the OS-level on the device
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) OsFirewall() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.OsFirewall
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Current version of the operating system (maximum of four components in the versioning scheme)
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) OsVersion() DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion {
+		if v == nil {
+			return nil
+		}
+		return v.OsVersion
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Indicates whether the Password Protection Warning feature is enabled
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) PasswordProtectionWarningTrigger() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PasswordProtectionWarningTrigger
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) RealtimeUrlCheckMode() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.RealtimeUrlCheckMode
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Represents the current value of the Safe Browsing protection level
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) SafeBrowsingProtectionLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SafeBrowsingProtectionLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the device is password-protected
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) ScreenLockSecured() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ScreenLockSecured
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device's startup software has its Secure Boot feature enabled
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) SecureBootEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SecureBootEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) SiteIsolationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SiteIsolationEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether Chrome is blocking third-party software injection
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) ThirdPartyBlockingEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ThirdPartyBlockingEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Windows domain that the current machine has joined
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) WindowsMachineDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.WindowsMachineDomain
+	}).(pulumi.StringPtrOutput)
+}
+
+// Windows domain for the current OS user
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) WindowsUserDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.WindowsUserDomain
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion struct {
+	// Minimum
+	Minimum *string `pulumi:"minimum"`
+}
+
+// DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionInput is an input type that accepts DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs and DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionInput` via:
+//
+//	DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs{...}
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs struct {
+	// Minimum
+	Minimum pulumi.StringPtrInput `pulumi:"minimum"`
+}
+
+func (DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return i.ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput)
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return i.ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput).ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrInput is an input type that accepts DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs, DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtr and DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrInput` via:
+//
+//	        DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput
+}
+
+type deviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrType DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs
+
+func DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtr(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs) DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrInput {
+	return (*deviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrType)(v)
+}
+
+func (*deviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (i *deviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrType) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return i.ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrType) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion) *DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion {
+		return &v
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Minimum
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion) *string { return v.Minimum }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput) Elem() DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion) DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion
+		return ret
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput)
+}
+
+// Minimum
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion struct {
+	// Minimum
+	Minimum *string `pulumi:"minimum"`
+}
+
+// DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionInput is an input type that accepts DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs and DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionInput` via:
+//
+//	DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs{...}
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutputWithContext(context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs struct {
+	// Minimum
+	Minimum pulumi.StringPtrInput `pulumi:"minimum"`
+}
+
+func (DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput {
+	return i.ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput)
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return i.ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput).ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx)
+}
+
+// DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrInput is an input type that accepts DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs, DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtr and DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput values.
+// You can construct a concrete instance of `DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrInput` via:
+//
+//	        DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrInput interface {
+	pulumi.Input
+
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput
+	ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput
+}
+
+type deviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrType DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs
+
+func DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtr(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs) DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrInput {
+	return (*deviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrType)(v)
+}
+
+func (*deviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (i *deviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrType) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return i.ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *deviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrType) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion) *DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion {
+		return &v
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Minimum
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion) *string { return v.Minimum }).(pulumi.StringPtrOutput)
+}
+
+type DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput() DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput) ToDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o
+}
+
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput) Elem() DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion) DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion {
+		if v != nil {
+			return *v
+		}
+		var ret DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion
+		return ret
+	}).(DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput)
+}
+
+// Minimum
+func (o DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
 
 type RuleIdpDiscoveryAppExclude struct {
 	Id   *string `pulumi:"id"`
@@ -1274,6 +8383,8002 @@ func (o RuleSignonFactorSequenceSecondaryCriteriaArrayOutput) Index(i pulumi.Int
 	}).(RuleSignonFactorSequenceSecondaryCriteriaOutput)
 }
 
+type GetDeviceAssuranceAndroidDiskEncryptionType struct {
+	// Include
+	Includes []string `pulumi:"includes"`
+}
+
+// GetDeviceAssuranceAndroidDiskEncryptionTypeInput is an input type that accepts GetDeviceAssuranceAndroidDiskEncryptionTypeArgs and GetDeviceAssuranceAndroidDiskEncryptionTypeOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidDiskEncryptionTypeInput` via:
+//
+//	GetDeviceAssuranceAndroidDiskEncryptionTypeArgs{...}
+type GetDeviceAssuranceAndroidDiskEncryptionTypeInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidDiskEncryptionTypeOutput() GetDeviceAssuranceAndroidDiskEncryptionTypeOutput
+	ToGetDeviceAssuranceAndroidDiskEncryptionTypeOutputWithContext(context.Context) GetDeviceAssuranceAndroidDiskEncryptionTypeOutput
+}
+
+type GetDeviceAssuranceAndroidDiskEncryptionTypeArgs struct {
+	// Include
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (GetDeviceAssuranceAndroidDiskEncryptionTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidDiskEncryptionType)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceAndroidDiskEncryptionTypeArgs) ToGetDeviceAssuranceAndroidDiskEncryptionTypeOutput() GetDeviceAssuranceAndroidDiskEncryptionTypeOutput {
+	return i.ToGetDeviceAssuranceAndroidDiskEncryptionTypeOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidDiskEncryptionTypeArgs) ToGetDeviceAssuranceAndroidDiskEncryptionTypeOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidDiskEncryptionTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidDiskEncryptionTypeOutput)
+}
+
+func (i GetDeviceAssuranceAndroidDiskEncryptionTypeArgs) ToGetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput() GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return i.ToGetDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidDiskEncryptionTypeArgs) ToGetDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidDiskEncryptionTypeOutput).ToGetDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceAndroidDiskEncryptionTypePtrInput is an input type that accepts GetDeviceAssuranceAndroidDiskEncryptionTypeArgs, GetDeviceAssuranceAndroidDiskEncryptionTypePtr and GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidDiskEncryptionTypePtrInput` via:
+//
+//	        GetDeviceAssuranceAndroidDiskEncryptionTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceAndroidDiskEncryptionTypePtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput() GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput
+	ToGetDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(context.Context) GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput
+}
+
+type getDeviceAssuranceAndroidDiskEncryptionTypePtrType GetDeviceAssuranceAndroidDiskEncryptionTypeArgs
+
+func GetDeviceAssuranceAndroidDiskEncryptionTypePtr(v *GetDeviceAssuranceAndroidDiskEncryptionTypeArgs) GetDeviceAssuranceAndroidDiskEncryptionTypePtrInput {
+	return (*getDeviceAssuranceAndroidDiskEncryptionTypePtrType)(v)
+}
+
+func (*getDeviceAssuranceAndroidDiskEncryptionTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidDiskEncryptionType)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceAndroidDiskEncryptionTypePtrType) ToGetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput() GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return i.ToGetDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceAndroidDiskEncryptionTypePtrType) ToGetDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput)
+}
+
+type GetDeviceAssuranceAndroidDiskEncryptionTypeOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidDiskEncryptionTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidDiskEncryptionType)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidDiskEncryptionTypeOutput) ToGetDeviceAssuranceAndroidDiskEncryptionTypeOutput() GetDeviceAssuranceAndroidDiskEncryptionTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidDiskEncryptionTypeOutput) ToGetDeviceAssuranceAndroidDiskEncryptionTypeOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidDiskEncryptionTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidDiskEncryptionTypeOutput) ToGetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput() GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return o.ToGetDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceAndroidDiskEncryptionTypeOutput) ToGetDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceAndroidDiskEncryptionType) *GetDeviceAssuranceAndroidDiskEncryptionType {
+		return &v
+	}).(GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput)
+}
+
+// Include
+func (o GetDeviceAssuranceAndroidDiskEncryptionTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidDiskEncryptionType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidDiskEncryptionType)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput) ToGetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput() GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput) ToGetDeviceAssuranceAndroidDiskEncryptionTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput) Elem() GetDeviceAssuranceAndroidDiskEncryptionTypeOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidDiskEncryptionType) GetDeviceAssuranceAndroidDiskEncryptionType {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceAndroidDiskEncryptionType
+		return ret
+	}).(GetDeviceAssuranceAndroidDiskEncryptionTypeOutput)
+}
+
+// Include
+func (o GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidDiskEncryptionType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Includes
+	}).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssuranceAndroidGracePeriod struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry string `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type string `pulumi:"type"`
+}
+
+// GetDeviceAssuranceAndroidGracePeriodInput is an input type that accepts GetDeviceAssuranceAndroidGracePeriodArgs and GetDeviceAssuranceAndroidGracePeriodOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidGracePeriodInput` via:
+//
+//	GetDeviceAssuranceAndroidGracePeriodArgs{...}
+type GetDeviceAssuranceAndroidGracePeriodInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidGracePeriodOutput() GetDeviceAssuranceAndroidGracePeriodOutput
+	ToGetDeviceAssuranceAndroidGracePeriodOutputWithContext(context.Context) GetDeviceAssuranceAndroidGracePeriodOutput
+}
+
+type GetDeviceAssuranceAndroidGracePeriodArgs struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry pulumi.StringInput `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetDeviceAssuranceAndroidGracePeriodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidGracePeriod)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceAndroidGracePeriodArgs) ToGetDeviceAssuranceAndroidGracePeriodOutput() GetDeviceAssuranceAndroidGracePeriodOutput {
+	return i.ToGetDeviceAssuranceAndroidGracePeriodOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidGracePeriodArgs) ToGetDeviceAssuranceAndroidGracePeriodOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidGracePeriodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidGracePeriodOutput)
+}
+
+func (i GetDeviceAssuranceAndroidGracePeriodArgs) ToGetDeviceAssuranceAndroidGracePeriodPtrOutput() GetDeviceAssuranceAndroidGracePeriodPtrOutput {
+	return i.ToGetDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidGracePeriodArgs) ToGetDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidGracePeriodOutput).ToGetDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceAndroidGracePeriodPtrInput is an input type that accepts GetDeviceAssuranceAndroidGracePeriodArgs, GetDeviceAssuranceAndroidGracePeriodPtr and GetDeviceAssuranceAndroidGracePeriodPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidGracePeriodPtrInput` via:
+//
+//	        GetDeviceAssuranceAndroidGracePeriodArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceAndroidGracePeriodPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidGracePeriodPtrOutput() GetDeviceAssuranceAndroidGracePeriodPtrOutput
+	ToGetDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(context.Context) GetDeviceAssuranceAndroidGracePeriodPtrOutput
+}
+
+type getDeviceAssuranceAndroidGracePeriodPtrType GetDeviceAssuranceAndroidGracePeriodArgs
+
+func GetDeviceAssuranceAndroidGracePeriodPtr(v *GetDeviceAssuranceAndroidGracePeriodArgs) GetDeviceAssuranceAndroidGracePeriodPtrInput {
+	return (*getDeviceAssuranceAndroidGracePeriodPtrType)(v)
+}
+
+func (*getDeviceAssuranceAndroidGracePeriodPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidGracePeriod)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceAndroidGracePeriodPtrType) ToGetDeviceAssuranceAndroidGracePeriodPtrOutput() GetDeviceAssuranceAndroidGracePeriodPtrOutput {
+	return i.ToGetDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceAndroidGracePeriodPtrType) ToGetDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidGracePeriodPtrOutput)
+}
+
+type GetDeviceAssuranceAndroidGracePeriodOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidGracePeriodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidGracePeriod)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidGracePeriodOutput) ToGetDeviceAssuranceAndroidGracePeriodOutput() GetDeviceAssuranceAndroidGracePeriodOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidGracePeriodOutput) ToGetDeviceAssuranceAndroidGracePeriodOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidGracePeriodOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidGracePeriodOutput) ToGetDeviceAssuranceAndroidGracePeriodPtrOutput() GetDeviceAssuranceAndroidGracePeriodPtrOutput {
+	return o.ToGetDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceAndroidGracePeriodOutput) ToGetDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidGracePeriodPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceAndroidGracePeriod) *GetDeviceAssuranceAndroidGracePeriod {
+		return &v
+	}).(GetDeviceAssuranceAndroidGracePeriodPtrOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o GetDeviceAssuranceAndroidGracePeriodOutput) Expiry() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidGracePeriod) string { return v.Expiry }).(pulumi.StringOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o GetDeviceAssuranceAndroidGracePeriodOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidGracePeriod) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceAndroidGracePeriodPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidGracePeriodPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidGracePeriod)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidGracePeriodPtrOutput) ToGetDeviceAssuranceAndroidGracePeriodPtrOutput() GetDeviceAssuranceAndroidGracePeriodPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidGracePeriodPtrOutput) ToGetDeviceAssuranceAndroidGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidGracePeriodPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidGracePeriodPtrOutput) Elem() GetDeviceAssuranceAndroidGracePeriodOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidGracePeriod) GetDeviceAssuranceAndroidGracePeriod {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceAndroidGracePeriod
+		return ret
+	}).(GetDeviceAssuranceAndroidGracePeriodOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o GetDeviceAssuranceAndroidGracePeriodPtrOutput) Expiry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Expiry
+	}).(pulumi.StringPtrOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o GetDeviceAssuranceAndroidGracePeriodPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceAndroidOsVersion struct {
+	// Contains the necessary properties for a dynamic OS version requirement
+	DynamicVersionRequirement *GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement `pulumi:"dynamicVersionRequirement"`
+	// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+	Minimum string `pulumi:"minimum"`
+}
+
+// GetDeviceAssuranceAndroidOsVersionInput is an input type that accepts GetDeviceAssuranceAndroidOsVersionArgs and GetDeviceAssuranceAndroidOsVersionOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidOsVersionInput` via:
+//
+//	GetDeviceAssuranceAndroidOsVersionArgs{...}
+type GetDeviceAssuranceAndroidOsVersionInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidOsVersionOutput() GetDeviceAssuranceAndroidOsVersionOutput
+	ToGetDeviceAssuranceAndroidOsVersionOutputWithContext(context.Context) GetDeviceAssuranceAndroidOsVersionOutput
+}
+
+type GetDeviceAssuranceAndroidOsVersionArgs struct {
+	// Contains the necessary properties for a dynamic OS version requirement
+	DynamicVersionRequirement GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrInput `pulumi:"dynamicVersionRequirement"`
+	// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+	Minimum pulumi.StringInput `pulumi:"minimum"`
+}
+
+func (GetDeviceAssuranceAndroidOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidOsVersion)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceAndroidOsVersionArgs) ToGetDeviceAssuranceAndroidOsVersionOutput() GetDeviceAssuranceAndroidOsVersionOutput {
+	return i.ToGetDeviceAssuranceAndroidOsVersionOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidOsVersionArgs) ToGetDeviceAssuranceAndroidOsVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidOsVersionOutput)
+}
+
+func (i GetDeviceAssuranceAndroidOsVersionArgs) ToGetDeviceAssuranceAndroidOsVersionPtrOutput() GetDeviceAssuranceAndroidOsVersionPtrOutput {
+	return i.ToGetDeviceAssuranceAndroidOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidOsVersionArgs) ToGetDeviceAssuranceAndroidOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidOsVersionOutput).ToGetDeviceAssuranceAndroidOsVersionPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceAndroidOsVersionPtrInput is an input type that accepts GetDeviceAssuranceAndroidOsVersionArgs, GetDeviceAssuranceAndroidOsVersionPtr and GetDeviceAssuranceAndroidOsVersionPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidOsVersionPtrInput` via:
+//
+//	        GetDeviceAssuranceAndroidOsVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceAndroidOsVersionPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidOsVersionPtrOutput() GetDeviceAssuranceAndroidOsVersionPtrOutput
+	ToGetDeviceAssuranceAndroidOsVersionPtrOutputWithContext(context.Context) GetDeviceAssuranceAndroidOsVersionPtrOutput
+}
+
+type getDeviceAssuranceAndroidOsVersionPtrType GetDeviceAssuranceAndroidOsVersionArgs
+
+func GetDeviceAssuranceAndroidOsVersionPtr(v *GetDeviceAssuranceAndroidOsVersionArgs) GetDeviceAssuranceAndroidOsVersionPtrInput {
+	return (*getDeviceAssuranceAndroidOsVersionPtrType)(v)
+}
+
+func (*getDeviceAssuranceAndroidOsVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidOsVersion)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceAndroidOsVersionPtrType) ToGetDeviceAssuranceAndroidOsVersionPtrOutput() GetDeviceAssuranceAndroidOsVersionPtrOutput {
+	return i.ToGetDeviceAssuranceAndroidOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceAndroidOsVersionPtrType) ToGetDeviceAssuranceAndroidOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidOsVersionPtrOutput)
+}
+
+type GetDeviceAssuranceAndroidOsVersionOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidOsVersionOutput) ToGetDeviceAssuranceAndroidOsVersionOutput() GetDeviceAssuranceAndroidOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidOsVersionOutput) ToGetDeviceAssuranceAndroidOsVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidOsVersionOutput) ToGetDeviceAssuranceAndroidOsVersionPtrOutput() GetDeviceAssuranceAndroidOsVersionPtrOutput {
+	return o.ToGetDeviceAssuranceAndroidOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceAndroidOsVersionOutput) ToGetDeviceAssuranceAndroidOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidOsVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceAndroidOsVersion) *GetDeviceAssuranceAndroidOsVersion {
+		return &v
+	}).(GetDeviceAssuranceAndroidOsVersionPtrOutput)
+}
+
+// Contains the necessary properties for a dynamic OS version requirement
+func (o GetDeviceAssuranceAndroidOsVersionOutput) DynamicVersionRequirement() GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidOsVersion) *GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement {
+		return v.DynamicVersionRequirement
+	}).(GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+func (o GetDeviceAssuranceAndroidOsVersionOutput) Minimum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidOsVersion) string { return v.Minimum }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceAndroidOsVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidOsVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidOsVersionPtrOutput) ToGetDeviceAssuranceAndroidOsVersionPtrOutput() GetDeviceAssuranceAndroidOsVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidOsVersionPtrOutput) ToGetDeviceAssuranceAndroidOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidOsVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidOsVersionPtrOutput) Elem() GetDeviceAssuranceAndroidOsVersionOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidOsVersion) GetDeviceAssuranceAndroidOsVersion {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceAndroidOsVersion
+		return ret
+	}).(GetDeviceAssuranceAndroidOsVersionOutput)
+}
+
+// Contains the necessary properties for a dynamic OS version requirement
+func (o GetDeviceAssuranceAndroidOsVersionPtrOutput) DynamicVersionRequirement() GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidOsVersion) *GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement {
+		if v == nil {
+			return nil
+		}
+		return v.DynamicVersionRequirement
+	}).(GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+func (o GetDeviceAssuranceAndroidOsVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidOsVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement struct {
+	// Indicates the distance from the latest major version
+	DistanceFromLatestMajor int `pulumi:"distanceFromLatestMajor"`
+	// Indicates whether the device needs to be on the latest security patch
+	LatestSecurityPatch bool `pulumi:"latestSecurityPatch"`
+	// Indicates the type of the dynamic OS version requirement
+	Type string `pulumi:"type"`
+}
+
+// GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementInput is an input type that accepts GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs and GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementInput` via:
+//
+//	GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs{...}
+type GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput() GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput
+	ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutputWithContext(context.Context) GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput
+}
+
+type GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs struct {
+	// Indicates the distance from the latest major version
+	DistanceFromLatestMajor pulumi.IntInput `pulumi:"distanceFromLatestMajor"`
+	// Indicates whether the device needs to be on the latest security patch
+	LatestSecurityPatch pulumi.BoolInput `pulumi:"latestSecurityPatch"`
+	// Indicates the type of the dynamic OS version requirement
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs) ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput() GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput {
+	return i.ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs) ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput)
+}
+
+func (i GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs) ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput() GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return i.ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs) ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput).ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrInput is an input type that accepts GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs, GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtr and GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrInput` via:
+//
+//	        GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput() GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput
+	ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Context) GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput
+}
+
+type getDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrType GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs
+
+func GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtr(v *GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs) GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrInput {
+	return (*getDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrType)(v)
+}
+
+func (*getDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrType) ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput() GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return i.ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrType) ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+type GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput() GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput() GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement) *GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement {
+		return &v
+	}).(GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// Indicates the distance from the latest major version
+func (o GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) DistanceFromLatestMajor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement) int {
+		return v.DistanceFromLatestMajor
+	}).(pulumi.IntOutput)
+}
+
+// Indicates whether the device needs to be on the latest security patch
+func (o GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) LatestSecurityPatch() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement) bool { return v.LatestSecurityPatch }).(pulumi.BoolOutput)
+}
+
+// Indicates the type of the dynamic OS version requirement
+func (o GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput) ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput() GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput) ToGetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput) Elem() GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement) GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement
+		return ret
+	}).(GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput)
+}
+
+// Indicates the distance from the latest major version
+func (o GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput) DistanceFromLatestMajor() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.DistanceFromLatestMajor
+	}).(pulumi.IntPtrOutput)
+}
+
+// Indicates whether the device needs to be on the latest security patch
+func (o GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput) LatestSecurityPatch() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.LatestSecurityPatch
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates the type of the dynamic OS version requirement
+func (o GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceAndroidScreenLockType struct {
+	// Include
+	Includes []string `pulumi:"includes"`
+}
+
+// GetDeviceAssuranceAndroidScreenLockTypeInput is an input type that accepts GetDeviceAssuranceAndroidScreenLockTypeArgs and GetDeviceAssuranceAndroidScreenLockTypeOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidScreenLockTypeInput` via:
+//
+//	GetDeviceAssuranceAndroidScreenLockTypeArgs{...}
+type GetDeviceAssuranceAndroidScreenLockTypeInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidScreenLockTypeOutput() GetDeviceAssuranceAndroidScreenLockTypeOutput
+	ToGetDeviceAssuranceAndroidScreenLockTypeOutputWithContext(context.Context) GetDeviceAssuranceAndroidScreenLockTypeOutput
+}
+
+type GetDeviceAssuranceAndroidScreenLockTypeArgs struct {
+	// Include
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (GetDeviceAssuranceAndroidScreenLockTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidScreenLockType)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceAndroidScreenLockTypeArgs) ToGetDeviceAssuranceAndroidScreenLockTypeOutput() GetDeviceAssuranceAndroidScreenLockTypeOutput {
+	return i.ToGetDeviceAssuranceAndroidScreenLockTypeOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidScreenLockTypeArgs) ToGetDeviceAssuranceAndroidScreenLockTypeOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidScreenLockTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidScreenLockTypeOutput)
+}
+
+func (i GetDeviceAssuranceAndroidScreenLockTypeArgs) ToGetDeviceAssuranceAndroidScreenLockTypePtrOutput() GetDeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return i.ToGetDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidScreenLockTypeArgs) ToGetDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidScreenLockTypeOutput).ToGetDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceAndroidScreenLockTypePtrInput is an input type that accepts GetDeviceAssuranceAndroidScreenLockTypeArgs, GetDeviceAssuranceAndroidScreenLockTypePtr and GetDeviceAssuranceAndroidScreenLockTypePtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidScreenLockTypePtrInput` via:
+//
+//	        GetDeviceAssuranceAndroidScreenLockTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceAndroidScreenLockTypePtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidScreenLockTypePtrOutput() GetDeviceAssuranceAndroidScreenLockTypePtrOutput
+	ToGetDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(context.Context) GetDeviceAssuranceAndroidScreenLockTypePtrOutput
+}
+
+type getDeviceAssuranceAndroidScreenLockTypePtrType GetDeviceAssuranceAndroidScreenLockTypeArgs
+
+func GetDeviceAssuranceAndroidScreenLockTypePtr(v *GetDeviceAssuranceAndroidScreenLockTypeArgs) GetDeviceAssuranceAndroidScreenLockTypePtrInput {
+	return (*getDeviceAssuranceAndroidScreenLockTypePtrType)(v)
+}
+
+func (*getDeviceAssuranceAndroidScreenLockTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidScreenLockType)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceAndroidScreenLockTypePtrType) ToGetDeviceAssuranceAndroidScreenLockTypePtrOutput() GetDeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return i.ToGetDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceAndroidScreenLockTypePtrType) ToGetDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidScreenLockTypePtrOutput)
+}
+
+type GetDeviceAssuranceAndroidScreenLockTypeOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidScreenLockTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidScreenLockType)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidScreenLockTypeOutput) ToGetDeviceAssuranceAndroidScreenLockTypeOutput() GetDeviceAssuranceAndroidScreenLockTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidScreenLockTypeOutput) ToGetDeviceAssuranceAndroidScreenLockTypeOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidScreenLockTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidScreenLockTypeOutput) ToGetDeviceAssuranceAndroidScreenLockTypePtrOutput() GetDeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return o.ToGetDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceAndroidScreenLockTypeOutput) ToGetDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceAndroidScreenLockType) *GetDeviceAssuranceAndroidScreenLockType {
+		return &v
+	}).(GetDeviceAssuranceAndroidScreenLockTypePtrOutput)
+}
+
+// Include
+func (o GetDeviceAssuranceAndroidScreenLockTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidScreenLockType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssuranceAndroidScreenLockTypePtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidScreenLockTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidScreenLockType)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidScreenLockTypePtrOutput) ToGetDeviceAssuranceAndroidScreenLockTypePtrOutput() GetDeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidScreenLockTypePtrOutput) ToGetDeviceAssuranceAndroidScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidScreenLockTypePtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidScreenLockTypePtrOutput) Elem() GetDeviceAssuranceAndroidScreenLockTypeOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidScreenLockType) GetDeviceAssuranceAndroidScreenLockType {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceAndroidScreenLockType
+		return ret
+	}).(GetDeviceAssuranceAndroidScreenLockTypeOutput)
+}
+
+// Include
+func (o GetDeviceAssuranceAndroidScreenLockTypePtrOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidScreenLockType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Includes
+	}).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssuranceAndroidThirdPartySignalProviders struct {
+	// Android Device Trust integration provider
+	AndroidDeviceTrust *GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust `pulumi:"androidDeviceTrust"`
+	// Device Posture IdP provider
+	DevicePostureIdP *GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP `pulumi:"devicePostureIdP"`
+}
+
+// GetDeviceAssuranceAndroidThirdPartySignalProvidersInput is an input type that accepts GetDeviceAssuranceAndroidThirdPartySignalProvidersArgs and GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidThirdPartySignalProvidersInput` via:
+//
+//	GetDeviceAssuranceAndroidThirdPartySignalProvidersArgs{...}
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidThirdPartySignalProvidersOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput
+	ToGetDeviceAssuranceAndroidThirdPartySignalProvidersOutputWithContext(context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput
+}
+
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersArgs struct {
+	// Android Device Trust integration provider
+	AndroidDeviceTrust GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrInput `pulumi:"androidDeviceTrust"`
+	// Device Posture IdP provider
+	DevicePostureIdP GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrInput `pulumi:"devicePostureIdP"`
+}
+
+func (GetDeviceAssuranceAndroidThirdPartySignalProvidersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceAndroidThirdPartySignalProvidersArgs) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput {
+	return i.ToGetDeviceAssuranceAndroidThirdPartySignalProvidersOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidThirdPartySignalProvidersArgs) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput)
+}
+
+func (i GetDeviceAssuranceAndroidThirdPartySignalProvidersArgs) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return i.ToGetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidThirdPartySignalProvidersArgs) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput).ToGetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrInput is an input type that accepts GetDeviceAssuranceAndroidThirdPartySignalProvidersArgs, GetDeviceAssuranceAndroidThirdPartySignalProvidersPtr and GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrInput` via:
+//
+//	        GetDeviceAssuranceAndroidThirdPartySignalProvidersArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput
+	ToGetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput
+}
+
+type getDeviceAssuranceAndroidThirdPartySignalProvidersPtrType GetDeviceAssuranceAndroidThirdPartySignalProvidersArgs
+
+func GetDeviceAssuranceAndroidThirdPartySignalProvidersPtr(v *GetDeviceAssuranceAndroidThirdPartySignalProvidersArgs) GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrInput {
+	return (*getDeviceAssuranceAndroidThirdPartySignalProvidersPtrType)(v)
+}
+
+func (*getDeviceAssuranceAndroidThirdPartySignalProvidersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceAndroidThirdPartySignalProvidersPtrType) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return i.ToGetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceAndroidThirdPartySignalProvidersPtrType) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput)
+}
+
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return o.ToGetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceAndroidThirdPartySignalProviders) *GetDeviceAssuranceAndroidThirdPartySignalProviders {
+		return &v
+	}).(GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput)
+}
+
+// Android Device Trust integration provider
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput) AndroidDeviceTrust() GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidThirdPartySignalProviders) *GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust {
+		return v.AndroidDeviceTrust
+	}).(GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput)
+}
+
+// Device Posture IdP provider
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput) DevicePostureIdP() GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidThirdPartySignalProviders) *GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP {
+		return v.DevicePostureIdP
+	}).(GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput) Elem() GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidThirdPartySignalProviders) GetDeviceAssuranceAndroidThirdPartySignalProviders {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceAndroidThirdPartySignalProviders
+		return ret
+	}).(GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput)
+}
+
+// Android Device Trust integration provider
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput) AndroidDeviceTrust() GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidThirdPartySignalProviders) *GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust {
+		if v == nil {
+			return nil
+		}
+		return v.AndroidDeviceTrust
+	}).(GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput)
+}
+
+// Device Posture IdP provider
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput) DevicePostureIdP() GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidThirdPartySignalProviders) *GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP {
+		if v == nil {
+			return nil
+		}
+		return v.DevicePostureIdP
+	}).(GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust struct {
+	// Indicates how well a device can enforce app integrity
+	DeviceIntegrityLevel string `pulumi:"deviceIntegrityLevel"`
+	// Indicates whether a device has a network proxy disabled
+	NetworkProxyDisabled bool `pulumi:"networkProxyDisabled"`
+	// Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+	PlayProtectVerdict string `pulumi:"playProtectVerdict"`
+	// Indicates whether the device needs to be on the latest major version available to the device  **Note:** This option requires an `osVersion.
+	RequireMajorVersionUpdate bool `pulumi:"requireMajorVersionUpdate"`
+	// Indicates whether a device has a screen lock set, and the type or complexity of the screen lock  **Note:** This option requires a `screenLockType.
+	ScreenLockComplexity string `pulumi:"screenLockComplexity"`
+	// Indicates whether Android Debug Bridge (adb) over USB is disabled
+	UsbDebuggingDisabled bool `pulumi:"usbDebuggingDisabled"`
+	// Indicates whether a device is on a password-protected Wi-Fi network
+	WifiSecured bool `pulumi:"wifiSecured"`
+}
+
+// GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustInput is an input type that accepts GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs and GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustInput` via:
+//
+//	GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs{...}
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput
+	ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutputWithContext(context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput
+}
+
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs struct {
+	// Indicates how well a device can enforce app integrity
+	DeviceIntegrityLevel pulumi.StringInput `pulumi:"deviceIntegrityLevel"`
+	// Indicates whether a device has a network proxy disabled
+	NetworkProxyDisabled pulumi.BoolInput `pulumi:"networkProxyDisabled"`
+	// Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+	PlayProtectVerdict pulumi.StringInput `pulumi:"playProtectVerdict"`
+	// Indicates whether the device needs to be on the latest major version available to the device  **Note:** This option requires an `osVersion.
+	RequireMajorVersionUpdate pulumi.BoolInput `pulumi:"requireMajorVersionUpdate"`
+	// Indicates whether a device has a screen lock set, and the type or complexity of the screen lock  **Note:** This option requires a `screenLockType.
+	ScreenLockComplexity pulumi.StringInput `pulumi:"screenLockComplexity"`
+	// Indicates whether Android Debug Bridge (adb) over USB is disabled
+	UsbDebuggingDisabled pulumi.BoolInput `pulumi:"usbDebuggingDisabled"`
+	// Indicates whether a device is on a password-protected Wi-Fi network
+	WifiSecured pulumi.BoolInput `pulumi:"wifiSecured"`
+}
+
+func (GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput {
+	return i.ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput)
+}
+
+func (i GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return i.ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput).ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrInput is an input type that accepts GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs, GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtr and GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrInput` via:
+//
+//	        GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput
+	ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput
+}
+
+type getDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrType GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs
+
+func GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtr(v *GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs) GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrInput {
+	return (*getDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrType)(v)
+}
+
+func (*getDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrType) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return i.ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrType) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput)
+}
+
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return o.ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust {
+		return &v
+	}).(GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput)
+}
+
+// Indicates how well a device can enforce app integrity
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) DeviceIntegrityLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) string {
+		return v.DeviceIntegrityLevel
+	}).(pulumi.StringOutput)
+}
+
+// Indicates whether a device has a network proxy disabled
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) NetworkProxyDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) bool {
+		return v.NetworkProxyDisabled
+	}).(pulumi.BoolOutput)
+}
+
+// Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) PlayProtectVerdict() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) string {
+		return v.PlayProtectVerdict
+	}).(pulumi.StringOutput)
+}
+
+// Indicates whether the device needs to be on the latest major version available to the device  **Note:** This option requires an `osVersion.
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) RequireMajorVersionUpdate() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) bool {
+		return v.RequireMajorVersionUpdate
+	}).(pulumi.BoolOutput)
+}
+
+// Indicates whether a device has a screen lock set, and the type or complexity of the screen lock  **Note:** This option requires a `screenLockType.
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) ScreenLockComplexity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) string {
+		return v.ScreenLockComplexity
+	}).(pulumi.StringOutput)
+}
+
+// Indicates whether Android Debug Bridge (adb) over USB is disabled
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) UsbDebuggingDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) bool {
+		return v.UsbDebuggingDisabled
+	}).(pulumi.BoolOutput)
+}
+
+// Indicates whether a device is on a password-protected Wi-Fi network
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput) WifiSecured() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) bool {
+		return v.WifiSecured
+	}).(pulumi.BoolOutput)
+}
+
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) Elem() GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust
+		return ret
+	}).(GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput)
+}
+
+// Indicates how well a device can enforce app integrity
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) DeviceIntegrityLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DeviceIntegrityLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether a device has a network proxy disabled
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) NetworkProxyDisabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.NetworkProxyDisabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) PlayProtectVerdict() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.PlayProtectVerdict
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the device needs to be on the latest major version available to the device  **Note:** This option requires an `osVersion.
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) RequireMajorVersionUpdate() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.RequireMajorVersionUpdate
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether a device has a screen lock set, and the type or complexity of the screen lock  **Note:** This option requires a `screenLockType.
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) ScreenLockComplexity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ScreenLockComplexity
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether Android Debug Bridge (adb) over USB is disabled
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) UsbDebuggingDisabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.UsbDebuggingDisabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether a device is on a password-protected Wi-Fi network
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput) WifiSecured() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.WifiSecured
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant bool `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed bool `pulumi:"managed"`
+}
+
+// GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPInput is an input type that accepts GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs and GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPInput` via:
+//
+//	GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs{...}
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput
+	ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput
+}
+
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant pulumi.BoolInput `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed pulumi.BoolInput `pulumi:"managed"`
+}
+
+func (GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput {
+	return i.ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+func (i GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput).ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrInput is an input type that accepts GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs, GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtr and GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrInput` via:
+//
+//	        GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput
+	ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput
+}
+
+type getDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrType GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs
+
+func GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtr(v *GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs) GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrInput {
+	return (*getDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrType)(v)
+}
+
+func (*getDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrType) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrType) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP) *GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP {
+		return &v
+	}).(GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput) Compliant() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP) bool { return v.Compliant }).(pulumi.BoolOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput) Managed() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP) bool { return v.Managed }).(pulumi.BoolOutput)
+}
+
+type GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToGetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput) Elem() GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP) GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP
+		return ret
+	}).(GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput) Compliant() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Compliant
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput) Managed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Managed
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GetDeviceAssuranceChromeosGracePeriod struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry string `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type string `pulumi:"type"`
+}
+
+// GetDeviceAssuranceChromeosGracePeriodInput is an input type that accepts GetDeviceAssuranceChromeosGracePeriodArgs and GetDeviceAssuranceChromeosGracePeriodOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceChromeosGracePeriodInput` via:
+//
+//	GetDeviceAssuranceChromeosGracePeriodArgs{...}
+type GetDeviceAssuranceChromeosGracePeriodInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceChromeosGracePeriodOutput() GetDeviceAssuranceChromeosGracePeriodOutput
+	ToGetDeviceAssuranceChromeosGracePeriodOutputWithContext(context.Context) GetDeviceAssuranceChromeosGracePeriodOutput
+}
+
+type GetDeviceAssuranceChromeosGracePeriodArgs struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry pulumi.StringInput `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetDeviceAssuranceChromeosGracePeriodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceChromeosGracePeriod)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceChromeosGracePeriodArgs) ToGetDeviceAssuranceChromeosGracePeriodOutput() GetDeviceAssuranceChromeosGracePeriodOutput {
+	return i.ToGetDeviceAssuranceChromeosGracePeriodOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceChromeosGracePeriodArgs) ToGetDeviceAssuranceChromeosGracePeriodOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosGracePeriodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosGracePeriodOutput)
+}
+
+func (i GetDeviceAssuranceChromeosGracePeriodArgs) ToGetDeviceAssuranceChromeosGracePeriodPtrOutput() GetDeviceAssuranceChromeosGracePeriodPtrOutput {
+	return i.ToGetDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceChromeosGracePeriodArgs) ToGetDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosGracePeriodOutput).ToGetDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceChromeosGracePeriodPtrInput is an input type that accepts GetDeviceAssuranceChromeosGracePeriodArgs, GetDeviceAssuranceChromeosGracePeriodPtr and GetDeviceAssuranceChromeosGracePeriodPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceChromeosGracePeriodPtrInput` via:
+//
+//	        GetDeviceAssuranceChromeosGracePeriodArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceChromeosGracePeriodPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceChromeosGracePeriodPtrOutput() GetDeviceAssuranceChromeosGracePeriodPtrOutput
+	ToGetDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(context.Context) GetDeviceAssuranceChromeosGracePeriodPtrOutput
+}
+
+type getDeviceAssuranceChromeosGracePeriodPtrType GetDeviceAssuranceChromeosGracePeriodArgs
+
+func GetDeviceAssuranceChromeosGracePeriodPtr(v *GetDeviceAssuranceChromeosGracePeriodArgs) GetDeviceAssuranceChromeosGracePeriodPtrInput {
+	return (*getDeviceAssuranceChromeosGracePeriodPtrType)(v)
+}
+
+func (*getDeviceAssuranceChromeosGracePeriodPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceChromeosGracePeriod)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceChromeosGracePeriodPtrType) ToGetDeviceAssuranceChromeosGracePeriodPtrOutput() GetDeviceAssuranceChromeosGracePeriodPtrOutput {
+	return i.ToGetDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceChromeosGracePeriodPtrType) ToGetDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosGracePeriodPtrOutput)
+}
+
+type GetDeviceAssuranceChromeosGracePeriodOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceChromeosGracePeriodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceChromeosGracePeriod)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceChromeosGracePeriodOutput) ToGetDeviceAssuranceChromeosGracePeriodOutput() GetDeviceAssuranceChromeosGracePeriodOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosGracePeriodOutput) ToGetDeviceAssuranceChromeosGracePeriodOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosGracePeriodOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosGracePeriodOutput) ToGetDeviceAssuranceChromeosGracePeriodPtrOutput() GetDeviceAssuranceChromeosGracePeriodPtrOutput {
+	return o.ToGetDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceChromeosGracePeriodOutput) ToGetDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosGracePeriodPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceChromeosGracePeriod) *GetDeviceAssuranceChromeosGracePeriod {
+		return &v
+	}).(GetDeviceAssuranceChromeosGracePeriodPtrOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o GetDeviceAssuranceChromeosGracePeriodOutput) Expiry() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosGracePeriod) string { return v.Expiry }).(pulumi.StringOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o GetDeviceAssuranceChromeosGracePeriodOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosGracePeriod) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceChromeosGracePeriodPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceChromeosGracePeriodPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceChromeosGracePeriod)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceChromeosGracePeriodPtrOutput) ToGetDeviceAssuranceChromeosGracePeriodPtrOutput() GetDeviceAssuranceChromeosGracePeriodPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosGracePeriodPtrOutput) ToGetDeviceAssuranceChromeosGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosGracePeriodPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosGracePeriodPtrOutput) Elem() GetDeviceAssuranceChromeosGracePeriodOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosGracePeriod) GetDeviceAssuranceChromeosGracePeriod {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceChromeosGracePeriod
+		return ret
+	}).(GetDeviceAssuranceChromeosGracePeriodOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o GetDeviceAssuranceChromeosGracePeriodPtrOutput) Expiry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Expiry
+	}).(pulumi.StringPtrOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o GetDeviceAssuranceChromeosGracePeriodPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProviders struct {
+	// Device Posture IdP provider
+	DevicePostureIdP *GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP `pulumi:"devicePostureIdP"`
+	// Google Chrome Device Trust Connector provider
+	Dtc *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc `pulumi:"dtc"`
+}
+
+// GetDeviceAssuranceChromeosThirdPartySignalProvidersInput is an input type that accepts GetDeviceAssuranceChromeosThirdPartySignalProvidersArgs and GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceChromeosThirdPartySignalProvidersInput` via:
+//
+//	GetDeviceAssuranceChromeosThirdPartySignalProvidersArgs{...}
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersOutputWithContext(context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersArgs struct {
+	// Device Posture IdP provider
+	DevicePostureIdP GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrInput `pulumi:"devicePostureIdP"`
+	// Google Chrome Device Trust Connector provider
+	Dtc GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrInput `pulumi:"dtc"`
+}
+
+func (GetDeviceAssuranceChromeosThirdPartySignalProvidersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput {
+	return i.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput)
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return i.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput).ToGetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrInput is an input type that accepts GetDeviceAssuranceChromeosThirdPartySignalProvidersArgs, GetDeviceAssuranceChromeosThirdPartySignalProvidersPtr and GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrInput` via:
+//
+//	        GetDeviceAssuranceChromeosThirdPartySignalProvidersArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput
+}
+
+type getDeviceAssuranceChromeosThirdPartySignalProvidersPtrType GetDeviceAssuranceChromeosThirdPartySignalProvidersArgs
+
+func GetDeviceAssuranceChromeosThirdPartySignalProvidersPtr(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersArgs) GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrInput {
+	return (*getDeviceAssuranceChromeosThirdPartySignalProvidersPtrType)(v)
+}
+
+func (*getDeviceAssuranceChromeosThirdPartySignalProvidersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceChromeosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceChromeosThirdPartySignalProvidersPtrType) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return i.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceChromeosThirdPartySignalProvidersPtrType) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput)
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return o.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceChromeosThirdPartySignalProviders) *GetDeviceAssuranceChromeosThirdPartySignalProviders {
+		return &v
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput)
+}
+
+// Device Posture IdP provider
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput) DevicePostureIdP() GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProviders) *GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP {
+		return v.DevicePostureIdP
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Google Chrome Device Trust Connector provider
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput) Dtc() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProviders) *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc {
+		return v.Dtc
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceChromeosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput) Elem() GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProviders) GetDeviceAssuranceChromeosThirdPartySignalProviders {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceChromeosThirdPartySignalProviders
+		return ret
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput)
+}
+
+// Device Posture IdP provider
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput) DevicePostureIdP() GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProviders) *GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP {
+		if v == nil {
+			return nil
+		}
+		return v.DevicePostureIdP
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Google Chrome Device Trust Connector provider
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput) Dtc() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProviders) *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc {
+		if v == nil {
+			return nil
+		}
+		return v.Dtc
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant bool `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed bool `pulumi:"managed"`
+}
+
+// GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPInput is an input type that accepts GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs and GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPInput` via:
+//
+//	GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs{...}
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant pulumi.BoolInput `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed pulumi.BoolInput `pulumi:"managed"`
+}
+
+func (GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return i.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput).ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrInput is an input type that accepts GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs, GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtr and GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrInput` via:
+//
+//	        GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput
+}
+
+type getDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrType GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs
+
+func GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtr(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs) GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrInput {
+	return (*getDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrType)(v)
+}
+
+func (*getDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrType) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrType) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP) *GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP {
+		return &v
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput) Compliant() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP) bool { return v.Compliant }).(pulumi.BoolOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput) Managed() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP) bool { return v.Managed }).(pulumi.BoolOutput)
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Elem() GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP) GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP
+		return ret
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Compliant() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Compliant
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Managed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Managed
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc struct {
+	// Indicates whether the AllowScreenLock enterprise policy is enabled
+	AllowScreenLock bool `pulumi:"allowScreenLock"`
+	// Current version of the Chrome Browser
+	BrowserVersion *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion `pulumi:"browserVersion"`
+	// Indicates if a software stack is used to communicate with the DNS server
+	BuiltInDnsClientEnabled bool `pulumi:"builtInDnsClientEnabled"`
+	// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+	ChromeRemoteDesktopAppBlocked bool `pulumi:"chromeRemoteDesktopAppBlocked"`
+	// Enrollment domain of the customer that is currently managing the device
+	DeviceEnrollmentDomain string `pulumi:"deviceEnrollmentDomain"`
+	// Indicates whether the main disk is encrypted
+	DiskEncrypted bool `pulumi:"diskEncrypted"`
+	// Represents the attestation strength used by the Chrome Verified Access API
+	KeyTrustLevel string `pulumi:"keyTrustLevel"`
+	// Indicates whether the device is enrolled in ChromeOS device management
+	ManagedDevice bool `pulumi:"managedDevice"`
+	// Indicates whether a firewall is enabled at the OS-level on the device
+	OsFirewall bool `pulumi:"osFirewall"`
+	// Current version of the operating system (maximum of four components in the versioning scheme)
+	OsVersion *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion `pulumi:"osVersion"`
+	// Indicates whether the Password Protection Warning feature is enabled
+	PasswordProtectionWarningTrigger string `pulumi:"passwordProtectionWarningTrigger"`
+	// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+	RealtimeUrlCheckMode bool `pulumi:"realtimeUrlCheckMode"`
+	// Represents the current value of the Safe Browsing protection level
+	SafeBrowsingProtectionLevel string `pulumi:"safeBrowsingProtectionLevel"`
+	// Indicates whether the device is password-protected
+	ScreenLockSecured bool `pulumi:"screenLockSecured"`
+	// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+	SiteIsolationEnabled bool `pulumi:"siteIsolationEnabled"`
+}
+
+// GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcInput is an input type that accepts GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs and GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcInput` via:
+//
+//	GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs{...}
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutputWithContext(context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs struct {
+	// Indicates whether the AllowScreenLock enterprise policy is enabled
+	AllowScreenLock pulumi.BoolInput `pulumi:"allowScreenLock"`
+	// Current version of the Chrome Browser
+	BrowserVersion GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrInput `pulumi:"browserVersion"`
+	// Indicates if a software stack is used to communicate with the DNS server
+	BuiltInDnsClientEnabled pulumi.BoolInput `pulumi:"builtInDnsClientEnabled"`
+	// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+	ChromeRemoteDesktopAppBlocked pulumi.BoolInput `pulumi:"chromeRemoteDesktopAppBlocked"`
+	// Enrollment domain of the customer that is currently managing the device
+	DeviceEnrollmentDomain pulumi.StringInput `pulumi:"deviceEnrollmentDomain"`
+	// Indicates whether the main disk is encrypted
+	DiskEncrypted pulumi.BoolInput `pulumi:"diskEncrypted"`
+	// Represents the attestation strength used by the Chrome Verified Access API
+	KeyTrustLevel pulumi.StringInput `pulumi:"keyTrustLevel"`
+	// Indicates whether the device is enrolled in ChromeOS device management
+	ManagedDevice pulumi.BoolInput `pulumi:"managedDevice"`
+	// Indicates whether a firewall is enabled at the OS-level on the device
+	OsFirewall pulumi.BoolInput `pulumi:"osFirewall"`
+	// Current version of the operating system (maximum of four components in the versioning scheme)
+	OsVersion GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrInput `pulumi:"osVersion"`
+	// Indicates whether the Password Protection Warning feature is enabled
+	PasswordProtectionWarningTrigger pulumi.StringInput `pulumi:"passwordProtectionWarningTrigger"`
+	// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+	RealtimeUrlCheckMode pulumi.BoolInput `pulumi:"realtimeUrlCheckMode"`
+	// Represents the current value of the Safe Browsing protection level
+	SafeBrowsingProtectionLevel pulumi.StringInput `pulumi:"safeBrowsingProtectionLevel"`
+	// Indicates whether the device is password-protected
+	ScreenLockSecured pulumi.BoolInput `pulumi:"screenLockSecured"`
+	// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+	SiteIsolationEnabled pulumi.BoolInput `pulumi:"siteIsolationEnabled"`
+}
+
+func (GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput {
+	return i.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput)
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return i.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput).ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrInput is an input type that accepts GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs, GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtr and GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrInput` via:
+//
+//	        GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput
+}
+
+type getDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrType GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs
+
+func GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtr(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrInput {
+	return (*getDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrType)(v)
+}
+
+func (*getDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrType) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return i.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrType) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc {
+		return &v
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+// Indicates whether the AllowScreenLock enterprise policy is enabled
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) AllowScreenLock() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) bool { return v.AllowScreenLock }).(pulumi.BoolOutput)
+}
+
+// Current version of the Chrome Browser
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) BrowserVersion() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion {
+		return v.BrowserVersion
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Indicates if a software stack is used to communicate with the DNS server
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) BuiltInDnsClientEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) bool { return v.BuiltInDnsClientEnabled }).(pulumi.BoolOutput)
+}
+
+// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ChromeRemoteDesktopAppBlocked() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) bool {
+		return v.ChromeRemoteDesktopAppBlocked
+	}).(pulumi.BoolOutput)
+}
+
+// Enrollment domain of the customer that is currently managing the device
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) DeviceEnrollmentDomain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) string { return v.DeviceEnrollmentDomain }).(pulumi.StringOutput)
+}
+
+// Indicates whether the main disk is encrypted
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) DiskEncrypted() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) bool { return v.DiskEncrypted }).(pulumi.BoolOutput)
+}
+
+// Represents the attestation strength used by the Chrome Verified Access API
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) KeyTrustLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) string { return v.KeyTrustLevel }).(pulumi.StringOutput)
+}
+
+// Indicates whether the device is enrolled in ChromeOS device management
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ManagedDevice() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) bool { return v.ManagedDevice }).(pulumi.BoolOutput)
+}
+
+// Indicates whether a firewall is enabled at the OS-level on the device
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) OsFirewall() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) bool { return v.OsFirewall }).(pulumi.BoolOutput)
+}
+
+// Current version of the operating system (maximum of four components in the versioning scheme)
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) OsVersion() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion {
+		return v.OsVersion
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Indicates whether the Password Protection Warning feature is enabled
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) PasswordProtectionWarningTrigger() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) string {
+		return v.PasswordProtectionWarningTrigger
+	}).(pulumi.StringOutput)
+}
+
+// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) RealtimeUrlCheckMode() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) bool { return v.RealtimeUrlCheckMode }).(pulumi.BoolOutput)
+}
+
+// Represents the current value of the Safe Browsing protection level
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) SafeBrowsingProtectionLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) string {
+		return v.SafeBrowsingProtectionLevel
+	}).(pulumi.StringOutput)
+}
+
+// Indicates whether the device is password-protected
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) ScreenLockSecured() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) bool { return v.ScreenLockSecured }).(pulumi.BoolOutput)
+}
+
+// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput) SiteIsolationEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) bool { return v.SiteIsolationEnabled }).(pulumi.BoolOutput)
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) Elem() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc
+		return ret
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput)
+}
+
+// Indicates whether the AllowScreenLock enterprise policy is enabled
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) AllowScreenLock() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.AllowScreenLock
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Current version of the Chrome Browser
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) BrowserVersion() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion {
+		if v == nil {
+			return nil
+		}
+		return v.BrowserVersion
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Indicates if a software stack is used to communicate with the DNS server
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) BuiltInDnsClientEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.BuiltInDnsClientEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) ChromeRemoteDesktopAppBlocked() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.ChromeRemoteDesktopAppBlocked
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Enrollment domain of the customer that is currently managing the device
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) DeviceEnrollmentDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DeviceEnrollmentDomain
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the main disk is encrypted
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) DiskEncrypted() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.DiskEncrypted
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Represents the attestation strength used by the Chrome Verified Access API
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) KeyTrustLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.KeyTrustLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the device is enrolled in ChromeOS device management
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) ManagedDevice() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.ManagedDevice
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether a firewall is enabled at the OS-level on the device
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) OsFirewall() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.OsFirewall
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Current version of the operating system (maximum of four components in the versioning scheme)
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) OsVersion() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion {
+		if v == nil {
+			return nil
+		}
+		return v.OsVersion
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Indicates whether the Password Protection Warning feature is enabled
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) PasswordProtectionWarningTrigger() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.PasswordProtectionWarningTrigger
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) RealtimeUrlCheckMode() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.RealtimeUrlCheckMode
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Represents the current value of the Safe Browsing protection level
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) SafeBrowsingProtectionLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SafeBrowsingProtectionLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the device is password-protected
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) ScreenLockSecured() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.ScreenLockSecured
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput) SiteIsolationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.SiteIsolationEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion struct {
+	// Minimum
+	Minimum string `pulumi:"minimum"`
+}
+
+// GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionInput is an input type that accepts GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs and GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionInput` via:
+//
+//	GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs{...}
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs struct {
+	// Minimum
+	Minimum pulumi.StringInput `pulumi:"minimum"`
+}
+
+func (GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return i.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput)
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return i.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput).ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrInput is an input type that accepts GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs, GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtr and GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrInput` via:
+//
+//	        GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput
+}
+
+type getDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrType GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs
+
+func GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtr(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrInput {
+	return (*getDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrType)(v)
+}
+
+func (*getDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrType) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return i.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrType) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion) *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion {
+		return &v
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Minimum
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput) Minimum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion) string { return v.Minimum }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) Elem() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion
+		return ret
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput)
+}
+
+// Minimum
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion struct {
+	// Minimum
+	Minimum string `pulumi:"minimum"`
+}
+
+// GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionInput is an input type that accepts GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs and GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionInput` via:
+//
+//	GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs{...}
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutputWithContext(context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs struct {
+	// Minimum
+	Minimum pulumi.StringInput `pulumi:"minimum"`
+}
+
+func (GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput {
+	return i.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput)
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return i.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput).ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrInput is an input type that accepts GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs, GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtr and GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrInput` via:
+//
+//	        GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput
+	ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput
+}
+
+type getDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrType GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs
+
+func GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtr(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrInput {
+	return (*getDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrType)(v)
+}
+
+func (*getDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrType) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return i.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrType) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion) *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion {
+		return &v
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Minimum
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput) Minimum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion) string { return v.Minimum }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput) ToGetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput) Elem() GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion) GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion
+		return ret
+	}).(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput)
+}
+
+// Minimum
+func (o GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceIosGracePeriod struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry string `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type string `pulumi:"type"`
+}
+
+// GetDeviceAssuranceIosGracePeriodInput is an input type that accepts GetDeviceAssuranceIosGracePeriodArgs and GetDeviceAssuranceIosGracePeriodOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceIosGracePeriodInput` via:
+//
+//	GetDeviceAssuranceIosGracePeriodArgs{...}
+type GetDeviceAssuranceIosGracePeriodInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceIosGracePeriodOutput() GetDeviceAssuranceIosGracePeriodOutput
+	ToGetDeviceAssuranceIosGracePeriodOutputWithContext(context.Context) GetDeviceAssuranceIosGracePeriodOutput
+}
+
+type GetDeviceAssuranceIosGracePeriodArgs struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry pulumi.StringInput `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetDeviceAssuranceIosGracePeriodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceIosGracePeriod)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceIosGracePeriodArgs) ToGetDeviceAssuranceIosGracePeriodOutput() GetDeviceAssuranceIosGracePeriodOutput {
+	return i.ToGetDeviceAssuranceIosGracePeriodOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceIosGracePeriodArgs) ToGetDeviceAssuranceIosGracePeriodOutputWithContext(ctx context.Context) GetDeviceAssuranceIosGracePeriodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosGracePeriodOutput)
+}
+
+func (i GetDeviceAssuranceIosGracePeriodArgs) ToGetDeviceAssuranceIosGracePeriodPtrOutput() GetDeviceAssuranceIosGracePeriodPtrOutput {
+	return i.ToGetDeviceAssuranceIosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceIosGracePeriodArgs) ToGetDeviceAssuranceIosGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosGracePeriodOutput).ToGetDeviceAssuranceIosGracePeriodPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceIosGracePeriodPtrInput is an input type that accepts GetDeviceAssuranceIosGracePeriodArgs, GetDeviceAssuranceIosGracePeriodPtr and GetDeviceAssuranceIosGracePeriodPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceIosGracePeriodPtrInput` via:
+//
+//	        GetDeviceAssuranceIosGracePeriodArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceIosGracePeriodPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceIosGracePeriodPtrOutput() GetDeviceAssuranceIosGracePeriodPtrOutput
+	ToGetDeviceAssuranceIosGracePeriodPtrOutputWithContext(context.Context) GetDeviceAssuranceIosGracePeriodPtrOutput
+}
+
+type getDeviceAssuranceIosGracePeriodPtrType GetDeviceAssuranceIosGracePeriodArgs
+
+func GetDeviceAssuranceIosGracePeriodPtr(v *GetDeviceAssuranceIosGracePeriodArgs) GetDeviceAssuranceIosGracePeriodPtrInput {
+	return (*getDeviceAssuranceIosGracePeriodPtrType)(v)
+}
+
+func (*getDeviceAssuranceIosGracePeriodPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceIosGracePeriod)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceIosGracePeriodPtrType) ToGetDeviceAssuranceIosGracePeriodPtrOutput() GetDeviceAssuranceIosGracePeriodPtrOutput {
+	return i.ToGetDeviceAssuranceIosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceIosGracePeriodPtrType) ToGetDeviceAssuranceIosGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosGracePeriodPtrOutput)
+}
+
+type GetDeviceAssuranceIosGracePeriodOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceIosGracePeriodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceIosGracePeriod)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceIosGracePeriodOutput) ToGetDeviceAssuranceIosGracePeriodOutput() GetDeviceAssuranceIosGracePeriodOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosGracePeriodOutput) ToGetDeviceAssuranceIosGracePeriodOutputWithContext(ctx context.Context) GetDeviceAssuranceIosGracePeriodOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosGracePeriodOutput) ToGetDeviceAssuranceIosGracePeriodPtrOutput() GetDeviceAssuranceIosGracePeriodPtrOutput {
+	return o.ToGetDeviceAssuranceIosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceIosGracePeriodOutput) ToGetDeviceAssuranceIosGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosGracePeriodPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceIosGracePeriod) *GetDeviceAssuranceIosGracePeriod {
+		return &v
+	}).(GetDeviceAssuranceIosGracePeriodPtrOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o GetDeviceAssuranceIosGracePeriodOutput) Expiry() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceIosGracePeriod) string { return v.Expiry }).(pulumi.StringOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o GetDeviceAssuranceIosGracePeriodOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceIosGracePeriod) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceIosGracePeriodPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceIosGracePeriodPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceIosGracePeriod)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceIosGracePeriodPtrOutput) ToGetDeviceAssuranceIosGracePeriodPtrOutput() GetDeviceAssuranceIosGracePeriodPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosGracePeriodPtrOutput) ToGetDeviceAssuranceIosGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosGracePeriodPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosGracePeriodPtrOutput) Elem() GetDeviceAssuranceIosGracePeriodOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosGracePeriod) GetDeviceAssuranceIosGracePeriod {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceIosGracePeriod
+		return ret
+	}).(GetDeviceAssuranceIosGracePeriodOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o GetDeviceAssuranceIosGracePeriodPtrOutput) Expiry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Expiry
+	}).(pulumi.StringPtrOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o GetDeviceAssuranceIosGracePeriodPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceIosOsVersion struct {
+	// Contains the necessary properties for a dynamic OS version requirement
+	DynamicVersionRequirement *GetDeviceAssuranceIosOsVersionDynamicVersionRequirement `pulumi:"dynamicVersionRequirement"`
+	// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+	Minimum string `pulumi:"minimum"`
+}
+
+// GetDeviceAssuranceIosOsVersionInput is an input type that accepts GetDeviceAssuranceIosOsVersionArgs and GetDeviceAssuranceIosOsVersionOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceIosOsVersionInput` via:
+//
+//	GetDeviceAssuranceIosOsVersionArgs{...}
+type GetDeviceAssuranceIosOsVersionInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceIosOsVersionOutput() GetDeviceAssuranceIosOsVersionOutput
+	ToGetDeviceAssuranceIosOsVersionOutputWithContext(context.Context) GetDeviceAssuranceIosOsVersionOutput
+}
+
+type GetDeviceAssuranceIosOsVersionArgs struct {
+	// Contains the necessary properties for a dynamic OS version requirement
+	DynamicVersionRequirement GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrInput `pulumi:"dynamicVersionRequirement"`
+	// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+	Minimum pulumi.StringInput `pulumi:"minimum"`
+}
+
+func (GetDeviceAssuranceIosOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceIosOsVersion)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceIosOsVersionArgs) ToGetDeviceAssuranceIosOsVersionOutput() GetDeviceAssuranceIosOsVersionOutput {
+	return i.ToGetDeviceAssuranceIosOsVersionOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceIosOsVersionArgs) ToGetDeviceAssuranceIosOsVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceIosOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosOsVersionOutput)
+}
+
+func (i GetDeviceAssuranceIosOsVersionArgs) ToGetDeviceAssuranceIosOsVersionPtrOutput() GetDeviceAssuranceIosOsVersionPtrOutput {
+	return i.ToGetDeviceAssuranceIosOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceIosOsVersionArgs) ToGetDeviceAssuranceIosOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosOsVersionOutput).ToGetDeviceAssuranceIosOsVersionPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceIosOsVersionPtrInput is an input type that accepts GetDeviceAssuranceIosOsVersionArgs, GetDeviceAssuranceIosOsVersionPtr and GetDeviceAssuranceIosOsVersionPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceIosOsVersionPtrInput` via:
+//
+//	        GetDeviceAssuranceIosOsVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceIosOsVersionPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceIosOsVersionPtrOutput() GetDeviceAssuranceIosOsVersionPtrOutput
+	ToGetDeviceAssuranceIosOsVersionPtrOutputWithContext(context.Context) GetDeviceAssuranceIosOsVersionPtrOutput
+}
+
+type getDeviceAssuranceIosOsVersionPtrType GetDeviceAssuranceIosOsVersionArgs
+
+func GetDeviceAssuranceIosOsVersionPtr(v *GetDeviceAssuranceIosOsVersionArgs) GetDeviceAssuranceIosOsVersionPtrInput {
+	return (*getDeviceAssuranceIosOsVersionPtrType)(v)
+}
+
+func (*getDeviceAssuranceIosOsVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceIosOsVersion)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceIosOsVersionPtrType) ToGetDeviceAssuranceIosOsVersionPtrOutput() GetDeviceAssuranceIosOsVersionPtrOutput {
+	return i.ToGetDeviceAssuranceIosOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceIosOsVersionPtrType) ToGetDeviceAssuranceIosOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosOsVersionPtrOutput)
+}
+
+type GetDeviceAssuranceIosOsVersionOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceIosOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceIosOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceIosOsVersionOutput) ToGetDeviceAssuranceIosOsVersionOutput() GetDeviceAssuranceIosOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosOsVersionOutput) ToGetDeviceAssuranceIosOsVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceIosOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosOsVersionOutput) ToGetDeviceAssuranceIosOsVersionPtrOutput() GetDeviceAssuranceIosOsVersionPtrOutput {
+	return o.ToGetDeviceAssuranceIosOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceIosOsVersionOutput) ToGetDeviceAssuranceIosOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosOsVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceIosOsVersion) *GetDeviceAssuranceIosOsVersion {
+		return &v
+	}).(GetDeviceAssuranceIosOsVersionPtrOutput)
+}
+
+// Contains the necessary properties for a dynamic OS version requirement
+func (o GetDeviceAssuranceIosOsVersionOutput) DynamicVersionRequirement() GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceIosOsVersion) *GetDeviceAssuranceIosOsVersionDynamicVersionRequirement {
+		return v.DynamicVersionRequirement
+	}).(GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+func (o GetDeviceAssuranceIosOsVersionOutput) Minimum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceIosOsVersion) string { return v.Minimum }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceIosOsVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceIosOsVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceIosOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceIosOsVersionPtrOutput) ToGetDeviceAssuranceIosOsVersionPtrOutput() GetDeviceAssuranceIosOsVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosOsVersionPtrOutput) ToGetDeviceAssuranceIosOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosOsVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosOsVersionPtrOutput) Elem() GetDeviceAssuranceIosOsVersionOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosOsVersion) GetDeviceAssuranceIosOsVersion {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceIosOsVersion
+		return ret
+	}).(GetDeviceAssuranceIosOsVersionOutput)
+}
+
+// Contains the necessary properties for a dynamic OS version requirement
+func (o GetDeviceAssuranceIosOsVersionPtrOutput) DynamicVersionRequirement() GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosOsVersion) *GetDeviceAssuranceIosOsVersionDynamicVersionRequirement {
+		if v == nil {
+			return nil
+		}
+		return v.DynamicVersionRequirement
+	}).(GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+func (o GetDeviceAssuranceIosOsVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosOsVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceIosOsVersionDynamicVersionRequirement struct {
+	// Indicates the distance from the latest major version
+	DistanceFromLatestMajor int `pulumi:"distanceFromLatestMajor"`
+	// Indicates whether the device needs to be on the latest security patch
+	LatestSecurityPatch bool `pulumi:"latestSecurityPatch"`
+	// Indicates the type of the dynamic OS version requirement
+	Type string `pulumi:"type"`
+}
+
+// GetDeviceAssuranceIosOsVersionDynamicVersionRequirementInput is an input type that accepts GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs and GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceIosOsVersionDynamicVersionRequirementInput` via:
+//
+//	GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs{...}
+type GetDeviceAssuranceIosOsVersionDynamicVersionRequirementInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput() GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput
+	ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutputWithContext(context.Context) GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput
+}
+
+type GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs struct {
+	// Indicates the distance from the latest major version
+	DistanceFromLatestMajor pulumi.IntInput `pulumi:"distanceFromLatestMajor"`
+	// Indicates whether the device needs to be on the latest security patch
+	LatestSecurityPatch pulumi.BoolInput `pulumi:"latestSecurityPatch"`
+	// Indicates the type of the dynamic OS version requirement
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceIosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs) ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput() GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput {
+	return i.ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs) ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutputWithContext(ctx context.Context) GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput)
+}
+
+func (i GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs) ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput() GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return i.ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs) ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput).ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrInput is an input type that accepts GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs, GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtr and GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrInput` via:
+//
+//	        GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput() GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput
+	ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Context) GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput
+}
+
+type getDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrType GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs
+
+func GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtr(v *GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs) GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrInput {
+	return (*getDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrType)(v)
+}
+
+func (*getDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceIosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrType) ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput() GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return i.ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrType) ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+type GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceIosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput() GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutputWithContext(ctx context.Context) GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput() GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceIosOsVersionDynamicVersionRequirement) *GetDeviceAssuranceIosOsVersionDynamicVersionRequirement {
+		return &v
+	}).(GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// Indicates the distance from the latest major version
+func (o GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) DistanceFromLatestMajor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceIosOsVersionDynamicVersionRequirement) int { return v.DistanceFromLatestMajor }).(pulumi.IntOutput)
+}
+
+// Indicates whether the device needs to be on the latest security patch
+func (o GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) LatestSecurityPatch() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceIosOsVersionDynamicVersionRequirement) bool { return v.LatestSecurityPatch }).(pulumi.BoolOutput)
+}
+
+// Indicates the type of the dynamic OS version requirement
+func (o GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceIosOsVersionDynamicVersionRequirement) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceIosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput) ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput() GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput) ToGetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput) Elem() GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosOsVersionDynamicVersionRequirement) GetDeviceAssuranceIosOsVersionDynamicVersionRequirement {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceIosOsVersionDynamicVersionRequirement
+		return ret
+	}).(GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput)
+}
+
+// Indicates the distance from the latest major version
+func (o GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput) DistanceFromLatestMajor() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosOsVersionDynamicVersionRequirement) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.DistanceFromLatestMajor
+	}).(pulumi.IntPtrOutput)
+}
+
+// Indicates whether the device needs to be on the latest security patch
+func (o GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput) LatestSecurityPatch() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosOsVersionDynamicVersionRequirement) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.LatestSecurityPatch
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates the type of the dynamic OS version requirement
+func (o GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosOsVersionDynamicVersionRequirement) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceIosScreenLockType struct {
+	// Include
+	Includes []string `pulumi:"includes"`
+}
+
+// GetDeviceAssuranceIosScreenLockTypeInput is an input type that accepts GetDeviceAssuranceIosScreenLockTypeArgs and GetDeviceAssuranceIosScreenLockTypeOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceIosScreenLockTypeInput` via:
+//
+//	GetDeviceAssuranceIosScreenLockTypeArgs{...}
+type GetDeviceAssuranceIosScreenLockTypeInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceIosScreenLockTypeOutput() GetDeviceAssuranceIosScreenLockTypeOutput
+	ToGetDeviceAssuranceIosScreenLockTypeOutputWithContext(context.Context) GetDeviceAssuranceIosScreenLockTypeOutput
+}
+
+type GetDeviceAssuranceIosScreenLockTypeArgs struct {
+	// Include
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (GetDeviceAssuranceIosScreenLockTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceIosScreenLockType)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceIosScreenLockTypeArgs) ToGetDeviceAssuranceIosScreenLockTypeOutput() GetDeviceAssuranceIosScreenLockTypeOutput {
+	return i.ToGetDeviceAssuranceIosScreenLockTypeOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceIosScreenLockTypeArgs) ToGetDeviceAssuranceIosScreenLockTypeOutputWithContext(ctx context.Context) GetDeviceAssuranceIosScreenLockTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosScreenLockTypeOutput)
+}
+
+func (i GetDeviceAssuranceIosScreenLockTypeArgs) ToGetDeviceAssuranceIosScreenLockTypePtrOutput() GetDeviceAssuranceIosScreenLockTypePtrOutput {
+	return i.ToGetDeviceAssuranceIosScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceIosScreenLockTypeArgs) ToGetDeviceAssuranceIosScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosScreenLockTypeOutput).ToGetDeviceAssuranceIosScreenLockTypePtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceIosScreenLockTypePtrInput is an input type that accepts GetDeviceAssuranceIosScreenLockTypeArgs, GetDeviceAssuranceIosScreenLockTypePtr and GetDeviceAssuranceIosScreenLockTypePtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceIosScreenLockTypePtrInput` via:
+//
+//	        GetDeviceAssuranceIosScreenLockTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceIosScreenLockTypePtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceIosScreenLockTypePtrOutput() GetDeviceAssuranceIosScreenLockTypePtrOutput
+	ToGetDeviceAssuranceIosScreenLockTypePtrOutputWithContext(context.Context) GetDeviceAssuranceIosScreenLockTypePtrOutput
+}
+
+type getDeviceAssuranceIosScreenLockTypePtrType GetDeviceAssuranceIosScreenLockTypeArgs
+
+func GetDeviceAssuranceIosScreenLockTypePtr(v *GetDeviceAssuranceIosScreenLockTypeArgs) GetDeviceAssuranceIosScreenLockTypePtrInput {
+	return (*getDeviceAssuranceIosScreenLockTypePtrType)(v)
+}
+
+func (*getDeviceAssuranceIosScreenLockTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceIosScreenLockType)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceIosScreenLockTypePtrType) ToGetDeviceAssuranceIosScreenLockTypePtrOutput() GetDeviceAssuranceIosScreenLockTypePtrOutput {
+	return i.ToGetDeviceAssuranceIosScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceIosScreenLockTypePtrType) ToGetDeviceAssuranceIosScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosScreenLockTypePtrOutput)
+}
+
+type GetDeviceAssuranceIosScreenLockTypeOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceIosScreenLockTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceIosScreenLockType)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceIosScreenLockTypeOutput) ToGetDeviceAssuranceIosScreenLockTypeOutput() GetDeviceAssuranceIosScreenLockTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosScreenLockTypeOutput) ToGetDeviceAssuranceIosScreenLockTypeOutputWithContext(ctx context.Context) GetDeviceAssuranceIosScreenLockTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosScreenLockTypeOutput) ToGetDeviceAssuranceIosScreenLockTypePtrOutput() GetDeviceAssuranceIosScreenLockTypePtrOutput {
+	return o.ToGetDeviceAssuranceIosScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceIosScreenLockTypeOutput) ToGetDeviceAssuranceIosScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosScreenLockTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceIosScreenLockType) *GetDeviceAssuranceIosScreenLockType {
+		return &v
+	}).(GetDeviceAssuranceIosScreenLockTypePtrOutput)
+}
+
+// Include
+func (o GetDeviceAssuranceIosScreenLockTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceIosScreenLockType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssuranceIosScreenLockTypePtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceIosScreenLockTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceIosScreenLockType)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceIosScreenLockTypePtrOutput) ToGetDeviceAssuranceIosScreenLockTypePtrOutput() GetDeviceAssuranceIosScreenLockTypePtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosScreenLockTypePtrOutput) ToGetDeviceAssuranceIosScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosScreenLockTypePtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosScreenLockTypePtrOutput) Elem() GetDeviceAssuranceIosScreenLockTypeOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosScreenLockType) GetDeviceAssuranceIosScreenLockType {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceIosScreenLockType
+		return ret
+	}).(GetDeviceAssuranceIosScreenLockTypeOutput)
+}
+
+// Include
+func (o GetDeviceAssuranceIosScreenLockTypePtrOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosScreenLockType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Includes
+	}).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssuranceIosThirdPartySignalProviders struct {
+	// Device Posture IdP provider
+	DevicePostureIdP *GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP `pulumi:"devicePostureIdP"`
+}
+
+// GetDeviceAssuranceIosThirdPartySignalProvidersInput is an input type that accepts GetDeviceAssuranceIosThirdPartySignalProvidersArgs and GetDeviceAssuranceIosThirdPartySignalProvidersOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceIosThirdPartySignalProvidersInput` via:
+//
+//	GetDeviceAssuranceIosThirdPartySignalProvidersArgs{...}
+type GetDeviceAssuranceIosThirdPartySignalProvidersInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceIosThirdPartySignalProvidersOutput() GetDeviceAssuranceIosThirdPartySignalProvidersOutput
+	ToGetDeviceAssuranceIosThirdPartySignalProvidersOutputWithContext(context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersOutput
+}
+
+type GetDeviceAssuranceIosThirdPartySignalProvidersArgs struct {
+	// Device Posture IdP provider
+	DevicePostureIdP GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrInput `pulumi:"devicePostureIdP"`
+}
+
+func (GetDeviceAssuranceIosThirdPartySignalProvidersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceIosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceIosThirdPartySignalProvidersArgs) ToGetDeviceAssuranceIosThirdPartySignalProvidersOutput() GetDeviceAssuranceIosThirdPartySignalProvidersOutput {
+	return i.ToGetDeviceAssuranceIosThirdPartySignalProvidersOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceIosThirdPartySignalProvidersArgs) ToGetDeviceAssuranceIosThirdPartySignalProvidersOutputWithContext(ctx context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosThirdPartySignalProvidersOutput)
+}
+
+func (i GetDeviceAssuranceIosThirdPartySignalProvidersArgs) ToGetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return i.ToGetDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceIosThirdPartySignalProvidersArgs) ToGetDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosThirdPartySignalProvidersOutput).ToGetDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceIosThirdPartySignalProvidersPtrInput is an input type that accepts GetDeviceAssuranceIosThirdPartySignalProvidersArgs, GetDeviceAssuranceIosThirdPartySignalProvidersPtr and GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceIosThirdPartySignalProvidersPtrInput` via:
+//
+//	        GetDeviceAssuranceIosThirdPartySignalProvidersArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceIosThirdPartySignalProvidersPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput
+	ToGetDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput
+}
+
+type getDeviceAssuranceIosThirdPartySignalProvidersPtrType GetDeviceAssuranceIosThirdPartySignalProvidersArgs
+
+func GetDeviceAssuranceIosThirdPartySignalProvidersPtr(v *GetDeviceAssuranceIosThirdPartySignalProvidersArgs) GetDeviceAssuranceIosThirdPartySignalProvidersPtrInput {
+	return (*getDeviceAssuranceIosThirdPartySignalProvidersPtrType)(v)
+}
+
+func (*getDeviceAssuranceIosThirdPartySignalProvidersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceIosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceIosThirdPartySignalProvidersPtrType) ToGetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return i.ToGetDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceIosThirdPartySignalProvidersPtrType) ToGetDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput)
+}
+
+type GetDeviceAssuranceIosThirdPartySignalProvidersOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceIosThirdPartySignalProvidersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceIosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersOutput) ToGetDeviceAssuranceIosThirdPartySignalProvidersOutput() GetDeviceAssuranceIosThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersOutput) ToGetDeviceAssuranceIosThirdPartySignalProvidersOutputWithContext(ctx context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersOutput) ToGetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return o.ToGetDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersOutput) ToGetDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceIosThirdPartySignalProviders) *GetDeviceAssuranceIosThirdPartySignalProviders {
+		return &v
+	}).(GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput)
+}
+
+// Device Posture IdP provider
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersOutput) DevicePostureIdP() GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceIosThirdPartySignalProviders) *GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP {
+		return v.DevicePostureIdP
+	}).(GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceIosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput) ToGetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput) ToGetDeviceAssuranceIosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput) Elem() GetDeviceAssuranceIosThirdPartySignalProvidersOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosThirdPartySignalProviders) GetDeviceAssuranceIosThirdPartySignalProviders {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceIosThirdPartySignalProviders
+		return ret
+	}).(GetDeviceAssuranceIosThirdPartySignalProvidersOutput)
+}
+
+// Device Posture IdP provider
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput) DevicePostureIdP() GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosThirdPartySignalProviders) *GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP {
+		if v == nil {
+			return nil
+		}
+		return v.DevicePostureIdP
+	}).(GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant bool `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed bool `pulumi:"managed"`
+}
+
+// GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPInput is an input type that accepts GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs and GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPInput` via:
+//
+//	GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs{...}
+type GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput
+	ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput
+}
+
+type GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant pulumi.BoolInput `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed pulumi.BoolInput `pulumi:"managed"`
+}
+
+func (GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return i.ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+func (i GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput).ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrInput is an input type that accepts GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs, GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtr and GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrInput` via:
+//
+//	        GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput
+	ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput
+}
+
+type getDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrType GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs
+
+func GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtr(v *GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs) GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrInput {
+	return (*getDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrType)(v)
+}
+
+func (*getDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrType) ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrType) ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP) *GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP {
+		return &v
+	}).(GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput) Compliant() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP) bool { return v.Compliant }).(pulumi.BoolOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput) Managed() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP) bool { return v.Managed }).(pulumi.BoolOutput)
+}
+
+type GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToGetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Elem() GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP) GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP
+		return ret
+	}).(GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Compliant() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Compliant
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Managed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Managed
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GetDeviceAssuranceMacosDiskEncryptionType struct {
+	// Include
+	Includes []string `pulumi:"includes"`
+}
+
+// GetDeviceAssuranceMacosDiskEncryptionTypeInput is an input type that accepts GetDeviceAssuranceMacosDiskEncryptionTypeArgs and GetDeviceAssuranceMacosDiskEncryptionTypeOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosDiskEncryptionTypeInput` via:
+//
+//	GetDeviceAssuranceMacosDiskEncryptionTypeArgs{...}
+type GetDeviceAssuranceMacosDiskEncryptionTypeInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosDiskEncryptionTypeOutput() GetDeviceAssuranceMacosDiskEncryptionTypeOutput
+	ToGetDeviceAssuranceMacosDiskEncryptionTypeOutputWithContext(context.Context) GetDeviceAssuranceMacosDiskEncryptionTypeOutput
+}
+
+type GetDeviceAssuranceMacosDiskEncryptionTypeArgs struct {
+	// Include
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (GetDeviceAssuranceMacosDiskEncryptionTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosDiskEncryptionType)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceMacosDiskEncryptionTypeArgs) ToGetDeviceAssuranceMacosDiskEncryptionTypeOutput() GetDeviceAssuranceMacosDiskEncryptionTypeOutput {
+	return i.ToGetDeviceAssuranceMacosDiskEncryptionTypeOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosDiskEncryptionTypeArgs) ToGetDeviceAssuranceMacosDiskEncryptionTypeOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosDiskEncryptionTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosDiskEncryptionTypeOutput)
+}
+
+func (i GetDeviceAssuranceMacosDiskEncryptionTypeArgs) ToGetDeviceAssuranceMacosDiskEncryptionTypePtrOutput() GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return i.ToGetDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosDiskEncryptionTypeArgs) ToGetDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosDiskEncryptionTypeOutput).ToGetDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceMacosDiskEncryptionTypePtrInput is an input type that accepts GetDeviceAssuranceMacosDiskEncryptionTypeArgs, GetDeviceAssuranceMacosDiskEncryptionTypePtr and GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosDiskEncryptionTypePtrInput` via:
+//
+//	        GetDeviceAssuranceMacosDiskEncryptionTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceMacosDiskEncryptionTypePtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosDiskEncryptionTypePtrOutput() GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput
+	ToGetDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(context.Context) GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput
+}
+
+type getDeviceAssuranceMacosDiskEncryptionTypePtrType GetDeviceAssuranceMacosDiskEncryptionTypeArgs
+
+func GetDeviceAssuranceMacosDiskEncryptionTypePtr(v *GetDeviceAssuranceMacosDiskEncryptionTypeArgs) GetDeviceAssuranceMacosDiskEncryptionTypePtrInput {
+	return (*getDeviceAssuranceMacosDiskEncryptionTypePtrType)(v)
+}
+
+func (*getDeviceAssuranceMacosDiskEncryptionTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosDiskEncryptionType)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceMacosDiskEncryptionTypePtrType) ToGetDeviceAssuranceMacosDiskEncryptionTypePtrOutput() GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return i.ToGetDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceMacosDiskEncryptionTypePtrType) ToGetDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput)
+}
+
+type GetDeviceAssuranceMacosDiskEncryptionTypeOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosDiskEncryptionTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosDiskEncryptionType)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosDiskEncryptionTypeOutput) ToGetDeviceAssuranceMacosDiskEncryptionTypeOutput() GetDeviceAssuranceMacosDiskEncryptionTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosDiskEncryptionTypeOutput) ToGetDeviceAssuranceMacosDiskEncryptionTypeOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosDiskEncryptionTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosDiskEncryptionTypeOutput) ToGetDeviceAssuranceMacosDiskEncryptionTypePtrOutput() GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return o.ToGetDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceMacosDiskEncryptionTypeOutput) ToGetDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceMacosDiskEncryptionType) *GetDeviceAssuranceMacosDiskEncryptionType {
+		return &v
+	}).(GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput)
+}
+
+// Include
+func (o GetDeviceAssuranceMacosDiskEncryptionTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosDiskEncryptionType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosDiskEncryptionType)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput) ToGetDeviceAssuranceMacosDiskEncryptionTypePtrOutput() GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput) ToGetDeviceAssuranceMacosDiskEncryptionTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput) Elem() GetDeviceAssuranceMacosDiskEncryptionTypeOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosDiskEncryptionType) GetDeviceAssuranceMacosDiskEncryptionType {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceMacosDiskEncryptionType
+		return ret
+	}).(GetDeviceAssuranceMacosDiskEncryptionTypeOutput)
+}
+
+// Include
+func (o GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosDiskEncryptionType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Includes
+	}).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssuranceMacosGracePeriod struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry string `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type string `pulumi:"type"`
+}
+
+// GetDeviceAssuranceMacosGracePeriodInput is an input type that accepts GetDeviceAssuranceMacosGracePeriodArgs and GetDeviceAssuranceMacosGracePeriodOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosGracePeriodInput` via:
+//
+//	GetDeviceAssuranceMacosGracePeriodArgs{...}
+type GetDeviceAssuranceMacosGracePeriodInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosGracePeriodOutput() GetDeviceAssuranceMacosGracePeriodOutput
+	ToGetDeviceAssuranceMacosGracePeriodOutputWithContext(context.Context) GetDeviceAssuranceMacosGracePeriodOutput
+}
+
+type GetDeviceAssuranceMacosGracePeriodArgs struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry pulumi.StringInput `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetDeviceAssuranceMacosGracePeriodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosGracePeriod)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceMacosGracePeriodArgs) ToGetDeviceAssuranceMacosGracePeriodOutput() GetDeviceAssuranceMacosGracePeriodOutput {
+	return i.ToGetDeviceAssuranceMacosGracePeriodOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosGracePeriodArgs) ToGetDeviceAssuranceMacosGracePeriodOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosGracePeriodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosGracePeriodOutput)
+}
+
+func (i GetDeviceAssuranceMacosGracePeriodArgs) ToGetDeviceAssuranceMacosGracePeriodPtrOutput() GetDeviceAssuranceMacosGracePeriodPtrOutput {
+	return i.ToGetDeviceAssuranceMacosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosGracePeriodArgs) ToGetDeviceAssuranceMacosGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosGracePeriodOutput).ToGetDeviceAssuranceMacosGracePeriodPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceMacosGracePeriodPtrInput is an input type that accepts GetDeviceAssuranceMacosGracePeriodArgs, GetDeviceAssuranceMacosGracePeriodPtr and GetDeviceAssuranceMacosGracePeriodPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosGracePeriodPtrInput` via:
+//
+//	        GetDeviceAssuranceMacosGracePeriodArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceMacosGracePeriodPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosGracePeriodPtrOutput() GetDeviceAssuranceMacosGracePeriodPtrOutput
+	ToGetDeviceAssuranceMacosGracePeriodPtrOutputWithContext(context.Context) GetDeviceAssuranceMacosGracePeriodPtrOutput
+}
+
+type getDeviceAssuranceMacosGracePeriodPtrType GetDeviceAssuranceMacosGracePeriodArgs
+
+func GetDeviceAssuranceMacosGracePeriodPtr(v *GetDeviceAssuranceMacosGracePeriodArgs) GetDeviceAssuranceMacosGracePeriodPtrInput {
+	return (*getDeviceAssuranceMacosGracePeriodPtrType)(v)
+}
+
+func (*getDeviceAssuranceMacosGracePeriodPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosGracePeriod)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceMacosGracePeriodPtrType) ToGetDeviceAssuranceMacosGracePeriodPtrOutput() GetDeviceAssuranceMacosGracePeriodPtrOutput {
+	return i.ToGetDeviceAssuranceMacosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceMacosGracePeriodPtrType) ToGetDeviceAssuranceMacosGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosGracePeriodPtrOutput)
+}
+
+type GetDeviceAssuranceMacosGracePeriodOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosGracePeriodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosGracePeriod)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosGracePeriodOutput) ToGetDeviceAssuranceMacosGracePeriodOutput() GetDeviceAssuranceMacosGracePeriodOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosGracePeriodOutput) ToGetDeviceAssuranceMacosGracePeriodOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosGracePeriodOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosGracePeriodOutput) ToGetDeviceAssuranceMacosGracePeriodPtrOutput() GetDeviceAssuranceMacosGracePeriodPtrOutput {
+	return o.ToGetDeviceAssuranceMacosGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceMacosGracePeriodOutput) ToGetDeviceAssuranceMacosGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosGracePeriodPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceMacosGracePeriod) *GetDeviceAssuranceMacosGracePeriod {
+		return &v
+	}).(GetDeviceAssuranceMacosGracePeriodPtrOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o GetDeviceAssuranceMacosGracePeriodOutput) Expiry() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosGracePeriod) string { return v.Expiry }).(pulumi.StringOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o GetDeviceAssuranceMacosGracePeriodOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosGracePeriod) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceMacosGracePeriodPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosGracePeriodPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosGracePeriod)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosGracePeriodPtrOutput) ToGetDeviceAssuranceMacosGracePeriodPtrOutput() GetDeviceAssuranceMacosGracePeriodPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosGracePeriodPtrOutput) ToGetDeviceAssuranceMacosGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosGracePeriodPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosGracePeriodPtrOutput) Elem() GetDeviceAssuranceMacosGracePeriodOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosGracePeriod) GetDeviceAssuranceMacosGracePeriod {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceMacosGracePeriod
+		return ret
+	}).(GetDeviceAssuranceMacosGracePeriodOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o GetDeviceAssuranceMacosGracePeriodPtrOutput) Expiry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Expiry
+	}).(pulumi.StringPtrOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o GetDeviceAssuranceMacosGracePeriodPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceMacosOsVersion struct {
+	// Contains the necessary properties for a dynamic OS version requirement
+	DynamicVersionRequirement *GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement `pulumi:"dynamicVersionRequirement"`
+	// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+	Minimum string `pulumi:"minimum"`
+}
+
+// GetDeviceAssuranceMacosOsVersionInput is an input type that accepts GetDeviceAssuranceMacosOsVersionArgs and GetDeviceAssuranceMacosOsVersionOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosOsVersionInput` via:
+//
+//	GetDeviceAssuranceMacosOsVersionArgs{...}
+type GetDeviceAssuranceMacosOsVersionInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosOsVersionOutput() GetDeviceAssuranceMacosOsVersionOutput
+	ToGetDeviceAssuranceMacosOsVersionOutputWithContext(context.Context) GetDeviceAssuranceMacosOsVersionOutput
+}
+
+type GetDeviceAssuranceMacosOsVersionArgs struct {
+	// Contains the necessary properties for a dynamic OS version requirement
+	DynamicVersionRequirement GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrInput `pulumi:"dynamicVersionRequirement"`
+	// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+	Minimum pulumi.StringInput `pulumi:"minimum"`
+}
+
+func (GetDeviceAssuranceMacosOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosOsVersion)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceMacosOsVersionArgs) ToGetDeviceAssuranceMacosOsVersionOutput() GetDeviceAssuranceMacosOsVersionOutput {
+	return i.ToGetDeviceAssuranceMacosOsVersionOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosOsVersionArgs) ToGetDeviceAssuranceMacosOsVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosOsVersionOutput)
+}
+
+func (i GetDeviceAssuranceMacosOsVersionArgs) ToGetDeviceAssuranceMacosOsVersionPtrOutput() GetDeviceAssuranceMacosOsVersionPtrOutput {
+	return i.ToGetDeviceAssuranceMacosOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosOsVersionArgs) ToGetDeviceAssuranceMacosOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosOsVersionOutput).ToGetDeviceAssuranceMacosOsVersionPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceMacosOsVersionPtrInput is an input type that accepts GetDeviceAssuranceMacosOsVersionArgs, GetDeviceAssuranceMacosOsVersionPtr and GetDeviceAssuranceMacosOsVersionPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosOsVersionPtrInput` via:
+//
+//	        GetDeviceAssuranceMacosOsVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceMacosOsVersionPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosOsVersionPtrOutput() GetDeviceAssuranceMacosOsVersionPtrOutput
+	ToGetDeviceAssuranceMacosOsVersionPtrOutputWithContext(context.Context) GetDeviceAssuranceMacosOsVersionPtrOutput
+}
+
+type getDeviceAssuranceMacosOsVersionPtrType GetDeviceAssuranceMacosOsVersionArgs
+
+func GetDeviceAssuranceMacosOsVersionPtr(v *GetDeviceAssuranceMacosOsVersionArgs) GetDeviceAssuranceMacosOsVersionPtrInput {
+	return (*getDeviceAssuranceMacosOsVersionPtrType)(v)
+}
+
+func (*getDeviceAssuranceMacosOsVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosOsVersion)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceMacosOsVersionPtrType) ToGetDeviceAssuranceMacosOsVersionPtrOutput() GetDeviceAssuranceMacosOsVersionPtrOutput {
+	return i.ToGetDeviceAssuranceMacosOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceMacosOsVersionPtrType) ToGetDeviceAssuranceMacosOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosOsVersionPtrOutput)
+}
+
+type GetDeviceAssuranceMacosOsVersionOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosOsVersionOutput) ToGetDeviceAssuranceMacosOsVersionOutput() GetDeviceAssuranceMacosOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosOsVersionOutput) ToGetDeviceAssuranceMacosOsVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosOsVersionOutput) ToGetDeviceAssuranceMacosOsVersionPtrOutput() GetDeviceAssuranceMacosOsVersionPtrOutput {
+	return o.ToGetDeviceAssuranceMacosOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceMacosOsVersionOutput) ToGetDeviceAssuranceMacosOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosOsVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceMacosOsVersion) *GetDeviceAssuranceMacosOsVersion {
+		return &v
+	}).(GetDeviceAssuranceMacosOsVersionPtrOutput)
+}
+
+// Contains the necessary properties for a dynamic OS version requirement
+func (o GetDeviceAssuranceMacosOsVersionOutput) DynamicVersionRequirement() GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosOsVersion) *GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement {
+		return v.DynamicVersionRequirement
+	}).(GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+func (o GetDeviceAssuranceMacosOsVersionOutput) Minimum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosOsVersion) string { return v.Minimum }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceMacosOsVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosOsVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosOsVersionPtrOutput) ToGetDeviceAssuranceMacosOsVersionPtrOutput() GetDeviceAssuranceMacosOsVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosOsVersionPtrOutput) ToGetDeviceAssuranceMacosOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosOsVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosOsVersionPtrOutput) Elem() GetDeviceAssuranceMacosOsVersionOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosOsVersion) GetDeviceAssuranceMacosOsVersion {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceMacosOsVersion
+		return ret
+	}).(GetDeviceAssuranceMacosOsVersionOutput)
+}
+
+// Contains the necessary properties for a dynamic OS version requirement
+func (o GetDeviceAssuranceMacosOsVersionPtrOutput) DynamicVersionRequirement() GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosOsVersion) *GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement {
+		if v == nil {
+			return nil
+		}
+		return v.DynamicVersionRequirement
+	}).(GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+func (o GetDeviceAssuranceMacosOsVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosOsVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement struct {
+	// Indicates the distance from the latest major version
+	DistanceFromLatestMajor int `pulumi:"distanceFromLatestMajor"`
+	// Indicates whether the device needs to be on the latest security patch
+	LatestSecurityPatch bool `pulumi:"latestSecurityPatch"`
+	// Indicates the type of the dynamic OS version requirement
+	Type string `pulumi:"type"`
+}
+
+// GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementInput is an input type that accepts GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs and GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementInput` via:
+//
+//	GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs{...}
+type GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput() GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput
+	ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutputWithContext(context.Context) GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput
+}
+
+type GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs struct {
+	// Indicates the distance from the latest major version
+	DistanceFromLatestMajor pulumi.IntInput `pulumi:"distanceFromLatestMajor"`
+	// Indicates whether the device needs to be on the latest security patch
+	LatestSecurityPatch pulumi.BoolInput `pulumi:"latestSecurityPatch"`
+	// Indicates the type of the dynamic OS version requirement
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs) ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput() GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput {
+	return i.ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs) ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput)
+}
+
+func (i GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs) ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput() GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return i.ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs) ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput).ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrInput is an input type that accepts GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs, GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtr and GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrInput` via:
+//
+//	        GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput() GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput
+	ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Context) GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput
+}
+
+type getDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrType GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs
+
+func GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtr(v *GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs) GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrInput {
+	return (*getDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrType)(v)
+}
+
+func (*getDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrType) ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput() GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return i.ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrType) ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+type GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput() GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput() GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement) *GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement {
+		return &v
+	}).(GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput)
+}
+
+// Indicates the distance from the latest major version
+func (o GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) DistanceFromLatestMajor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement) int {
+		return v.DistanceFromLatestMajor
+	}).(pulumi.IntOutput)
+}
+
+// Indicates whether the device needs to be on the latest security patch
+func (o GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) LatestSecurityPatch() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement) bool { return v.LatestSecurityPatch }).(pulumi.BoolOutput)
+}
+
+// Indicates the type of the dynamic OS version requirement
+func (o GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput) ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput() GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput) ToGetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput) Elem() GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement) GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement
+		return ret
+	}).(GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput)
+}
+
+// Indicates the distance from the latest major version
+func (o GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput) DistanceFromLatestMajor() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.DistanceFromLatestMajor
+	}).(pulumi.IntPtrOutput)
+}
+
+// Indicates whether the device needs to be on the latest security patch
+func (o GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput) LatestSecurityPatch() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.LatestSecurityPatch
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates the type of the dynamic OS version requirement
+func (o GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceMacosScreenLockType struct {
+	// Include
+	Includes []string `pulumi:"includes"`
+}
+
+// GetDeviceAssuranceMacosScreenLockTypeInput is an input type that accepts GetDeviceAssuranceMacosScreenLockTypeArgs and GetDeviceAssuranceMacosScreenLockTypeOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosScreenLockTypeInput` via:
+//
+//	GetDeviceAssuranceMacosScreenLockTypeArgs{...}
+type GetDeviceAssuranceMacosScreenLockTypeInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosScreenLockTypeOutput() GetDeviceAssuranceMacosScreenLockTypeOutput
+	ToGetDeviceAssuranceMacosScreenLockTypeOutputWithContext(context.Context) GetDeviceAssuranceMacosScreenLockTypeOutput
+}
+
+type GetDeviceAssuranceMacosScreenLockTypeArgs struct {
+	// Include
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (GetDeviceAssuranceMacosScreenLockTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosScreenLockType)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceMacosScreenLockTypeArgs) ToGetDeviceAssuranceMacosScreenLockTypeOutput() GetDeviceAssuranceMacosScreenLockTypeOutput {
+	return i.ToGetDeviceAssuranceMacosScreenLockTypeOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosScreenLockTypeArgs) ToGetDeviceAssuranceMacosScreenLockTypeOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosScreenLockTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosScreenLockTypeOutput)
+}
+
+func (i GetDeviceAssuranceMacosScreenLockTypeArgs) ToGetDeviceAssuranceMacosScreenLockTypePtrOutput() GetDeviceAssuranceMacosScreenLockTypePtrOutput {
+	return i.ToGetDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosScreenLockTypeArgs) ToGetDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosScreenLockTypeOutput).ToGetDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceMacosScreenLockTypePtrInput is an input type that accepts GetDeviceAssuranceMacosScreenLockTypeArgs, GetDeviceAssuranceMacosScreenLockTypePtr and GetDeviceAssuranceMacosScreenLockTypePtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosScreenLockTypePtrInput` via:
+//
+//	        GetDeviceAssuranceMacosScreenLockTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceMacosScreenLockTypePtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosScreenLockTypePtrOutput() GetDeviceAssuranceMacosScreenLockTypePtrOutput
+	ToGetDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(context.Context) GetDeviceAssuranceMacosScreenLockTypePtrOutput
+}
+
+type getDeviceAssuranceMacosScreenLockTypePtrType GetDeviceAssuranceMacosScreenLockTypeArgs
+
+func GetDeviceAssuranceMacosScreenLockTypePtr(v *GetDeviceAssuranceMacosScreenLockTypeArgs) GetDeviceAssuranceMacosScreenLockTypePtrInput {
+	return (*getDeviceAssuranceMacosScreenLockTypePtrType)(v)
+}
+
+func (*getDeviceAssuranceMacosScreenLockTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosScreenLockType)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceMacosScreenLockTypePtrType) ToGetDeviceAssuranceMacosScreenLockTypePtrOutput() GetDeviceAssuranceMacosScreenLockTypePtrOutput {
+	return i.ToGetDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceMacosScreenLockTypePtrType) ToGetDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosScreenLockTypePtrOutput)
+}
+
+type GetDeviceAssuranceMacosScreenLockTypeOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosScreenLockTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosScreenLockType)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosScreenLockTypeOutput) ToGetDeviceAssuranceMacosScreenLockTypeOutput() GetDeviceAssuranceMacosScreenLockTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosScreenLockTypeOutput) ToGetDeviceAssuranceMacosScreenLockTypeOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosScreenLockTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosScreenLockTypeOutput) ToGetDeviceAssuranceMacosScreenLockTypePtrOutput() GetDeviceAssuranceMacosScreenLockTypePtrOutput {
+	return o.ToGetDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceMacosScreenLockTypeOutput) ToGetDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosScreenLockTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceMacosScreenLockType) *GetDeviceAssuranceMacosScreenLockType {
+		return &v
+	}).(GetDeviceAssuranceMacosScreenLockTypePtrOutput)
+}
+
+// Include
+func (o GetDeviceAssuranceMacosScreenLockTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosScreenLockType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssuranceMacosScreenLockTypePtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosScreenLockTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosScreenLockType)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosScreenLockTypePtrOutput) ToGetDeviceAssuranceMacosScreenLockTypePtrOutput() GetDeviceAssuranceMacosScreenLockTypePtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosScreenLockTypePtrOutput) ToGetDeviceAssuranceMacosScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosScreenLockTypePtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosScreenLockTypePtrOutput) Elem() GetDeviceAssuranceMacosScreenLockTypeOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosScreenLockType) GetDeviceAssuranceMacosScreenLockType {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceMacosScreenLockType
+		return ret
+	}).(GetDeviceAssuranceMacosScreenLockTypeOutput)
+}
+
+// Include
+func (o GetDeviceAssuranceMacosScreenLockTypePtrOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosScreenLockType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Includes
+	}).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProviders struct {
+	// Device Posture IdP provider
+	DevicePostureIdP *GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP `pulumi:"devicePostureIdP"`
+	// Google Chrome Device Trust Connector provider
+	Dtc *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc `pulumi:"dtc"`
+}
+
+// GetDeviceAssuranceMacosThirdPartySignalProvidersInput is an input type that accepts GetDeviceAssuranceMacosThirdPartySignalProvidersArgs and GetDeviceAssuranceMacosThirdPartySignalProvidersOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosThirdPartySignalProvidersInput` via:
+//
+//	GetDeviceAssuranceMacosThirdPartySignalProvidersArgs{...}
+type GetDeviceAssuranceMacosThirdPartySignalProvidersInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersOutput
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersOutputWithContext(context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersOutput
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersArgs struct {
+	// Device Posture IdP provider
+	DevicePostureIdP GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrInput `pulumi:"devicePostureIdP"`
+	// Google Chrome Device Trust Connector provider
+	Dtc GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrInput `pulumi:"dtc"`
+}
+
+func (GetDeviceAssuranceMacosThirdPartySignalProvidersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersOutput {
+	return i.ToGetDeviceAssuranceMacosThirdPartySignalProvidersOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosThirdPartySignalProvidersOutput)
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return i.ToGetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosThirdPartySignalProvidersOutput).ToGetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceMacosThirdPartySignalProvidersPtrInput is an input type that accepts GetDeviceAssuranceMacosThirdPartySignalProvidersArgs, GetDeviceAssuranceMacosThirdPartySignalProvidersPtr and GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosThirdPartySignalProvidersPtrInput` via:
+//
+//	        GetDeviceAssuranceMacosThirdPartySignalProvidersArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceMacosThirdPartySignalProvidersPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput
+}
+
+type getDeviceAssuranceMacosThirdPartySignalProvidersPtrType GetDeviceAssuranceMacosThirdPartySignalProvidersArgs
+
+func GetDeviceAssuranceMacosThirdPartySignalProvidersPtr(v *GetDeviceAssuranceMacosThirdPartySignalProvidersArgs) GetDeviceAssuranceMacosThirdPartySignalProvidersPtrInput {
+	return (*getDeviceAssuranceMacosThirdPartySignalProvidersPtrType)(v)
+}
+
+func (*getDeviceAssuranceMacosThirdPartySignalProvidersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceMacosThirdPartySignalProvidersPtrType) ToGetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return i.ToGetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceMacosThirdPartySignalProvidersPtrType) ToGetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput)
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosThirdPartySignalProvidersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return o.ToGetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceMacosThirdPartySignalProviders) *GetDeviceAssuranceMacosThirdPartySignalProviders {
+		return &v
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput)
+}
+
+// Device Posture IdP provider
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersOutput) DevicePostureIdP() GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProviders) *GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP {
+		return v.DevicePostureIdP
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Google Chrome Device Trust Connector provider
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersOutput) Dtc() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProviders) *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc {
+		return v.Dtc
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput) Elem() GetDeviceAssuranceMacosThirdPartySignalProvidersOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProviders) GetDeviceAssuranceMacosThirdPartySignalProviders {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceMacosThirdPartySignalProviders
+		return ret
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersOutput)
+}
+
+// Device Posture IdP provider
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput) DevicePostureIdP() GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProviders) *GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP {
+		if v == nil {
+			return nil
+		}
+		return v.DevicePostureIdP
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Google Chrome Device Trust Connector provider
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput) Dtc() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProviders) *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc {
+		if v == nil {
+			return nil
+		}
+		return v.Dtc
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant bool `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed bool `pulumi:"managed"`
+}
+
+// GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPInput is an input type that accepts GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs and GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPInput` via:
+//
+//	GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs{...}
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant pulumi.BoolInput `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed pulumi.BoolInput `pulumi:"managed"`
+}
+
+func (GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return i.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput).ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrInput is an input type that accepts GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs, GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtr and GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrInput` via:
+//
+//	        GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput
+}
+
+type getDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrType GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs
+
+func GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtr(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs) GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrInput {
+	return (*getDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrType)(v)
+}
+
+func (*getDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrType) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrType) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP) *GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP {
+		return &v
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput) Compliant() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP) bool { return v.Compliant }).(pulumi.BoolOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput) Managed() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP) bool { return v.Managed }).(pulumi.BoolOutput)
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Elem() GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP) GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP
+		return ret
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Compliant() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Compliant
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput) Managed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Managed
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtc struct {
+	// Current version of the Chrome Browser
+	BrowserVersion *GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion `pulumi:"browserVersion"`
+	// Indicates if a software stack is used to communicate with the DNS server
+	BuiltInDnsClientEnabled bool `pulumi:"builtInDnsClientEnabled"`
+	// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+	ChromeRemoteDesktopAppBlocked bool `pulumi:"chromeRemoteDesktopAppBlocked"`
+	// Enrollment domain of the customer that is currently managing the device
+	DeviceEnrollmentDomain string `pulumi:"deviceEnrollmentDomain"`
+	// Indicates whether the main disk is encrypted
+	DiskEncrypted bool `pulumi:"diskEncrypted"`
+	// Represents the attestation strength used by the Chrome Verified Access API
+	KeyTrustLevel string `pulumi:"keyTrustLevel"`
+	// Indicates whether a firewall is enabled at the OS-level on the device
+	OsFirewall bool `pulumi:"osFirewall"`
+	// Current version of the operating system (maximum of three components in the versioning scheme)
+	OsVersion *GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion `pulumi:"osVersion"`
+	// Indicates whether the Password Protection Warning feature is enabled
+	PasswordProtectionWarningTrigger string `pulumi:"passwordProtectionWarningTrigger"`
+	// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+	RealtimeUrlCheckMode bool `pulumi:"realtimeUrlCheckMode"`
+	// Represents the current value of the Safe Browsing protection level
+	SafeBrowsingProtectionLevel string `pulumi:"safeBrowsingProtectionLevel"`
+	// Indicates whether the device is password-protected
+	ScreenLockSecured bool `pulumi:"screenLockSecured"`
+	// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+	SiteIsolationEnabled bool `pulumi:"siteIsolationEnabled"`
+}
+
+// GetDeviceAssuranceMacosThirdPartySignalProvidersDtcInput is an input type that accepts GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs and GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosThirdPartySignalProvidersDtcInput` via:
+//
+//	GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs{...}
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutputWithContext(context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs struct {
+	// Current version of the Chrome Browser
+	BrowserVersion GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrInput `pulumi:"browserVersion"`
+	// Indicates if a software stack is used to communicate with the DNS server
+	BuiltInDnsClientEnabled pulumi.BoolInput `pulumi:"builtInDnsClientEnabled"`
+	// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+	ChromeRemoteDesktopAppBlocked pulumi.BoolInput `pulumi:"chromeRemoteDesktopAppBlocked"`
+	// Enrollment domain of the customer that is currently managing the device
+	DeviceEnrollmentDomain pulumi.StringInput `pulumi:"deviceEnrollmentDomain"`
+	// Indicates whether the main disk is encrypted
+	DiskEncrypted pulumi.BoolInput `pulumi:"diskEncrypted"`
+	// Represents the attestation strength used by the Chrome Verified Access API
+	KeyTrustLevel pulumi.StringInput `pulumi:"keyTrustLevel"`
+	// Indicates whether a firewall is enabled at the OS-level on the device
+	OsFirewall pulumi.BoolInput `pulumi:"osFirewall"`
+	// Current version of the operating system (maximum of three components in the versioning scheme)
+	OsVersion GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrInput `pulumi:"osVersion"`
+	// Indicates whether the Password Protection Warning feature is enabled
+	PasswordProtectionWarningTrigger pulumi.StringInput `pulumi:"passwordProtectionWarningTrigger"`
+	// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+	RealtimeUrlCheckMode pulumi.BoolInput `pulumi:"realtimeUrlCheckMode"`
+	// Represents the current value of the Safe Browsing protection level
+	SafeBrowsingProtectionLevel pulumi.StringInput `pulumi:"safeBrowsingProtectionLevel"`
+	// Indicates whether the device is password-protected
+	ScreenLockSecured pulumi.BoolInput `pulumi:"screenLockSecured"`
+	// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+	SiteIsolationEnabled pulumi.BoolInput `pulumi:"siteIsolationEnabled"`
+}
+
+func (GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput {
+	return i.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput)
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return i.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput).ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrInput is an input type that accepts GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs, GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtr and GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrInput` via:
+//
+//	        GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput
+}
+
+type getDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrType GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs
+
+func GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtr(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrInput {
+	return (*getDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrType)(v)
+}
+
+func (*getDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrType) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return i.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrType) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc {
+		return &v
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput)
+}
+
+// Current version of the Chrome Browser
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) BrowserVersion() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion {
+		return v.BrowserVersion
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Indicates if a software stack is used to communicate with the DNS server
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) BuiltInDnsClientEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) bool { return v.BuiltInDnsClientEnabled }).(pulumi.BoolOutput)
+}
+
+// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) ChromeRemoteDesktopAppBlocked() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) bool {
+		return v.ChromeRemoteDesktopAppBlocked
+	}).(pulumi.BoolOutput)
+}
+
+// Enrollment domain of the customer that is currently managing the device
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) DeviceEnrollmentDomain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) string { return v.DeviceEnrollmentDomain }).(pulumi.StringOutput)
+}
+
+// Indicates whether the main disk is encrypted
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) DiskEncrypted() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) bool { return v.DiskEncrypted }).(pulumi.BoolOutput)
+}
+
+// Represents the attestation strength used by the Chrome Verified Access API
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) KeyTrustLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) string { return v.KeyTrustLevel }).(pulumi.StringOutput)
+}
+
+// Indicates whether a firewall is enabled at the OS-level on the device
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) OsFirewall() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) bool { return v.OsFirewall }).(pulumi.BoolOutput)
+}
+
+// Current version of the operating system (maximum of three components in the versioning scheme)
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) OsVersion() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion {
+		return v.OsVersion
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Indicates whether the Password Protection Warning feature is enabled
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) PasswordProtectionWarningTrigger() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) string {
+		return v.PasswordProtectionWarningTrigger
+	}).(pulumi.StringOutput)
+}
+
+// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) RealtimeUrlCheckMode() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) bool { return v.RealtimeUrlCheckMode }).(pulumi.BoolOutput)
+}
+
+// Represents the current value of the Safe Browsing protection level
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) SafeBrowsingProtectionLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) string {
+		return v.SafeBrowsingProtectionLevel
+	}).(pulumi.StringOutput)
+}
+
+// Indicates whether the device is password-protected
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) ScreenLockSecured() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) bool { return v.ScreenLockSecured }).(pulumi.BoolOutput)
+}
+
+// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput) SiteIsolationEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) bool { return v.SiteIsolationEnabled }).(pulumi.BoolOutput)
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) Elem() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) GetDeviceAssuranceMacosThirdPartySignalProvidersDtc {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceMacosThirdPartySignalProvidersDtc
+		return ret
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput)
+}
+
+// Current version of the Chrome Browser
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) BrowserVersion() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion {
+		if v == nil {
+			return nil
+		}
+		return v.BrowserVersion
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Indicates if a software stack is used to communicate with the DNS server
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) BuiltInDnsClientEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.BuiltInDnsClientEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) ChromeRemoteDesktopAppBlocked() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.ChromeRemoteDesktopAppBlocked
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Enrollment domain of the customer that is currently managing the device
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) DeviceEnrollmentDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DeviceEnrollmentDomain
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the main disk is encrypted
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) DiskEncrypted() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.DiskEncrypted
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Represents the attestation strength used by the Chrome Verified Access API
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) KeyTrustLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.KeyTrustLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether a firewall is enabled at the OS-level on the device
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) OsFirewall() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.OsFirewall
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Current version of the operating system (maximum of three components in the versioning scheme)
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) OsVersion() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion {
+		if v == nil {
+			return nil
+		}
+		return v.OsVersion
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Indicates whether the Password Protection Warning feature is enabled
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) PasswordProtectionWarningTrigger() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.PasswordProtectionWarningTrigger
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) RealtimeUrlCheckMode() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.RealtimeUrlCheckMode
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Represents the current value of the Safe Browsing protection level
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) SafeBrowsingProtectionLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SafeBrowsingProtectionLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the device is password-protected
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) ScreenLockSecured() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.ScreenLockSecured
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput) SiteIsolationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.SiteIsolationEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion struct {
+	// Minimum
+	Minimum string `pulumi:"minimum"`
+}
+
+// GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionInput is an input type that accepts GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs and GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionInput` via:
+//
+//	GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs{...}
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs struct {
+	// Minimum
+	Minimum pulumi.StringInput `pulumi:"minimum"`
+}
+
+func (GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return i.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput)
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return i.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput).ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrInput is an input type that accepts GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs, GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtr and GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrInput` via:
+//
+//	        GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput
+}
+
+type getDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrType GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs
+
+func GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtr(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrInput {
+	return (*getDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrType)(v)
+}
+
+func (*getDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrType) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return i.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrType) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion) *GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion {
+		return &v
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Minimum
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput) Minimum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion) string { return v.Minimum }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) Elem() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion
+		return ret
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput)
+}
+
+// Minimum
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion struct {
+	// Minimum
+	Minimum string `pulumi:"minimum"`
+}
+
+// GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionInput is an input type that accepts GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs and GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionInput` via:
+//
+//	GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs{...}
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutputWithContext(context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs struct {
+	// Minimum
+	Minimum pulumi.StringInput `pulumi:"minimum"`
+}
+
+func (GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput {
+	return i.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput)
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return i.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput).ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrInput is an input type that accepts GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs, GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtr and GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrInput` via:
+//
+//	        GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput
+	ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput
+}
+
+type getDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrType GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs
+
+func GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtr(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrInput {
+	return (*getDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrType)(v)
+}
+
+func (*getDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrType) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return i.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrType) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion) *GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion {
+		return &v
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Minimum
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput) Minimum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion) string { return v.Minimum }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput) ToGetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput) Elem() GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion) GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion
+		return ret
+	}).(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput)
+}
+
+// Minimum
+func (o GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceWindowsDiskEncryptionType struct {
+	// Include
+	Includes []string `pulumi:"includes"`
+}
+
+// GetDeviceAssuranceWindowsDiskEncryptionTypeInput is an input type that accepts GetDeviceAssuranceWindowsDiskEncryptionTypeArgs and GetDeviceAssuranceWindowsDiskEncryptionTypeOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsDiskEncryptionTypeInput` via:
+//
+//	GetDeviceAssuranceWindowsDiskEncryptionTypeArgs{...}
+type GetDeviceAssuranceWindowsDiskEncryptionTypeInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsDiskEncryptionTypeOutput() GetDeviceAssuranceWindowsDiskEncryptionTypeOutput
+	ToGetDeviceAssuranceWindowsDiskEncryptionTypeOutputWithContext(context.Context) GetDeviceAssuranceWindowsDiskEncryptionTypeOutput
+}
+
+type GetDeviceAssuranceWindowsDiskEncryptionTypeArgs struct {
+	// Include
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (GetDeviceAssuranceWindowsDiskEncryptionTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsDiskEncryptionType)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceWindowsDiskEncryptionTypeArgs) ToGetDeviceAssuranceWindowsDiskEncryptionTypeOutput() GetDeviceAssuranceWindowsDiskEncryptionTypeOutput {
+	return i.ToGetDeviceAssuranceWindowsDiskEncryptionTypeOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsDiskEncryptionTypeArgs) ToGetDeviceAssuranceWindowsDiskEncryptionTypeOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsDiskEncryptionTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsDiskEncryptionTypeOutput)
+}
+
+func (i GetDeviceAssuranceWindowsDiskEncryptionTypeArgs) ToGetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput() GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return i.ToGetDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsDiskEncryptionTypeArgs) ToGetDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsDiskEncryptionTypeOutput).ToGetDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceWindowsDiskEncryptionTypePtrInput is an input type that accepts GetDeviceAssuranceWindowsDiskEncryptionTypeArgs, GetDeviceAssuranceWindowsDiskEncryptionTypePtr and GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsDiskEncryptionTypePtrInput` via:
+//
+//	        GetDeviceAssuranceWindowsDiskEncryptionTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceWindowsDiskEncryptionTypePtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput() GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput
+	ToGetDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(context.Context) GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput
+}
+
+type getDeviceAssuranceWindowsDiskEncryptionTypePtrType GetDeviceAssuranceWindowsDiskEncryptionTypeArgs
+
+func GetDeviceAssuranceWindowsDiskEncryptionTypePtr(v *GetDeviceAssuranceWindowsDiskEncryptionTypeArgs) GetDeviceAssuranceWindowsDiskEncryptionTypePtrInput {
+	return (*getDeviceAssuranceWindowsDiskEncryptionTypePtrType)(v)
+}
+
+func (*getDeviceAssuranceWindowsDiskEncryptionTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsDiskEncryptionType)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceWindowsDiskEncryptionTypePtrType) ToGetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput() GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return i.ToGetDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceWindowsDiskEncryptionTypePtrType) ToGetDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput)
+}
+
+type GetDeviceAssuranceWindowsDiskEncryptionTypeOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsDiskEncryptionTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsDiskEncryptionType)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsDiskEncryptionTypeOutput) ToGetDeviceAssuranceWindowsDiskEncryptionTypeOutput() GetDeviceAssuranceWindowsDiskEncryptionTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsDiskEncryptionTypeOutput) ToGetDeviceAssuranceWindowsDiskEncryptionTypeOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsDiskEncryptionTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsDiskEncryptionTypeOutput) ToGetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput() GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return o.ToGetDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceWindowsDiskEncryptionTypeOutput) ToGetDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceWindowsDiskEncryptionType) *GetDeviceAssuranceWindowsDiskEncryptionType {
+		return &v
+	}).(GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput)
+}
+
+// Include
+func (o GetDeviceAssuranceWindowsDiskEncryptionTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsDiskEncryptionType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsDiskEncryptionType)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput) ToGetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput() GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput) ToGetDeviceAssuranceWindowsDiskEncryptionTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput) Elem() GetDeviceAssuranceWindowsDiskEncryptionTypeOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsDiskEncryptionType) GetDeviceAssuranceWindowsDiskEncryptionType {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceWindowsDiskEncryptionType
+		return ret
+	}).(GetDeviceAssuranceWindowsDiskEncryptionTypeOutput)
+}
+
+// Include
+func (o GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsDiskEncryptionType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Includes
+	}).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssuranceWindowsGracePeriod struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry string `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type string `pulumi:"type"`
+}
+
+// GetDeviceAssuranceWindowsGracePeriodInput is an input type that accepts GetDeviceAssuranceWindowsGracePeriodArgs and GetDeviceAssuranceWindowsGracePeriodOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsGracePeriodInput` via:
+//
+//	GetDeviceAssuranceWindowsGracePeriodArgs{...}
+type GetDeviceAssuranceWindowsGracePeriodInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsGracePeriodOutput() GetDeviceAssuranceWindowsGracePeriodOutput
+	ToGetDeviceAssuranceWindowsGracePeriodOutputWithContext(context.Context) GetDeviceAssuranceWindowsGracePeriodOutput
+}
+
+type GetDeviceAssuranceWindowsGracePeriodArgs struct {
+	// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+	Expiry pulumi.StringInput `pulumi:"expiry"`
+	// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetDeviceAssuranceWindowsGracePeriodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsGracePeriod)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceWindowsGracePeriodArgs) ToGetDeviceAssuranceWindowsGracePeriodOutput() GetDeviceAssuranceWindowsGracePeriodOutput {
+	return i.ToGetDeviceAssuranceWindowsGracePeriodOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsGracePeriodArgs) ToGetDeviceAssuranceWindowsGracePeriodOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsGracePeriodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsGracePeriodOutput)
+}
+
+func (i GetDeviceAssuranceWindowsGracePeriodArgs) ToGetDeviceAssuranceWindowsGracePeriodPtrOutput() GetDeviceAssuranceWindowsGracePeriodPtrOutput {
+	return i.ToGetDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsGracePeriodArgs) ToGetDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsGracePeriodOutput).ToGetDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceWindowsGracePeriodPtrInput is an input type that accepts GetDeviceAssuranceWindowsGracePeriodArgs, GetDeviceAssuranceWindowsGracePeriodPtr and GetDeviceAssuranceWindowsGracePeriodPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsGracePeriodPtrInput` via:
+//
+//	        GetDeviceAssuranceWindowsGracePeriodArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceWindowsGracePeriodPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsGracePeriodPtrOutput() GetDeviceAssuranceWindowsGracePeriodPtrOutput
+	ToGetDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(context.Context) GetDeviceAssuranceWindowsGracePeriodPtrOutput
+}
+
+type getDeviceAssuranceWindowsGracePeriodPtrType GetDeviceAssuranceWindowsGracePeriodArgs
+
+func GetDeviceAssuranceWindowsGracePeriodPtr(v *GetDeviceAssuranceWindowsGracePeriodArgs) GetDeviceAssuranceWindowsGracePeriodPtrInput {
+	return (*getDeviceAssuranceWindowsGracePeriodPtrType)(v)
+}
+
+func (*getDeviceAssuranceWindowsGracePeriodPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsGracePeriod)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceWindowsGracePeriodPtrType) ToGetDeviceAssuranceWindowsGracePeriodPtrOutput() GetDeviceAssuranceWindowsGracePeriodPtrOutput {
+	return i.ToGetDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceWindowsGracePeriodPtrType) ToGetDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsGracePeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsGracePeriodPtrOutput)
+}
+
+type GetDeviceAssuranceWindowsGracePeriodOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsGracePeriodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsGracePeriod)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsGracePeriodOutput) ToGetDeviceAssuranceWindowsGracePeriodOutput() GetDeviceAssuranceWindowsGracePeriodOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsGracePeriodOutput) ToGetDeviceAssuranceWindowsGracePeriodOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsGracePeriodOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsGracePeriodOutput) ToGetDeviceAssuranceWindowsGracePeriodPtrOutput() GetDeviceAssuranceWindowsGracePeriodPtrOutput {
+	return o.ToGetDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceWindowsGracePeriodOutput) ToGetDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsGracePeriodPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceWindowsGracePeriod) *GetDeviceAssuranceWindowsGracePeriod {
+		return &v
+	}).(GetDeviceAssuranceWindowsGracePeriodPtrOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o GetDeviceAssuranceWindowsGracePeriodOutput) Expiry() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsGracePeriod) string { return v.Expiry }).(pulumi.StringOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o GetDeviceAssuranceWindowsGracePeriodOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsGracePeriod) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceWindowsGracePeriodPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsGracePeriodPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsGracePeriod)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsGracePeriodPtrOutput) ToGetDeviceAssuranceWindowsGracePeriodPtrOutput() GetDeviceAssuranceWindowsGracePeriodPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsGracePeriodPtrOutput) ToGetDeviceAssuranceWindowsGracePeriodPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsGracePeriodPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsGracePeriodPtrOutput) Elem() GetDeviceAssuranceWindowsGracePeriodOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsGracePeriod) GetDeviceAssuranceWindowsGracePeriod {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceWindowsGracePeriod
+		return ret
+	}).(GetDeviceAssuranceWindowsGracePeriodOutput)
+}
+
+// When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+func (o GetDeviceAssuranceWindowsGracePeriodPtrOutput) Expiry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Expiry
+	}).(pulumi.StringPtrOutput)
+}
+
+// Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+func (o GetDeviceAssuranceWindowsGracePeriodPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsGracePeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceWindowsOsVersion struct {
+	// Minimum
+	Minimum string `pulumi:"minimum"`
+}
+
+// GetDeviceAssuranceWindowsOsVersionInput is an input type that accepts GetDeviceAssuranceWindowsOsVersionArgs and GetDeviceAssuranceWindowsOsVersionOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsOsVersionInput` via:
+//
+//	GetDeviceAssuranceWindowsOsVersionArgs{...}
+type GetDeviceAssuranceWindowsOsVersionInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsOsVersionOutput() GetDeviceAssuranceWindowsOsVersionOutput
+	ToGetDeviceAssuranceWindowsOsVersionOutputWithContext(context.Context) GetDeviceAssuranceWindowsOsVersionOutput
+}
+
+type GetDeviceAssuranceWindowsOsVersionArgs struct {
+	// Minimum
+	Minimum pulumi.StringInput `pulumi:"minimum"`
+}
+
+func (GetDeviceAssuranceWindowsOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsOsVersion)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceWindowsOsVersionArgs) ToGetDeviceAssuranceWindowsOsVersionOutput() GetDeviceAssuranceWindowsOsVersionOutput {
+	return i.ToGetDeviceAssuranceWindowsOsVersionOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsOsVersionArgs) ToGetDeviceAssuranceWindowsOsVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsOsVersionOutput)
+}
+
+func (i GetDeviceAssuranceWindowsOsVersionArgs) ToGetDeviceAssuranceWindowsOsVersionPtrOutput() GetDeviceAssuranceWindowsOsVersionPtrOutput {
+	return i.ToGetDeviceAssuranceWindowsOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsOsVersionArgs) ToGetDeviceAssuranceWindowsOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsOsVersionOutput).ToGetDeviceAssuranceWindowsOsVersionPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceWindowsOsVersionPtrInput is an input type that accepts GetDeviceAssuranceWindowsOsVersionArgs, GetDeviceAssuranceWindowsOsVersionPtr and GetDeviceAssuranceWindowsOsVersionPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsOsVersionPtrInput` via:
+//
+//	        GetDeviceAssuranceWindowsOsVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceWindowsOsVersionPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsOsVersionPtrOutput() GetDeviceAssuranceWindowsOsVersionPtrOutput
+	ToGetDeviceAssuranceWindowsOsVersionPtrOutputWithContext(context.Context) GetDeviceAssuranceWindowsOsVersionPtrOutput
+}
+
+type getDeviceAssuranceWindowsOsVersionPtrType GetDeviceAssuranceWindowsOsVersionArgs
+
+func GetDeviceAssuranceWindowsOsVersionPtr(v *GetDeviceAssuranceWindowsOsVersionArgs) GetDeviceAssuranceWindowsOsVersionPtrInput {
+	return (*getDeviceAssuranceWindowsOsVersionPtrType)(v)
+}
+
+func (*getDeviceAssuranceWindowsOsVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsOsVersion)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceWindowsOsVersionPtrType) ToGetDeviceAssuranceWindowsOsVersionPtrOutput() GetDeviceAssuranceWindowsOsVersionPtrOutput {
+	return i.ToGetDeviceAssuranceWindowsOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceWindowsOsVersionPtrType) ToGetDeviceAssuranceWindowsOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsOsVersionPtrOutput)
+}
+
+type GetDeviceAssuranceWindowsOsVersionOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsOsVersionOutput) ToGetDeviceAssuranceWindowsOsVersionOutput() GetDeviceAssuranceWindowsOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsOsVersionOutput) ToGetDeviceAssuranceWindowsOsVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsOsVersionOutput) ToGetDeviceAssuranceWindowsOsVersionPtrOutput() GetDeviceAssuranceWindowsOsVersionPtrOutput {
+	return o.ToGetDeviceAssuranceWindowsOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceWindowsOsVersionOutput) ToGetDeviceAssuranceWindowsOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsOsVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceWindowsOsVersion) *GetDeviceAssuranceWindowsOsVersion {
+		return &v
+	}).(GetDeviceAssuranceWindowsOsVersionPtrOutput)
+}
+
+// Minimum
+func (o GetDeviceAssuranceWindowsOsVersionOutput) Minimum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsOsVersion) string { return v.Minimum }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceWindowsOsVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsOsVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsOsVersionPtrOutput) ToGetDeviceAssuranceWindowsOsVersionPtrOutput() GetDeviceAssuranceWindowsOsVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsOsVersionPtrOutput) ToGetDeviceAssuranceWindowsOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsOsVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsOsVersionPtrOutput) Elem() GetDeviceAssuranceWindowsOsVersionOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsOsVersion) GetDeviceAssuranceWindowsOsVersion {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceWindowsOsVersion
+		return ret
+	}).(GetDeviceAssuranceWindowsOsVersionOutput)
+}
+
+// Minimum
+func (o GetDeviceAssuranceWindowsOsVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsOsVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceWindowsScreenLockType struct {
+	// Include
+	Includes []string `pulumi:"includes"`
+}
+
+// GetDeviceAssuranceWindowsScreenLockTypeInput is an input type that accepts GetDeviceAssuranceWindowsScreenLockTypeArgs and GetDeviceAssuranceWindowsScreenLockTypeOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsScreenLockTypeInput` via:
+//
+//	GetDeviceAssuranceWindowsScreenLockTypeArgs{...}
+type GetDeviceAssuranceWindowsScreenLockTypeInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsScreenLockTypeOutput() GetDeviceAssuranceWindowsScreenLockTypeOutput
+	ToGetDeviceAssuranceWindowsScreenLockTypeOutputWithContext(context.Context) GetDeviceAssuranceWindowsScreenLockTypeOutput
+}
+
+type GetDeviceAssuranceWindowsScreenLockTypeArgs struct {
+	// Include
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (GetDeviceAssuranceWindowsScreenLockTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsScreenLockType)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceWindowsScreenLockTypeArgs) ToGetDeviceAssuranceWindowsScreenLockTypeOutput() GetDeviceAssuranceWindowsScreenLockTypeOutput {
+	return i.ToGetDeviceAssuranceWindowsScreenLockTypeOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsScreenLockTypeArgs) ToGetDeviceAssuranceWindowsScreenLockTypeOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsScreenLockTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsScreenLockTypeOutput)
+}
+
+func (i GetDeviceAssuranceWindowsScreenLockTypeArgs) ToGetDeviceAssuranceWindowsScreenLockTypePtrOutput() GetDeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return i.ToGetDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsScreenLockTypeArgs) ToGetDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsScreenLockTypeOutput).ToGetDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceWindowsScreenLockTypePtrInput is an input type that accepts GetDeviceAssuranceWindowsScreenLockTypeArgs, GetDeviceAssuranceWindowsScreenLockTypePtr and GetDeviceAssuranceWindowsScreenLockTypePtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsScreenLockTypePtrInput` via:
+//
+//	        GetDeviceAssuranceWindowsScreenLockTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceWindowsScreenLockTypePtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsScreenLockTypePtrOutput() GetDeviceAssuranceWindowsScreenLockTypePtrOutput
+	ToGetDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(context.Context) GetDeviceAssuranceWindowsScreenLockTypePtrOutput
+}
+
+type getDeviceAssuranceWindowsScreenLockTypePtrType GetDeviceAssuranceWindowsScreenLockTypeArgs
+
+func GetDeviceAssuranceWindowsScreenLockTypePtr(v *GetDeviceAssuranceWindowsScreenLockTypeArgs) GetDeviceAssuranceWindowsScreenLockTypePtrInput {
+	return (*getDeviceAssuranceWindowsScreenLockTypePtrType)(v)
+}
+
+func (*getDeviceAssuranceWindowsScreenLockTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsScreenLockType)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceWindowsScreenLockTypePtrType) ToGetDeviceAssuranceWindowsScreenLockTypePtrOutput() GetDeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return i.ToGetDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceWindowsScreenLockTypePtrType) ToGetDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsScreenLockTypePtrOutput)
+}
+
+type GetDeviceAssuranceWindowsScreenLockTypeOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsScreenLockTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsScreenLockType)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsScreenLockTypeOutput) ToGetDeviceAssuranceWindowsScreenLockTypeOutput() GetDeviceAssuranceWindowsScreenLockTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsScreenLockTypeOutput) ToGetDeviceAssuranceWindowsScreenLockTypeOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsScreenLockTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsScreenLockTypeOutput) ToGetDeviceAssuranceWindowsScreenLockTypePtrOutput() GetDeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return o.ToGetDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceWindowsScreenLockTypeOutput) ToGetDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceWindowsScreenLockType) *GetDeviceAssuranceWindowsScreenLockType {
+		return &v
+	}).(GetDeviceAssuranceWindowsScreenLockTypePtrOutput)
+}
+
+// Include
+func (o GetDeviceAssuranceWindowsScreenLockTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsScreenLockType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssuranceWindowsScreenLockTypePtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsScreenLockTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsScreenLockType)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsScreenLockTypePtrOutput) ToGetDeviceAssuranceWindowsScreenLockTypePtrOutput() GetDeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsScreenLockTypePtrOutput) ToGetDeviceAssuranceWindowsScreenLockTypePtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsScreenLockTypePtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsScreenLockTypePtrOutput) Elem() GetDeviceAssuranceWindowsScreenLockTypeOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsScreenLockType) GetDeviceAssuranceWindowsScreenLockType {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceWindowsScreenLockType
+		return ret
+	}).(GetDeviceAssuranceWindowsScreenLockTypeOutput)
+}
+
+// Include
+func (o GetDeviceAssuranceWindowsScreenLockTypePtrOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsScreenLockType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Includes
+	}).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProviders struct {
+	// Device Posture IdP provider
+	DevicePostureIdP *GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP `pulumi:"devicePostureIdP"`
+	// Google Chrome Device Trust Connector provider
+	Dtc *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc `pulumi:"dtc"`
+}
+
+// GetDeviceAssuranceWindowsThirdPartySignalProvidersInput is an input type that accepts GetDeviceAssuranceWindowsThirdPartySignalProvidersArgs and GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsThirdPartySignalProvidersInput` via:
+//
+//	GetDeviceAssuranceWindowsThirdPartySignalProvidersArgs{...}
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersOutputWithContext(context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersArgs struct {
+	// Device Posture IdP provider
+	DevicePostureIdP GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrInput `pulumi:"devicePostureIdP"`
+	// Google Chrome Device Trust Connector provider
+	Dtc GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrInput `pulumi:"dtc"`
+}
+
+func (GetDeviceAssuranceWindowsThirdPartySignalProvidersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput {
+	return i.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput)
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return i.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput).ToGetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrInput is an input type that accepts GetDeviceAssuranceWindowsThirdPartySignalProvidersArgs, GetDeviceAssuranceWindowsThirdPartySignalProvidersPtr and GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrInput` via:
+//
+//	        GetDeviceAssuranceWindowsThirdPartySignalProvidersArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput
+}
+
+type getDeviceAssuranceWindowsThirdPartySignalProvidersPtrType GetDeviceAssuranceWindowsThirdPartySignalProvidersArgs
+
+func GetDeviceAssuranceWindowsThirdPartySignalProvidersPtr(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersArgs) GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrInput {
+	return (*getDeviceAssuranceWindowsThirdPartySignalProvidersPtrType)(v)
+}
+
+func (*getDeviceAssuranceWindowsThirdPartySignalProvidersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceWindowsThirdPartySignalProvidersPtrType) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return i.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceWindowsThirdPartySignalProvidersPtrType) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput)
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return o.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceWindowsThirdPartySignalProviders) *GetDeviceAssuranceWindowsThirdPartySignalProviders {
+		return &v
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput)
+}
+
+// Device Posture IdP provider
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput) DevicePostureIdP() GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProviders) *GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP {
+		return v.DevicePostureIdP
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Google Chrome Device Trust Connector provider
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput) Dtc() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProviders) *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc {
+		return v.Dtc
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput) Elem() GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProviders) GetDeviceAssuranceWindowsThirdPartySignalProviders {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceWindowsThirdPartySignalProviders
+		return ret
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput)
+}
+
+// Device Posture IdP provider
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput) DevicePostureIdP() GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProviders) *GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP {
+		if v == nil {
+			return nil
+		}
+		return v.DevicePostureIdP
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Google Chrome Device Trust Connector provider
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput) Dtc() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProviders) *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc {
+		if v == nil {
+			return nil
+		}
+		return v.Dtc
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant bool `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed bool `pulumi:"managed"`
+}
+
+// GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPInput is an input type that accepts GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs and GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPInput` via:
+//
+//	GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs{...}
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs struct {
+	// Indicates whether the device is compliant according to the custom IDP
+	Compliant pulumi.BoolInput `pulumi:"compliant"`
+	// Indicates whether the device is managed according to the custom IDP
+	Managed pulumi.BoolInput `pulumi:"managed"`
+}
+
+func (GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput {
+	return i.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput).ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrInput is an input type that accepts GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs, GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtr and GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrInput` via:
+//
+//	        GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput
+}
+
+type getDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrType GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs
+
+func GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtr(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs) GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrInput {
+	return (*getDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrType)(v)
+}
+
+func (*getDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrType) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return i.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrType) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP) *GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP {
+		return &v
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput) Compliant() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP) bool { return v.Compliant }).(pulumi.BoolOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput) Managed() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP) bool { return v.Managed }).(pulumi.BoolOutput)
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput) Elem() GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP) GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP
+		return ret
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+// Indicates whether the device is compliant according to the custom IDP
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput) Compliant() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Compliant
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device is managed according to the custom IDP
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput) Managed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Managed
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc struct {
+	// Indicates whether antivirus software is enabled
+	AntivirusEnabled bool `pulumi:"antivirusEnabled"`
+	// Current version of the Chrome Browser
+	BrowserVersion *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion `pulumi:"browserVersion"`
+	// Indicates if a software stack is used to communicate with the DNS server
+	BuiltInDnsClientEnabled bool `pulumi:"builtInDnsClientEnabled"`
+	// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+	ChromeRemoteDesktopAppBlocked bool `pulumi:"chromeRemoteDesktopAppBlocked"`
+	// Agent ID of an installed CrowdStrike agent
+	CrowdStrikeAgentId string `pulumi:"crowdStrikeAgentId"`
+	// Customer ID of an installed CrowdStrike agent
+	CrowdStrikeCustomerId string `pulumi:"crowdStrikeCustomerId"`
+	// Enrollment domain of the customer that is currently managing the device
+	DeviceEnrollmentDomain string `pulumi:"deviceEnrollmentDomain"`
+	// Indicates whether the main disk is encrypted
+	DiskEncrypted bool `pulumi:"diskEncrypted"`
+	// Represents the attestation strength used by the Chrome Verified Access API
+	KeyTrustLevel string `pulumi:"keyTrustLevel"`
+	// Indicates whether a firewall is enabled at the OS-level on the device
+	OsFirewall bool `pulumi:"osFirewall"`
+	// Current version of the operating system (maximum of four components in the versioning scheme)
+	OsVersion *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion `pulumi:"osVersion"`
+	// Indicates whether the Password Protection Warning feature is enabled
+	PasswordProtectionWarningTrigger string `pulumi:"passwordProtectionWarningTrigger"`
+	// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+	RealtimeUrlCheckMode bool `pulumi:"realtimeUrlCheckMode"`
+	// Represents the current value of the Safe Browsing protection level
+	SafeBrowsingProtectionLevel string `pulumi:"safeBrowsingProtectionLevel"`
+	// Indicates whether the device is password-protected
+	ScreenLockSecured bool `pulumi:"screenLockSecured"`
+	// Indicates whether the device's startup software has its Secure Boot feature enabled
+	SecureBootEnabled bool `pulumi:"secureBootEnabled"`
+	// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+	SiteIsolationEnabled bool `pulumi:"siteIsolationEnabled"`
+	// Indicates whether Chrome is blocking third-party software injection
+	ThirdPartyBlockingEnabled bool `pulumi:"thirdPartyBlockingEnabled"`
+	// Windows domain that the current machine has joined
+	WindowsMachineDomain string `pulumi:"windowsMachineDomain"`
+	// Windows domain for the current OS user
+	WindowsUserDomain string `pulumi:"windowsUserDomain"`
+}
+
+// GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcInput is an input type that accepts GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs and GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcInput` via:
+//
+//	GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs{...}
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutputWithContext(context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs struct {
+	// Indicates whether antivirus software is enabled
+	AntivirusEnabled pulumi.BoolInput `pulumi:"antivirusEnabled"`
+	// Current version of the Chrome Browser
+	BrowserVersion GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrInput `pulumi:"browserVersion"`
+	// Indicates if a software stack is used to communicate with the DNS server
+	BuiltInDnsClientEnabled pulumi.BoolInput `pulumi:"builtInDnsClientEnabled"`
+	// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+	ChromeRemoteDesktopAppBlocked pulumi.BoolInput `pulumi:"chromeRemoteDesktopAppBlocked"`
+	// Agent ID of an installed CrowdStrike agent
+	CrowdStrikeAgentId pulumi.StringInput `pulumi:"crowdStrikeAgentId"`
+	// Customer ID of an installed CrowdStrike agent
+	CrowdStrikeCustomerId pulumi.StringInput `pulumi:"crowdStrikeCustomerId"`
+	// Enrollment domain of the customer that is currently managing the device
+	DeviceEnrollmentDomain pulumi.StringInput `pulumi:"deviceEnrollmentDomain"`
+	// Indicates whether the main disk is encrypted
+	DiskEncrypted pulumi.BoolInput `pulumi:"diskEncrypted"`
+	// Represents the attestation strength used by the Chrome Verified Access API
+	KeyTrustLevel pulumi.StringInput `pulumi:"keyTrustLevel"`
+	// Indicates whether a firewall is enabled at the OS-level on the device
+	OsFirewall pulumi.BoolInput `pulumi:"osFirewall"`
+	// Current version of the operating system (maximum of four components in the versioning scheme)
+	OsVersion GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrInput `pulumi:"osVersion"`
+	// Indicates whether the Password Protection Warning feature is enabled
+	PasswordProtectionWarningTrigger pulumi.StringInput `pulumi:"passwordProtectionWarningTrigger"`
+	// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+	RealtimeUrlCheckMode pulumi.BoolInput `pulumi:"realtimeUrlCheckMode"`
+	// Represents the current value of the Safe Browsing protection level
+	SafeBrowsingProtectionLevel pulumi.StringInput `pulumi:"safeBrowsingProtectionLevel"`
+	// Indicates whether the device is password-protected
+	ScreenLockSecured pulumi.BoolInput `pulumi:"screenLockSecured"`
+	// Indicates whether the device's startup software has its Secure Boot feature enabled
+	SecureBootEnabled pulumi.BoolInput `pulumi:"secureBootEnabled"`
+	// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+	SiteIsolationEnabled pulumi.BoolInput `pulumi:"siteIsolationEnabled"`
+	// Indicates whether Chrome is blocking third-party software injection
+	ThirdPartyBlockingEnabled pulumi.BoolInput `pulumi:"thirdPartyBlockingEnabled"`
+	// Windows domain that the current machine has joined
+	WindowsMachineDomain pulumi.StringInput `pulumi:"windowsMachineDomain"`
+	// Windows domain for the current OS user
+	WindowsUserDomain pulumi.StringInput `pulumi:"windowsUserDomain"`
+}
+
+func (GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput {
+	return i.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput)
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return i.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput).ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrInput is an input type that accepts GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs, GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtr and GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrInput` via:
+//
+//	        GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput
+}
+
+type getDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrType GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs
+
+func GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtr(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrInput {
+	return (*getDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrType)(v)
+}
+
+func (*getDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrType) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return i.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrType) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput)
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return o.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc {
+		return &v
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput)
+}
+
+// Indicates whether antivirus software is enabled
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) AntivirusEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) bool { return v.AntivirusEnabled }).(pulumi.BoolOutput)
+}
+
+// Current version of the Chrome Browser
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) BrowserVersion() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion {
+		return v.BrowserVersion
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Indicates if a software stack is used to communicate with the DNS server
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) BuiltInDnsClientEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) bool { return v.BuiltInDnsClientEnabled }).(pulumi.BoolOutput)
+}
+
+// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ChromeRemoteDesktopAppBlocked() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) bool {
+		return v.ChromeRemoteDesktopAppBlocked
+	}).(pulumi.BoolOutput)
+}
+
+// Agent ID of an installed CrowdStrike agent
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) CrowdStrikeAgentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) string { return v.CrowdStrikeAgentId }).(pulumi.StringOutput)
+}
+
+// Customer ID of an installed CrowdStrike agent
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) CrowdStrikeCustomerId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) string { return v.CrowdStrikeCustomerId }).(pulumi.StringOutput)
+}
+
+// Enrollment domain of the customer that is currently managing the device
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) DeviceEnrollmentDomain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) string { return v.DeviceEnrollmentDomain }).(pulumi.StringOutput)
+}
+
+// Indicates whether the main disk is encrypted
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) DiskEncrypted() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) bool { return v.DiskEncrypted }).(pulumi.BoolOutput)
+}
+
+// Represents the attestation strength used by the Chrome Verified Access API
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) KeyTrustLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) string { return v.KeyTrustLevel }).(pulumi.StringOutput)
+}
+
+// Indicates whether a firewall is enabled at the OS-level on the device
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) OsFirewall() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) bool { return v.OsFirewall }).(pulumi.BoolOutput)
+}
+
+// Current version of the operating system (maximum of four components in the versioning scheme)
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) OsVersion() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion {
+		return v.OsVersion
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Indicates whether the Password Protection Warning feature is enabled
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) PasswordProtectionWarningTrigger() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) string {
+		return v.PasswordProtectionWarningTrigger
+	}).(pulumi.StringOutput)
+}
+
+// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) RealtimeUrlCheckMode() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) bool { return v.RealtimeUrlCheckMode }).(pulumi.BoolOutput)
+}
+
+// Represents the current value of the Safe Browsing protection level
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) SafeBrowsingProtectionLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) string {
+		return v.SafeBrowsingProtectionLevel
+	}).(pulumi.StringOutput)
+}
+
+// Indicates whether the device is password-protected
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ScreenLockSecured() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) bool { return v.ScreenLockSecured }).(pulumi.BoolOutput)
+}
+
+// Indicates whether the device's startup software has its Secure Boot feature enabled
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) SecureBootEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) bool { return v.SecureBootEnabled }).(pulumi.BoolOutput)
+}
+
+// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) SiteIsolationEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) bool { return v.SiteIsolationEnabled }).(pulumi.BoolOutput)
+}
+
+// Indicates whether Chrome is blocking third-party software injection
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) ThirdPartyBlockingEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) bool { return v.ThirdPartyBlockingEnabled }).(pulumi.BoolOutput)
+}
+
+// Windows domain that the current machine has joined
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) WindowsMachineDomain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) string { return v.WindowsMachineDomain }).(pulumi.StringOutput)
+}
+
+// Windows domain for the current OS user
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput) WindowsUserDomain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) string { return v.WindowsUserDomain }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) Elem() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc
+		return ret
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput)
+}
+
+// Indicates whether antivirus software is enabled
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) AntivirusEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.AntivirusEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Current version of the Chrome Browser
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) BrowserVersion() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion {
+		if v == nil {
+			return nil
+		}
+		return v.BrowserVersion
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Indicates if a software stack is used to communicate with the DNS server
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) BuiltInDnsClientEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.BuiltInDnsClientEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) ChromeRemoteDesktopAppBlocked() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.ChromeRemoteDesktopAppBlocked
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Agent ID of an installed CrowdStrike agent
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) CrowdStrikeAgentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.CrowdStrikeAgentId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Customer ID of an installed CrowdStrike agent
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) CrowdStrikeCustomerId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.CrowdStrikeCustomerId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Enrollment domain of the customer that is currently managing the device
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) DeviceEnrollmentDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DeviceEnrollmentDomain
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the main disk is encrypted
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) DiskEncrypted() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.DiskEncrypted
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Represents the attestation strength used by the Chrome Verified Access API
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) KeyTrustLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.KeyTrustLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether a firewall is enabled at the OS-level on the device
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) OsFirewall() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.OsFirewall
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Current version of the operating system (maximum of four components in the versioning scheme)
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) OsVersion() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion {
+		if v == nil {
+			return nil
+		}
+		return v.OsVersion
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Indicates whether the Password Protection Warning feature is enabled
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) PasswordProtectionWarningTrigger() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.PasswordProtectionWarningTrigger
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) RealtimeUrlCheckMode() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.RealtimeUrlCheckMode
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Represents the current value of the Safe Browsing protection level
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) SafeBrowsingProtectionLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SafeBrowsingProtectionLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether the device is password-protected
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) ScreenLockSecured() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.ScreenLockSecured
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the device's startup software has its Secure Boot feature enabled
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) SecureBootEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.SecureBootEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) SiteIsolationEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.SiteIsolationEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether Chrome is blocking third-party software injection
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) ThirdPartyBlockingEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.ThirdPartyBlockingEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Windows domain that the current machine has joined
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) WindowsMachineDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.WindowsMachineDomain
+	}).(pulumi.StringPtrOutput)
+}
+
+// Windows domain for the current OS user
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput) WindowsUserDomain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.WindowsUserDomain
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion struct {
+	// Minimum
+	Minimum string `pulumi:"minimum"`
+}
+
+// GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionInput is an input type that accepts GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs and GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionInput` via:
+//
+//	GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs{...}
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs struct {
+	// Minimum
+	Minimum pulumi.StringInput `pulumi:"minimum"`
+}
+
+func (GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return i.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput)
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return i.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput).ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrInput is an input type that accepts GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs, GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtr and GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrInput` via:
+//
+//	        GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput
+}
+
+type getDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrType GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs
+
+func GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtr(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrInput {
+	return (*getDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrType)(v)
+}
+
+func (*getDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrType) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return i.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrType) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion) *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion {
+		return &v
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput)
+}
+
+// Minimum
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput) Minimum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion) string { return v.Minimum }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput) Elem() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion
+		return ret
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput)
+}
+
+// Minimum
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion struct {
+	// Minimum
+	Minimum string `pulumi:"minimum"`
+}
+
+// GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionInput is an input type that accepts GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs and GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionInput` via:
+//
+//	GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs{...}
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutputWithContext(context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs struct {
+	// Minimum
+	Minimum pulumi.StringInput `pulumi:"minimum"`
+}
+
+func (GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput {
+	return i.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput)
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return i.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput).ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx)
+}
+
+// GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrInput is an input type that accepts GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs, GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtr and GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput values.
+// You can construct a concrete instance of `GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrInput` via:
+//
+//	        GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput
+	ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput
+}
+
+type getDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrType GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs
+
+func GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtr(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrInput {
+	return (*getDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrType)(v)
+}
+
+func (*getDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (i *getDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrType) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return i.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrType) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion) *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion {
+		return &v
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput)
+}
+
+// Minimum
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput) Minimum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion) string { return v.Minimum }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput) ToGetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutputWithContext(ctx context.Context) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput {
+	return o
+}
+
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput) Elem() GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion) GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion
+		return ret
+	}).(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput)
+}
+
+// Minimum
+func (o GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput) Minimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Minimum
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDeviceAssurancesItem struct {
+	// ID of the user who created the policy.
+	CreatedBy string `pulumi:"createdBy"`
+	// When the policy was created.
+	CreatedDate string `pulumi:"createdDate"`
+	// List of disk encryption type, can be `FULL`, `USER`
+	DiskEncryptionType GetDeviceAssurancesItemDiskEncryptionType `pulumi:"diskEncryptionType"`
+	// Whether users denied access because of device noncompliance see remediation instructions: `SHOW` or `HIDE`.
+	DisplayRemediationMode string `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod GetDeviceAssurancesItemGracePeriod `pulumi:"gracePeriod"`
+	// Unique identifier of the policy.
+	Id string `pulumi:"id"`
+	// Whether the policy allows jailbroken or rooted devices. Only set for Android and iOS policies.
+	Jailbreak bool `pulumi:"jailbreak"`
+	// When the policy was last updated.
+	LastUpdate string `pulumi:"lastUpdate"`
+	// ID of the user who last updated the policy.
+	LastUpdatedBy string `pulumi:"lastUpdatedBy"`
+	// Display name of the policy.
+	Name string `pulumi:"name"`
+	// Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+	OsVersion GetDeviceAssurancesItemOsVersion `pulumi:"osVersion"`
+	// Operating system version requirements per major version. Only set for Windows policies.
+	OsVersionConstraints []GetDeviceAssurancesItemOsVersionConstraint `pulumi:"osVersionConstraints"`
+	// Platform of the policy: `ANDROID`, `CHROMEOS`, `IOS`, `MACOS` or `WINDOWS`.
+	Platform string `pulumi:"platform"`
+	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+	ScreenLockType GetDeviceAssurancesItemScreenLockType `pulumi:"screenLockType"`
+	// Whether the policy requires secure hardware. Only set for Android, macOS and Windows policies.
+	SecureHardwarePresent bool `pulumi:"secureHardwarePresent"`
+	// Settings for third-party signal providers (based on the `ANDROID` platform)
+	ThirdPartySignalProviders GetDeviceAssurancesItemThirdPartySignalProviders `pulumi:"thirdPartySignalProviders"`
+}
+
+// GetDeviceAssurancesItemInput is an input type that accepts GetDeviceAssurancesItemArgs and GetDeviceAssurancesItemOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemInput` via:
+//
+//	GetDeviceAssurancesItemArgs{...}
+type GetDeviceAssurancesItemInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemOutput() GetDeviceAssurancesItemOutput
+	ToGetDeviceAssurancesItemOutputWithContext(context.Context) GetDeviceAssurancesItemOutput
+}
+
+type GetDeviceAssurancesItemArgs struct {
+	// ID of the user who created the policy.
+	CreatedBy pulumi.StringInput `pulumi:"createdBy"`
+	// When the policy was created.
+	CreatedDate pulumi.StringInput `pulumi:"createdDate"`
+	// List of disk encryption type, can be `FULL`, `USER`
+	DiskEncryptionType GetDeviceAssurancesItemDiskEncryptionTypeInput `pulumi:"diskEncryptionType"`
+	// Whether users denied access because of device noncompliance see remediation instructions: `SHOW` or `HIDE`.
+	DisplayRemediationMode pulumi.StringInput `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod GetDeviceAssurancesItemGracePeriodInput `pulumi:"gracePeriod"`
+	// Unique identifier of the policy.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Whether the policy allows jailbroken or rooted devices. Only set for Android and iOS policies.
+	Jailbreak pulumi.BoolInput `pulumi:"jailbreak"`
+	// When the policy was last updated.
+	LastUpdate pulumi.StringInput `pulumi:"lastUpdate"`
+	// ID of the user who last updated the policy.
+	LastUpdatedBy pulumi.StringInput `pulumi:"lastUpdatedBy"`
+	// Display name of the policy.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+	OsVersion GetDeviceAssurancesItemOsVersionInput `pulumi:"osVersion"`
+	// Operating system version requirements per major version. Only set for Windows policies.
+	OsVersionConstraints GetDeviceAssurancesItemOsVersionConstraintArrayInput `pulumi:"osVersionConstraints"`
+	// Platform of the policy: `ANDROID`, `CHROMEOS`, `IOS`, `MACOS` or `WINDOWS`.
+	Platform pulumi.StringInput `pulumi:"platform"`
+	// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+	ScreenLockType GetDeviceAssurancesItemScreenLockTypeInput `pulumi:"screenLockType"`
+	// Whether the policy requires secure hardware. Only set for Android, macOS and Windows policies.
+	SecureHardwarePresent pulumi.BoolInput `pulumi:"secureHardwarePresent"`
+	// Settings for third-party signal providers (based on the `ANDROID` platform)
+	ThirdPartySignalProviders GetDeviceAssurancesItemThirdPartySignalProvidersInput `pulumi:"thirdPartySignalProviders"`
+}
+
+func (GetDeviceAssurancesItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItem)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemArgs) ToGetDeviceAssurancesItemOutput() GetDeviceAssurancesItemOutput {
+	return i.ToGetDeviceAssurancesItemOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemArgs) ToGetDeviceAssurancesItemOutputWithContext(ctx context.Context) GetDeviceAssurancesItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemOutput)
+}
+
+// GetDeviceAssurancesItemArrayInput is an input type that accepts GetDeviceAssurancesItemArray and GetDeviceAssurancesItemArrayOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemArrayInput` via:
+//
+//	GetDeviceAssurancesItemArray{ GetDeviceAssurancesItemArgs{...} }
+type GetDeviceAssurancesItemArrayInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemArrayOutput() GetDeviceAssurancesItemArrayOutput
+	ToGetDeviceAssurancesItemArrayOutputWithContext(context.Context) GetDeviceAssurancesItemArrayOutput
+}
+
+type GetDeviceAssurancesItemArray []GetDeviceAssurancesItemInput
+
+func (GetDeviceAssurancesItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDeviceAssurancesItem)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemArray) ToGetDeviceAssurancesItemArrayOutput() GetDeviceAssurancesItemArrayOutput {
+	return i.ToGetDeviceAssurancesItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemArray) ToGetDeviceAssurancesItemArrayOutputWithContext(ctx context.Context) GetDeviceAssurancesItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemArrayOutput)
+}
+
+type GetDeviceAssurancesItemOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItem)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemOutput) ToGetDeviceAssurancesItemOutput() GetDeviceAssurancesItemOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemOutput) ToGetDeviceAssurancesItemOutputWithContext(ctx context.Context) GetDeviceAssurancesItemOutput {
+	return o
+}
+
+// ID of the user who created the policy.
+func (o GetDeviceAssurancesItemOutput) CreatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) string { return v.CreatedBy }).(pulumi.StringOutput)
+}
+
+// When the policy was created.
+func (o GetDeviceAssurancesItemOutput) CreatedDate() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) string { return v.CreatedDate }).(pulumi.StringOutput)
+}
+
+// List of disk encryption type, can be `FULL`, `USER`
+func (o GetDeviceAssurancesItemOutput) DiskEncryptionType() GetDeviceAssurancesItemDiskEncryptionTypeOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) GetDeviceAssurancesItemDiskEncryptionType { return v.DiskEncryptionType }).(GetDeviceAssurancesItemDiskEncryptionTypeOutput)
+}
+
+// Whether users denied access because of device noncompliance see remediation instructions: `SHOW` or `HIDE`.
+func (o GetDeviceAssurancesItemOutput) DisplayRemediationMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) string { return v.DisplayRemediationMode }).(pulumi.StringOutput)
+}
+
+// Represents the Grace Period configuration for the device assurance policy
+func (o GetDeviceAssurancesItemOutput) GracePeriod() GetDeviceAssurancesItemGracePeriodOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) GetDeviceAssurancesItemGracePeriod { return v.GracePeriod }).(GetDeviceAssurancesItemGracePeriodOutput)
+}
+
+// Unique identifier of the policy.
+func (o GetDeviceAssurancesItemOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Whether the policy allows jailbroken or rooted devices. Only set for Android and iOS policies.
+func (o GetDeviceAssurancesItemOutput) Jailbreak() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) bool { return v.Jailbreak }).(pulumi.BoolOutput)
+}
+
+// When the policy was last updated.
+func (o GetDeviceAssurancesItemOutput) LastUpdate() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) string { return v.LastUpdate }).(pulumi.StringOutput)
+}
+
+// ID of the user who last updated the policy.
+func (o GetDeviceAssurancesItemOutput) LastUpdatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) string { return v.LastUpdatedBy }).(pulumi.StringOutput)
+}
+
+// Display name of the policy.
+func (o GetDeviceAssurancesItemOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+func (o GetDeviceAssurancesItemOutput) OsVersion() GetDeviceAssurancesItemOsVersionOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) GetDeviceAssurancesItemOsVersion { return v.OsVersion }).(GetDeviceAssurancesItemOsVersionOutput)
+}
+
+// Operating system version requirements per major version. Only set for Windows policies.
+func (o GetDeviceAssurancesItemOutput) OsVersionConstraints() GetDeviceAssurancesItemOsVersionConstraintArrayOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) []GetDeviceAssurancesItemOsVersionConstraint {
+		return v.OsVersionConstraints
+	}).(GetDeviceAssurancesItemOsVersionConstraintArrayOutput)
+}
+
+// Platform of the policy: `ANDROID`, `CHROMEOS`, `IOS`, `MACOS` or `WINDOWS`.
+func (o GetDeviceAssurancesItemOutput) Platform() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) string { return v.Platform }).(pulumi.StringOutput)
+}
+
+// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+func (o GetDeviceAssurancesItemOutput) ScreenLockType() GetDeviceAssurancesItemScreenLockTypeOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) GetDeviceAssurancesItemScreenLockType { return v.ScreenLockType }).(GetDeviceAssurancesItemScreenLockTypeOutput)
+}
+
+// Whether the policy requires secure hardware. Only set for Android, macOS and Windows policies.
+func (o GetDeviceAssurancesItemOutput) SecureHardwarePresent() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) bool { return v.SecureHardwarePresent }).(pulumi.BoolOutput)
+}
+
+// Settings for third-party signal providers (based on the `ANDROID` platform)
+func (o GetDeviceAssurancesItemOutput) ThirdPartySignalProviders() GetDeviceAssurancesItemThirdPartySignalProvidersOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItem) GetDeviceAssurancesItemThirdPartySignalProviders {
+		return v.ThirdPartySignalProviders
+	}).(GetDeviceAssurancesItemThirdPartySignalProvidersOutput)
+}
+
+type GetDeviceAssurancesItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDeviceAssurancesItem)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemArrayOutput) ToGetDeviceAssurancesItemArrayOutput() GetDeviceAssurancesItemArrayOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemArrayOutput) ToGetDeviceAssurancesItemArrayOutputWithContext(ctx context.Context) GetDeviceAssurancesItemArrayOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemArrayOutput) Index(i pulumi.IntInput) GetDeviceAssurancesItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDeviceAssurancesItem {
+		return vs[0].([]GetDeviceAssurancesItem)[vs[1].(int)]
+	}).(GetDeviceAssurancesItemOutput)
+}
+
+type GetDeviceAssurancesItemDiskEncryptionType struct {
+	Includes []string `pulumi:"includes"`
+}
+
+// GetDeviceAssurancesItemDiskEncryptionTypeInput is an input type that accepts GetDeviceAssurancesItemDiskEncryptionTypeArgs and GetDeviceAssurancesItemDiskEncryptionTypeOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemDiskEncryptionTypeInput` via:
+//
+//	GetDeviceAssurancesItemDiskEncryptionTypeArgs{...}
+type GetDeviceAssurancesItemDiskEncryptionTypeInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemDiskEncryptionTypeOutput() GetDeviceAssurancesItemDiskEncryptionTypeOutput
+	ToGetDeviceAssurancesItemDiskEncryptionTypeOutputWithContext(context.Context) GetDeviceAssurancesItemDiskEncryptionTypeOutput
+}
+
+type GetDeviceAssurancesItemDiskEncryptionTypeArgs struct {
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (GetDeviceAssurancesItemDiskEncryptionTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemDiskEncryptionType)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemDiskEncryptionTypeArgs) ToGetDeviceAssurancesItemDiskEncryptionTypeOutput() GetDeviceAssurancesItemDiskEncryptionTypeOutput {
+	return i.ToGetDeviceAssurancesItemDiskEncryptionTypeOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemDiskEncryptionTypeArgs) ToGetDeviceAssurancesItemDiskEncryptionTypeOutputWithContext(ctx context.Context) GetDeviceAssurancesItemDiskEncryptionTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemDiskEncryptionTypeOutput)
+}
+
+type GetDeviceAssurancesItemDiskEncryptionTypeOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemDiskEncryptionTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemDiskEncryptionType)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemDiskEncryptionTypeOutput) ToGetDeviceAssurancesItemDiskEncryptionTypeOutput() GetDeviceAssurancesItemDiskEncryptionTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemDiskEncryptionTypeOutput) ToGetDeviceAssurancesItemDiskEncryptionTypeOutputWithContext(ctx context.Context) GetDeviceAssurancesItemDiskEncryptionTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemDiskEncryptionTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemDiskEncryptionType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssurancesItemGracePeriod struct {
+	// Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+	Type string `pulumi:"type"`
+}
+
+// GetDeviceAssurancesItemGracePeriodInput is an input type that accepts GetDeviceAssurancesItemGracePeriodArgs and GetDeviceAssurancesItemGracePeriodOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemGracePeriodInput` via:
+//
+//	GetDeviceAssurancesItemGracePeriodArgs{...}
+type GetDeviceAssurancesItemGracePeriodInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemGracePeriodOutput() GetDeviceAssurancesItemGracePeriodOutput
+	ToGetDeviceAssurancesItemGracePeriodOutputWithContext(context.Context) GetDeviceAssurancesItemGracePeriodOutput
+}
+
+type GetDeviceAssurancesItemGracePeriodArgs struct {
+	// Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetDeviceAssurancesItemGracePeriodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemGracePeriod)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemGracePeriodArgs) ToGetDeviceAssurancesItemGracePeriodOutput() GetDeviceAssurancesItemGracePeriodOutput {
+	return i.ToGetDeviceAssurancesItemGracePeriodOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemGracePeriodArgs) ToGetDeviceAssurancesItemGracePeriodOutputWithContext(ctx context.Context) GetDeviceAssurancesItemGracePeriodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemGracePeriodOutput)
+}
+
+type GetDeviceAssurancesItemGracePeriodOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemGracePeriodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemGracePeriod)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemGracePeriodOutput) ToGetDeviceAssurancesItemGracePeriodOutput() GetDeviceAssurancesItemGracePeriodOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemGracePeriodOutput) ToGetDeviceAssurancesItemGracePeriodOutputWithContext(ctx context.Context) GetDeviceAssurancesItemGracePeriodOutput {
+	return o
+}
+
+// Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+func (o GetDeviceAssurancesItemGracePeriodOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemGracePeriod) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssurancesItemOsVersion struct {
+	// Dynamic OS version requirement, relative to the latest release. Not set for Windows policies.
+	DynamicVersionRequirement GetDeviceAssurancesItemOsVersionDynamicVersionRequirement `pulumi:"dynamicVersionRequirement"`
+	// Minimum operating system version.
+	Minimum string `pulumi:"minimum"`
+}
+
+// GetDeviceAssurancesItemOsVersionInput is an input type that accepts GetDeviceAssurancesItemOsVersionArgs and GetDeviceAssurancesItemOsVersionOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemOsVersionInput` via:
+//
+//	GetDeviceAssurancesItemOsVersionArgs{...}
+type GetDeviceAssurancesItemOsVersionInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemOsVersionOutput() GetDeviceAssurancesItemOsVersionOutput
+	ToGetDeviceAssurancesItemOsVersionOutputWithContext(context.Context) GetDeviceAssurancesItemOsVersionOutput
+}
+
+type GetDeviceAssurancesItemOsVersionArgs struct {
+	// Dynamic OS version requirement, relative to the latest release. Not set for Windows policies.
+	DynamicVersionRequirement GetDeviceAssurancesItemOsVersionDynamicVersionRequirementInput `pulumi:"dynamicVersionRequirement"`
+	// Minimum operating system version.
+	Minimum pulumi.StringInput `pulumi:"minimum"`
+}
+
+func (GetDeviceAssurancesItemOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemOsVersion)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemOsVersionArgs) ToGetDeviceAssurancesItemOsVersionOutput() GetDeviceAssurancesItemOsVersionOutput {
+	return i.ToGetDeviceAssurancesItemOsVersionOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemOsVersionArgs) ToGetDeviceAssurancesItemOsVersionOutputWithContext(ctx context.Context) GetDeviceAssurancesItemOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemOsVersionOutput)
+}
+
+type GetDeviceAssurancesItemOsVersionOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemOsVersionOutput) ToGetDeviceAssurancesItemOsVersionOutput() GetDeviceAssurancesItemOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemOsVersionOutput) ToGetDeviceAssurancesItemOsVersionOutputWithContext(ctx context.Context) GetDeviceAssurancesItemOsVersionOutput {
+	return o
+}
+
+// Dynamic OS version requirement, relative to the latest release. Not set for Windows policies.
+func (o GetDeviceAssurancesItemOsVersionOutput) DynamicVersionRequirement() GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemOsVersion) GetDeviceAssurancesItemOsVersionDynamicVersionRequirement {
+		return v.DynamicVersionRequirement
+	}).(GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput)
+}
+
+// Minimum operating system version.
+func (o GetDeviceAssurancesItemOsVersionOutput) Minimum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemOsVersion) string { return v.Minimum }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssurancesItemOsVersionConstraint struct {
+	// Dynamic OS version requirement for this major version.
+	DynamicVersionRequirement GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirement `pulumi:"dynamicVersionRequirement"`
+	// The Windows major version the constraint applies to, for example `WINDOWS_11`.
+	MajorVersionConstraint string `pulumi:"majorVersionConstraint"`
+	// Minimum operating system version for this major version.
+	Minimum string `pulumi:"minimum"`
+}
+
+// GetDeviceAssurancesItemOsVersionConstraintInput is an input type that accepts GetDeviceAssurancesItemOsVersionConstraintArgs and GetDeviceAssurancesItemOsVersionConstraintOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemOsVersionConstraintInput` via:
+//
+//	GetDeviceAssurancesItemOsVersionConstraintArgs{...}
+type GetDeviceAssurancesItemOsVersionConstraintInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemOsVersionConstraintOutput() GetDeviceAssurancesItemOsVersionConstraintOutput
+	ToGetDeviceAssurancesItemOsVersionConstraintOutputWithContext(context.Context) GetDeviceAssurancesItemOsVersionConstraintOutput
+}
+
+type GetDeviceAssurancesItemOsVersionConstraintArgs struct {
+	// Dynamic OS version requirement for this major version.
+	DynamicVersionRequirement GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementInput `pulumi:"dynamicVersionRequirement"`
+	// The Windows major version the constraint applies to, for example `WINDOWS_11`.
+	MajorVersionConstraint pulumi.StringInput `pulumi:"majorVersionConstraint"`
+	// Minimum operating system version for this major version.
+	Minimum pulumi.StringInput `pulumi:"minimum"`
+}
+
+func (GetDeviceAssurancesItemOsVersionConstraintArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemOsVersionConstraint)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemOsVersionConstraintArgs) ToGetDeviceAssurancesItemOsVersionConstraintOutput() GetDeviceAssurancesItemOsVersionConstraintOutput {
+	return i.ToGetDeviceAssurancesItemOsVersionConstraintOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemOsVersionConstraintArgs) ToGetDeviceAssurancesItemOsVersionConstraintOutputWithContext(ctx context.Context) GetDeviceAssurancesItemOsVersionConstraintOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemOsVersionConstraintOutput)
+}
+
+// GetDeviceAssurancesItemOsVersionConstraintArrayInput is an input type that accepts GetDeviceAssurancesItemOsVersionConstraintArray and GetDeviceAssurancesItemOsVersionConstraintArrayOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemOsVersionConstraintArrayInput` via:
+//
+//	GetDeviceAssurancesItemOsVersionConstraintArray{ GetDeviceAssurancesItemOsVersionConstraintArgs{...} }
+type GetDeviceAssurancesItemOsVersionConstraintArrayInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemOsVersionConstraintArrayOutput() GetDeviceAssurancesItemOsVersionConstraintArrayOutput
+	ToGetDeviceAssurancesItemOsVersionConstraintArrayOutputWithContext(context.Context) GetDeviceAssurancesItemOsVersionConstraintArrayOutput
+}
+
+type GetDeviceAssurancesItemOsVersionConstraintArray []GetDeviceAssurancesItemOsVersionConstraintInput
+
+func (GetDeviceAssurancesItemOsVersionConstraintArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDeviceAssurancesItemOsVersionConstraint)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemOsVersionConstraintArray) ToGetDeviceAssurancesItemOsVersionConstraintArrayOutput() GetDeviceAssurancesItemOsVersionConstraintArrayOutput {
+	return i.ToGetDeviceAssurancesItemOsVersionConstraintArrayOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemOsVersionConstraintArray) ToGetDeviceAssurancesItemOsVersionConstraintArrayOutputWithContext(ctx context.Context) GetDeviceAssurancesItemOsVersionConstraintArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemOsVersionConstraintArrayOutput)
+}
+
+type GetDeviceAssurancesItemOsVersionConstraintOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemOsVersionConstraintOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemOsVersionConstraint)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemOsVersionConstraintOutput) ToGetDeviceAssurancesItemOsVersionConstraintOutput() GetDeviceAssurancesItemOsVersionConstraintOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemOsVersionConstraintOutput) ToGetDeviceAssurancesItemOsVersionConstraintOutputWithContext(ctx context.Context) GetDeviceAssurancesItemOsVersionConstraintOutput {
+	return o
+}
+
+// Dynamic OS version requirement for this major version.
+func (o GetDeviceAssurancesItemOsVersionConstraintOutput) DynamicVersionRequirement() GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemOsVersionConstraint) GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirement {
+		return v.DynamicVersionRequirement
+	}).(GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput)
+}
+
+// The Windows major version the constraint applies to, for example `WINDOWS_11`.
+func (o GetDeviceAssurancesItemOsVersionConstraintOutput) MajorVersionConstraint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemOsVersionConstraint) string { return v.MajorVersionConstraint }).(pulumi.StringOutput)
+}
+
+// Minimum operating system version for this major version.
+func (o GetDeviceAssurancesItemOsVersionConstraintOutput) Minimum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemOsVersionConstraint) string { return v.Minimum }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssurancesItemOsVersionConstraintArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemOsVersionConstraintArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDeviceAssurancesItemOsVersionConstraint)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemOsVersionConstraintArrayOutput) ToGetDeviceAssurancesItemOsVersionConstraintArrayOutput() GetDeviceAssurancesItemOsVersionConstraintArrayOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemOsVersionConstraintArrayOutput) ToGetDeviceAssurancesItemOsVersionConstraintArrayOutputWithContext(ctx context.Context) GetDeviceAssurancesItemOsVersionConstraintArrayOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemOsVersionConstraintArrayOutput) Index(i pulumi.IntInput) GetDeviceAssurancesItemOsVersionConstraintOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDeviceAssurancesItemOsVersionConstraint {
+		return vs[0].([]GetDeviceAssurancesItemOsVersionConstraint)[vs[1].(int)]
+	}).(GetDeviceAssurancesItemOsVersionConstraintOutput)
+}
+
+type GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirement struct {
+	// Number of major versions behind the latest release that is still allowed.
+	DistanceFromLatestMajor int `pulumi:"distanceFromLatestMajor"`
+	// Whether the latest security patch is required.
+	LatestSecurityPatch bool `pulumi:"latestSecurityPatch"`
+	// Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+	Type string `pulumi:"type"`
+}
+
+// GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementInput is an input type that accepts GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementArgs and GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementInput` via:
+//
+//	GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementArgs{...}
+type GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput() GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput
+	ToGetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutputWithContext(context.Context) GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput
+}
+
+type GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementArgs struct {
+	// Number of major versions behind the latest release that is still allowed.
+	DistanceFromLatestMajor pulumi.IntInput `pulumi:"distanceFromLatestMajor"`
+	// Whether the latest security patch is required.
+	LatestSecurityPatch pulumi.BoolInput `pulumi:"latestSecurityPatch"`
+	// Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementArgs) ToGetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput() GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput {
+	return i.ToGetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementArgs) ToGetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutputWithContext(ctx context.Context) GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput)
+}
+
+type GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput) ToGetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput() GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput) ToGetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutputWithContext(ctx context.Context) GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput {
+	return o
+}
+
+// Number of major versions behind the latest release that is still allowed.
+func (o GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput) DistanceFromLatestMajor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirement) int {
+		return v.DistanceFromLatestMajor
+	}).(pulumi.IntOutput)
+}
+
+// Whether the latest security patch is required.
+func (o GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput) LatestSecurityPatch() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirement) bool {
+		return v.LatestSecurityPatch
+	}).(pulumi.BoolOutput)
+}
+
+// Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+func (o GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirement) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssurancesItemOsVersionDynamicVersionRequirement struct {
+	// Number of major versions behind the latest release that is still allowed.
+	DistanceFromLatestMajor int `pulumi:"distanceFromLatestMajor"`
+	// Whether the latest security patch is required.
+	LatestSecurityPatch bool `pulumi:"latestSecurityPatch"`
+	// Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+	Type string `pulumi:"type"`
+}
+
+// GetDeviceAssurancesItemOsVersionDynamicVersionRequirementInput is an input type that accepts GetDeviceAssurancesItemOsVersionDynamicVersionRequirementArgs and GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemOsVersionDynamicVersionRequirementInput` via:
+//
+//	GetDeviceAssurancesItemOsVersionDynamicVersionRequirementArgs{...}
+type GetDeviceAssurancesItemOsVersionDynamicVersionRequirementInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput() GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput
+	ToGetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutputWithContext(context.Context) GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput
+}
+
+type GetDeviceAssurancesItemOsVersionDynamicVersionRequirementArgs struct {
+	// Number of major versions behind the latest release that is still allowed.
+	DistanceFromLatestMajor pulumi.IntInput `pulumi:"distanceFromLatestMajor"`
+	// Whether the latest security patch is required.
+	LatestSecurityPatch pulumi.BoolInput `pulumi:"latestSecurityPatch"`
+	// Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetDeviceAssurancesItemOsVersionDynamicVersionRequirementArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemOsVersionDynamicVersionRequirementArgs) ToGetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput() GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput {
+	return i.ToGetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemOsVersionDynamicVersionRequirementArgs) ToGetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutputWithContext(ctx context.Context) GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput)
+}
+
+type GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemOsVersionDynamicVersionRequirement)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput) ToGetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput() GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput) ToGetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutputWithContext(ctx context.Context) GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput {
+	return o
+}
+
+// Number of major versions behind the latest release that is still allowed.
+func (o GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput) DistanceFromLatestMajor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemOsVersionDynamicVersionRequirement) int {
+		return v.DistanceFromLatestMajor
+	}).(pulumi.IntOutput)
+}
+
+// Whether the latest security patch is required.
+func (o GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput) LatestSecurityPatch() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemOsVersionDynamicVersionRequirement) bool { return v.LatestSecurityPatch }).(pulumi.BoolOutput)
+}
+
+// Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+func (o GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemOsVersionDynamicVersionRequirement) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssurancesItemScreenLockType struct {
+	Includes []string `pulumi:"includes"`
+}
+
+// GetDeviceAssurancesItemScreenLockTypeInput is an input type that accepts GetDeviceAssurancesItemScreenLockTypeArgs and GetDeviceAssurancesItemScreenLockTypeOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemScreenLockTypeInput` via:
+//
+//	GetDeviceAssurancesItemScreenLockTypeArgs{...}
+type GetDeviceAssurancesItemScreenLockTypeInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemScreenLockTypeOutput() GetDeviceAssurancesItemScreenLockTypeOutput
+	ToGetDeviceAssurancesItemScreenLockTypeOutputWithContext(context.Context) GetDeviceAssurancesItemScreenLockTypeOutput
+}
+
+type GetDeviceAssurancesItemScreenLockTypeArgs struct {
+	Includes pulumi.StringArrayInput `pulumi:"includes"`
+}
+
+func (GetDeviceAssurancesItemScreenLockTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemScreenLockType)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemScreenLockTypeArgs) ToGetDeviceAssurancesItemScreenLockTypeOutput() GetDeviceAssurancesItemScreenLockTypeOutput {
+	return i.ToGetDeviceAssurancesItemScreenLockTypeOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemScreenLockTypeArgs) ToGetDeviceAssurancesItemScreenLockTypeOutputWithContext(ctx context.Context) GetDeviceAssurancesItemScreenLockTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemScreenLockTypeOutput)
+}
+
+type GetDeviceAssurancesItemScreenLockTypeOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemScreenLockTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemScreenLockType)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemScreenLockTypeOutput) ToGetDeviceAssurancesItemScreenLockTypeOutput() GetDeviceAssurancesItemScreenLockTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemScreenLockTypeOutput) ToGetDeviceAssurancesItemScreenLockTypeOutputWithContext(ctx context.Context) GetDeviceAssurancesItemScreenLockTypeOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemScreenLockTypeOutput) Includes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemScreenLockType) []string { return v.Includes }).(pulumi.StringArrayOutput)
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProviders struct {
+	AndroidDeviceTrust GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust `pulumi:"androidDeviceTrust"`
+	DevicePostureIdP   GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdP   `pulumi:"devicePostureIdP"`
+	Dtc                GetDeviceAssurancesItemThirdPartySignalProvidersDtc                `pulumi:"dtc"`
+}
+
+// GetDeviceAssurancesItemThirdPartySignalProvidersInput is an input type that accepts GetDeviceAssurancesItemThirdPartySignalProvidersArgs and GetDeviceAssurancesItemThirdPartySignalProvidersOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemThirdPartySignalProvidersInput` via:
+//
+//	GetDeviceAssurancesItemThirdPartySignalProvidersArgs{...}
+type GetDeviceAssurancesItemThirdPartySignalProvidersInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemThirdPartySignalProvidersOutput() GetDeviceAssurancesItemThirdPartySignalProvidersOutput
+	ToGetDeviceAssurancesItemThirdPartySignalProvidersOutputWithContext(context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersOutput
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersArgs struct {
+	AndroidDeviceTrust GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustInput `pulumi:"androidDeviceTrust"`
+	DevicePostureIdP   GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPInput   `pulumi:"devicePostureIdP"`
+	Dtc                GetDeviceAssurancesItemThirdPartySignalProvidersDtcInput                `pulumi:"dtc"`
+}
+
+func (GetDeviceAssurancesItemThirdPartySignalProvidersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemThirdPartySignalProvidersArgs) ToGetDeviceAssurancesItemThirdPartySignalProvidersOutput() GetDeviceAssurancesItemThirdPartySignalProvidersOutput {
+	return i.ToGetDeviceAssurancesItemThirdPartySignalProvidersOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemThirdPartySignalProvidersArgs) ToGetDeviceAssurancesItemThirdPartySignalProvidersOutputWithContext(ctx context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemThirdPartySignalProvidersOutput)
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemThirdPartySignalProvidersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProviders)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersOutput) ToGetDeviceAssurancesItemThirdPartySignalProvidersOutput() GetDeviceAssurancesItemThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersOutput) ToGetDeviceAssurancesItemThirdPartySignalProvidersOutputWithContext(ctx context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersOutput) AndroidDeviceTrust() GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProviders) GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust {
+		return v.AndroidDeviceTrust
+	}).(GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersOutput) DevicePostureIdP() GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProviders) GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdP {
+		return v.DevicePostureIdP
+	}).(GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersOutput) Dtc() GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProviders) GetDeviceAssurancesItemThirdPartySignalProvidersDtc {
+		return v.Dtc
+	}).(GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput)
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust struct {
+	DeviceIntegrityLevel      string `pulumi:"deviceIntegrityLevel"`
+	NetworkProxyDisabled      bool   `pulumi:"networkProxyDisabled"`
+	PlayProtectVerdict        string `pulumi:"playProtectVerdict"`
+	RequireMajorVersionUpdate bool   `pulumi:"requireMajorVersionUpdate"`
+	ScreenLockComplexity      string `pulumi:"screenLockComplexity"`
+	UsbDebuggingDisabled      bool   `pulumi:"usbDebuggingDisabled"`
+	WifiSecured               bool   `pulumi:"wifiSecured"`
+}
+
+// GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustInput is an input type that accepts GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustArgs and GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustInput` via:
+//
+//	GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustArgs{...}
+type GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput() GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput
+	ToGetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutputWithContext(context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustArgs struct {
+	DeviceIntegrityLevel      pulumi.StringInput `pulumi:"deviceIntegrityLevel"`
+	NetworkProxyDisabled      pulumi.BoolInput   `pulumi:"networkProxyDisabled"`
+	PlayProtectVerdict        pulumi.StringInput `pulumi:"playProtectVerdict"`
+	RequireMajorVersionUpdate pulumi.BoolInput   `pulumi:"requireMajorVersionUpdate"`
+	ScreenLockComplexity      pulumi.StringInput `pulumi:"screenLockComplexity"`
+	UsbDebuggingDisabled      pulumi.BoolInput   `pulumi:"usbDebuggingDisabled"`
+	WifiSecured               pulumi.BoolInput   `pulumi:"wifiSecured"`
+}
+
+func (GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustArgs) ToGetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput() GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput {
+	return i.ToGetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustArgs) ToGetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutputWithContext(ctx context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput)
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput) ToGetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput() GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput) ToGetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutputWithContext(ctx context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput) DeviceIntegrityLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust) string {
+		return v.DeviceIntegrityLevel
+	}).(pulumi.StringOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput) NetworkProxyDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust) bool {
+		return v.NetworkProxyDisabled
+	}).(pulumi.BoolOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput) PlayProtectVerdict() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust) string {
+		return v.PlayProtectVerdict
+	}).(pulumi.StringOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput) RequireMajorVersionUpdate() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust) bool {
+		return v.RequireMajorVersionUpdate
+	}).(pulumi.BoolOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput) ScreenLockComplexity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust) string {
+		return v.ScreenLockComplexity
+	}).(pulumi.StringOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput) UsbDebuggingDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust) bool {
+		return v.UsbDebuggingDisabled
+	}).(pulumi.BoolOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput) WifiSecured() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust) bool { return v.WifiSecured }).(pulumi.BoolOutput)
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdP struct {
+	Compliant bool `pulumi:"compliant"`
+	Managed   bool `pulumi:"managed"`
+}
+
+// GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPInput is an input type that accepts GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPArgs and GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPInput` via:
+//
+//	GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPArgs{...}
+type GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput
+	ToGetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPArgs struct {
+	Compliant pulumi.BoolInput `pulumi:"compliant"`
+	Managed   pulumi.BoolInput `pulumi:"managed"`
+}
+
+func (GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput {
+	return i.ToGetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPArgs) ToGetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput)
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdP)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput() GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput) ToGetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutputWithContext(ctx context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput) Compliant() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdP) bool { return v.Compliant }).(pulumi.BoolOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput) Managed() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdP) bool { return v.Managed }).(pulumi.BoolOutput)
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersDtc struct {
+	AllowScreenLock               bool                                                              `pulumi:"allowScreenLock"`
+	BrowserVersion                GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersion `pulumi:"browserVersion"`
+	BuiltInDnsClientEnabled       bool                                                              `pulumi:"builtInDnsClientEnabled"`
+	ChromeRemoteDesktopAppBlocked bool                                                              `pulumi:"chromeRemoteDesktopAppBlocked"`
+	DeviceEnrollmentDomain        string                                                            `pulumi:"deviceEnrollmentDomain"`
+	DiskEncrypted                 bool                                                              `pulumi:"diskEncrypted"`
+	KeyTrustLevel                 string                                                            `pulumi:"keyTrustLevel"`
+	ManagedDevice                 bool                                                              `pulumi:"managedDevice"`
+	OsFirewall                    bool                                                              `pulumi:"osFirewall"`
+	// Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+	OsVersion                        GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersion `pulumi:"osVersion"`
+	PasswordProtectionWarningTrigger string                                                       `pulumi:"passwordProtectionWarningTrigger"`
+	RealtimeUrlCheckMode             bool                                                         `pulumi:"realtimeUrlCheckMode"`
+	SafeBrowsingProtectionLevel      string                                                       `pulumi:"safeBrowsingProtectionLevel"`
+	ScreenLockSecured                bool                                                         `pulumi:"screenLockSecured"`
+	SiteIsolationEnabled             bool                                                         `pulumi:"siteIsolationEnabled"`
+}
+
+// GetDeviceAssurancesItemThirdPartySignalProvidersDtcInput is an input type that accepts GetDeviceAssurancesItemThirdPartySignalProvidersDtcArgs and GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemThirdPartySignalProvidersDtcInput` via:
+//
+//	GetDeviceAssurancesItemThirdPartySignalProvidersDtcArgs{...}
+type GetDeviceAssurancesItemThirdPartySignalProvidersDtcInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput() GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput
+	ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcOutputWithContext(context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersDtcArgs struct {
+	AllowScreenLock               pulumi.BoolInput                                                       `pulumi:"allowScreenLock"`
+	BrowserVersion                GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionInput `pulumi:"browserVersion"`
+	BuiltInDnsClientEnabled       pulumi.BoolInput                                                       `pulumi:"builtInDnsClientEnabled"`
+	ChromeRemoteDesktopAppBlocked pulumi.BoolInput                                                       `pulumi:"chromeRemoteDesktopAppBlocked"`
+	DeviceEnrollmentDomain        pulumi.StringInput                                                     `pulumi:"deviceEnrollmentDomain"`
+	DiskEncrypted                 pulumi.BoolInput                                                       `pulumi:"diskEncrypted"`
+	KeyTrustLevel                 pulumi.StringInput                                                     `pulumi:"keyTrustLevel"`
+	ManagedDevice                 pulumi.BoolInput                                                       `pulumi:"managedDevice"`
+	OsFirewall                    pulumi.BoolInput                                                       `pulumi:"osFirewall"`
+	// Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+	OsVersion                        GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionInput `pulumi:"osVersion"`
+	PasswordProtectionWarningTrigger pulumi.StringInput                                                `pulumi:"passwordProtectionWarningTrigger"`
+	RealtimeUrlCheckMode             pulumi.BoolInput                                                  `pulumi:"realtimeUrlCheckMode"`
+	SafeBrowsingProtectionLevel      pulumi.StringInput                                                `pulumi:"safeBrowsingProtectionLevel"`
+	ScreenLockSecured                pulumi.BoolInput                                                  `pulumi:"screenLockSecured"`
+	SiteIsolationEnabled             pulumi.BoolInput                                                  `pulumi:"siteIsolationEnabled"`
+}
+
+func (GetDeviceAssurancesItemThirdPartySignalProvidersDtcArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemThirdPartySignalProvidersDtcArgs) ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput() GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput {
+	return i.ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemThirdPartySignalProvidersDtcArgs) ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcOutputWithContext(ctx context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput)
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersDtc)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput() GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcOutputWithContext(ctx context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) AllowScreenLock() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtc) bool { return v.AllowScreenLock }).(pulumi.BoolOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) BrowserVersion() GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtc) GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersion {
+		return v.BrowserVersion
+	}).(GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) BuiltInDnsClientEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtc) bool { return v.BuiltInDnsClientEnabled }).(pulumi.BoolOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) ChromeRemoteDesktopAppBlocked() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtc) bool {
+		return v.ChromeRemoteDesktopAppBlocked
+	}).(pulumi.BoolOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) DeviceEnrollmentDomain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtc) string { return v.DeviceEnrollmentDomain }).(pulumi.StringOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) DiskEncrypted() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtc) bool { return v.DiskEncrypted }).(pulumi.BoolOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) KeyTrustLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtc) string { return v.KeyTrustLevel }).(pulumi.StringOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) ManagedDevice() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtc) bool { return v.ManagedDevice }).(pulumi.BoolOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) OsFirewall() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtc) bool { return v.OsFirewall }).(pulumi.BoolOutput)
+}
+
+// Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) OsVersion() GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtc) GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersion {
+		return v.OsVersion
+	}).(GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) PasswordProtectionWarningTrigger() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtc) string {
+		return v.PasswordProtectionWarningTrigger
+	}).(pulumi.StringOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) RealtimeUrlCheckMode() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtc) bool { return v.RealtimeUrlCheckMode }).(pulumi.BoolOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) SafeBrowsingProtectionLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtc) string {
+		return v.SafeBrowsingProtectionLevel
+	}).(pulumi.StringOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) ScreenLockSecured() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtc) bool { return v.ScreenLockSecured }).(pulumi.BoolOutput)
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput) SiteIsolationEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtc) bool { return v.SiteIsolationEnabled }).(pulumi.BoolOutput)
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersion struct {
+	Minimum string `pulumi:"minimum"`
+}
+
+// GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionInput is an input type that accepts GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionArgs and GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionInput` via:
+//
+//	GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionArgs{...}
+type GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput() GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput
+	ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionArgs struct {
+	Minimum pulumi.StringInput `pulumi:"minimum"`
+}
+
+func (GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionArgs) ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput() GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return i.ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionArgs) ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(ctx context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput)
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput) ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput() GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput) ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutputWithContext(ctx context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput) Minimum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersion) string { return v.Minimum }).(pulumi.StringOutput)
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersion struct {
+	Minimum string `pulumi:"minimum"`
+}
+
+// GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionInput is an input type that accepts GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionArgs and GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput values.
+// You can construct a concrete instance of `GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionInput` via:
+//
+//	GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionArgs{...}
+type GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionInput interface {
+	pulumi.Input
+
+	ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput() GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput
+	ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutputWithContext(context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionArgs struct {
+	Minimum pulumi.StringInput `pulumi:"minimum"`
+}
+
+func (GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (i GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionArgs) ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput() GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput {
+	return i.ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutputWithContext(context.Background())
+}
+
+func (i GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionArgs) ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutputWithContext(ctx context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput)
+}
+
+type GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput struct{ *pulumi.OutputState }
+
+func (GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersion)(nil)).Elem()
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput) ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput() GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput) ToGetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutputWithContext(ctx context.Context) GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput {
+	return o
+}
+
+func (o GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput) Minimum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersion) string { return v.Minimum }).(pulumi.StringOutput)
+}
+
 type GetRulePasswordPasswordResetRequirement struct {
 	// Constraints on the values specified in `primaryMethods`.
 	MethodConstraints []GetRulePasswordPasswordResetRequirementMethodConstraint `pulumi:"methodConstraints"`
@@ -1509,6 +16614,88 @@ func (o GetRulePasswordPasswordResetRequirementMethodConstraintArrayOutput) Inde
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidDiskEncryptionTypeInput)(nil)).Elem(), DeviceAssuranceAndroidDiskEncryptionTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidDiskEncryptionTypePtrInput)(nil)).Elem(), DeviceAssuranceAndroidDiskEncryptionTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidGracePeriodInput)(nil)).Elem(), DeviceAssuranceAndroidGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidGracePeriodPtrInput)(nil)).Elem(), DeviceAssuranceAndroidGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidOsVersionInput)(nil)).Elem(), DeviceAssuranceAndroidOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidOsVersionPtrInput)(nil)).Elem(), DeviceAssuranceAndroidOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidOsVersionDynamicVersionRequirementInput)(nil)).Elem(), DeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrInput)(nil)).Elem(), DeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidScreenLockTypeInput)(nil)).Elem(), DeviceAssuranceAndroidScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidScreenLockTypePtrInput)(nil)).Elem(), DeviceAssuranceAndroidScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidThirdPartySignalProvidersInput)(nil)).Elem(), DeviceAssuranceAndroidThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidThirdPartySignalProvidersPtrInput)(nil)).Elem(), DeviceAssuranceAndroidThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustInput)(nil)).Elem(), DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrInput)(nil)).Elem(), DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPInput)(nil)).Elem(), DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrInput)(nil)).Elem(), DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceChromeosGracePeriodInput)(nil)).Elem(), DeviceAssuranceChromeosGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceChromeosGracePeriodPtrInput)(nil)).Elem(), DeviceAssuranceChromeosGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersInput)(nil)).Elem(), DeviceAssuranceChromeosThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersPtrInput)(nil)).Elem(), DeviceAssuranceChromeosThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPInput)(nil)).Elem(), DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrInput)(nil)).Elem(), DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDtcInput)(nil)).Elem(), DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrInput)(nil)).Elem(), DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionInput)(nil)).Elem(), DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrInput)(nil)).Elem(), DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionInput)(nil)).Elem(), DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrInput)(nil)).Elem(), DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceIosGracePeriodInput)(nil)).Elem(), DeviceAssuranceIosGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceIosGracePeriodPtrInput)(nil)).Elem(), DeviceAssuranceIosGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceIosOsVersionInput)(nil)).Elem(), DeviceAssuranceIosOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceIosOsVersionPtrInput)(nil)).Elem(), DeviceAssuranceIosOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceIosOsVersionDynamicVersionRequirementInput)(nil)).Elem(), DeviceAssuranceIosOsVersionDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrInput)(nil)).Elem(), DeviceAssuranceIosOsVersionDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceIosScreenLockTypeInput)(nil)).Elem(), DeviceAssuranceIosScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceIosScreenLockTypePtrInput)(nil)).Elem(), DeviceAssuranceIosScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceIosThirdPartySignalProvidersInput)(nil)).Elem(), DeviceAssuranceIosThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceIosThirdPartySignalProvidersPtrInput)(nil)).Elem(), DeviceAssuranceIosThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPInput)(nil)).Elem(), DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrInput)(nil)).Elem(), DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosDiskEncryptionTypeInput)(nil)).Elem(), DeviceAssuranceMacosDiskEncryptionTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosDiskEncryptionTypePtrInput)(nil)).Elem(), DeviceAssuranceMacosDiskEncryptionTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosGracePeriodInput)(nil)).Elem(), DeviceAssuranceMacosGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosGracePeriodPtrInput)(nil)).Elem(), DeviceAssuranceMacosGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosOsVersionInput)(nil)).Elem(), DeviceAssuranceMacosOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosOsVersionPtrInput)(nil)).Elem(), DeviceAssuranceMacosOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosOsVersionDynamicVersionRequirementInput)(nil)).Elem(), DeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrInput)(nil)).Elem(), DeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosScreenLockTypeInput)(nil)).Elem(), DeviceAssuranceMacosScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosScreenLockTypePtrInput)(nil)).Elem(), DeviceAssuranceMacosScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersInput)(nil)).Elem(), DeviceAssuranceMacosThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersPtrInput)(nil)).Elem(), DeviceAssuranceMacosThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPInput)(nil)).Elem(), DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrInput)(nil)).Elem(), DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDtcInput)(nil)).Elem(), DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrInput)(nil)).Elem(), DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionInput)(nil)).Elem(), DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrInput)(nil)).Elem(), DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionInput)(nil)).Elem(), DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrInput)(nil)).Elem(), DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsDiskEncryptionTypeInput)(nil)).Elem(), DeviceAssuranceWindowsDiskEncryptionTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsDiskEncryptionTypePtrInput)(nil)).Elem(), DeviceAssuranceWindowsDiskEncryptionTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsGracePeriodInput)(nil)).Elem(), DeviceAssuranceWindowsGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsGracePeriodPtrInput)(nil)).Elem(), DeviceAssuranceWindowsGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsOsVersionInput)(nil)).Elem(), DeviceAssuranceWindowsOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsOsVersionPtrInput)(nil)).Elem(), DeviceAssuranceWindowsOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsOsVersionConstraintInput)(nil)).Elem(), DeviceAssuranceWindowsOsVersionConstraintArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsOsVersionConstraintArrayInput)(nil)).Elem(), DeviceAssuranceWindowsOsVersionConstraintArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementInput)(nil)).Elem(), DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrInput)(nil)).Elem(), DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsScreenLockTypeInput)(nil)).Elem(), DeviceAssuranceWindowsScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsScreenLockTypePtrInput)(nil)).Elem(), DeviceAssuranceWindowsScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersInput)(nil)).Elem(), DeviceAssuranceWindowsThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersPtrInput)(nil)).Elem(), DeviceAssuranceWindowsThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPInput)(nil)).Elem(), DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrInput)(nil)).Elem(), DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDtcInput)(nil)).Elem(), DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrInput)(nil)).Elem(), DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionInput)(nil)).Elem(), DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrInput)(nil)).Elem(), DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionInput)(nil)).Elem(), DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrInput)(nil)).Elem(), DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleIdpDiscoveryAppExcludeInput)(nil)).Elem(), RuleIdpDiscoveryAppExcludeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleIdpDiscoveryAppExcludeArrayInput)(nil)).Elem(), RuleIdpDiscoveryAppExcludeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleIdpDiscoveryAppIncludeInput)(nil)).Elem(), RuleIdpDiscoveryAppIncludeArgs{})
@@ -1531,10 +16718,186 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleSignonFactorSequenceArrayInput)(nil)).Elem(), RuleSignonFactorSequenceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleSignonFactorSequenceSecondaryCriteriaInput)(nil)).Elem(), RuleSignonFactorSequenceSecondaryCriteriaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleSignonFactorSequenceSecondaryCriteriaArrayInput)(nil)).Elem(), RuleSignonFactorSequenceSecondaryCriteriaArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidDiskEncryptionTypeInput)(nil)).Elem(), GetDeviceAssuranceAndroidDiskEncryptionTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidDiskEncryptionTypePtrInput)(nil)).Elem(), GetDeviceAssuranceAndroidDiskEncryptionTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidGracePeriodInput)(nil)).Elem(), GetDeviceAssuranceAndroidGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidGracePeriodPtrInput)(nil)).Elem(), GetDeviceAssuranceAndroidGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidOsVersionInput)(nil)).Elem(), GetDeviceAssuranceAndroidOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidOsVersionPtrInput)(nil)).Elem(), GetDeviceAssuranceAndroidOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementInput)(nil)).Elem(), GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrInput)(nil)).Elem(), GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidScreenLockTypeInput)(nil)).Elem(), GetDeviceAssuranceAndroidScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidScreenLockTypePtrInput)(nil)).Elem(), GetDeviceAssuranceAndroidScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidThirdPartySignalProvidersInput)(nil)).Elem(), GetDeviceAssuranceAndroidThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrInput)(nil)).Elem(), GetDeviceAssuranceAndroidThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustInput)(nil)).Elem(), GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrInput)(nil)).Elem(), GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPInput)(nil)).Elem(), GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrInput)(nil)).Elem(), GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceChromeosGracePeriodInput)(nil)).Elem(), GetDeviceAssuranceChromeosGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceChromeosGracePeriodPtrInput)(nil)).Elem(), GetDeviceAssuranceChromeosGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersInput)(nil)).Elem(), GetDeviceAssuranceChromeosThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrInput)(nil)).Elem(), GetDeviceAssuranceChromeosThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPInput)(nil)).Elem(), GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrInput)(nil)).Elem(), GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcInput)(nil)).Elem(), GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrInput)(nil)).Elem(), GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionInput)(nil)).Elem(), GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrInput)(nil)).Elem(), GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionInput)(nil)).Elem(), GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrInput)(nil)).Elem(), GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceIosGracePeriodInput)(nil)).Elem(), GetDeviceAssuranceIosGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceIosGracePeriodPtrInput)(nil)).Elem(), GetDeviceAssuranceIosGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceIosOsVersionInput)(nil)).Elem(), GetDeviceAssuranceIosOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceIosOsVersionPtrInput)(nil)).Elem(), GetDeviceAssuranceIosOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceIosOsVersionDynamicVersionRequirementInput)(nil)).Elem(), GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrInput)(nil)).Elem(), GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceIosScreenLockTypeInput)(nil)).Elem(), GetDeviceAssuranceIosScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceIosScreenLockTypePtrInput)(nil)).Elem(), GetDeviceAssuranceIosScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceIosThirdPartySignalProvidersInput)(nil)).Elem(), GetDeviceAssuranceIosThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceIosThirdPartySignalProvidersPtrInput)(nil)).Elem(), GetDeviceAssuranceIosThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPInput)(nil)).Elem(), GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrInput)(nil)).Elem(), GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosDiskEncryptionTypeInput)(nil)).Elem(), GetDeviceAssuranceMacosDiskEncryptionTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosDiskEncryptionTypePtrInput)(nil)).Elem(), GetDeviceAssuranceMacosDiskEncryptionTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosGracePeriodInput)(nil)).Elem(), GetDeviceAssuranceMacosGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosGracePeriodPtrInput)(nil)).Elem(), GetDeviceAssuranceMacosGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosOsVersionInput)(nil)).Elem(), GetDeviceAssuranceMacosOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosOsVersionPtrInput)(nil)).Elem(), GetDeviceAssuranceMacosOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementInput)(nil)).Elem(), GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrInput)(nil)).Elem(), GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosScreenLockTypeInput)(nil)).Elem(), GetDeviceAssuranceMacosScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosScreenLockTypePtrInput)(nil)).Elem(), GetDeviceAssuranceMacosScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersInput)(nil)).Elem(), GetDeviceAssuranceMacosThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersPtrInput)(nil)).Elem(), GetDeviceAssuranceMacosThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPInput)(nil)).Elem(), GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrInput)(nil)).Elem(), GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDtcInput)(nil)).Elem(), GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrInput)(nil)).Elem(), GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionInput)(nil)).Elem(), GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrInput)(nil)).Elem(), GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionInput)(nil)).Elem(), GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrInput)(nil)).Elem(), GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsDiskEncryptionTypeInput)(nil)).Elem(), GetDeviceAssuranceWindowsDiskEncryptionTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsDiskEncryptionTypePtrInput)(nil)).Elem(), GetDeviceAssuranceWindowsDiskEncryptionTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsGracePeriodInput)(nil)).Elem(), GetDeviceAssuranceWindowsGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsGracePeriodPtrInput)(nil)).Elem(), GetDeviceAssuranceWindowsGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsOsVersionInput)(nil)).Elem(), GetDeviceAssuranceWindowsOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsOsVersionPtrInput)(nil)).Elem(), GetDeviceAssuranceWindowsOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsScreenLockTypeInput)(nil)).Elem(), GetDeviceAssuranceWindowsScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsScreenLockTypePtrInput)(nil)).Elem(), GetDeviceAssuranceWindowsScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersInput)(nil)).Elem(), GetDeviceAssuranceWindowsThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrInput)(nil)).Elem(), GetDeviceAssuranceWindowsThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPInput)(nil)).Elem(), GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrInput)(nil)).Elem(), GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcInput)(nil)).Elem(), GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrInput)(nil)).Elem(), GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionInput)(nil)).Elem(), GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrInput)(nil)).Elem(), GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionInput)(nil)).Elem(), GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrInput)(nil)).Elem(), GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemInput)(nil)).Elem(), GetDeviceAssurancesItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemArrayInput)(nil)).Elem(), GetDeviceAssurancesItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemDiskEncryptionTypeInput)(nil)).Elem(), GetDeviceAssurancesItemDiskEncryptionTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemGracePeriodInput)(nil)).Elem(), GetDeviceAssurancesItemGracePeriodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemOsVersionInput)(nil)).Elem(), GetDeviceAssurancesItemOsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemOsVersionConstraintInput)(nil)).Elem(), GetDeviceAssurancesItemOsVersionConstraintArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemOsVersionConstraintArrayInput)(nil)).Elem(), GetDeviceAssurancesItemOsVersionConstraintArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementInput)(nil)).Elem(), GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemOsVersionDynamicVersionRequirementInput)(nil)).Elem(), GetDeviceAssurancesItemOsVersionDynamicVersionRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemScreenLockTypeInput)(nil)).Elem(), GetDeviceAssurancesItemScreenLockTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersInput)(nil)).Elem(), GetDeviceAssurancesItemThirdPartySignalProvidersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustInput)(nil)).Elem(), GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPInput)(nil)).Elem(), GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersDtcInput)(nil)).Elem(), GetDeviceAssurancesItemThirdPartySignalProvidersDtcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionInput)(nil)).Elem(), GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionInput)(nil)).Elem(), GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulePasswordPasswordResetRequirementInput)(nil)).Elem(), GetRulePasswordPasswordResetRequirementArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulePasswordPasswordResetRequirementArrayInput)(nil)).Elem(), GetRulePasswordPasswordResetRequirementArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulePasswordPasswordResetRequirementMethodConstraintInput)(nil)).Elem(), GetRulePasswordPasswordResetRequirementMethodConstraintArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRulePasswordPasswordResetRequirementMethodConstraintArrayInput)(nil)).Elem(), GetRulePasswordPasswordResetRequirementMethodConstraintArray{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidDiskEncryptionTypeOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidDiskEncryptionTypePtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidGracePeriodOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidGracePeriodPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidOsVersionOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidOsVersionPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidScreenLockTypeOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidScreenLockTypePtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidThirdPartySignalProvidersOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceChromeosGracePeriodOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceChromeosGracePeriodPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceChromeosThirdPartySignalProvidersOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceIosGracePeriodOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceIosGracePeriodPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceIosOsVersionOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceIosOsVersionPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceIosOsVersionDynamicVersionRequirementOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceIosScreenLockTypeOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceIosScreenLockTypePtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceIosThirdPartySignalProvidersOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceIosThirdPartySignalProvidersPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosDiskEncryptionTypeOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosDiskEncryptionTypePtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosGracePeriodOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosGracePeriodPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosOsVersionOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosOsVersionPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosScreenLockTypeOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosScreenLockTypePtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosThirdPartySignalProvidersOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosThirdPartySignalProvidersPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosThirdPartySignalProvidersDtcOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsDiskEncryptionTypeOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsDiskEncryptionTypePtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsGracePeriodOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsGracePeriodPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsOsVersionOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsOsVersionPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsOsVersionConstraintOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsOsVersionConstraintArrayOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsScreenLockTypeOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsScreenLockTypePtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsThirdPartySignalProvidersOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput{})
+	pulumi.RegisterOutputType(DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput{})
 	pulumi.RegisterOutputType(RuleIdpDiscoveryAppExcludeOutput{})
 	pulumi.RegisterOutputType(RuleIdpDiscoveryAppExcludeArrayOutput{})
 	pulumi.RegisterOutputType(RuleIdpDiscoveryAppIncludeOutput{})
@@ -1557,6 +16920,100 @@ func init() {
 	pulumi.RegisterOutputType(RuleSignonFactorSequenceArrayOutput{})
 	pulumi.RegisterOutputType(RuleSignonFactorSequenceSecondaryCriteriaOutput{})
 	pulumi.RegisterOutputType(RuleSignonFactorSequenceSecondaryCriteriaArrayOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidDiskEncryptionTypeOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidDiskEncryptionTypePtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidGracePeriodOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidGracePeriodPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidOsVersionOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidOsVersionPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidScreenLockTypeOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidScreenLockTypePtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidThirdPartySignalProvidersOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidThirdPartySignalProvidersPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceChromeosGracePeriodOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceChromeosGracePeriodPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceChromeosThirdPartySignalProvidersOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceIosGracePeriodOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceIosGracePeriodPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceIosOsVersionOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceIosOsVersionPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceIosOsVersionDynamicVersionRequirementOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceIosOsVersionDynamicVersionRequirementPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceIosScreenLockTypeOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceIosScreenLockTypePtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceIosThirdPartySignalProvidersOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceIosThirdPartySignalProvidersPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosDiskEncryptionTypeOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosDiskEncryptionTypePtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosGracePeriodOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosGracePeriodPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosOsVersionOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosOsVersionPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosScreenLockTypeOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosScreenLockTypePtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosThirdPartySignalProvidersOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosThirdPartySignalProvidersPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsDiskEncryptionTypeOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsDiskEncryptionTypePtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsGracePeriodOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsGracePeriodPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsOsVersionOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsOsVersionPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsScreenLockTypeOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsScreenLockTypePtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsThirdPartySignalProvidersOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsThirdPartySignalProvidersPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionPtrOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemArrayOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemDiskEncryptionTypeOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemGracePeriodOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemOsVersionOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemOsVersionConstraintOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemOsVersionConstraintArrayOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemOsVersionDynamicVersionRequirementOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemScreenLockTypeOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemThirdPartySignalProvidersOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemThirdPartySignalProvidersDtcOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionOutput{})
+	pulumi.RegisterOutputType(GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionOutput{})
 	pulumi.RegisterOutputType(GetRulePasswordPasswordResetRequirementOutput{})
 	pulumi.RegisterOutputType(GetRulePasswordPasswordResetRequirementArrayOutput{})
 	pulumi.RegisterOutputType(GetRulePasswordPasswordResetRequirementMethodConstraintOutput{})

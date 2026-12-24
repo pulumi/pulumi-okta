@@ -8,17 +8,21 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates a Profile Enrollment Policy Rule.
+// Manages a Profile Enrollment Policy Rule.
 //
 // > **WARNING:** This feature is only available as a part of the Identity Engine. Contact support for further information.
 // A [profile enrollment
 // policy](https://developer.okta.com/docs/reference/api/policy/#profile-enrollment-policy)
-// is limited to one default rule. This resource does not create a rule for an
-// enrollment policy, it allows the default policy rule to be updated.
+// is limited to one default rule (the Catch-all Rule). Use this resource to manage that rule.
+//
+// > **BREAKING CHANGE:** This resource has been rewritten on the Terraform Plugin Framework and its schema now follows the
+// [Okta Policy Rule API](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Policy/#tag/Policy/operation/createPolicyRule)
+// object. Most rule settings moved from top-level attributes into an `actions { profileEnrollment { ... } }` block.
+// Configurations written for earlier versions of this resource must be updated. See Migrating from the previous schema.
 //
 // ## Example Usage
 //
@@ -27,9 +31,9 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta"
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/group"
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/inline"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/group"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/inline"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -37,7 +41,8 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := okta.NewPolicyProfileEnrollment(ctx, "example", &okta.PolicyProfileEnrollmentArgs{
-//				Name: pulumi.String("My Enrollment Policy"),
+//				Name:   pulumi.String("My Enrollment Policy"),
+//				Status: pulumi.String("ACTIVE"),
 //			})
 //			if err != nil {
 //				return err
@@ -65,27 +70,53 @@ import (
 //				return err
 //			}
 //			_, err = okta.NewPolicyRuleProfileEnrollment(ctx, "example", &okta.PolicyRuleProfileEnrollmentArgs{
-//				PolicyId:          example.ID(),
-//				InlineHookId:      exampleHook.ID(),
-//				TargetGroupId:     exampleGroup.ID(),
-//				UnknownUserAction: pulumi.String("REGISTER"),
-//				EmailVerification: pulumi.Bool(true),
-//				Access:            pulumi.String("ALLOW"),
-//				ProfileAttributes: okta.PolicyRuleProfileEnrollmentProfileAttributeArray{
-//					&okta.PolicyRuleProfileEnrollmentProfileAttributeArgs{
-//						Name:     pulumi.String("email"),
-//						Label:    pulumi.String("Email"),
-//						Required: pulumi.Bool(true),
-//					},
-//					&okta.PolicyRuleProfileEnrollmentProfileAttributeArgs{
-//						Name:     pulumi.String("name"),
-//						Label:    pulumi.String("Name"),
-//						Required: pulumi.Bool(true),
-//					},
-//					&okta.PolicyRuleProfileEnrollmentProfileAttributeArgs{
-//						Name:     pulumi.String("t-shirt"),
-//						Label:    pulumi.String("T-Shirt Size"),
-//						Required: pulumi.Bool(false),
+//				PolicyId: example.ID(),
+//				Type:     pulumi.String("PROFILE_ENROLLMENT"),
+//				Name:     pulumi.String("Catch-all Rule"),
+//				Status:   pulumi.String("ACTIVE"),
+//				Priority: pulumi.Int(99),
+//				System:   pulumi.Bool(true),
+//				Actions: &okta.PolicyRuleProfileEnrollmentActionsArgs{
+//					ProfileEnrollment: &okta.PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgs{
+//						Access: pulumi.String("ALLOW"),
+//						AllowedIdentifiers: pulumi.StringArray{
+//							pulumi.String("login"),
+//						},
+//						TargetGroupIds: pulumi.StringArray{
+//							exampleGroup.ID(),
+//						},
+//						UnknownUserAction:          pulumi.String("REGISTER"),
+//						ProgressiveProfilingAction: pulumi.String("ENABLED"),
+//						UiSchemaId:                 pulumi.String("<ui_schema_id>"),
+//						PreRegistrationInlineHooks: okta.PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArray{
+//							&okta.PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgs{
+//								InlineHookId: exampleHook.ID(),
+//								Scopes: pulumi.StringArray{
+//									pulumi.String("SELF_SERVICE_REGISTRATION"),
+//									pulumi.String("PROGRESSIVE_PROFILING"),
+//								},
+//							},
+//						},
+//						ActivationRequirements: &okta.PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgs{
+//							EmailVerification: pulumi.Bool(true),
+//						},
+//						ProfileAttributes: okta.PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArray{
+//							&okta.PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs{
+//								Name:     pulumi.String("email"),
+//								Label:    pulumi.String("Email"),
+//								Required: pulumi.Bool(true),
+//							},
+//							&okta.PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs{
+//								Name:     pulumi.String("firstName"),
+//								Label:    pulumi.String("First Name"),
+//								Required: pulumi.Bool(true),
+//							},
+//							&okta.PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs{
+//								Name:     pulumi.String("lastName"),
+//								Label:    pulumi.String("Last Name"),
+//								Required: pulumi.Bool(false),
+//							},
+//						},
 //					},
 //				},
 //			})
@@ -98,6 +129,108 @@ import (
 //
 // ```
 //
+// ## Migrating from the previous schema
+//
+// ### Attribute mapping
+//
+// | Previous attribute | New location | Notes |
+// |--------------------|--------------|-------|
+// | `policyId` | `policyId` | Unchanged. |
+// | `name` (Computed) | `name` | Now Optional. Set it to the rule's existing name (`Catch-all Rule`). |
+// | `status` (Computed) | `status` | Now Optional. |
+// | `inlineHookId` | `actions.profile_enrollment.pre_registration_inline_hooks[*].inline_hook_id` | Now a block. You can also set `scopes`. |
+// | `targetGroupId` | `actions.profile_enrollment.target_group_ids` | Now a list with at most one entry: `[<group_id>]`. |
+// | `unknownUserAction` | `actions.profile_enrollment.unknown_user_action` | Was Required; now Optional. |
+// | `access` | `actions.profile_enrollment.access` | Previous default `ALLOW` is gone. |
+// | `emailVerification` | `actions.profile_enrollment.activation_requirements.email_verification` | Now in a nested block. Previous default `true` is gone. |
+// | `progressiveProfilingAction` | `actions.profile_enrollment.progressive_profiling_action` | Previous default `DISABLED` is gone. |
+// | `uiSchemaId` | `actions.profile_enrollment.ui_schema_id` | Moved. |
+// | `profileAttributes` | `actions.profile_enrollment.profile_attributes` | Moved. `label` and `name` are now Optional. `required` has no provider-side default. |
+// | `enrollAuthenticatorTypes` (Set) | `actions.profile_enrollment.enroll_authenticator_types` (List) | Moved; now an ordered list. |
+// | — | `type`, `priority`, `system`, `conditions`, `allowedIdentifiers`, `pre_registration_inline_hooks.scopes` | New. See Schema. |
+//
+// ### Behavior changes
+//
+// - **No provider-side defaults.** The old resource quietly sent `access = "ALLOW"`, `emailVerification = true`, `progressiveProfilingAction = "DISABLED"`, and `profile_attributes.required = false` when you left them out. The new resource sends only what you configure. Unset attributes stay `null` in state, so Terraform doesn't track drift on them. To keep managing a value, set it explicitly.
+// - **Create calls the API's create endpoint.** The old resource never created a rule; it found the policy's single default rule and updated it in place. A profile enrollment policy allows only one rule, so bring the existing Catch-all Rule under management with `pulumi import` (shown below). Don't rely on `create`.
+// - **Delete calls the API's delete endpoint.** The old `destroy` only removed the rule from state. The new one asks Okta to delete the rule. To stop managing the default rule without touching it, use `pulumi state rm` instead of `terraform destroy`.
+// - **`policyId` and `type` force replacement** when changed.
+// - **Inline hook scopes are now managed.** The old resource kept whatever scopes the hook already had. If you set `scopes` (for example only `PROGRESSIVE_PROFILING`), any other scopes on the rule are removed.
+//
+// ### Migration Steps
+//
+// 1. **Back up your state.**
+//
+//	After:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//	 pulumi.Run(func(ctx *pulumi.Context) error {
+//	     _, err := okta.NewPolicyRuleProfileEnrollment(ctx, "example", &okta.PolicyRuleProfileEnrollmentArgs{
+//	         PolicyId: pulumi.Any(exampleOktaPolicyProfileEnrollment.Id),
+//	         Type:     pulumi.String("PROFILE_ENROLLMENT"),
+//	         Name:     pulumi.String("Catch-all Rule"),
+//	         Status:   pulumi.String("ACTIVE"),
+//	         Priority: pulumi.Int(99),
+//	         System:   pulumi.Bool(true),
+//	         Actions: &okta.PolicyRuleProfileEnrollmentActionsArgs{
+//	             ProfileEnrollment: &okta.PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgs{
+//	                 Access: pulumi.String("ALLOW"),
+//	                 AllowedIdentifiers: pulumi.StringArray{
+//	                     pulumi.String("login"),
+//	                 },
+//	                 TargetGroupIds: pulumi.StringArray{
+//	                     exampleOktaGroup.Id,
+//	                 },
+//	                 UnknownUserAction:          pulumi.String("REGISTER"),
+//	                 ProgressiveProfilingAction: pulumi.String("ENABLED"),
+//	                 UiSchemaId:                 pulumi.String("<ui_schema_id>"),
+//	                 PreRegistrationInlineHooks: okta.PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArray{
+//	                     &okta.PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgs{
+//	                         InlineHookId: pulumi.Any(exampleOktaInlineHook.Id),
+//	                         Scopes: pulumi.StringArray{
+//	                             pulumi.String("SELF_SERVICE_REGISTRATION"),
+//	                             pulumi.String("PROGRESSIVE_PROFILING"),
+//	                         },
+//	                     },
+//	                 },
+//	                 ActivationRequirements: &okta.PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgs{
+//	                     EmailVerification: pulumi.Bool(true),
+//	                 },
+//	                 ProfileAttributes: okta.PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArray{
+//	                     &okta.PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs{
+//	                         Label:    pulumi.String("Email"),
+//	                         Name:     pulumi.String("email"),
+//	                         Required: pulumi.Bool(true),
+//	                     },
+//	                 },
+//	             },
+//	         },
+//	     })
+//	     if err != nil {
+//	         return err
+//	     }
+//	     return nil
+//	 })
+//	}
+//
+// ```
+//
+// 4. **Remove the old state entry and re-import the rule** so that state is rebuilt in the new shape:
+//
+//	Ideally you see `No changes`. If the plan proposes updates, adjust the configuration to match the values from step 2, unless the change is intended. Watch especially for `scopes`, `allowedIdentifiers`, and `uiSchemaId`. Make sure the plan doesn't replace or destroy the rule.
+//
+// 5. **Apply** once the plan only shows changes you intend.
+//
 // ## Import
 //
 // ```sh
@@ -106,33 +239,22 @@ import (
 type PolicyRuleProfileEnrollment struct {
 	pulumi.CustomResourceState
 
-	// Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
-	Access pulumi.StringPtrOutput `pulumi:"access"`
-	// Indicates whether email verification should occur before access is granted. Default: `true`.
-	EmailVerification pulumi.BoolPtrOutput `pulumi:"emailVerification"`
-	// Enrolls authenticator types
-	EnrollAuthenticatorTypes pulumi.StringArrayOutput `pulumi:"enrollAuthenticatorTypes"`
-	// ID of a Registration Inline Hook
-	InlineHookId pulumi.StringPtrOutput `pulumi:"inlineHookId"`
-	// Name of the rule
+	// Wraps the `profileEnrollment` block, which holds the rule's profile enrollment settings
+	Actions PolicyRuleProfileEnrollmentActionsPtrOutput `pulumi:"actions"`
+	// Policy rule conditions aren't supported for this policy type. Leave it unset.
+	Conditions pulumi.StringPtrOutput `pulumi:"conditions"`
+	// Name of the rule. The default rule is named `Catch-all Rule`.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// ID of the policy
+	// `id` of the policy. Changing this forces a new resource.
 	PolicyId pulumi.StringOutput `pulumi:"policyId"`
-	// A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-	// 	- 'label' - (Required) A display-friendly label for this property
-	// 	- 'name' - (Required) The name of a User Profile property
-	// 	- 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
-	ProfileAttributes PolicyRuleProfileEnrollmentProfileAttributeArrayOutput `pulumi:"profileAttributes"`
-	// Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-	ProgressiveProfilingAction pulumi.StringPtrOutput `pulumi:"progressiveProfilingAction"`
-	// Status of the rule
-	Status pulumi.StringOutput `pulumi:"status"`
-	// The ID of a Group that this User should be added to
-	TargetGroupId pulumi.StringPtrOutput `pulumi:"targetGroupId"`
-	// Value created by the backend. If present all policy updates must include this attribute/value.
-	UiSchemaId pulumi.StringPtrOutput `pulumi:"uiSchemaId"`
-	// Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-	UnknownUserAction pulumi.StringOutput `pulumi:"unknownUserAction"`
+	// Priority of the rule. The default Catch-all Rule reports `99`.
+	Priority pulumi.IntPtrOutput `pulumi:"priority"`
+	// Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
+	Status pulumi.StringPtrOutput `pulumi:"status"`
+	// Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
+	System pulumi.BoolPtrOutput `pulumi:"system"`
+	// Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
+	Type pulumi.StringOutput `pulumi:"type"`
 }
 
 // NewPolicyRuleProfileEnrollment registers a new resource with the given unique name, arguments, and options.
@@ -145,8 +267,8 @@ func NewPolicyRuleProfileEnrollment(ctx *pulumi.Context,
 	if args.PolicyId == nil {
 		return nil, errors.New("invalid value for required argument 'PolicyId'")
 	}
-	if args.UnknownUserAction == nil {
-		return nil, errors.New("invalid value for required argument 'UnknownUserAction'")
+	if args.Type == nil {
+		return nil, errors.New("invalid value for required argument 'Type'")
 	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource PolicyRuleProfileEnrollment
@@ -171,63 +293,41 @@ func GetPolicyRuleProfileEnrollment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering PolicyRuleProfileEnrollment resources.
 type policyRuleProfileEnrollmentState struct {
-	// Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
-	Access *string `pulumi:"access"`
-	// Indicates whether email verification should occur before access is granted. Default: `true`.
-	EmailVerification *bool `pulumi:"emailVerification"`
-	// Enrolls authenticator types
-	EnrollAuthenticatorTypes []string `pulumi:"enrollAuthenticatorTypes"`
-	// ID of a Registration Inline Hook
-	InlineHookId *string `pulumi:"inlineHookId"`
-	// Name of the rule
+	// Wraps the `profileEnrollment` block, which holds the rule's profile enrollment settings
+	Actions *PolicyRuleProfileEnrollmentActions `pulumi:"actions"`
+	// Policy rule conditions aren't supported for this policy type. Leave it unset.
+	Conditions *string `pulumi:"conditions"`
+	// Name of the rule. The default rule is named `Catch-all Rule`.
 	Name *string `pulumi:"name"`
-	// ID of the policy
+	// `id` of the policy. Changing this forces a new resource.
 	PolicyId *string `pulumi:"policyId"`
-	// A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-	// 	- 'label' - (Required) A display-friendly label for this property
-	// 	- 'name' - (Required) The name of a User Profile property
-	// 	- 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
-	ProfileAttributes []PolicyRuleProfileEnrollmentProfileAttribute `pulumi:"profileAttributes"`
-	// Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-	ProgressiveProfilingAction *string `pulumi:"progressiveProfilingAction"`
-	// Status of the rule
+	// Priority of the rule. The default Catch-all Rule reports `99`.
+	Priority *int `pulumi:"priority"`
+	// Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
 	Status *string `pulumi:"status"`
-	// The ID of a Group that this User should be added to
-	TargetGroupId *string `pulumi:"targetGroupId"`
-	// Value created by the backend. If present all policy updates must include this attribute/value.
-	UiSchemaId *string `pulumi:"uiSchemaId"`
-	// Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-	UnknownUserAction *string `pulumi:"unknownUserAction"`
+	// Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
+	System *bool `pulumi:"system"`
+	// Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
+	Type *string `pulumi:"type"`
 }
 
 type PolicyRuleProfileEnrollmentState struct {
-	// Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
-	Access pulumi.StringPtrInput
-	// Indicates whether email verification should occur before access is granted. Default: `true`.
-	EmailVerification pulumi.BoolPtrInput
-	// Enrolls authenticator types
-	EnrollAuthenticatorTypes pulumi.StringArrayInput
-	// ID of a Registration Inline Hook
-	InlineHookId pulumi.StringPtrInput
-	// Name of the rule
+	// Wraps the `profileEnrollment` block, which holds the rule's profile enrollment settings
+	Actions PolicyRuleProfileEnrollmentActionsPtrInput
+	// Policy rule conditions aren't supported for this policy type. Leave it unset.
+	Conditions pulumi.StringPtrInput
+	// Name of the rule. The default rule is named `Catch-all Rule`.
 	Name pulumi.StringPtrInput
-	// ID of the policy
+	// `id` of the policy. Changing this forces a new resource.
 	PolicyId pulumi.StringPtrInput
-	// A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-	// 	- 'label' - (Required) A display-friendly label for this property
-	// 	- 'name' - (Required) The name of a User Profile property
-	// 	- 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
-	ProfileAttributes PolicyRuleProfileEnrollmentProfileAttributeArrayInput
-	// Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-	ProgressiveProfilingAction pulumi.StringPtrInput
-	// Status of the rule
+	// Priority of the rule. The default Catch-all Rule reports `99`.
+	Priority pulumi.IntPtrInput
+	// Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
 	Status pulumi.StringPtrInput
-	// The ID of a Group that this User should be added to
-	TargetGroupId pulumi.StringPtrInput
-	// Value created by the backend. If present all policy updates must include this attribute/value.
-	UiSchemaId pulumi.StringPtrInput
-	// Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-	UnknownUserAction pulumi.StringPtrInput
+	// Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
+	System pulumi.BoolPtrInput
+	// Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
+	Type pulumi.StringPtrInput
 }
 
 func (PolicyRuleProfileEnrollmentState) ElementType() reflect.Type {
@@ -241,56 +341,42 @@ func PolicyRuleProfileEnrollmentExists(ctx *pulumi.Context,
 }
 
 type policyRuleProfileEnrollmentArgs struct {
-	// Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
-	Access *string `pulumi:"access"`
-	// Indicates whether email verification should occur before access is granted. Default: `true`.
-	EmailVerification *bool `pulumi:"emailVerification"`
-	// Enrolls authenticator types
-	EnrollAuthenticatorTypes []string `pulumi:"enrollAuthenticatorTypes"`
-	// ID of a Registration Inline Hook
-	InlineHookId *string `pulumi:"inlineHookId"`
-	// ID of the policy
+	// Wraps the `profileEnrollment` block, which holds the rule's profile enrollment settings
+	Actions *PolicyRuleProfileEnrollmentActions `pulumi:"actions"`
+	// Policy rule conditions aren't supported for this policy type. Leave it unset.
+	Conditions *string `pulumi:"conditions"`
+	// Name of the rule. The default rule is named `Catch-all Rule`.
+	Name *string `pulumi:"name"`
+	// `id` of the policy. Changing this forces a new resource.
 	PolicyId string `pulumi:"policyId"`
-	// A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-	// 	- 'label' - (Required) A display-friendly label for this property
-	// 	- 'name' - (Required) The name of a User Profile property
-	// 	- 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
-	ProfileAttributes []PolicyRuleProfileEnrollmentProfileAttribute `pulumi:"profileAttributes"`
-	// Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-	ProgressiveProfilingAction *string `pulumi:"progressiveProfilingAction"`
-	// The ID of a Group that this User should be added to
-	TargetGroupId *string `pulumi:"targetGroupId"`
-	// Value created by the backend. If present all policy updates must include this attribute/value.
-	UiSchemaId *string `pulumi:"uiSchemaId"`
-	// Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-	UnknownUserAction string `pulumi:"unknownUserAction"`
+	// Priority of the rule. The default Catch-all Rule reports `99`.
+	Priority *int `pulumi:"priority"`
+	// Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
+	Status *string `pulumi:"status"`
+	// Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
+	System *bool `pulumi:"system"`
+	// Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
+	Type string `pulumi:"type"`
 }
 
 // The set of arguments for constructing a PolicyRuleProfileEnrollment resource.
 type PolicyRuleProfileEnrollmentArgs struct {
-	// Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
-	Access pulumi.StringPtrInput
-	// Indicates whether email verification should occur before access is granted. Default: `true`.
-	EmailVerification pulumi.BoolPtrInput
-	// Enrolls authenticator types
-	EnrollAuthenticatorTypes pulumi.StringArrayInput
-	// ID of a Registration Inline Hook
-	InlineHookId pulumi.StringPtrInput
-	// ID of the policy
+	// Wraps the `profileEnrollment` block, which holds the rule's profile enrollment settings
+	Actions PolicyRuleProfileEnrollmentActionsPtrInput
+	// Policy rule conditions aren't supported for this policy type. Leave it unset.
+	Conditions pulumi.StringPtrInput
+	// Name of the rule. The default rule is named `Catch-all Rule`.
+	Name pulumi.StringPtrInput
+	// `id` of the policy. Changing this forces a new resource.
 	PolicyId pulumi.StringInput
-	// A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-	// 	- 'label' - (Required) A display-friendly label for this property
-	// 	- 'name' - (Required) The name of a User Profile property
-	// 	- 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
-	ProfileAttributes PolicyRuleProfileEnrollmentProfileAttributeArrayInput
-	// Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-	ProgressiveProfilingAction pulumi.StringPtrInput
-	// The ID of a Group that this User should be added to
-	TargetGroupId pulumi.StringPtrInput
-	// Value created by the backend. If present all policy updates must include this attribute/value.
-	UiSchemaId pulumi.StringPtrInput
-	// Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-	UnknownUserAction pulumi.StringInput
+	// Priority of the rule. The default Catch-all Rule reports `99`.
+	Priority pulumi.IntPtrInput
+	// Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
+	Status pulumi.StringPtrInput
+	// Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
+	System pulumi.BoolPtrInput
+	// Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
+	Type pulumi.StringInput
 }
 
 func (PolicyRuleProfileEnrollmentArgs) ElementType() reflect.Type {
@@ -380,69 +466,44 @@ func (o PolicyRuleProfileEnrollmentOutput) ToPolicyRuleProfileEnrollmentOutputWi
 	return o
 }
 
-// Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
-func (o PolicyRuleProfileEnrollmentOutput) Access() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.StringPtrOutput { return v.Access }).(pulumi.StringPtrOutput)
+// Wraps the `profileEnrollment` block, which holds the rule's profile enrollment settings
+func (o PolicyRuleProfileEnrollmentOutput) Actions() PolicyRuleProfileEnrollmentActionsPtrOutput {
+	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) PolicyRuleProfileEnrollmentActionsPtrOutput { return v.Actions }).(PolicyRuleProfileEnrollmentActionsPtrOutput)
 }
 
-// Indicates whether email verification should occur before access is granted. Default: `true`.
-func (o PolicyRuleProfileEnrollmentOutput) EmailVerification() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.BoolPtrOutput { return v.EmailVerification }).(pulumi.BoolPtrOutput)
+// Policy rule conditions aren't supported for this policy type. Leave it unset.
+func (o PolicyRuleProfileEnrollmentOutput) Conditions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.StringPtrOutput { return v.Conditions }).(pulumi.StringPtrOutput)
 }
 
-// Enrolls authenticator types
-func (o PolicyRuleProfileEnrollmentOutput) EnrollAuthenticatorTypes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.StringArrayOutput { return v.EnrollAuthenticatorTypes }).(pulumi.StringArrayOutput)
-}
-
-// ID of a Registration Inline Hook
-func (o PolicyRuleProfileEnrollmentOutput) InlineHookId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.StringPtrOutput { return v.InlineHookId }).(pulumi.StringPtrOutput)
-}
-
-// Name of the rule
+// Name of the rule. The default rule is named `Catch-all Rule`.
 func (o PolicyRuleProfileEnrollmentOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// ID of the policy
+// `id` of the policy. Changing this forces a new resource.
 func (o PolicyRuleProfileEnrollmentOutput) PolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.StringOutput { return v.PolicyId }).(pulumi.StringOutput)
 }
 
-// A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren't persisted to the User's profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-//   - 'label' - (Required) A display-friendly label for this property
-//   - 'name' - (Required) The name of a User Profile property
-//   - 'required' - (Required) Indicates if this property is required for enrollment. Default is 'false'.
-func (o PolicyRuleProfileEnrollmentOutput) ProfileAttributes() PolicyRuleProfileEnrollmentProfileAttributeArrayOutput {
-	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) PolicyRuleProfileEnrollmentProfileAttributeArrayOutput {
-		return v.ProfileAttributes
-	}).(PolicyRuleProfileEnrollmentProfileAttributeArrayOutput)
+// Priority of the rule. The default Catch-all Rule reports `99`.
+func (o PolicyRuleProfileEnrollmentOutput) Priority() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.IntPtrOutput { return v.Priority }).(pulumi.IntPtrOutput)
 }
 
-// Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-func (o PolicyRuleProfileEnrollmentOutput) ProgressiveProfilingAction() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.StringPtrOutput { return v.ProgressiveProfilingAction }).(pulumi.StringPtrOutput)
+// Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
+func (o PolicyRuleProfileEnrollmentOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.StringPtrOutput { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// Status of the rule
-func (o PolicyRuleProfileEnrollmentOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
+// Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
+func (o PolicyRuleProfileEnrollmentOutput) System() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.BoolPtrOutput { return v.System }).(pulumi.BoolPtrOutput)
 }
 
-// The ID of a Group that this User should be added to
-func (o PolicyRuleProfileEnrollmentOutput) TargetGroupId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.StringPtrOutput { return v.TargetGroupId }).(pulumi.StringPtrOutput)
-}
-
-// Value created by the backend. If present all policy updates must include this attribute/value.
-func (o PolicyRuleProfileEnrollmentOutput) UiSchemaId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.StringPtrOutput { return v.UiSchemaId }).(pulumi.StringPtrOutput)
-}
-
-// Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-func (o PolicyRuleProfileEnrollmentOutput) UnknownUserAction() pulumi.StringOutput {
-	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.StringOutput { return v.UnknownUserAction }).(pulumi.StringOutput)
+// Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
+func (o PolicyRuleProfileEnrollmentOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v *PolicyRuleProfileEnrollment) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
 
 type PolicyRuleProfileEnrollmentArrayOutput struct{ *pulumi.OutputState }

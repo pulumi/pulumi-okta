@@ -35,6 +35,13 @@ class _ExportableConfig(types.ModuleType):
         return __config__.get('apiToken')
 
     @_builtins.property
+    def app_read_batching(self) -> Optional[bool]:
+        """
+        Share paginated app assignment and push-mapping reads during refresh. Enable for configurations managing many groups per app. Defaults to false; collection reads may cost more for apps with few managed groups. Cached collections expire after 30 seconds and are bypassed after management writes.
+        """
+        return __config__.get_bool('appReadBatching')
+
+    @_builtins.property
     def backoff(self) -> Optional[bool]:
         """
         Use exponential back off strategy for rate limits.

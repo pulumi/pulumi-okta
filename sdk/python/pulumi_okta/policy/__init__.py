@@ -12,6 +12,12 @@ from .device_assurance_ios import *
 from .device_assurance_macos import *
 from .device_assurance_windows import *
 from .get_default_policy import *
+from .get_device_assurance_android import *
+from .get_device_assurance_chromeos import *
+from .get_device_assurance_ios import *
+from .get_device_assurance_macos import *
+from .get_device_assurance_windows import *
+from .get_device_assurances import *
 from .get_policy import *
 from .get_rule_password import *
 from .mfa import *

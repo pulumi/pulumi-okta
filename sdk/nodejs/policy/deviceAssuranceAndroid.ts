@@ -2,39 +2,61 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "../types/input";
+import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * Manages a device assurance policy for android.
+ * This resource allows you to create and configure an Android Device Assurance Policy.
+ *
+ * > **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+ *
+ * ## Breaking Changes
+ *
+ * ### 1. Resource Name Unchanged
+ * The resource type remains `okta.policy.DeviceAssuranceAndroid`. No changes are required to your resource addressing (`resource "okta.policy.DeviceAssuranceAndroid" "example" { ... }`).
+ *
+ * ### 2. Schema Changes
+ * The resource now uses an updated API schema with the following changes:
+ * - `platform` is now a **required** attribute and must be set to `"ANDROID"` (previously computed automatically)
+ * - `screenlockType` has been renamed to `screenLockType` and is now a nested block with an `include` attribute (previously a list of strings)
+ * - `diskEncryptionType` is now a nested block with an `include` attribute (previously a list of strings)
+ * - `osVersion` is now a nested block with a `minimum` attribute and an optional `dynamicVersionRequirement` sub-block (previously a plain string)
+ * - `createdDate` and `lastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+ * - New optional attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `thirdPartySignalProviders` (`androidDeviceTrust`, `devicePostureIdP`)
  *
  * ## Example Usage
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as okta from "@pulumi/okta";
- * import * as std from "@pulumi/std";
  *
  * const example = new okta.policy.DeviceAssuranceAndroid("example", {
- *     name: "example",
- *     osVersion: "12",
- *     diskEncryptionTypes: std.toset({
- *         input: [
- *             "FULL",
- *             "USER",
- *         ],
- *     }).result,
- *     jailbreak: false,
+ *     name: "My Android Policy",
+ *     platform: "ANDROID",
  *     secureHardwarePresent: true,
- *     screenlockTypes: std.toset({
- *         input: ["BIOMETRIC"],
- *     }).result,
+ * });
+ * const exampleWithRemediation = new okta.policy.DeviceAssuranceAndroid("example_with_remediation", {
+ *     name: "My Android Policy with Remediation",
+ *     platform: "ANDROID",
+ *     displayRemediationMode: "HIDE",
+ *     thirdPartySignalProviders: {
+ *         devicePostureIdP: {
+ *             compliant: true,
+ *             managed: true,
+ *         },
+ *     },
+ *     gracePeriod: {
+ *         type: "BY_DURATION",
+ *         expiry: "P30D",
+ *     },
  * });
  * ```
  *
  * ## Import
  *
  * ```sh
- * $ pulumi import okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid example <device_assurance_id>
+ * $ pulumi import okta:policy/deviceAssuranceAndroid:DeviceAssuranceAndroid example <policy_id>
  * ```
  */
 export class DeviceAssuranceAndroid extends pulumi.CustomResource {
@@ -77,49 +99,53 @@ export class DeviceAssuranceAndroid extends pulumi.CustomResource {
     }
 
     /**
-     * Created by
+     * CreatedBy
      */
     declare public /*out*/ readonly createdBy: pulumi.Output<string>;
     /**
-     * Created date
-     */
-    declare public /*out*/ readonly createdDate: pulumi.Output<string>;
-    /**
      * List of disk encryption type, can be `FULL`, `USER`
      */
-    declare public readonly diskEncryptionTypes: pulumi.Output<string[] | undefined>;
+    declare public readonly diskEncryptionType: pulumi.Output<outputs.policy.DeviceAssuranceAndroidDiskEncryptionType | undefined>;
+    /**
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+     */
+    declare public readonly displayRemediationMode: pulumi.Output<string>;
+    /**
+     * Represents the Grace Period configuration for the device assurance policy
+     */
+    declare public readonly gracePeriod: pulumi.Output<outputs.policy.DeviceAssuranceAndroidGracePeriod | undefined>;
     /**
      * Is the device jailbroken in the device assurance policy.
      */
-    declare public readonly jailbreak: pulumi.Output<boolean | undefined>;
+    declare public readonly jailbreak: pulumi.Output<boolean>;
     /**
-     * Last update
-     */
-    declare public /*out*/ readonly lastUpdate: pulumi.Output<string>;
-    /**
-     * Last updated by
+     * LastUpdatedBy
      */
     declare public /*out*/ readonly lastUpdatedBy: pulumi.Output<string>;
     /**
-     * Policy device assurance name
+     * Display name of the device assurance policy.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Minimum os version of the device in the device assurance policy.
+     * Specifies the OS version requirement.
      */
-    declare public readonly osVersion: pulumi.Output<string | undefined>;
+    declare public readonly osVersion: pulumi.Output<outputs.policy.DeviceAssuranceAndroidOsVersion | undefined>;
     /**
-     * Policy device assurance platform
+     * Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
      */
-    declare public /*out*/ readonly platform: pulumi.Output<string>;
+    declare public readonly platform: pulumi.Output<string>;
     /**
      * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      */
-    declare public readonly screenlockTypes: pulumi.Output<string[] | undefined>;
+    declare public readonly screenLockType: pulumi.Output<outputs.policy.DeviceAssuranceAndroidScreenLockType | undefined>;
     /**
-     * Indicates if the device contains a secure hardware functionality
+     * Indicates if the device contains a secure hardware functionality.
      */
     declare public readonly secureHardwarePresent: pulumi.Output<boolean | undefined>;
+    /**
+     * Settings for third-party signal providers (based on the `ANDROID` platform)
+     */
+    declare public readonly thirdPartySignalProviders: pulumi.Output<outputs.policy.DeviceAssuranceAndroidThirdPartySignalProviders | undefined>;
 
     /**
      * Create a DeviceAssuranceAndroid resource with the given unique name, arguments, and options.
@@ -128,36 +154,41 @@ export class DeviceAssuranceAndroid extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    constructor(name: string, args?: DeviceAssuranceAndroidArgs, opts?: pulumi.CustomResourceOptions)
+    constructor(name: string, args: DeviceAssuranceAndroidArgs, opts?: pulumi.CustomResourceOptions)
     constructor(name: string, argsOrState?: DeviceAssuranceAndroidArgs | DeviceAssuranceAndroidState, opts?: pulumi.CustomResourceOptions) {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DeviceAssuranceAndroidState | undefined;
             resourceInputs["createdBy"] = state?.createdBy;
-            resourceInputs["createdDate"] = state?.createdDate;
-            resourceInputs["diskEncryptionTypes"] = state?.diskEncryptionTypes;
+            resourceInputs["diskEncryptionType"] = state?.diskEncryptionType;
+            resourceInputs["displayRemediationMode"] = state?.displayRemediationMode;
+            resourceInputs["gracePeriod"] = state?.gracePeriod;
             resourceInputs["jailbreak"] = state?.jailbreak;
-            resourceInputs["lastUpdate"] = state?.lastUpdate;
             resourceInputs["lastUpdatedBy"] = state?.lastUpdatedBy;
             resourceInputs["name"] = state?.name;
             resourceInputs["osVersion"] = state?.osVersion;
             resourceInputs["platform"] = state?.platform;
-            resourceInputs["screenlockTypes"] = state?.screenlockTypes;
+            resourceInputs["screenLockType"] = state?.screenLockType;
             resourceInputs["secureHardwarePresent"] = state?.secureHardwarePresent;
+            resourceInputs["thirdPartySignalProviders"] = state?.thirdPartySignalProviders;
         } else {
             const args = argsOrState as DeviceAssuranceAndroidArgs | undefined;
-            resourceInputs["diskEncryptionTypes"] = args?.diskEncryptionTypes;
+            if (args?.platform === undefined && !opts.urn) {
+                throw new Error("Missing required property 'platform'");
+            }
+            resourceInputs["diskEncryptionType"] = args?.diskEncryptionType;
+            resourceInputs["displayRemediationMode"] = args?.displayRemediationMode;
+            resourceInputs["gracePeriod"] = args?.gracePeriod;
             resourceInputs["jailbreak"] = args?.jailbreak;
             resourceInputs["name"] = args?.name;
             resourceInputs["osVersion"] = args?.osVersion;
-            resourceInputs["screenlockTypes"] = args?.screenlockTypes;
+            resourceInputs["platform"] = args?.platform;
+            resourceInputs["screenLockType"] = args?.screenLockType;
             resourceInputs["secureHardwarePresent"] = args?.secureHardwarePresent;
+            resourceInputs["thirdPartySignalProviders"] = args?.thirdPartySignalProviders;
             resourceInputs["createdBy"] = undefined /*out*/;
-            resourceInputs["createdDate"] = undefined /*out*/;
-            resourceInputs["lastUpdate"] = undefined /*out*/;
             resourceInputs["lastUpdatedBy"] = undefined /*out*/;
-            resourceInputs["platform"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(DeviceAssuranceAndroid.__pulumiType, name, resourceInputs, opts);
@@ -169,49 +200,53 @@ export class DeviceAssuranceAndroid extends pulumi.CustomResource {
  */
 export interface DeviceAssuranceAndroidState {
     /**
-     * Created by
+     * CreatedBy
      */
     createdBy?: pulumi.Input<string | undefined>;
     /**
-     * Created date
-     */
-    createdDate?: pulumi.Input<string | undefined>;
-    /**
      * List of disk encryption type, can be `FULL`, `USER`
      */
-    diskEncryptionTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    diskEncryptionType?: pulumi.Input<inputs.policy.DeviceAssuranceAndroidDiskEncryptionType | undefined>;
+    /**
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+     */
+    displayRemediationMode?: pulumi.Input<string | undefined>;
+    /**
+     * Represents the Grace Period configuration for the device assurance policy
+     */
+    gracePeriod?: pulumi.Input<inputs.policy.DeviceAssuranceAndroidGracePeriod | undefined>;
     /**
      * Is the device jailbroken in the device assurance policy.
      */
     jailbreak?: pulumi.Input<boolean | undefined>;
     /**
-     * Last update
-     */
-    lastUpdate?: pulumi.Input<string | undefined>;
-    /**
-     * Last updated by
+     * LastUpdatedBy
      */
     lastUpdatedBy?: pulumi.Input<string | undefined>;
     /**
-     * Policy device assurance name
+     * Display name of the device assurance policy.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Minimum os version of the device in the device assurance policy.
+     * Specifies the OS version requirement.
      */
-    osVersion?: pulumi.Input<string | undefined>;
+    osVersion?: pulumi.Input<inputs.policy.DeviceAssuranceAndroidOsVersion | undefined>;
     /**
-     * Policy device assurance platform
+     * Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
      */
     platform?: pulumi.Input<string | undefined>;
     /**
      * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      */
-    screenlockTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    screenLockType?: pulumi.Input<inputs.policy.DeviceAssuranceAndroidScreenLockType | undefined>;
     /**
-     * Indicates if the device contains a secure hardware functionality
+     * Indicates if the device contains a secure hardware functionality.
      */
     secureHardwarePresent?: pulumi.Input<boolean | undefined>;
+    /**
+     * Settings for third-party signal providers (based on the `ANDROID` platform)
+     */
+    thirdPartySignalProviders?: pulumi.Input<inputs.policy.DeviceAssuranceAndroidThirdPartySignalProviders | undefined>;
 }
 
 /**
@@ -221,25 +256,41 @@ export interface DeviceAssuranceAndroidArgs {
     /**
      * List of disk encryption type, can be `FULL`, `USER`
      */
-    diskEncryptionTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    diskEncryptionType?: pulumi.Input<inputs.policy.DeviceAssuranceAndroidDiskEncryptionType | undefined>;
+    /**
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance.
+     */
+    displayRemediationMode?: pulumi.Input<string | undefined>;
+    /**
+     * Represents the Grace Period configuration for the device assurance policy
+     */
+    gracePeriod?: pulumi.Input<inputs.policy.DeviceAssuranceAndroidGracePeriod | undefined>;
     /**
      * Is the device jailbroken in the device assurance policy.
      */
     jailbreak?: pulumi.Input<boolean | undefined>;
     /**
-     * Policy device assurance name
+     * Display name of the device assurance policy.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Minimum os version of the device in the device assurance policy.
+     * Specifies the OS version requirement.
      */
-    osVersion?: pulumi.Input<string | undefined>;
+    osVersion?: pulumi.Input<inputs.policy.DeviceAssuranceAndroidOsVersion | undefined>;
+    /**
+     * Discriminator field identifying the variant type. Must be set to `"ANDROID"`.
+     */
+    platform: pulumi.Input<string>;
     /**
      * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      */
-    screenlockTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    screenLockType?: pulumi.Input<inputs.policy.DeviceAssuranceAndroidScreenLockType | undefined>;
     /**
-     * Indicates if the device contains a secure hardware functionality
+     * Indicates if the device contains a secure hardware functionality.
      */
     secureHardwarePresent?: pulumi.Input<boolean | undefined>;
+    /**
+     * Settings for third-party signal providers (based on the `ANDROID` platform)
+     */
+    thirdPartySignalProviders?: pulumi.Input<inputs.policy.DeviceAssuranceAndroidThirdPartySignalProviders | undefined>;
 }

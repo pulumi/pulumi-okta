@@ -32,18 +32,18 @@ public final class OAuthJwkArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Key ID
+     * Key ID. May be omitted, as Okta accepts keys without a key ID.
      * 
      */
-    @Import(name="kid", required=true)
-    private Output<String> kid;
+    @Import(name="kid")
+    private @Nullable Output<String> kid;
 
     /**
-     * @return Key ID
+     * @return Key ID. May be omitted, as Okta accepts keys without a key ID.
      * 
      */
-    public Output<String> kid() {
-        return this.kid;
+    public Optional<Output<String>> kid() {
+        return Optional.ofNullable(this.kid);
     }
 
     /**
@@ -74,6 +74,21 @@ public final class OAuthJwkArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> n() {
         return Optional.ofNullable(this.n);
+    }
+
+    /**
+     * Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = &#34;sig&#34;` explicitly to change an encryption key into a signing key.
+     * 
+     */
+    @Import(name="use")
+    private @Nullable Output<String> use;
+
+    /**
+     * @return Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = &#34;sig&#34;` explicitly to change an encryption key into a signing key.
+     * 
+     */
+    public Optional<Output<String>> use() {
+        return Optional.ofNullable(this.use);
     }
 
     /**
@@ -113,6 +128,7 @@ public final class OAuthJwkArgs extends com.pulumi.resources.ResourceArgs {
         this.kid = $.kid;
         this.kty = $.kty;
         this.n = $.n;
+        this.use = $.use;
         this.x = $.x;
         this.y = $.y;
     }
@@ -157,18 +173,18 @@ public final class OAuthJwkArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kid Key ID
+         * @param kid Key ID. May be omitted, as Okta accepts keys without a key ID.
          * 
          * @return builder
          * 
          */
-        public Builder kid(Output<String> kid) {
+        public Builder kid(@Nullable Output<String> kid) {
             $.kid = kid;
             return this;
         }
 
         /**
-         * @param kid Key ID
+         * @param kid Key ID. May be omitted, as Okta accepts keys without a key ID.
          * 
          * @return builder
          * 
@@ -220,6 +236,27 @@ public final class OAuthJwkArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param use Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = &#34;sig&#34;` explicitly to change an encryption key into a signing key.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder use(@Nullable Output<String> use) {
+            $.use = use;
+            return this;
+        }
+
+        /**
+         * @param use Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = &#34;sig&#34;` explicitly to change an encryption key into a signing key.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder use(String use) {
+            return use(Output.of(use));
+        }
+
+        /**
          * @param x X coordinate of the elliptic curve point
          * 
          * @return builder
@@ -262,9 +299,6 @@ public final class OAuthJwkArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         public OAuthJwkArgs build() {
-            if ($.kid == null) {
-                throw new MissingRequiredPropertyException("OAuthJwkArgs", "kid");
-            }
             if ($.kty == null) {
                 throw new MissingRequiredPropertyException("OAuthJwkArgs", "kty");
             }

@@ -30,6 +30,17 @@ Object.defineProperty(exports, "apiToken", {
 });
 
 /**
+ * Share paginated app assignment and push-mapping reads during refresh. Enable for configurations managing many groups per app. Defaults to false; collection reads may cost more for apps with few managed groups. Cached collections expire after 30 seconds and are bypassed after management writes.
+ */
+export declare const appReadBatching: boolean | undefined;
+Object.defineProperty(exports, "appReadBatching", {
+    get() {
+        return __config.getObject<boolean>("appReadBatching");
+    },
+    enumerable: true,
+});
+
+/**
  * Use exponential back off strategy for rate limits.
  */
 export declare const backoff: boolean | undefined;

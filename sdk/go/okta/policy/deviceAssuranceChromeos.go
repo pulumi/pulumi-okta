@@ -7,11 +7,26 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"errors"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Manages a device assurance policy for chromeos.
+// This resource allows you to create and configure a ChromeOS Device Assurance Policy.
+//
+// > **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+//
+// ## Breaking Changes
+//
+// ### 1. Resource Name Unchanged
+// The resource type remains `policy.DeviceAssuranceChromeos`. No changes are required to your resource addressing (`resource "policy.DeviceAssuranceChromeos" "example" { ... }`).
+//
+// ### 2. Schema Changes
+// The resource now uses an updated API schema with the following changes:
+// - `platform` is now a **required** attribute and must be set to `"CHROMEOS"` (previously computed automatically)
+// - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpspDiskEncrypted`, `tpspOsFirewall`, `tpspBrowserVersion`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix (for example `diskEncrypted`, `osFirewall`, `browserVersion { minimum = ... }`)
+// - `createdDate` and `lastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+// - New optional attributes: `displayRemediationMode`, `gracePeriod` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
 //
 // ## Example Usage
 //
@@ -20,7 +35,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/policy"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/policy"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -28,21 +43,50 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := policy.NewDeviceAssuranceChromeos(ctx, "example", &policy.DeviceAssuranceChromeosArgs{
-//				Name:                                  pulumi.String("example"),
-//				TpspAllowScreenLock:                   pulumi.Bool(true),
-//				TpspBrowserVersion:                    pulumi.String("15393.27.0"),
-//				TpspBuiltinDnsClientEnabled:           pulumi.Bool(true),
-//				TpspChromeRemoteDesktopAppBlocked:     pulumi.Bool(true),
-//				TpspDeviceEnrollmentDomain:            pulumi.String("exampleDomain"),
-//				TpspDiskEncrypted:                     pulumi.Bool(true),
-//				TpspKeyTrustLevel:                     pulumi.String("CHROME_OS_VERIFIED_MODE"),
-//				TpspOsFirewall:                        pulumi.Bool(true),
-//				TpspOsVersion:                         pulumi.String("10.0.19041.1110"),
-//				TpspPasswordProctectionWarningTrigger: pulumi.String("PASSWORD_PROTECTION_OFF"),
-//				TpspRealtimeUrlCheckMode:              pulumi.Bool(true),
-//				TpspSafeBrowsingProtectionLevel:       pulumi.String("ENHANCED_PROTECTION"),
-//				TpspScreenLockSecured:                 pulumi.Bool(true),
-//				TpspSiteIsolationEnabled:              pulumi.Bool(true),
+//				Name:     pulumi.String("My ChromeOS Policy"),
+//				Platform: pulumi.String("CHROMEOS"),
+//				ThirdPartySignalProviders: &policy.DeviceAssuranceChromeosThirdPartySignalProvidersArgs{
+//					DevicePostureIdP: &policy.DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs{
+//						Compliant: pulumi.Bool(true),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = policy.NewDeviceAssuranceChromeos(ctx, "example_with_providers", &policy.DeviceAssuranceChromeosArgs{
+//				Name:                   pulumi.String("My ChromeOS Policy with Providers"),
+//				Platform:               pulumi.String("CHROMEOS"),
+//				DisplayRemediationMode: pulumi.String("HIDE"),
+//				ThirdPartySignalProviders: &policy.DeviceAssuranceChromeosThirdPartySignalProvidersArgs{
+//					DevicePostureIdP: &policy.DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs{
+//						Compliant: pulumi.Bool(true),
+//						Managed:   pulumi.Bool(true),
+//					},
+//					Dtc: &policy.DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs{
+//						AllowScreenLock:                  pulumi.Bool(true),
+//						DiskEncrypted:                    pulumi.Bool(true),
+//						ManagedDevice:                    pulumi.Bool(true),
+//						OsFirewall:                       pulumi.Bool(true),
+//						ScreenLockSecured:                pulumi.Bool(true),
+//						SiteIsolationEnabled:             pulumi.Bool(true),
+//						RealtimeUrlCheckMode:             pulumi.Bool(true),
+//						SafeBrowsingProtectionLevel:      pulumi.String("ENHANCED_PROTECTION"),
+//						PasswordProtectionWarningTrigger: pulumi.String("PASSWORD_PROTECTION_OFF"),
+//						DeviceEnrollmentDomain:           pulumi.String("example.com"),
+//						KeyTrustLevel:                    pulumi.String("CHROME_BROWSER_HW_KEY"),
+//						OsVersion: &policy.DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs{
+//							Minimum: pulumi.String("110"),
+//						},
+//						BrowserVersion: &policy.DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs{
+//							Minimum: pulumi.String("110"),
+//						},
+//					},
+//				},
+//				GracePeriod: &policy.DeviceAssuranceChromeosGracePeriodArgs{
+//					Type:   pulumi.String("BY_DURATION"),
+//					Expiry: pulumi.String("P30D"),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -56,60 +100,37 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos example <device_assurance_id>
+// $ pulumi import okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos example <policy-id>
 // ```
 type DeviceAssuranceChromeos struct {
 	pulumi.CustomResourceState
 
-	// Created by
+	// CreatedBy
 	CreatedBy pulumi.StringOutput `pulumi:"createdBy"`
-	// Created date
-	CreatedDate pulumi.StringOutput `pulumi:"createdDate"`
-	// Last update
-	LastUpdate pulumi.StringOutput `pulumi:"lastUpdate"`
-	// Last updated by
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode pulumi.StringOutput `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod DeviceAssuranceChromeosGracePeriodPtrOutput `pulumi:"gracePeriod"`
+	// LastUpdatedBy
 	LastUpdatedBy pulumi.StringOutput `pulumi:"lastUpdatedBy"`
-	// Name of the device assurance policy.
+	// Display name of the device assurance policy
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Policy device assurance platform
+	// Discriminator field identifying the variant type. Must be set to "CHROMEOS".
 	Platform pulumi.StringOutput `pulumi:"platform"`
-	// Third party signal provider allow screen lock
-	TpspAllowScreenLock pulumi.BoolPtrOutput `pulumi:"tpspAllowScreenLock"`
-	// Third party signal provider minimum browser version
-	TpspBrowserVersion pulumi.StringPtrOutput `pulumi:"tpspBrowserVersion"`
-	// Third party signal provider builtin dns client enabled
-	TpspBuiltinDnsClientEnabled pulumi.BoolPtrOutput `pulumi:"tpspBuiltinDnsClientEnabled"`
-	// Third party signal provider chrome remote desktop app blocked
-	TpspChromeRemoteDesktopAppBlocked pulumi.BoolPtrOutput `pulumi:"tpspChromeRemoteDesktopAppBlocked"`
-	// Third party signal provider device enrollment domain
-	TpspDeviceEnrollmentDomain pulumi.StringPtrOutput `pulumi:"tpspDeviceEnrollmentDomain"`
-	// Third party signal provider disk encrypted
-	TpspDiskEncrypted pulumi.BoolPtrOutput `pulumi:"tpspDiskEncrypted"`
-	// Third party signal provider key trust level
-	TpspKeyTrustLevel pulumi.StringPtrOutput `pulumi:"tpspKeyTrustLevel"`
-	// Third party signal provider os firewall
-	TpspOsFirewall pulumi.BoolPtrOutput `pulumi:"tpspOsFirewall"`
-	// Third party signal provider minimum os version
-	TpspOsVersion pulumi.StringPtrOutput `pulumi:"tpspOsVersion"`
-	// Third party signal provider password protection warning trigger
-	TpspPasswordProctectionWarningTrigger pulumi.StringPtrOutput `pulumi:"tpspPasswordProctectionWarningTrigger"`
-	// Third party signal provider realtime url check mode
-	TpspRealtimeUrlCheckMode pulumi.BoolPtrOutput `pulumi:"tpspRealtimeUrlCheckMode"`
-	// Third party signal provider safe browsing protection level
-	TpspSafeBrowsingProtectionLevel pulumi.StringPtrOutput `pulumi:"tpspSafeBrowsingProtectionLevel"`
-	// Third party signal provider screen lock secure
-	TpspScreenLockSecured pulumi.BoolPtrOutput `pulumi:"tpspScreenLockSecured"`
-	// Third party signal provider site isolation enabled
-	TpspSiteIsolationEnabled pulumi.BoolPtrOutput `pulumi:"tpspSiteIsolationEnabled"`
+	// Settings for third-party signal providers (based on the `CHROMEOS` platform)
+	ThirdPartySignalProviders DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput `pulumi:"thirdPartySignalProviders"`
 }
 
 // NewDeviceAssuranceChromeos registers a new resource with the given unique name, arguments, and options.
 func NewDeviceAssuranceChromeos(ctx *pulumi.Context,
 	name string, args *DeviceAssuranceChromeosArgs, opts ...pulumi.ResourceOption) (*DeviceAssuranceChromeos, error) {
 	if args == nil {
-		args = &DeviceAssuranceChromeosArgs{}
+		return nil, errors.New("missing one or more required arguments")
 	}
 
+	if args.Platform == nil {
+		return nil, errors.New("invalid value for required argument 'Platform'")
+	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource DeviceAssuranceChromeos
 	err := ctx.RegisterResource("okta:policy/deviceAssuranceChromeos:DeviceAssuranceChromeos", name, args, &resource, opts...)
@@ -133,89 +154,37 @@ func GetDeviceAssuranceChromeos(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DeviceAssuranceChromeos resources.
 type deviceAssuranceChromeosState struct {
-	// Created by
+	// CreatedBy
 	CreatedBy *string `pulumi:"createdBy"`
-	// Created date
-	CreatedDate *string `pulumi:"createdDate"`
-	// Last update
-	LastUpdate *string `pulumi:"lastUpdate"`
-	// Last updated by
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode *string `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod *DeviceAssuranceChromeosGracePeriod `pulumi:"gracePeriod"`
+	// LastUpdatedBy
 	LastUpdatedBy *string `pulumi:"lastUpdatedBy"`
-	// Name of the device assurance policy.
+	// Display name of the device assurance policy
 	Name *string `pulumi:"name"`
-	// Policy device assurance platform
+	// Discriminator field identifying the variant type. Must be set to "CHROMEOS".
 	Platform *string `pulumi:"platform"`
-	// Third party signal provider allow screen lock
-	TpspAllowScreenLock *bool `pulumi:"tpspAllowScreenLock"`
-	// Third party signal provider minimum browser version
-	TpspBrowserVersion *string `pulumi:"tpspBrowserVersion"`
-	// Third party signal provider builtin dns client enabled
-	TpspBuiltinDnsClientEnabled *bool `pulumi:"tpspBuiltinDnsClientEnabled"`
-	// Third party signal provider chrome remote desktop app blocked
-	TpspChromeRemoteDesktopAppBlocked *bool `pulumi:"tpspChromeRemoteDesktopAppBlocked"`
-	// Third party signal provider device enrollment domain
-	TpspDeviceEnrollmentDomain *string `pulumi:"tpspDeviceEnrollmentDomain"`
-	// Third party signal provider disk encrypted
-	TpspDiskEncrypted *bool `pulumi:"tpspDiskEncrypted"`
-	// Third party signal provider key trust level
-	TpspKeyTrustLevel *string `pulumi:"tpspKeyTrustLevel"`
-	// Third party signal provider os firewall
-	TpspOsFirewall *bool `pulumi:"tpspOsFirewall"`
-	// Third party signal provider minimum os version
-	TpspOsVersion *string `pulumi:"tpspOsVersion"`
-	// Third party signal provider password protection warning trigger
-	TpspPasswordProctectionWarningTrigger *string `pulumi:"tpspPasswordProctectionWarningTrigger"`
-	// Third party signal provider realtime url check mode
-	TpspRealtimeUrlCheckMode *bool `pulumi:"tpspRealtimeUrlCheckMode"`
-	// Third party signal provider safe browsing protection level
-	TpspSafeBrowsingProtectionLevel *string `pulumi:"tpspSafeBrowsingProtectionLevel"`
-	// Third party signal provider screen lock secure
-	TpspScreenLockSecured *bool `pulumi:"tpspScreenLockSecured"`
-	// Third party signal provider site isolation enabled
-	TpspSiteIsolationEnabled *bool `pulumi:"tpspSiteIsolationEnabled"`
+	// Settings for third-party signal providers (based on the `CHROMEOS` platform)
+	ThirdPartySignalProviders *DeviceAssuranceChromeosThirdPartySignalProviders `pulumi:"thirdPartySignalProviders"`
 }
 
 type DeviceAssuranceChromeosState struct {
-	// Created by
+	// CreatedBy
 	CreatedBy pulumi.StringPtrInput
-	// Created date
-	CreatedDate pulumi.StringPtrInput
-	// Last update
-	LastUpdate pulumi.StringPtrInput
-	// Last updated by
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode pulumi.StringPtrInput
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod DeviceAssuranceChromeosGracePeriodPtrInput
+	// LastUpdatedBy
 	LastUpdatedBy pulumi.StringPtrInput
-	// Name of the device assurance policy.
+	// Display name of the device assurance policy
 	Name pulumi.StringPtrInput
-	// Policy device assurance platform
+	// Discriminator field identifying the variant type. Must be set to "CHROMEOS".
 	Platform pulumi.StringPtrInput
-	// Third party signal provider allow screen lock
-	TpspAllowScreenLock pulumi.BoolPtrInput
-	// Third party signal provider minimum browser version
-	TpspBrowserVersion pulumi.StringPtrInput
-	// Third party signal provider builtin dns client enabled
-	TpspBuiltinDnsClientEnabled pulumi.BoolPtrInput
-	// Third party signal provider chrome remote desktop app blocked
-	TpspChromeRemoteDesktopAppBlocked pulumi.BoolPtrInput
-	// Third party signal provider device enrollment domain
-	TpspDeviceEnrollmentDomain pulumi.StringPtrInput
-	// Third party signal provider disk encrypted
-	TpspDiskEncrypted pulumi.BoolPtrInput
-	// Third party signal provider key trust level
-	TpspKeyTrustLevel pulumi.StringPtrInput
-	// Third party signal provider os firewall
-	TpspOsFirewall pulumi.BoolPtrInput
-	// Third party signal provider minimum os version
-	TpspOsVersion pulumi.StringPtrInput
-	// Third party signal provider password protection warning trigger
-	TpspPasswordProctectionWarningTrigger pulumi.StringPtrInput
-	// Third party signal provider realtime url check mode
-	TpspRealtimeUrlCheckMode pulumi.BoolPtrInput
-	// Third party signal provider safe browsing protection level
-	TpspSafeBrowsingProtectionLevel pulumi.StringPtrInput
-	// Third party signal provider screen lock secure
-	TpspScreenLockSecured pulumi.BoolPtrInput
-	// Third party signal provider site isolation enabled
-	TpspSiteIsolationEnabled pulumi.BoolPtrInput
+	// Settings for third-party signal providers (based on the `CHROMEOS` platform)
+	ThirdPartySignalProviders DeviceAssuranceChromeosThirdPartySignalProvidersPtrInput
 }
 
 func (DeviceAssuranceChromeosState) ElementType() reflect.Type {
@@ -229,70 +198,30 @@ func DeviceAssuranceChromeosExists(ctx *pulumi.Context,
 }
 
 type deviceAssuranceChromeosArgs struct {
-	// Name of the device assurance policy.
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode *string `pulumi:"displayRemediationMode"`
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod *DeviceAssuranceChromeosGracePeriod `pulumi:"gracePeriod"`
+	// Display name of the device assurance policy
 	Name *string `pulumi:"name"`
-	// Third party signal provider allow screen lock
-	TpspAllowScreenLock *bool `pulumi:"tpspAllowScreenLock"`
-	// Third party signal provider minimum browser version
-	TpspBrowserVersion *string `pulumi:"tpspBrowserVersion"`
-	// Third party signal provider builtin dns client enabled
-	TpspBuiltinDnsClientEnabled *bool `pulumi:"tpspBuiltinDnsClientEnabled"`
-	// Third party signal provider chrome remote desktop app blocked
-	TpspChromeRemoteDesktopAppBlocked *bool `pulumi:"tpspChromeRemoteDesktopAppBlocked"`
-	// Third party signal provider device enrollment domain
-	TpspDeviceEnrollmentDomain *string `pulumi:"tpspDeviceEnrollmentDomain"`
-	// Third party signal provider disk encrypted
-	TpspDiskEncrypted *bool `pulumi:"tpspDiskEncrypted"`
-	// Third party signal provider key trust level
-	TpspKeyTrustLevel *string `pulumi:"tpspKeyTrustLevel"`
-	// Third party signal provider os firewall
-	TpspOsFirewall *bool `pulumi:"tpspOsFirewall"`
-	// Third party signal provider minimum os version
-	TpspOsVersion *string `pulumi:"tpspOsVersion"`
-	// Third party signal provider password protection warning trigger
-	TpspPasswordProctectionWarningTrigger *string `pulumi:"tpspPasswordProctectionWarningTrigger"`
-	// Third party signal provider realtime url check mode
-	TpspRealtimeUrlCheckMode *bool `pulumi:"tpspRealtimeUrlCheckMode"`
-	// Third party signal provider safe browsing protection level
-	TpspSafeBrowsingProtectionLevel *string `pulumi:"tpspSafeBrowsingProtectionLevel"`
-	// Third party signal provider screen lock secure
-	TpspScreenLockSecured *bool `pulumi:"tpspScreenLockSecured"`
-	// Third party signal provider site isolation enabled
-	TpspSiteIsolationEnabled *bool `pulumi:"tpspSiteIsolationEnabled"`
+	// Discriminator field identifying the variant type. Must be set to "CHROMEOS".
+	Platform string `pulumi:"platform"`
+	// Settings for third-party signal providers (based on the `CHROMEOS` platform)
+	ThirdPartySignalProviders *DeviceAssuranceChromeosThirdPartySignalProviders `pulumi:"thirdPartySignalProviders"`
 }
 
 // The set of arguments for constructing a DeviceAssuranceChromeos resource.
 type DeviceAssuranceChromeosArgs struct {
-	// Name of the device assurance policy.
+	// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+	DisplayRemediationMode pulumi.StringPtrInput
+	// Represents the Grace Period configuration for the device assurance policy
+	GracePeriod DeviceAssuranceChromeosGracePeriodPtrInput
+	// Display name of the device assurance policy
 	Name pulumi.StringPtrInput
-	// Third party signal provider allow screen lock
-	TpspAllowScreenLock pulumi.BoolPtrInput
-	// Third party signal provider minimum browser version
-	TpspBrowserVersion pulumi.StringPtrInput
-	// Third party signal provider builtin dns client enabled
-	TpspBuiltinDnsClientEnabled pulumi.BoolPtrInput
-	// Third party signal provider chrome remote desktop app blocked
-	TpspChromeRemoteDesktopAppBlocked pulumi.BoolPtrInput
-	// Third party signal provider device enrollment domain
-	TpspDeviceEnrollmentDomain pulumi.StringPtrInput
-	// Third party signal provider disk encrypted
-	TpspDiskEncrypted pulumi.BoolPtrInput
-	// Third party signal provider key trust level
-	TpspKeyTrustLevel pulumi.StringPtrInput
-	// Third party signal provider os firewall
-	TpspOsFirewall pulumi.BoolPtrInput
-	// Third party signal provider minimum os version
-	TpspOsVersion pulumi.StringPtrInput
-	// Third party signal provider password protection warning trigger
-	TpspPasswordProctectionWarningTrigger pulumi.StringPtrInput
-	// Third party signal provider realtime url check mode
-	TpspRealtimeUrlCheckMode pulumi.BoolPtrInput
-	// Third party signal provider safe browsing protection level
-	TpspSafeBrowsingProtectionLevel pulumi.StringPtrInput
-	// Third party signal provider screen lock secure
-	TpspScreenLockSecured pulumi.BoolPtrInput
-	// Third party signal provider site isolation enabled
-	TpspSiteIsolationEnabled pulumi.BoolPtrInput
+	// Discriminator field identifying the variant type. Must be set to "CHROMEOS".
+	Platform pulumi.StringInput
+	// Settings for third-party signal providers (based on the `CHROMEOS` platform)
+	ThirdPartySignalProviders DeviceAssuranceChromeosThirdPartySignalProvidersPtrInput
 }
 
 func (DeviceAssuranceChromeosArgs) ElementType() reflect.Type {
@@ -382,106 +311,41 @@ func (o DeviceAssuranceChromeosOutput) ToDeviceAssuranceChromeosOutputWithContex
 	return o
 }
 
-// Created by
+// CreatedBy
 func (o DeviceAssuranceChromeosOutput) CreatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.StringOutput { return v.CreatedBy }).(pulumi.StringOutput)
 }
 
-// Created date
-func (o DeviceAssuranceChromeosOutput) CreatedDate() pulumi.StringOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.StringOutput { return v.CreatedDate }).(pulumi.StringOutput)
+// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+func (o DeviceAssuranceChromeosOutput) DisplayRemediationMode() pulumi.StringOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.StringOutput { return v.DisplayRemediationMode }).(pulumi.StringOutput)
 }
 
-// Last update
-func (o DeviceAssuranceChromeosOutput) LastUpdate() pulumi.StringOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.StringOutput { return v.LastUpdate }).(pulumi.StringOutput)
+// Represents the Grace Period configuration for the device assurance policy
+func (o DeviceAssuranceChromeosOutput) GracePeriod() DeviceAssuranceChromeosGracePeriodPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeos) DeviceAssuranceChromeosGracePeriodPtrOutput { return v.GracePeriod }).(DeviceAssuranceChromeosGracePeriodPtrOutput)
 }
 
-// Last updated by
+// LastUpdatedBy
 func (o DeviceAssuranceChromeosOutput) LastUpdatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.StringOutput { return v.LastUpdatedBy }).(pulumi.StringOutput)
 }
 
-// Name of the device assurance policy.
+// Display name of the device assurance policy
 func (o DeviceAssuranceChromeosOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Policy device assurance platform
+// Discriminator field identifying the variant type. Must be set to "CHROMEOS".
 func (o DeviceAssuranceChromeosOutput) Platform() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.StringOutput { return v.Platform }).(pulumi.StringOutput)
 }
 
-// Third party signal provider allow screen lock
-func (o DeviceAssuranceChromeosOutput) TpspAllowScreenLock() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.BoolPtrOutput { return v.TpspAllowScreenLock }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider minimum browser version
-func (o DeviceAssuranceChromeosOutput) TpspBrowserVersion() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.StringPtrOutput { return v.TpspBrowserVersion }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider builtin dns client enabled
-func (o DeviceAssuranceChromeosOutput) TpspBuiltinDnsClientEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.BoolPtrOutput { return v.TpspBuiltinDnsClientEnabled }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider chrome remote desktop app blocked
-func (o DeviceAssuranceChromeosOutput) TpspChromeRemoteDesktopAppBlocked() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.BoolPtrOutput { return v.TpspChromeRemoteDesktopAppBlocked }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider device enrollment domain
-func (o DeviceAssuranceChromeosOutput) TpspDeviceEnrollmentDomain() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.StringPtrOutput { return v.TpspDeviceEnrollmentDomain }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider disk encrypted
-func (o DeviceAssuranceChromeosOutput) TpspDiskEncrypted() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.BoolPtrOutput { return v.TpspDiskEncrypted }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider key trust level
-func (o DeviceAssuranceChromeosOutput) TpspKeyTrustLevel() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.StringPtrOutput { return v.TpspKeyTrustLevel }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider os firewall
-func (o DeviceAssuranceChromeosOutput) TpspOsFirewall() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.BoolPtrOutput { return v.TpspOsFirewall }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider minimum os version
-func (o DeviceAssuranceChromeosOutput) TpspOsVersion() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.StringPtrOutput { return v.TpspOsVersion }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider password protection warning trigger
-func (o DeviceAssuranceChromeosOutput) TpspPasswordProctectionWarningTrigger() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.StringPtrOutput {
-		return v.TpspPasswordProctectionWarningTrigger
-	}).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider realtime url check mode
-func (o DeviceAssuranceChromeosOutput) TpspRealtimeUrlCheckMode() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.BoolPtrOutput { return v.TpspRealtimeUrlCheckMode }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider safe browsing protection level
-func (o DeviceAssuranceChromeosOutput) TpspSafeBrowsingProtectionLevel() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.StringPtrOutput { return v.TpspSafeBrowsingProtectionLevel }).(pulumi.StringPtrOutput)
-}
-
-// Third party signal provider screen lock secure
-func (o DeviceAssuranceChromeosOutput) TpspScreenLockSecured() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.BoolPtrOutput { return v.TpspScreenLockSecured }).(pulumi.BoolPtrOutput)
-}
-
-// Third party signal provider site isolation enabled
-func (o DeviceAssuranceChromeosOutput) TpspSiteIsolationEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *DeviceAssuranceChromeos) pulumi.BoolPtrOutput { return v.TpspSiteIsolationEnabled }).(pulumi.BoolPtrOutput)
+// Settings for third-party signal providers (based on the `CHROMEOS` platform)
+func (o DeviceAssuranceChromeosOutput) ThirdPartySignalProviders() DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+	return o.ApplyT(func(v *DeviceAssuranceChromeos) DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput {
+		return v.ThirdPartySignalProviders
+	}).(DeviceAssuranceChromeosThirdPartySignalProvidersPtrOutput)
 }
 
 type DeviceAssuranceChromeosArrayOutput struct{ *pulumi.OutputState }

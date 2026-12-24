@@ -16,6 +16,13 @@ import * as utilities from "../utilities";
  * in the v5 release of the provider. Operators should manage the redirect URIs for
  * an oauth app directly on that resource.
  *
+ * > Some Okta catalog applications have no `applicationType`. When importing
+ * one of these with `preconfiguredApp` set, `type` can be omitted. If reading
+ * an application returns `403 Forbidden`, the provider credentials are not
+ * permitted to read it: check the admin role assigned to the API token or OAuth
+ * service app, and that OAuth 2.0 credentials are granted the `okta.apps.read`
+ * scope.
+ *
  * ### DPoP (Demonstrating Proof-of-Possession)
  *
  * Set `dpopBoundAccessTokens = true` to require DPoP for this client. The
@@ -112,6 +119,7 @@ import * as utilities from "../utilities";
  *     jwks: [{
  *         kty: jwks2.kty,
  *         kid: jwks2.kid,
+ *         use: "sig",
  *         e: jwks2.e,
  *         n: jwks2.n,
  *     }],
@@ -279,7 +287,7 @@ export class OAuth extends pulumi.CustomResource {
      */
     declare public readonly issuerMode: pulumi.Output<string | undefined>;
     /**
-     * JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+     * JSON Web Key Set (JWKS) for application.
      */
     declare public readonly jwks: pulumi.Output<outputs.app.OAuthJwk[] | undefined>;
     /**
@@ -387,7 +395,7 @@ export class OAuth extends pulumi.CustomResource {
      */
     declare public readonly tosUri: pulumi.Output<string | undefined>;
     /**
-     * The type of client application.
+     * The type of client application. Required unless `preconfiguredApp` is set; some catalog applications have no type.
      */
     declare public readonly type: pulumi.Output<string>;
     /**
@@ -488,9 +496,6 @@ export class OAuth extends pulumi.CustomResource {
             const args = argsOrState as OAuthArgs | undefined;
             if (args?.label === undefined && !opts.urn) {
                 throw new Error("Missing required property 'label'");
-            }
-            if (args?.type === undefined && !opts.urn) {
-                throw new Error("Missing required property 'type'");
             }
             resourceInputs["accessibilityErrorRedirectUrl"] = args?.accessibilityErrorRedirectUrl;
             resourceInputs["accessibilityLoginRedirectUrl"] = args?.accessibilityLoginRedirectUrl;
@@ -680,7 +685,7 @@ export interface OAuthState {
      */
     issuerMode?: pulumi.Input<string | undefined>;
     /**
-     * JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+     * JSON Web Key Set (JWKS) for application.
      */
     jwks?: pulumi.Input<pulumi.Input<inputs.app.OAuthJwk>[] | undefined>;
     /**
@@ -788,7 +793,7 @@ export interface OAuthState {
      */
     tosUri?: pulumi.Input<string | undefined>;
     /**
-     * The type of client application.
+     * The type of client application. Required unless `preconfiguredApp` is set; some catalog applications have no type.
      */
     type?: pulumi.Input<string | undefined>;
     /**
@@ -929,7 +934,7 @@ export interface OAuthArgs {
      */
     issuerMode?: pulumi.Input<string | undefined>;
     /**
-     * JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+     * JSON Web Key Set (JWKS) for application.
      */
     jwks?: pulumi.Input<pulumi.Input<inputs.app.OAuthJwk>[] | undefined>;
     /**
@@ -1025,9 +1030,9 @@ export interface OAuthArgs {
      */
     tosUri?: pulumi.Input<string | undefined>;
     /**
-     * The type of client application.
+     * The type of client application. Required unless `preconfiguredApp` is set; some catalog applications have no type.
      */
-    type: pulumi.Input<string>;
+    type?: pulumi.Input<string | undefined>;
     /**
      * Username template. Default: `${source.login}`
      */

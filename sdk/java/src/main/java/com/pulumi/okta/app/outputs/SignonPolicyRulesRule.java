@@ -53,7 +53,7 @@ public final class SignonPolicyRulesRule {
      */
     private @Nullable Boolean deviceIsRegistered;
     /**
-     * @return Number of factors required: 1FA or 2FA.
+     * @return Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
      * 
      */
     private @Nullable String factorMode;
@@ -209,7 +209,7 @@ public final class SignonPolicyRulesRule {
         return Optional.ofNullable(this.deviceIsRegistered);
     }
     /**
-     * @return Number of factors required: 1FA or 2FA.
+     * @return Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
      * 
      */
     public Optional<String> factorMode() {

@@ -13,134 +13,111 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['DeviceAssuranceWindowsArgs', 'DeviceAssuranceWindows']
 
 @pulumi.input_type
 class DeviceAssuranceWindowsArgs:
     def __init__(__self__, *,
-                 disk_encryption_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 platform: pulumi.Input[_builtins.str],
+                 disk_encryption_type: pulumi.Input[Optional['DeviceAssuranceWindowsDiskEncryptionTypeArgs']] = None,
+                 display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 grace_period: pulumi.Input[Optional['DeviceAssuranceWindowsGracePeriodArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 os_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 screenlock_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 os_version: pulumi.Input[Optional['DeviceAssuranceWindowsOsVersionArgs']] = None,
+                 os_version_constraints: pulumi.Input[Optional[Sequence[pulumi.Input['DeviceAssuranceWindowsOsVersionConstraintArgs']]]] = None,
+                 screen_lock_type: pulumi.Input[Optional['DeviceAssuranceWindowsScreenLockTypeArgs']] = None,
                  secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None,
-                 third_party_signal_providers: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_browser_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_builtin_dns_client_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_chrome_remote_desktop_app_blocked: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_crowd_strike_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_crowd_strike_customer_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_device_enrollment_domain: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_disk_encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_key_trust_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_os_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_os_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_password_proctection_warning_trigger: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_realtime_url_check_mode: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_safe_browsing_protection_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_screen_lock_secured: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_secure_boot_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_site_isolation_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_third_party_blocking_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_windows_machine_domain: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_windows_user_domain: pulumi.Input[Optional[_builtins.str]] = None):
+                 third_party_signal_providers: pulumi.Input[Optional['DeviceAssuranceWindowsThirdPartySignalProvidersArgs']] = None):
         """
         The set of arguments for constructing a DeviceAssuranceWindows resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_encryption_types: List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-        :param pulumi.Input[_builtins.str] name: Name of the device assurance policy.
-        :param pulumi.Input[_builtins.str] os_version: Minimum os version of the device in the device assurance policy.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] screenlock_types: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-        :param pulumi.Input[_builtins.bool] secure_hardware_present: Is the device secure with hardware in the device assurance policy.
-        :param pulumi.Input[_builtins.bool] third_party_signal_providers: Check to include third party signal provider
-        :param pulumi.Input[_builtins.str] tpsp_browser_version: Third party signal provider minimum browser version
-        :param pulumi.Input[_builtins.bool] tpsp_builtin_dns_client_enabled: Third party signal provider builtin dns client enable
-        :param pulumi.Input[_builtins.bool] tpsp_chrome_remote_desktop_app_blocked: Third party signal provider chrome remote desktop app blocked
-        :param pulumi.Input[_builtins.str] tpsp_crowd_strike_agent_id: Third party signal provider crowdstrike agent id
-        :param pulumi.Input[_builtins.str] tpsp_crowd_strike_customer_id: Third party signal provider crowdstrike user id
-        :param pulumi.Input[_builtins.str] tpsp_device_enrollment_domain: Third party signal provider device enrollment domain
-        :param pulumi.Input[_builtins.bool] tpsp_disk_encrypted: Third party signal provider disk encrypted
-        :param pulumi.Input[_builtins.str] tpsp_key_trust_level: Third party signal provider key trust level
-        :param pulumi.Input[_builtins.bool] tpsp_os_firewall: Third party signal provider os firewall
-        :param pulumi.Input[_builtins.str] tpsp_os_version: Third party signal provider minimum os version
-        :param pulumi.Input[_builtins.str] tpsp_password_proctection_warning_trigger: Third party signal provider password protection warning trigger
-        :param pulumi.Input[_builtins.bool] tpsp_realtime_url_check_mode: Third party signal provider realtime url check mode
-        :param pulumi.Input[_builtins.str] tpsp_safe_browsing_protection_level: Third party signal provider safe browsing protection level
-        :param pulumi.Input[_builtins.bool] tpsp_screen_lock_secured: Third party signal provider screen lock secure
-        :param pulumi.Input[_builtins.bool] tpsp_secure_boot_enabled: Third party signal provider secure boot enabled
-        :param pulumi.Input[_builtins.bool] tpsp_site_isolation_enabled: Third party signal provider site isolation enabled
-        :param pulumi.Input[_builtins.bool] tpsp_third_party_blocking_enabled: Third party signal provider third party blocking enabled
-        :param pulumi.Input[_builtins.str] tpsp_windows_machine_domain: Third party signal provider windows machine domain
-        :param pulumi.Input[_builtins.str] tpsp_windows_user_domain: Third party signal provider windows user domain
+        :param pulumi.Input[_builtins.str] platform: Discriminator field identifying the variant type. Must be set to "WINDOWS".
+        :param pulumi.Input['DeviceAssuranceWindowsDiskEncryptionTypeArgs'] disk_encryption_type: List of disk encryption type, can be `FULL`, `USER`
+        :param pulumi.Input[_builtins.str] display_remediation_mode: Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+        :param pulumi.Input['DeviceAssuranceWindowsGracePeriodArgs'] grace_period: Represents the Grace Period configuration for the device assurance policy
+        :param pulumi.Input[_builtins.str] name: Display name of the device assurance policy
+        :param pulumi.Input['DeviceAssuranceWindowsOsVersionArgs'] os_version: Current version of the operating system (maximum of four components in the versioning scheme)
+        :param pulumi.Input[Sequence[pulumi.Input['DeviceAssuranceWindowsOsVersionConstraintArgs']]] os_version_constraints: Specifies the OS version requirements.
+        :param pulumi.Input['DeviceAssuranceWindowsScreenLockTypeArgs'] screen_lock_type: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+        :param pulumi.Input[_builtins.bool] secure_hardware_present: Indicates if the device contains a secure hardware functionality
+        :param pulumi.Input['DeviceAssuranceWindowsThirdPartySignalProvidersArgs'] third_party_signal_providers: Settings for third-party signal providers (based on the `WINDOWS` platform)
         """
-        if disk_encryption_types is not None:
-            pulumi.set(__self__, "disk_encryption_types", disk_encryption_types)
+        pulumi.set(__self__, "platform", platform)
+        if disk_encryption_type is not None:
+            pulumi.set(__self__, "disk_encryption_type", disk_encryption_type)
+        if display_remediation_mode is not None:
+            pulumi.set(__self__, "display_remediation_mode", display_remediation_mode)
+        if grace_period is not None:
+            pulumi.set(__self__, "grace_period", grace_period)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if os_version is not None:
             pulumi.set(__self__, "os_version", os_version)
-        if screenlock_types is not None:
-            pulumi.set(__self__, "screenlock_types", screenlock_types)
+        if os_version_constraints is not None:
+            pulumi.set(__self__, "os_version_constraints", os_version_constraints)
+        if screen_lock_type is not None:
+            pulumi.set(__self__, "screen_lock_type", screen_lock_type)
         if secure_hardware_present is not None:
             pulumi.set(__self__, "secure_hardware_present", secure_hardware_present)
         if third_party_signal_providers is not None:
             pulumi.set(__self__, "third_party_signal_providers", third_party_signal_providers)
-        if tpsp_browser_version is not None:
-            pulumi.set(__self__, "tpsp_browser_version", tpsp_browser_version)
-        if tpsp_builtin_dns_client_enabled is not None:
-            pulumi.set(__self__, "tpsp_builtin_dns_client_enabled", tpsp_builtin_dns_client_enabled)
-        if tpsp_chrome_remote_desktop_app_blocked is not None:
-            pulumi.set(__self__, "tpsp_chrome_remote_desktop_app_blocked", tpsp_chrome_remote_desktop_app_blocked)
-        if tpsp_crowd_strike_agent_id is not None:
-            pulumi.set(__self__, "tpsp_crowd_strike_agent_id", tpsp_crowd_strike_agent_id)
-        if tpsp_crowd_strike_customer_id is not None:
-            pulumi.set(__self__, "tpsp_crowd_strike_customer_id", tpsp_crowd_strike_customer_id)
-        if tpsp_device_enrollment_domain is not None:
-            pulumi.set(__self__, "tpsp_device_enrollment_domain", tpsp_device_enrollment_domain)
-        if tpsp_disk_encrypted is not None:
-            pulumi.set(__self__, "tpsp_disk_encrypted", tpsp_disk_encrypted)
-        if tpsp_key_trust_level is not None:
-            pulumi.set(__self__, "tpsp_key_trust_level", tpsp_key_trust_level)
-        if tpsp_os_firewall is not None:
-            pulumi.set(__self__, "tpsp_os_firewall", tpsp_os_firewall)
-        if tpsp_os_version is not None:
-            pulumi.set(__self__, "tpsp_os_version", tpsp_os_version)
-        if tpsp_password_proctection_warning_trigger is not None:
-            pulumi.set(__self__, "tpsp_password_proctection_warning_trigger", tpsp_password_proctection_warning_trigger)
-        if tpsp_realtime_url_check_mode is not None:
-            pulumi.set(__self__, "tpsp_realtime_url_check_mode", tpsp_realtime_url_check_mode)
-        if tpsp_safe_browsing_protection_level is not None:
-            pulumi.set(__self__, "tpsp_safe_browsing_protection_level", tpsp_safe_browsing_protection_level)
-        if tpsp_screen_lock_secured is not None:
-            pulumi.set(__self__, "tpsp_screen_lock_secured", tpsp_screen_lock_secured)
-        if tpsp_secure_boot_enabled is not None:
-            pulumi.set(__self__, "tpsp_secure_boot_enabled", tpsp_secure_boot_enabled)
-        if tpsp_site_isolation_enabled is not None:
-            pulumi.set(__self__, "tpsp_site_isolation_enabled", tpsp_site_isolation_enabled)
-        if tpsp_third_party_blocking_enabled is not None:
-            pulumi.set(__self__, "tpsp_third_party_blocking_enabled", tpsp_third_party_blocking_enabled)
-        if tpsp_windows_machine_domain is not None:
-            pulumi.set(__self__, "tpsp_windows_machine_domain", tpsp_windows_machine_domain)
-        if tpsp_windows_user_domain is not None:
-            pulumi.set(__self__, "tpsp_windows_user_domain", tpsp_windows_user_domain)
 
     @_builtins.property
-    @pulumi.getter(name="diskEncryptionTypes")
-    def disk_encryption_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    @pulumi.getter
+    def platform(self) -> pulumi.Input[_builtins.str]:
         """
-        List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
+        Discriminator field identifying the variant type. Must be set to "WINDOWS".
         """
-        return pulumi.get(self, "disk_encryption_types")
+        return pulumi.get(self, "platform")
 
-    @disk_encryption_types.setter
-    def disk_encryption_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "disk_encryption_types", value)
+    @platform.setter
+    def platform(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "platform", value)
+
+    @_builtins.property
+    @pulumi.getter(name="diskEncryptionType")
+    def disk_encryption_type(self) -> pulumi.Input[Optional['DeviceAssuranceWindowsDiskEncryptionTypeArgs']]:
+        """
+        List of disk encryption type, can be `FULL`, `USER`
+        """
+        return pulumi.get(self, "disk_encryption_type")
+
+    @disk_encryption_type.setter
+    def disk_encryption_type(self, value: pulumi.Input[Optional['DeviceAssuranceWindowsDiskEncryptionTypeArgs']]):
+        pulumi.set(self, "disk_encryption_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayRemediationMode")
+    def display_remediation_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+        """
+        return pulumi.get(self, "display_remediation_mode")
+
+    @display_remediation_mode.setter
+    def display_remediation_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "display_remediation_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gracePeriod")
+    def grace_period(self) -> pulumi.Input[Optional['DeviceAssuranceWindowsGracePeriodArgs']]:
+        """
+        Represents the Grace Period configuration for the device assurance policy
+        """
+        return pulumi.get(self, "grace_period")
+
+    @grace_period.setter
+    def grace_period(self, value: pulumi.Input[Optional['DeviceAssuranceWindowsGracePeriodArgs']]):
+        pulumi.set(self, "grace_period", value)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the device assurance policy.
+        Display name of the device assurance policy
         """
         return pulumi.get(self, "name")
 
@@ -150,33 +127,45 @@ class DeviceAssuranceWindowsArgs:
 
     @_builtins.property
     @pulumi.getter(name="osVersion")
-    def os_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def os_version(self) -> pulumi.Input[Optional['DeviceAssuranceWindowsOsVersionArgs']]:
         """
-        Minimum os version of the device in the device assurance policy.
+        Current version of the operating system (maximum of four components in the versioning scheme)
         """
         return pulumi.get(self, "os_version")
 
     @os_version.setter
-    def os_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def os_version(self, value: pulumi.Input[Optional['DeviceAssuranceWindowsOsVersionArgs']]):
         pulumi.set(self, "os_version", value)
 
     @_builtins.property
-    @pulumi.getter(name="screenlockTypes")
-    def screenlock_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    @pulumi.getter(name="osVersionConstraints")
+    def os_version_constraints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DeviceAssuranceWindowsOsVersionConstraintArgs']]]]:
+        """
+        Specifies the OS version requirements.
+        """
+        return pulumi.get(self, "os_version_constraints")
+
+    @os_version_constraints.setter
+    def os_version_constraints(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DeviceAssuranceWindowsOsVersionConstraintArgs']]]]):
+        pulumi.set(self, "os_version_constraints", value)
+
+    @_builtins.property
+    @pulumi.getter(name="screenLockType")
+    def screen_lock_type(self) -> pulumi.Input[Optional['DeviceAssuranceWindowsScreenLockTypeArgs']]:
         """
         List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
         """
-        return pulumi.get(self, "screenlock_types")
+        return pulumi.get(self, "screen_lock_type")
 
-    @screenlock_types.setter
-    def screenlock_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "screenlock_types", value)
+    @screen_lock_type.setter
+    def screen_lock_type(self, value: pulumi.Input[Optional['DeviceAssuranceWindowsScreenLockTypeArgs']]):
+        pulumi.set(self, "screen_lock_type", value)
 
     @_builtins.property
     @pulumi.getter(name="secureHardwarePresent")
     def secure_hardware_present(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Is the device secure with hardware in the device assurance policy.
+        Indicates if the device contains a secure hardware functionality
         """
         return pulumi.get(self, "secure_hardware_present")
 
@@ -186,378 +175,78 @@ class DeviceAssuranceWindowsArgs:
 
     @_builtins.property
     @pulumi.getter(name="thirdPartySignalProviders")
-    def third_party_signal_providers(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def third_party_signal_providers(self) -> pulumi.Input[Optional['DeviceAssuranceWindowsThirdPartySignalProvidersArgs']]:
         """
-        Check to include third party signal provider
+        Settings for third-party signal providers (based on the `WINDOWS` platform)
         """
         return pulumi.get(self, "third_party_signal_providers")
 
     @third_party_signal_providers.setter
-    def third_party_signal_providers(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def third_party_signal_providers(self, value: pulumi.Input[Optional['DeviceAssuranceWindowsThirdPartySignalProvidersArgs']]):
         pulumi.set(self, "third_party_signal_providers", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspBrowserVersion")
-    def tpsp_browser_version(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider minimum browser version
-        """
-        return pulumi.get(self, "tpsp_browser_version")
-
-    @tpsp_browser_version.setter
-    def tpsp_browser_version(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_browser_version", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspBuiltinDnsClientEnabled")
-    def tpsp_builtin_dns_client_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider builtin dns client enable
-        """
-        return pulumi.get(self, "tpsp_builtin_dns_client_enabled")
-
-    @tpsp_builtin_dns_client_enabled.setter
-    def tpsp_builtin_dns_client_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_builtin_dns_client_enabled", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspChromeRemoteDesktopAppBlocked")
-    def tpsp_chrome_remote_desktop_app_blocked(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider chrome remote desktop app blocked
-        """
-        return pulumi.get(self, "tpsp_chrome_remote_desktop_app_blocked")
-
-    @tpsp_chrome_remote_desktop_app_blocked.setter
-    def tpsp_chrome_remote_desktop_app_blocked(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_chrome_remote_desktop_app_blocked", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspCrowdStrikeAgentId")
-    def tpsp_crowd_strike_agent_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider crowdstrike agent id
-        """
-        return pulumi.get(self, "tpsp_crowd_strike_agent_id")
-
-    @tpsp_crowd_strike_agent_id.setter
-    def tpsp_crowd_strike_agent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_crowd_strike_agent_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspCrowdStrikeCustomerId")
-    def tpsp_crowd_strike_customer_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider crowdstrike user id
-        """
-        return pulumi.get(self, "tpsp_crowd_strike_customer_id")
-
-    @tpsp_crowd_strike_customer_id.setter
-    def tpsp_crowd_strike_customer_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_crowd_strike_customer_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspDeviceEnrollmentDomain")
-    def tpsp_device_enrollment_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider device enrollment domain
-        """
-        return pulumi.get(self, "tpsp_device_enrollment_domain")
-
-    @tpsp_device_enrollment_domain.setter
-    def tpsp_device_enrollment_domain(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_device_enrollment_domain", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspDiskEncrypted")
-    def tpsp_disk_encrypted(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider disk encrypted
-        """
-        return pulumi.get(self, "tpsp_disk_encrypted")
-
-    @tpsp_disk_encrypted.setter
-    def tpsp_disk_encrypted(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_disk_encrypted", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspKeyTrustLevel")
-    def tpsp_key_trust_level(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider key trust level
-        """
-        return pulumi.get(self, "tpsp_key_trust_level")
-
-    @tpsp_key_trust_level.setter
-    def tpsp_key_trust_level(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_key_trust_level", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspOsFirewall")
-    def tpsp_os_firewall(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider os firewall
-        """
-        return pulumi.get(self, "tpsp_os_firewall")
-
-    @tpsp_os_firewall.setter
-    def tpsp_os_firewall(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_os_firewall", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspOsVersion")
-    def tpsp_os_version(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider minimum os version
-        """
-        return pulumi.get(self, "tpsp_os_version")
-
-    @tpsp_os_version.setter
-    def tpsp_os_version(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_os_version", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspPasswordProctectionWarningTrigger")
-    def tpsp_password_proctection_warning_trigger(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider password protection warning trigger
-        """
-        return pulumi.get(self, "tpsp_password_proctection_warning_trigger")
-
-    @tpsp_password_proctection_warning_trigger.setter
-    def tpsp_password_proctection_warning_trigger(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_password_proctection_warning_trigger", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspRealtimeUrlCheckMode")
-    def tpsp_realtime_url_check_mode(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider realtime url check mode
-        """
-        return pulumi.get(self, "tpsp_realtime_url_check_mode")
-
-    @tpsp_realtime_url_check_mode.setter
-    def tpsp_realtime_url_check_mode(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_realtime_url_check_mode", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspSafeBrowsingProtectionLevel")
-    def tpsp_safe_browsing_protection_level(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider safe browsing protection level
-        """
-        return pulumi.get(self, "tpsp_safe_browsing_protection_level")
-
-    @tpsp_safe_browsing_protection_level.setter
-    def tpsp_safe_browsing_protection_level(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_safe_browsing_protection_level", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspScreenLockSecured")
-    def tpsp_screen_lock_secured(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider screen lock secure
-        """
-        return pulumi.get(self, "tpsp_screen_lock_secured")
-
-    @tpsp_screen_lock_secured.setter
-    def tpsp_screen_lock_secured(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_screen_lock_secured", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspSecureBootEnabled")
-    def tpsp_secure_boot_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider secure boot enabled
-        """
-        return pulumi.get(self, "tpsp_secure_boot_enabled")
-
-    @tpsp_secure_boot_enabled.setter
-    def tpsp_secure_boot_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_secure_boot_enabled", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspSiteIsolationEnabled")
-    def tpsp_site_isolation_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider site isolation enabled
-        """
-        return pulumi.get(self, "tpsp_site_isolation_enabled")
-
-    @tpsp_site_isolation_enabled.setter
-    def tpsp_site_isolation_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_site_isolation_enabled", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspThirdPartyBlockingEnabled")
-    def tpsp_third_party_blocking_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider third party blocking enabled
-        """
-        return pulumi.get(self, "tpsp_third_party_blocking_enabled")
-
-    @tpsp_third_party_blocking_enabled.setter
-    def tpsp_third_party_blocking_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_third_party_blocking_enabled", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspWindowsMachineDomain")
-    def tpsp_windows_machine_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider windows machine domain
-        """
-        return pulumi.get(self, "tpsp_windows_machine_domain")
-
-    @tpsp_windows_machine_domain.setter
-    def tpsp_windows_machine_domain(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_windows_machine_domain", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspWindowsUserDomain")
-    def tpsp_windows_user_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider windows user domain
-        """
-        return pulumi.get(self, "tpsp_windows_user_domain")
-
-    @tpsp_windows_user_domain.setter
-    def tpsp_windows_user_domain(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_windows_user_domain", value)
 
 
 @pulumi.input_type
 class _DeviceAssuranceWindowsState:
     def __init__(__self__, *,
                  created_by: pulumi.Input[Optional[_builtins.str]] = None,
-                 created_date: pulumi.Input[Optional[_builtins.str]] = None,
-                 disk_encryption_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 last_update: pulumi.Input[Optional[_builtins.str]] = None,
+                 disk_encryption_type: pulumi.Input[Optional['DeviceAssuranceWindowsDiskEncryptionTypeArgs']] = None,
+                 display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 grace_period: pulumi.Input[Optional['DeviceAssuranceWindowsGracePeriodArgs']] = None,
                  last_updated_by: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 os_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 os_version: pulumi.Input[Optional['DeviceAssuranceWindowsOsVersionArgs']] = None,
+                 os_version_constraints: pulumi.Input[Optional[Sequence[pulumi.Input['DeviceAssuranceWindowsOsVersionConstraintArgs']]]] = None,
                  platform: pulumi.Input[Optional[_builtins.str]] = None,
-                 screenlock_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 screen_lock_type: pulumi.Input[Optional['DeviceAssuranceWindowsScreenLockTypeArgs']] = None,
                  secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None,
-                 third_party_signal_providers: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_browser_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_builtin_dns_client_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_chrome_remote_desktop_app_blocked: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_crowd_strike_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_crowd_strike_customer_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_device_enrollment_domain: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_disk_encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_key_trust_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_os_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_os_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_password_proctection_warning_trigger: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_realtime_url_check_mode: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_safe_browsing_protection_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_screen_lock_secured: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_secure_boot_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_site_isolation_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_third_party_blocking_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_windows_machine_domain: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_windows_user_domain: pulumi.Input[Optional[_builtins.str]] = None):
+                 third_party_signal_providers: pulumi.Input[Optional['DeviceAssuranceWindowsThirdPartySignalProvidersArgs']] = None):
         """
         Input properties used for looking up and filtering DeviceAssuranceWindows resources.
 
-        :param pulumi.Input[_builtins.str] created_by: Created by
-        :param pulumi.Input[_builtins.str] created_date: Created date
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_encryption_types: List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-        :param pulumi.Input[_builtins.str] last_update: Last update
-        :param pulumi.Input[_builtins.str] last_updated_by: Last updated by
-        :param pulumi.Input[_builtins.str] name: Name of the device assurance policy.
-        :param pulumi.Input[_builtins.str] os_version: Minimum os version of the device in the device assurance policy.
-        :param pulumi.Input[_builtins.str] platform: Policy device assurance platform
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] screenlock_types: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-        :param pulumi.Input[_builtins.bool] secure_hardware_present: Is the device secure with hardware in the device assurance policy.
-        :param pulumi.Input[_builtins.bool] third_party_signal_providers: Check to include third party signal provider
-        :param pulumi.Input[_builtins.str] tpsp_browser_version: Third party signal provider minimum browser version
-        :param pulumi.Input[_builtins.bool] tpsp_builtin_dns_client_enabled: Third party signal provider builtin dns client enable
-        :param pulumi.Input[_builtins.bool] tpsp_chrome_remote_desktop_app_blocked: Third party signal provider chrome remote desktop app blocked
-        :param pulumi.Input[_builtins.str] tpsp_crowd_strike_agent_id: Third party signal provider crowdstrike agent id
-        :param pulumi.Input[_builtins.str] tpsp_crowd_strike_customer_id: Third party signal provider crowdstrike user id
-        :param pulumi.Input[_builtins.str] tpsp_device_enrollment_domain: Third party signal provider device enrollment domain
-        :param pulumi.Input[_builtins.bool] tpsp_disk_encrypted: Third party signal provider disk encrypted
-        :param pulumi.Input[_builtins.str] tpsp_key_trust_level: Third party signal provider key trust level
-        :param pulumi.Input[_builtins.bool] tpsp_os_firewall: Third party signal provider os firewall
-        :param pulumi.Input[_builtins.str] tpsp_os_version: Third party signal provider minimum os version
-        :param pulumi.Input[_builtins.str] tpsp_password_proctection_warning_trigger: Third party signal provider password protection warning trigger
-        :param pulumi.Input[_builtins.bool] tpsp_realtime_url_check_mode: Third party signal provider realtime url check mode
-        :param pulumi.Input[_builtins.str] tpsp_safe_browsing_protection_level: Third party signal provider safe browsing protection level
-        :param pulumi.Input[_builtins.bool] tpsp_screen_lock_secured: Third party signal provider screen lock secure
-        :param pulumi.Input[_builtins.bool] tpsp_secure_boot_enabled: Third party signal provider secure boot enabled
-        :param pulumi.Input[_builtins.bool] tpsp_site_isolation_enabled: Third party signal provider site isolation enabled
-        :param pulumi.Input[_builtins.bool] tpsp_third_party_blocking_enabled: Third party signal provider third party blocking enabled
-        :param pulumi.Input[_builtins.str] tpsp_windows_machine_domain: Third party signal provider windows machine domain
-        :param pulumi.Input[_builtins.str] tpsp_windows_user_domain: Third party signal provider windows user domain
+        :param pulumi.Input[_builtins.str] created_by: CreatedBy
+        :param pulumi.Input['DeviceAssuranceWindowsDiskEncryptionTypeArgs'] disk_encryption_type: List of disk encryption type, can be `FULL`, `USER`
+        :param pulumi.Input[_builtins.str] display_remediation_mode: Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+        :param pulumi.Input['DeviceAssuranceWindowsGracePeriodArgs'] grace_period: Represents the Grace Period configuration for the device assurance policy
+        :param pulumi.Input[_builtins.str] last_updated_by: LastUpdatedBy
+        :param pulumi.Input[_builtins.str] name: Display name of the device assurance policy
+        :param pulumi.Input['DeviceAssuranceWindowsOsVersionArgs'] os_version: Current version of the operating system (maximum of four components in the versioning scheme)
+        :param pulumi.Input[Sequence[pulumi.Input['DeviceAssuranceWindowsOsVersionConstraintArgs']]] os_version_constraints: Specifies the OS version requirements.
+        :param pulumi.Input[_builtins.str] platform: Discriminator field identifying the variant type. Must be set to "WINDOWS".
+        :param pulumi.Input['DeviceAssuranceWindowsScreenLockTypeArgs'] screen_lock_type: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+        :param pulumi.Input[_builtins.bool] secure_hardware_present: Indicates if the device contains a secure hardware functionality
+        :param pulumi.Input['DeviceAssuranceWindowsThirdPartySignalProvidersArgs'] third_party_signal_providers: Settings for third-party signal providers (based on the `WINDOWS` platform)
         """
         if created_by is not None:
             pulumi.set(__self__, "created_by", created_by)
-        if created_date is not None:
-            pulumi.set(__self__, "created_date", created_date)
-        if disk_encryption_types is not None:
-            pulumi.set(__self__, "disk_encryption_types", disk_encryption_types)
-        if last_update is not None:
-            pulumi.set(__self__, "last_update", last_update)
+        if disk_encryption_type is not None:
+            pulumi.set(__self__, "disk_encryption_type", disk_encryption_type)
+        if display_remediation_mode is not None:
+            pulumi.set(__self__, "display_remediation_mode", display_remediation_mode)
+        if grace_period is not None:
+            pulumi.set(__self__, "grace_period", grace_period)
         if last_updated_by is not None:
             pulumi.set(__self__, "last_updated_by", last_updated_by)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if os_version is not None:
             pulumi.set(__self__, "os_version", os_version)
+        if os_version_constraints is not None:
+            pulumi.set(__self__, "os_version_constraints", os_version_constraints)
         if platform is not None:
             pulumi.set(__self__, "platform", platform)
-        if screenlock_types is not None:
-            pulumi.set(__self__, "screenlock_types", screenlock_types)
+        if screen_lock_type is not None:
+            pulumi.set(__self__, "screen_lock_type", screen_lock_type)
         if secure_hardware_present is not None:
             pulumi.set(__self__, "secure_hardware_present", secure_hardware_present)
         if third_party_signal_providers is not None:
             pulumi.set(__self__, "third_party_signal_providers", third_party_signal_providers)
-        if tpsp_browser_version is not None:
-            pulumi.set(__self__, "tpsp_browser_version", tpsp_browser_version)
-        if tpsp_builtin_dns_client_enabled is not None:
-            pulumi.set(__self__, "tpsp_builtin_dns_client_enabled", tpsp_builtin_dns_client_enabled)
-        if tpsp_chrome_remote_desktop_app_blocked is not None:
-            pulumi.set(__self__, "tpsp_chrome_remote_desktop_app_blocked", tpsp_chrome_remote_desktop_app_blocked)
-        if tpsp_crowd_strike_agent_id is not None:
-            pulumi.set(__self__, "tpsp_crowd_strike_agent_id", tpsp_crowd_strike_agent_id)
-        if tpsp_crowd_strike_customer_id is not None:
-            pulumi.set(__self__, "tpsp_crowd_strike_customer_id", tpsp_crowd_strike_customer_id)
-        if tpsp_device_enrollment_domain is not None:
-            pulumi.set(__self__, "tpsp_device_enrollment_domain", tpsp_device_enrollment_domain)
-        if tpsp_disk_encrypted is not None:
-            pulumi.set(__self__, "tpsp_disk_encrypted", tpsp_disk_encrypted)
-        if tpsp_key_trust_level is not None:
-            pulumi.set(__self__, "tpsp_key_trust_level", tpsp_key_trust_level)
-        if tpsp_os_firewall is not None:
-            pulumi.set(__self__, "tpsp_os_firewall", tpsp_os_firewall)
-        if tpsp_os_version is not None:
-            pulumi.set(__self__, "tpsp_os_version", tpsp_os_version)
-        if tpsp_password_proctection_warning_trigger is not None:
-            pulumi.set(__self__, "tpsp_password_proctection_warning_trigger", tpsp_password_proctection_warning_trigger)
-        if tpsp_realtime_url_check_mode is not None:
-            pulumi.set(__self__, "tpsp_realtime_url_check_mode", tpsp_realtime_url_check_mode)
-        if tpsp_safe_browsing_protection_level is not None:
-            pulumi.set(__self__, "tpsp_safe_browsing_protection_level", tpsp_safe_browsing_protection_level)
-        if tpsp_screen_lock_secured is not None:
-            pulumi.set(__self__, "tpsp_screen_lock_secured", tpsp_screen_lock_secured)
-        if tpsp_secure_boot_enabled is not None:
-            pulumi.set(__self__, "tpsp_secure_boot_enabled", tpsp_secure_boot_enabled)
-        if tpsp_site_isolation_enabled is not None:
-            pulumi.set(__self__, "tpsp_site_isolation_enabled", tpsp_site_isolation_enabled)
-        if tpsp_third_party_blocking_enabled is not None:
-            pulumi.set(__self__, "tpsp_third_party_blocking_enabled", tpsp_third_party_blocking_enabled)
-        if tpsp_windows_machine_domain is not None:
-            pulumi.set(__self__, "tpsp_windows_machine_domain", tpsp_windows_machine_domain)
-        if tpsp_windows_user_domain is not None:
-            pulumi.set(__self__, "tpsp_windows_user_domain", tpsp_windows_user_domain)
 
     @_builtins.property
     @pulumi.getter(name="createdBy")
     def created_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Created by
+        CreatedBy
         """
         return pulumi.get(self, "created_by")
 
@@ -566,46 +255,46 @@ class _DeviceAssuranceWindowsState:
         pulumi.set(self, "created_by", value)
 
     @_builtins.property
-    @pulumi.getter(name="createdDate")
-    def created_date(self) -> pulumi.Input[Optional[_builtins.str]]:
+    @pulumi.getter(name="diskEncryptionType")
+    def disk_encryption_type(self) -> pulumi.Input[Optional['DeviceAssuranceWindowsDiskEncryptionTypeArgs']]:
         """
-        Created date
+        List of disk encryption type, can be `FULL`, `USER`
         """
-        return pulumi.get(self, "created_date")
+        return pulumi.get(self, "disk_encryption_type")
 
-    @created_date.setter
-    def created_date(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "created_date", value)
-
-    @_builtins.property
-    @pulumi.getter(name="diskEncryptionTypes")
-    def disk_encryption_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-        """
-        return pulumi.get(self, "disk_encryption_types")
-
-    @disk_encryption_types.setter
-    def disk_encryption_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "disk_encryption_types", value)
+    @disk_encryption_type.setter
+    def disk_encryption_type(self, value: pulumi.Input[Optional['DeviceAssuranceWindowsDiskEncryptionTypeArgs']]):
+        pulumi.set(self, "disk_encryption_type", value)
 
     @_builtins.property
-    @pulumi.getter(name="lastUpdate")
-    def last_update(self) -> pulumi.Input[Optional[_builtins.str]]:
+    @pulumi.getter(name="displayRemediationMode")
+    def display_remediation_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last update
+        Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
         """
-        return pulumi.get(self, "last_update")
+        return pulumi.get(self, "display_remediation_mode")
 
-    @last_update.setter
-    def last_update(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "last_update", value)
+    @display_remediation_mode.setter
+    def display_remediation_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "display_remediation_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gracePeriod")
+    def grace_period(self) -> pulumi.Input[Optional['DeviceAssuranceWindowsGracePeriodArgs']]:
+        """
+        Represents the Grace Period configuration for the device assurance policy
+        """
+        return pulumi.get(self, "grace_period")
+
+    @grace_period.setter
+    def grace_period(self, value: pulumi.Input[Optional['DeviceAssuranceWindowsGracePeriodArgs']]):
+        pulumi.set(self, "grace_period", value)
 
     @_builtins.property
     @pulumi.getter(name="lastUpdatedBy")
     def last_updated_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last updated by
+        LastUpdatedBy
         """
         return pulumi.get(self, "last_updated_by")
 
@@ -617,7 +306,7 @@ class _DeviceAssuranceWindowsState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the device assurance policy.
+        Display name of the device assurance policy
         """
         return pulumi.get(self, "name")
 
@@ -627,21 +316,33 @@ class _DeviceAssuranceWindowsState:
 
     @_builtins.property
     @pulumi.getter(name="osVersion")
-    def os_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def os_version(self) -> pulumi.Input[Optional['DeviceAssuranceWindowsOsVersionArgs']]:
         """
-        Minimum os version of the device in the device assurance policy.
+        Current version of the operating system (maximum of four components in the versioning scheme)
         """
         return pulumi.get(self, "os_version")
 
     @os_version.setter
-    def os_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def os_version(self, value: pulumi.Input[Optional['DeviceAssuranceWindowsOsVersionArgs']]):
         pulumi.set(self, "os_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="osVersionConstraints")
+    def os_version_constraints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DeviceAssuranceWindowsOsVersionConstraintArgs']]]]:
+        """
+        Specifies the OS version requirements.
+        """
+        return pulumi.get(self, "os_version_constraints")
+
+    @os_version_constraints.setter
+    def os_version_constraints(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DeviceAssuranceWindowsOsVersionConstraintArgs']]]]):
+        pulumi.set(self, "os_version_constraints", value)
 
     @_builtins.property
     @pulumi.getter
     def platform(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy device assurance platform
+        Discriminator field identifying the variant type. Must be set to "WINDOWS".
         """
         return pulumi.get(self, "platform")
 
@@ -650,22 +351,22 @@ class _DeviceAssuranceWindowsState:
         pulumi.set(self, "platform", value)
 
     @_builtins.property
-    @pulumi.getter(name="screenlockTypes")
-    def screenlock_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    @pulumi.getter(name="screenLockType")
+    def screen_lock_type(self) -> pulumi.Input[Optional['DeviceAssuranceWindowsScreenLockTypeArgs']]:
         """
         List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
         """
-        return pulumi.get(self, "screenlock_types")
+        return pulumi.get(self, "screen_lock_type")
 
-    @screenlock_types.setter
-    def screenlock_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "screenlock_types", value)
+    @screen_lock_type.setter
+    def screen_lock_type(self, value: pulumi.Input[Optional['DeviceAssuranceWindowsScreenLockTypeArgs']]):
+        pulumi.set(self, "screen_lock_type", value)
 
     @_builtins.property
     @pulumi.getter(name="secureHardwarePresent")
     def secure_hardware_present(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Is the device secure with hardware in the device assurance policy.
+        Indicates if the device contains a secure hardware functionality
         """
         return pulumi.get(self, "secure_hardware_present")
 
@@ -675,243 +376,15 @@ class _DeviceAssuranceWindowsState:
 
     @_builtins.property
     @pulumi.getter(name="thirdPartySignalProviders")
-    def third_party_signal_providers(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def third_party_signal_providers(self) -> pulumi.Input[Optional['DeviceAssuranceWindowsThirdPartySignalProvidersArgs']]:
         """
-        Check to include third party signal provider
+        Settings for third-party signal providers (based on the `WINDOWS` platform)
         """
         return pulumi.get(self, "third_party_signal_providers")
 
     @third_party_signal_providers.setter
-    def third_party_signal_providers(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def third_party_signal_providers(self, value: pulumi.Input[Optional['DeviceAssuranceWindowsThirdPartySignalProvidersArgs']]):
         pulumi.set(self, "third_party_signal_providers", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspBrowserVersion")
-    def tpsp_browser_version(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider minimum browser version
-        """
-        return pulumi.get(self, "tpsp_browser_version")
-
-    @tpsp_browser_version.setter
-    def tpsp_browser_version(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_browser_version", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspBuiltinDnsClientEnabled")
-    def tpsp_builtin_dns_client_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider builtin dns client enable
-        """
-        return pulumi.get(self, "tpsp_builtin_dns_client_enabled")
-
-    @tpsp_builtin_dns_client_enabled.setter
-    def tpsp_builtin_dns_client_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_builtin_dns_client_enabled", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspChromeRemoteDesktopAppBlocked")
-    def tpsp_chrome_remote_desktop_app_blocked(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider chrome remote desktop app blocked
-        """
-        return pulumi.get(self, "tpsp_chrome_remote_desktop_app_blocked")
-
-    @tpsp_chrome_remote_desktop_app_blocked.setter
-    def tpsp_chrome_remote_desktop_app_blocked(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_chrome_remote_desktop_app_blocked", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspCrowdStrikeAgentId")
-    def tpsp_crowd_strike_agent_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider crowdstrike agent id
-        """
-        return pulumi.get(self, "tpsp_crowd_strike_agent_id")
-
-    @tpsp_crowd_strike_agent_id.setter
-    def tpsp_crowd_strike_agent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_crowd_strike_agent_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspCrowdStrikeCustomerId")
-    def tpsp_crowd_strike_customer_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider crowdstrike user id
-        """
-        return pulumi.get(self, "tpsp_crowd_strike_customer_id")
-
-    @tpsp_crowd_strike_customer_id.setter
-    def tpsp_crowd_strike_customer_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_crowd_strike_customer_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspDeviceEnrollmentDomain")
-    def tpsp_device_enrollment_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider device enrollment domain
-        """
-        return pulumi.get(self, "tpsp_device_enrollment_domain")
-
-    @tpsp_device_enrollment_domain.setter
-    def tpsp_device_enrollment_domain(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_device_enrollment_domain", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspDiskEncrypted")
-    def tpsp_disk_encrypted(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider disk encrypted
-        """
-        return pulumi.get(self, "tpsp_disk_encrypted")
-
-    @tpsp_disk_encrypted.setter
-    def tpsp_disk_encrypted(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_disk_encrypted", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspKeyTrustLevel")
-    def tpsp_key_trust_level(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider key trust level
-        """
-        return pulumi.get(self, "tpsp_key_trust_level")
-
-    @tpsp_key_trust_level.setter
-    def tpsp_key_trust_level(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_key_trust_level", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspOsFirewall")
-    def tpsp_os_firewall(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider os firewall
-        """
-        return pulumi.get(self, "tpsp_os_firewall")
-
-    @tpsp_os_firewall.setter
-    def tpsp_os_firewall(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_os_firewall", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspOsVersion")
-    def tpsp_os_version(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider minimum os version
-        """
-        return pulumi.get(self, "tpsp_os_version")
-
-    @tpsp_os_version.setter
-    def tpsp_os_version(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_os_version", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspPasswordProctectionWarningTrigger")
-    def tpsp_password_proctection_warning_trigger(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider password protection warning trigger
-        """
-        return pulumi.get(self, "tpsp_password_proctection_warning_trigger")
-
-    @tpsp_password_proctection_warning_trigger.setter
-    def tpsp_password_proctection_warning_trigger(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_password_proctection_warning_trigger", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspRealtimeUrlCheckMode")
-    def tpsp_realtime_url_check_mode(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider realtime url check mode
-        """
-        return pulumi.get(self, "tpsp_realtime_url_check_mode")
-
-    @tpsp_realtime_url_check_mode.setter
-    def tpsp_realtime_url_check_mode(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_realtime_url_check_mode", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspSafeBrowsingProtectionLevel")
-    def tpsp_safe_browsing_protection_level(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider safe browsing protection level
-        """
-        return pulumi.get(self, "tpsp_safe_browsing_protection_level")
-
-    @tpsp_safe_browsing_protection_level.setter
-    def tpsp_safe_browsing_protection_level(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_safe_browsing_protection_level", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspScreenLockSecured")
-    def tpsp_screen_lock_secured(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider screen lock secure
-        """
-        return pulumi.get(self, "tpsp_screen_lock_secured")
-
-    @tpsp_screen_lock_secured.setter
-    def tpsp_screen_lock_secured(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_screen_lock_secured", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspSecureBootEnabled")
-    def tpsp_secure_boot_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider secure boot enabled
-        """
-        return pulumi.get(self, "tpsp_secure_boot_enabled")
-
-    @tpsp_secure_boot_enabled.setter
-    def tpsp_secure_boot_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_secure_boot_enabled", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspSiteIsolationEnabled")
-    def tpsp_site_isolation_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider site isolation enabled
-        """
-        return pulumi.get(self, "tpsp_site_isolation_enabled")
-
-    @tpsp_site_isolation_enabled.setter
-    def tpsp_site_isolation_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_site_isolation_enabled", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspThirdPartyBlockingEnabled")
-    def tpsp_third_party_blocking_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Third party signal provider third party blocking enabled
-        """
-        return pulumi.get(self, "tpsp_third_party_blocking_enabled")
-
-    @tpsp_third_party_blocking_enabled.setter
-    def tpsp_third_party_blocking_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "tpsp_third_party_blocking_enabled", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspWindowsMachineDomain")
-    def tpsp_windows_machine_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider windows machine domain
-        """
-        return pulumi.get(self, "tpsp_windows_machine_domain")
-
-    @tpsp_windows_machine_domain.setter
-    def tpsp_windows_machine_domain(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_windows_machine_domain", value)
-
-    @_builtins.property
-    @pulumi.getter(name="tpspWindowsUserDomain")
-    def tpsp_windows_user_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Third party signal provider windows user domain
-        """
-        return pulumi.get(self, "tpsp_windows_user_domain")
-
-    @tpsp_windows_user_domain.setter
-    def tpsp_windows_user_domain(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "tpsp_windows_user_domain", value)
 
 
 @pulumi.type_token("okta:policy/deviceAssuranceWindows:DeviceAssuranceWindows")
@@ -920,159 +393,189 @@ class DeviceAssuranceWindows(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 disk_encryption_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 disk_encryption_type: pulumi.Input[Optional[Union['DeviceAssuranceWindowsDiskEncryptionTypeArgs', 'DeviceAssuranceWindowsDiskEncryptionTypeArgsDict', 'outputs.DeviceAssuranceWindowsDiskEncryptionType']]] = None,
+                 display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 grace_period: pulumi.Input[Optional[Union['DeviceAssuranceWindowsGracePeriodArgs', 'DeviceAssuranceWindowsGracePeriodArgsDict', 'outputs.DeviceAssuranceWindowsGracePeriod']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 os_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 screenlock_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 os_version: pulumi.Input[Optional[Union['DeviceAssuranceWindowsOsVersionArgs', 'DeviceAssuranceWindowsOsVersionArgsDict', 'outputs.DeviceAssuranceWindowsOsVersion']]] = None,
+                 os_version_constraints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DeviceAssuranceWindowsOsVersionConstraintArgs', 'DeviceAssuranceWindowsOsVersionConstraintArgsDict', 'outputs.DeviceAssuranceWindowsOsVersionConstraint']]]]] = None,
+                 platform: pulumi.Input[Optional[_builtins.str]] = None,
+                 screen_lock_type: pulumi.Input[Optional[Union['DeviceAssuranceWindowsScreenLockTypeArgs', 'DeviceAssuranceWindowsScreenLockTypeArgsDict', 'outputs.DeviceAssuranceWindowsScreenLockType']]] = None,
                  secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None,
-                 third_party_signal_providers: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_browser_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_builtin_dns_client_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_chrome_remote_desktop_app_blocked: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_crowd_strike_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_crowd_strike_customer_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_device_enrollment_domain: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_disk_encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_key_trust_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_os_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_os_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_password_proctection_warning_trigger: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_realtime_url_check_mode: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_safe_browsing_protection_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_screen_lock_secured: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_secure_boot_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_site_isolation_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_third_party_blocking_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_windows_machine_domain: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_windows_user_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 third_party_signal_providers: pulumi.Input[Optional[Union['DeviceAssuranceWindowsThirdPartySignalProvidersArgs', 'DeviceAssuranceWindowsThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceWindowsThirdPartySignalProviders']]] = None,
                  __props__=None):
         """
-        Manages a device assurance policy for windows.
+        This resource allows you to create and configure a Windows Device Assurance Policy.
+
+        > **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+
+        ## Breaking Changes
+
+        ### 1. Resource Name Unchanged
+        The resource type remains `policy.DeviceAssuranceWindows`. No changes are required to your resource addressing (`resource "policy.DeviceAssuranceWindows" "example" { ... }`).
+
+        ### 2. Schema Changes
+        The resource now uses an updated API schema with the following changes:
+        - `platform` is now a **required** attribute and must be set to `"WINDOWS"` (previously computed automatically)
+        - `screenlock_type` has been renamed to `screen_lock_type` and is now a nested block with an `include` attribute (previously a list of strings)
+        - `disk_encryption_type` is now a nested block with an `include` attribute (previously a list of strings)
+        - `os_version` is now a nested block with a `minimum` attribute (previously a plain string); a new `os_version_constraints` repeatable block supports `major_version_constraint`, `minimum`, and `dynamic_version_requirement`
+        - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpsp_disk_encrypted`, `tpsp_windows_machine_domain`, `tpsp_crowd_strike_agent_id`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix (for example `disk_encrypted`, `windows_machine_domain`, `crowd_strike_agent_id`)
+        - `created_date` and `last_update` are no longer exposed on the resource (still available on the corresponding data source)
+        - New optional attributes: `display_remediation_mode`, `grace_period` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
 
         ## Example Usage
 
         ```python
         import pulumi
         import pulumi_okta as okta
-        import pulumi_std as std
 
         example = okta.policy.DeviceAssuranceWindows("example",
-            name="example",
-            os_version="12.4.6",
-            disk_encryption_types=std.toset(input=["ALL_INTERNAL_VOLUMES"])["result"],
-            secure_hardware_present=True,
-            screenlock_types=std.toset(input=[
-                "BIOMETRIC",
-                "PASSCODE",
-            ])["result"],
-            third_party_signal_providers=True,
-            tpsp_browser_version="15393.27.0",
-            tpsp_builtin_dns_client_enabled=True,
-            tpsp_chrome_remote_desktop_app_blocked=True,
-            tpsp_crowd_strike_agent_id="exampleAgentId",
-            tpsp_crowd_strike_customer_id="exampleCustomerId",
-            tpsp_device_enrollment_domain="exampleDomain",
-            tpsp_disk_encrypted=True,
-            tpsp_key_trust_level="CHROME_BROWSER_HW_KEY",
-            tpsp_os_firewall=True,
-            tpsp_os_version="10.0.19041",
-            tpsp_password_proctection_warning_trigger="PASSWORD_PROTECTION_OFF",
-            tpsp_realtime_url_check_mode=True,
-            tpsp_safe_browsing_protection_level="ENHANCED_PROTECTION",
-            tpsp_screen_lock_secured=True,
-            tpsp_secure_boot_enabled=True,
-            tpsp_site_isolation_enabled=True,
-            tpsp_third_party_blocking_enabled=True,
-            tpsp_windows_machine_domain="exampleMachineDomain",
-            tpsp_windows_user_domain="exampleUserDomain")
+            name="My Windows Policy",
+            platform="WINDOWS",
+            secure_hardware_present=True)
+        example_with_providers = okta.policy.DeviceAssuranceWindows("example_with_providers",
+            name="My Windows Policy with Providers",
+            platform="WINDOWS",
+            display_remediation_mode="HIDE",
+            third_party_signal_providers={
+                "device_posture_id_p": {
+                    "compliant": True,
+                    "managed": True,
+                },
+                "dtc": {
+                    "antivirus_enabled": True,
+                    "built_in_dns_client_enabled": True,
+                    "disk_encrypted": True,
+                    "os_firewall": True,
+                    "screen_lock_secured": True,
+                    "secure_boot_enabled": True,
+                    "site_isolation_enabled": True,
+                    "third_party_blocking_enabled": True,
+                    "realtime_url_check_mode": True,
+                    "safe_browsing_protection_level": "ENHANCED_PROTECTION",
+                    "password_protection_warning_trigger": "PASSWORD_PROTECTION_OFF",
+                    "device_enrollment_domain": "example.com",
+                    "key_trust_level": "CHROME_BROWSER_HW_KEY",
+                    "windows_machine_domain": "example.com",
+                    "windows_user_domain": "example.com",
+                    "crowd_strike_agent_id": "agent-id",
+                    "crowd_strike_customer_id": "customer-id",
+                    "os_version": {
+                        "minimum": "10",
+                    },
+                    "browser_version": {
+                        "minimum": "110",
+                    },
+                },
+            },
+            grace_period={
+                "type": "BY_DURATION",
+                "expiry": "P30D",
+            })
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import okta:policy/deviceAssuranceWindows:DeviceAssuranceWindows example <device_assurance_id>
+        $ pulumi import okta:policy/deviceAssuranceWindows:DeviceAssuranceWindows example <policy-id>
         ```
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_encryption_types: List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-        :param pulumi.Input[_builtins.str] name: Name of the device assurance policy.
-        :param pulumi.Input[_builtins.str] os_version: Minimum os version of the device in the device assurance policy.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] screenlock_types: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-        :param pulumi.Input[_builtins.bool] secure_hardware_present: Is the device secure with hardware in the device assurance policy.
-        :param pulumi.Input[_builtins.bool] third_party_signal_providers: Check to include third party signal provider
-        :param pulumi.Input[_builtins.str] tpsp_browser_version: Third party signal provider minimum browser version
-        :param pulumi.Input[_builtins.bool] tpsp_builtin_dns_client_enabled: Third party signal provider builtin dns client enable
-        :param pulumi.Input[_builtins.bool] tpsp_chrome_remote_desktop_app_blocked: Third party signal provider chrome remote desktop app blocked
-        :param pulumi.Input[_builtins.str] tpsp_crowd_strike_agent_id: Third party signal provider crowdstrike agent id
-        :param pulumi.Input[_builtins.str] tpsp_crowd_strike_customer_id: Third party signal provider crowdstrike user id
-        :param pulumi.Input[_builtins.str] tpsp_device_enrollment_domain: Third party signal provider device enrollment domain
-        :param pulumi.Input[_builtins.bool] tpsp_disk_encrypted: Third party signal provider disk encrypted
-        :param pulumi.Input[_builtins.str] tpsp_key_trust_level: Third party signal provider key trust level
-        :param pulumi.Input[_builtins.bool] tpsp_os_firewall: Third party signal provider os firewall
-        :param pulumi.Input[_builtins.str] tpsp_os_version: Third party signal provider minimum os version
-        :param pulumi.Input[_builtins.str] tpsp_password_proctection_warning_trigger: Third party signal provider password protection warning trigger
-        :param pulumi.Input[_builtins.bool] tpsp_realtime_url_check_mode: Third party signal provider realtime url check mode
-        :param pulumi.Input[_builtins.str] tpsp_safe_browsing_protection_level: Third party signal provider safe browsing protection level
-        :param pulumi.Input[_builtins.bool] tpsp_screen_lock_secured: Third party signal provider screen lock secure
-        :param pulumi.Input[_builtins.bool] tpsp_secure_boot_enabled: Third party signal provider secure boot enabled
-        :param pulumi.Input[_builtins.bool] tpsp_site_isolation_enabled: Third party signal provider site isolation enabled
-        :param pulumi.Input[_builtins.bool] tpsp_third_party_blocking_enabled: Third party signal provider third party blocking enabled
-        :param pulumi.Input[_builtins.str] tpsp_windows_machine_domain: Third party signal provider windows machine domain
-        :param pulumi.Input[_builtins.str] tpsp_windows_user_domain: Third party signal provider windows user domain
+        :param pulumi.Input[Union['DeviceAssuranceWindowsDiskEncryptionTypeArgs', 'DeviceAssuranceWindowsDiskEncryptionTypeArgsDict', 'outputs.DeviceAssuranceWindowsDiskEncryptionType']] disk_encryption_type: List of disk encryption type, can be `FULL`, `USER`
+        :param pulumi.Input[_builtins.str] display_remediation_mode: Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+        :param pulumi.Input[Union['DeviceAssuranceWindowsGracePeriodArgs', 'DeviceAssuranceWindowsGracePeriodArgsDict', 'outputs.DeviceAssuranceWindowsGracePeriod']] grace_period: Represents the Grace Period configuration for the device assurance policy
+        :param pulumi.Input[_builtins.str] name: Display name of the device assurance policy
+        :param pulumi.Input[Union['DeviceAssuranceWindowsOsVersionArgs', 'DeviceAssuranceWindowsOsVersionArgsDict', 'outputs.DeviceAssuranceWindowsOsVersion']] os_version: Current version of the operating system (maximum of four components in the versioning scheme)
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DeviceAssuranceWindowsOsVersionConstraintArgs', 'DeviceAssuranceWindowsOsVersionConstraintArgsDict', 'outputs.DeviceAssuranceWindowsOsVersionConstraint']]]] os_version_constraints: Specifies the OS version requirements.
+        :param pulumi.Input[_builtins.str] platform: Discriminator field identifying the variant type. Must be set to "WINDOWS".
+        :param pulumi.Input[Union['DeviceAssuranceWindowsScreenLockTypeArgs', 'DeviceAssuranceWindowsScreenLockTypeArgsDict', 'outputs.DeviceAssuranceWindowsScreenLockType']] screen_lock_type: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+        :param pulumi.Input[_builtins.bool] secure_hardware_present: Indicates if the device contains a secure hardware functionality
+        :param pulumi.Input[Union['DeviceAssuranceWindowsThirdPartySignalProvidersArgs', 'DeviceAssuranceWindowsThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceWindowsThirdPartySignalProviders']] third_party_signal_providers: Settings for third-party signal providers (based on the `WINDOWS` platform)
         """
         ...
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: Optional[DeviceAssuranceWindowsArgs] = None,
+                 args: DeviceAssuranceWindowsArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages a device assurance policy for windows.
+        This resource allows you to create and configure a Windows Device Assurance Policy.
+
+        > **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+
+        ## Breaking Changes
+
+        ### 1. Resource Name Unchanged
+        The resource type remains `policy.DeviceAssuranceWindows`. No changes are required to your resource addressing (`resource "policy.DeviceAssuranceWindows" "example" { ... }`).
+
+        ### 2. Schema Changes
+        The resource now uses an updated API schema with the following changes:
+        - `platform` is now a **required** attribute and must be set to `"WINDOWS"` (previously computed automatically)
+        - `screenlock_type` has been renamed to `screen_lock_type` and is now a nested block with an `include` attribute (previously a list of strings)
+        - `disk_encryption_type` is now a nested block with an `include` attribute (previously a list of strings)
+        - `os_version` is now a nested block with a `minimum` attribute (previously a plain string); a new `os_version_constraints` repeatable block supports `major_version_constraint`, `minimum`, and `dynamic_version_requirement`
+        - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `tpsp_disk_encrypted`, `tpsp_windows_machine_domain`, `tpsp_crowd_strike_agent_id`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix (for example `disk_encrypted`, `windows_machine_domain`, `crowd_strike_agent_id`)
+        - `created_date` and `last_update` are no longer exposed on the resource (still available on the corresponding data source)
+        - New optional attributes: `display_remediation_mode`, `grace_period` (`type`, `expiry`), and `third_party_signal_providers.device_posture_id_p` (`compliant`, `managed`)
 
         ## Example Usage
 
         ```python
         import pulumi
         import pulumi_okta as okta
-        import pulumi_std as std
 
         example = okta.policy.DeviceAssuranceWindows("example",
-            name="example",
-            os_version="12.4.6",
-            disk_encryption_types=std.toset(input=["ALL_INTERNAL_VOLUMES"])["result"],
-            secure_hardware_present=True,
-            screenlock_types=std.toset(input=[
-                "BIOMETRIC",
-                "PASSCODE",
-            ])["result"],
-            third_party_signal_providers=True,
-            tpsp_browser_version="15393.27.0",
-            tpsp_builtin_dns_client_enabled=True,
-            tpsp_chrome_remote_desktop_app_blocked=True,
-            tpsp_crowd_strike_agent_id="exampleAgentId",
-            tpsp_crowd_strike_customer_id="exampleCustomerId",
-            tpsp_device_enrollment_domain="exampleDomain",
-            tpsp_disk_encrypted=True,
-            tpsp_key_trust_level="CHROME_BROWSER_HW_KEY",
-            tpsp_os_firewall=True,
-            tpsp_os_version="10.0.19041",
-            tpsp_password_proctection_warning_trigger="PASSWORD_PROTECTION_OFF",
-            tpsp_realtime_url_check_mode=True,
-            tpsp_safe_browsing_protection_level="ENHANCED_PROTECTION",
-            tpsp_screen_lock_secured=True,
-            tpsp_secure_boot_enabled=True,
-            tpsp_site_isolation_enabled=True,
-            tpsp_third_party_blocking_enabled=True,
-            tpsp_windows_machine_domain="exampleMachineDomain",
-            tpsp_windows_user_domain="exampleUserDomain")
+            name="My Windows Policy",
+            platform="WINDOWS",
+            secure_hardware_present=True)
+        example_with_providers = okta.policy.DeviceAssuranceWindows("example_with_providers",
+            name="My Windows Policy with Providers",
+            platform="WINDOWS",
+            display_remediation_mode="HIDE",
+            third_party_signal_providers={
+                "device_posture_id_p": {
+                    "compliant": True,
+                    "managed": True,
+                },
+                "dtc": {
+                    "antivirus_enabled": True,
+                    "built_in_dns_client_enabled": True,
+                    "disk_encrypted": True,
+                    "os_firewall": True,
+                    "screen_lock_secured": True,
+                    "secure_boot_enabled": True,
+                    "site_isolation_enabled": True,
+                    "third_party_blocking_enabled": True,
+                    "realtime_url_check_mode": True,
+                    "safe_browsing_protection_level": "ENHANCED_PROTECTION",
+                    "password_protection_warning_trigger": "PASSWORD_PROTECTION_OFF",
+                    "device_enrollment_domain": "example.com",
+                    "key_trust_level": "CHROME_BROWSER_HW_KEY",
+                    "windows_machine_domain": "example.com",
+                    "windows_user_domain": "example.com",
+                    "crowd_strike_agent_id": "agent-id",
+                    "crowd_strike_customer_id": "customer-id",
+                    "os_version": {
+                        "minimum": "10",
+                    },
+                    "browser_version": {
+                        "minimum": "110",
+                    },
+                },
+            },
+            grace_period={
+                "type": "BY_DURATION",
+                "expiry": "P30D",
+            })
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import okta:policy/deviceAssuranceWindows:DeviceAssuranceWindows example <device_assurance_id>
+        $ pulumi import okta:policy/deviceAssuranceWindows:DeviceAssuranceWindows example <policy-id>
         ```
 
 
@@ -1091,31 +594,16 @@ class DeviceAssuranceWindows(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 disk_encryption_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 disk_encryption_type: pulumi.Input[Optional[Union['DeviceAssuranceWindowsDiskEncryptionTypeArgs', 'DeviceAssuranceWindowsDiskEncryptionTypeArgsDict', 'outputs.DeviceAssuranceWindowsDiskEncryptionType']]] = None,
+                 display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 grace_period: pulumi.Input[Optional[Union['DeviceAssuranceWindowsGracePeriodArgs', 'DeviceAssuranceWindowsGracePeriodArgsDict', 'outputs.DeviceAssuranceWindowsGracePeriod']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 os_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 screenlock_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 os_version: pulumi.Input[Optional[Union['DeviceAssuranceWindowsOsVersionArgs', 'DeviceAssuranceWindowsOsVersionArgsDict', 'outputs.DeviceAssuranceWindowsOsVersion']]] = None,
+                 os_version_constraints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DeviceAssuranceWindowsOsVersionConstraintArgs', 'DeviceAssuranceWindowsOsVersionConstraintArgsDict', 'outputs.DeviceAssuranceWindowsOsVersionConstraint']]]]] = None,
+                 platform: pulumi.Input[Optional[_builtins.str]] = None,
+                 screen_lock_type: pulumi.Input[Optional[Union['DeviceAssuranceWindowsScreenLockTypeArgs', 'DeviceAssuranceWindowsScreenLockTypeArgsDict', 'outputs.DeviceAssuranceWindowsScreenLockType']]] = None,
                  secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None,
-                 third_party_signal_providers: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_browser_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_builtin_dns_client_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_chrome_remote_desktop_app_blocked: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_crowd_strike_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_crowd_strike_customer_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_device_enrollment_domain: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_disk_encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_key_trust_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_os_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_os_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_password_proctection_warning_trigger: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_realtime_url_check_mode: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_safe_browsing_protection_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_screen_lock_secured: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_secure_boot_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_site_isolation_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_third_party_blocking_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tpsp_windows_machine_domain: pulumi.Input[Optional[_builtins.str]] = None,
-                 tpsp_windows_user_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 third_party_signal_providers: pulumi.Input[Optional[Union['DeviceAssuranceWindowsThirdPartySignalProvidersArgs', 'DeviceAssuranceWindowsThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceWindowsThirdPartySignalProviders']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -1125,36 +613,20 @@ class DeviceAssuranceWindows(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = DeviceAssuranceWindowsArgs.__new__(DeviceAssuranceWindowsArgs)
 
-            __props__.__dict__["disk_encryption_types"] = disk_encryption_types
+            __props__.__dict__["disk_encryption_type"] = disk_encryption_type
+            __props__.__dict__["display_remediation_mode"] = display_remediation_mode
+            __props__.__dict__["grace_period"] = grace_period
             __props__.__dict__["name"] = name
             __props__.__dict__["os_version"] = os_version
-            __props__.__dict__["screenlock_types"] = screenlock_types
+            __props__.__dict__["os_version_constraints"] = os_version_constraints
+            if platform is None and not opts.urn:
+                raise TypeError("Missing required property 'platform'")
+            __props__.__dict__["platform"] = platform
+            __props__.__dict__["screen_lock_type"] = screen_lock_type
             __props__.__dict__["secure_hardware_present"] = secure_hardware_present
             __props__.__dict__["third_party_signal_providers"] = third_party_signal_providers
-            __props__.__dict__["tpsp_browser_version"] = tpsp_browser_version
-            __props__.__dict__["tpsp_builtin_dns_client_enabled"] = tpsp_builtin_dns_client_enabled
-            __props__.__dict__["tpsp_chrome_remote_desktop_app_blocked"] = tpsp_chrome_remote_desktop_app_blocked
-            __props__.__dict__["tpsp_crowd_strike_agent_id"] = tpsp_crowd_strike_agent_id
-            __props__.__dict__["tpsp_crowd_strike_customer_id"] = tpsp_crowd_strike_customer_id
-            __props__.__dict__["tpsp_device_enrollment_domain"] = tpsp_device_enrollment_domain
-            __props__.__dict__["tpsp_disk_encrypted"] = tpsp_disk_encrypted
-            __props__.__dict__["tpsp_key_trust_level"] = tpsp_key_trust_level
-            __props__.__dict__["tpsp_os_firewall"] = tpsp_os_firewall
-            __props__.__dict__["tpsp_os_version"] = tpsp_os_version
-            __props__.__dict__["tpsp_password_proctection_warning_trigger"] = tpsp_password_proctection_warning_trigger
-            __props__.__dict__["tpsp_realtime_url_check_mode"] = tpsp_realtime_url_check_mode
-            __props__.__dict__["tpsp_safe_browsing_protection_level"] = tpsp_safe_browsing_protection_level
-            __props__.__dict__["tpsp_screen_lock_secured"] = tpsp_screen_lock_secured
-            __props__.__dict__["tpsp_secure_boot_enabled"] = tpsp_secure_boot_enabled
-            __props__.__dict__["tpsp_site_isolation_enabled"] = tpsp_site_isolation_enabled
-            __props__.__dict__["tpsp_third_party_blocking_enabled"] = tpsp_third_party_blocking_enabled
-            __props__.__dict__["tpsp_windows_machine_domain"] = tpsp_windows_machine_domain
-            __props__.__dict__["tpsp_windows_user_domain"] = tpsp_windows_user_domain
             __props__.__dict__["created_by"] = None
-            __props__.__dict__["created_date"] = None
-            __props__.__dict__["last_update"] = None
             __props__.__dict__["last_updated_by"] = None
-            __props__.__dict__["platform"] = None
         super(DeviceAssuranceWindows, __self__).__init__(
             'okta:policy/deviceAssuranceWindows:DeviceAssuranceWindows',
             resource_name,
@@ -1166,35 +638,17 @@ class DeviceAssuranceWindows(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
-            created_date: pulumi.Input[Optional[_builtins.str]] = None,
-            disk_encryption_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            last_update: pulumi.Input[Optional[_builtins.str]] = None,
+            disk_encryption_type: pulumi.Input[Optional[Union['DeviceAssuranceWindowsDiskEncryptionTypeArgs', 'DeviceAssuranceWindowsDiskEncryptionTypeArgsDict', 'outputs.DeviceAssuranceWindowsDiskEncryptionType']]] = None,
+            display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            grace_period: pulumi.Input[Optional[Union['DeviceAssuranceWindowsGracePeriodArgs', 'DeviceAssuranceWindowsGracePeriodArgsDict', 'outputs.DeviceAssuranceWindowsGracePeriod']]] = None,
             last_updated_by: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            os_version: pulumi.Input[Optional[_builtins.str]] = None,
+            os_version: pulumi.Input[Optional[Union['DeviceAssuranceWindowsOsVersionArgs', 'DeviceAssuranceWindowsOsVersionArgsDict', 'outputs.DeviceAssuranceWindowsOsVersion']]] = None,
+            os_version_constraints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DeviceAssuranceWindowsOsVersionConstraintArgs', 'DeviceAssuranceWindowsOsVersionConstraintArgsDict', 'outputs.DeviceAssuranceWindowsOsVersionConstraint']]]]] = None,
             platform: pulumi.Input[Optional[_builtins.str]] = None,
-            screenlock_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            screen_lock_type: pulumi.Input[Optional[Union['DeviceAssuranceWindowsScreenLockTypeArgs', 'DeviceAssuranceWindowsScreenLockTypeArgsDict', 'outputs.DeviceAssuranceWindowsScreenLockType']]] = None,
             secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None,
-            third_party_signal_providers: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_browser_version: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_builtin_dns_client_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_chrome_remote_desktop_app_blocked: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_crowd_strike_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_crowd_strike_customer_id: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_device_enrollment_domain: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_disk_encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_key_trust_level: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_os_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_os_version: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_password_proctection_warning_trigger: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_realtime_url_check_mode: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_safe_browsing_protection_level: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_screen_lock_secured: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_secure_boot_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_site_isolation_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_third_party_blocking_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_windows_machine_domain: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_windows_user_domain: pulumi.Input[Optional[_builtins.str]] = None) -> 'DeviceAssuranceWindows':
+            third_party_signal_providers: pulumi.Input[Optional[Union['DeviceAssuranceWindowsThirdPartySignalProvidersArgs', 'DeviceAssuranceWindowsThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceWindowsThirdPartySignalProviders']]] = None) -> 'DeviceAssuranceWindows':
         """
         Get an existing DeviceAssuranceWindows resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -1202,176 +656,104 @@ class DeviceAssuranceWindows(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] created_by: Created by
-        :param pulumi.Input[_builtins.str] created_date: Created date
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_encryption_types: List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
-        :param pulumi.Input[_builtins.str] last_update: Last update
-        :param pulumi.Input[_builtins.str] last_updated_by: Last updated by
-        :param pulumi.Input[_builtins.str] name: Name of the device assurance policy.
-        :param pulumi.Input[_builtins.str] os_version: Minimum os version of the device in the device assurance policy.
-        :param pulumi.Input[_builtins.str] platform: Policy device assurance platform
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] screenlock_types: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
-        :param pulumi.Input[_builtins.bool] secure_hardware_present: Is the device secure with hardware in the device assurance policy.
-        :param pulumi.Input[_builtins.bool] third_party_signal_providers: Check to include third party signal provider
-        :param pulumi.Input[_builtins.str] tpsp_browser_version: Third party signal provider minimum browser version
-        :param pulumi.Input[_builtins.bool] tpsp_builtin_dns_client_enabled: Third party signal provider builtin dns client enable
-        :param pulumi.Input[_builtins.bool] tpsp_chrome_remote_desktop_app_blocked: Third party signal provider chrome remote desktop app blocked
-        :param pulumi.Input[_builtins.str] tpsp_crowd_strike_agent_id: Third party signal provider crowdstrike agent id
-        :param pulumi.Input[_builtins.str] tpsp_crowd_strike_customer_id: Third party signal provider crowdstrike user id
-        :param pulumi.Input[_builtins.str] tpsp_device_enrollment_domain: Third party signal provider device enrollment domain
-        :param pulumi.Input[_builtins.bool] tpsp_disk_encrypted: Third party signal provider disk encrypted
-        :param pulumi.Input[_builtins.str] tpsp_key_trust_level: Third party signal provider key trust level
-        :param pulumi.Input[_builtins.bool] tpsp_os_firewall: Third party signal provider os firewall
-        :param pulumi.Input[_builtins.str] tpsp_os_version: Third party signal provider minimum os version
-        :param pulumi.Input[_builtins.str] tpsp_password_proctection_warning_trigger: Third party signal provider password protection warning trigger
-        :param pulumi.Input[_builtins.bool] tpsp_realtime_url_check_mode: Third party signal provider realtime url check mode
-        :param pulumi.Input[_builtins.str] tpsp_safe_browsing_protection_level: Third party signal provider safe browsing protection level
-        :param pulumi.Input[_builtins.bool] tpsp_screen_lock_secured: Third party signal provider screen lock secure
-        :param pulumi.Input[_builtins.bool] tpsp_secure_boot_enabled: Third party signal provider secure boot enabled
-        :param pulumi.Input[_builtins.bool] tpsp_site_isolation_enabled: Third party signal provider site isolation enabled
-        :param pulumi.Input[_builtins.bool] tpsp_third_party_blocking_enabled: Third party signal provider third party blocking enabled
-        :param pulumi.Input[_builtins.str] tpsp_windows_machine_domain: Third party signal provider windows machine domain
-        :param pulumi.Input[_builtins.str] tpsp_windows_user_domain: Third party signal provider windows user domain
+        :param pulumi.Input[_builtins.str] created_by: CreatedBy
+        :param pulumi.Input[Union['DeviceAssuranceWindowsDiskEncryptionTypeArgs', 'DeviceAssuranceWindowsDiskEncryptionTypeArgsDict', 'outputs.DeviceAssuranceWindowsDiskEncryptionType']] disk_encryption_type: List of disk encryption type, can be `FULL`, `USER`
+        :param pulumi.Input[_builtins.str] display_remediation_mode: Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+        :param pulumi.Input[Union['DeviceAssuranceWindowsGracePeriodArgs', 'DeviceAssuranceWindowsGracePeriodArgsDict', 'outputs.DeviceAssuranceWindowsGracePeriod']] grace_period: Represents the Grace Period configuration for the device assurance policy
+        :param pulumi.Input[_builtins.str] last_updated_by: LastUpdatedBy
+        :param pulumi.Input[_builtins.str] name: Display name of the device assurance policy
+        :param pulumi.Input[Union['DeviceAssuranceWindowsOsVersionArgs', 'DeviceAssuranceWindowsOsVersionArgsDict', 'outputs.DeviceAssuranceWindowsOsVersion']] os_version: Current version of the operating system (maximum of four components in the versioning scheme)
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DeviceAssuranceWindowsOsVersionConstraintArgs', 'DeviceAssuranceWindowsOsVersionConstraintArgsDict', 'outputs.DeviceAssuranceWindowsOsVersionConstraint']]]] os_version_constraints: Specifies the OS version requirements.
+        :param pulumi.Input[_builtins.str] platform: Discriminator field identifying the variant type. Must be set to "WINDOWS".
+        :param pulumi.Input[Union['DeviceAssuranceWindowsScreenLockTypeArgs', 'DeviceAssuranceWindowsScreenLockTypeArgsDict', 'outputs.DeviceAssuranceWindowsScreenLockType']] screen_lock_type: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+        :param pulumi.Input[_builtins.bool] secure_hardware_present: Indicates if the device contains a secure hardware functionality
+        :param pulumi.Input[Union['DeviceAssuranceWindowsThirdPartySignalProvidersArgs', 'DeviceAssuranceWindowsThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceWindowsThirdPartySignalProviders']] third_party_signal_providers: Settings for third-party signal providers (based on the `WINDOWS` platform)
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _DeviceAssuranceWindowsState.__new__(_DeviceAssuranceWindowsState)
 
         __props__.__dict__["created_by"] = created_by
-        __props__.__dict__["created_date"] = created_date
-        __props__.__dict__["disk_encryption_types"] = disk_encryption_types
-        __props__.__dict__["last_update"] = last_update
+        __props__.__dict__["disk_encryption_type"] = disk_encryption_type
+        __props__.__dict__["display_remediation_mode"] = display_remediation_mode
+        __props__.__dict__["grace_period"] = grace_period
         __props__.__dict__["last_updated_by"] = last_updated_by
         __props__.__dict__["name"] = name
         __props__.__dict__["os_version"] = os_version
+        __props__.__dict__["os_version_constraints"] = os_version_constraints
         __props__.__dict__["platform"] = platform
-        __props__.__dict__["screenlock_types"] = screenlock_types
+        __props__.__dict__["screen_lock_type"] = screen_lock_type
         __props__.__dict__["secure_hardware_present"] = secure_hardware_present
         __props__.__dict__["third_party_signal_providers"] = third_party_signal_providers
-        __props__.__dict__["tpsp_browser_version"] = tpsp_browser_version
-        __props__.__dict__["tpsp_builtin_dns_client_enabled"] = tpsp_builtin_dns_client_enabled
-        __props__.__dict__["tpsp_chrome_remote_desktop_app_blocked"] = tpsp_chrome_remote_desktop_app_blocked
-        __props__.__dict__["tpsp_crowd_strike_agent_id"] = tpsp_crowd_strike_agent_id
-        __props__.__dict__["tpsp_crowd_strike_customer_id"] = tpsp_crowd_strike_customer_id
-        __props__.__dict__["tpsp_device_enrollment_domain"] = tpsp_device_enrollment_domain
-        __props__.__dict__["tpsp_disk_encrypted"] = tpsp_disk_encrypted
-        __props__.__dict__["tpsp_key_trust_level"] = tpsp_key_trust_level
-        __props__.__dict__["tpsp_os_firewall"] = tpsp_os_firewall
-        __props__.__dict__["tpsp_os_version"] = tpsp_os_version
-        __props__.__dict__["tpsp_password_proctection_warning_trigger"] = tpsp_password_proctection_warning_trigger
-        __props__.__dict__["tpsp_realtime_url_check_mode"] = tpsp_realtime_url_check_mode
-        __props__.__dict__["tpsp_safe_browsing_protection_level"] = tpsp_safe_browsing_protection_level
-        __props__.__dict__["tpsp_screen_lock_secured"] = tpsp_screen_lock_secured
-        __props__.__dict__["tpsp_secure_boot_enabled"] = tpsp_secure_boot_enabled
-        __props__.__dict__["tpsp_site_isolation_enabled"] = tpsp_site_isolation_enabled
-        __props__.__dict__["tpsp_third_party_blocking_enabled"] = tpsp_third_party_blocking_enabled
-        __props__.__dict__["tpsp_windows_machine_domain"] = tpsp_windows_machine_domain
-        __props__.__dict__["tpsp_windows_user_domain"] = tpsp_windows_user_domain
         return DeviceAssuranceWindows(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
-            created_date: pulumi.Input[Optional[_builtins.str]] = None,
-            disk_encryption_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            last_update: pulumi.Input[Optional[_builtins.str]] = None,
+            disk_encryption_type: pulumi.Input[Optional[Union['DeviceAssuranceWindowsDiskEncryptionTypeArgs', 'DeviceAssuranceWindowsDiskEncryptionTypeArgsDict', 'outputs.DeviceAssuranceWindowsDiskEncryptionType']]] = None,
+            display_remediation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            grace_period: pulumi.Input[Optional[Union['DeviceAssuranceWindowsGracePeriodArgs', 'DeviceAssuranceWindowsGracePeriodArgsDict', 'outputs.DeviceAssuranceWindowsGracePeriod']]] = None,
             last_updated_by: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            os_version: pulumi.Input[Optional[_builtins.str]] = None,
+            os_version: pulumi.Input[Optional[Union['DeviceAssuranceWindowsOsVersionArgs', 'DeviceAssuranceWindowsOsVersionArgsDict', 'outputs.DeviceAssuranceWindowsOsVersion']]] = None,
+            os_version_constraints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DeviceAssuranceWindowsOsVersionConstraintArgs', 'DeviceAssuranceWindowsOsVersionConstraintArgsDict', 'outputs.DeviceAssuranceWindowsOsVersionConstraint']]]]] = None,
             platform: pulumi.Input[Optional[_builtins.str]] = None,
-            screenlock_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            screen_lock_type: pulumi.Input[Optional[Union['DeviceAssuranceWindowsScreenLockTypeArgs', 'DeviceAssuranceWindowsScreenLockTypeArgsDict', 'outputs.DeviceAssuranceWindowsScreenLockType']]] = None,
             secure_hardware_present: pulumi.Input[Optional[_builtins.bool]] = None,
-            third_party_signal_providers: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_browser_version: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_builtin_dns_client_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_chrome_remote_desktop_app_blocked: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_crowd_strike_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_crowd_strike_customer_id: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_device_enrollment_domain: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_disk_encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_key_trust_level: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_os_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_os_version: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_password_proctection_warning_trigger: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_realtime_url_check_mode: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_safe_browsing_protection_level: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_screen_lock_secured: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_secure_boot_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_site_isolation_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_third_party_blocking_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            tpsp_windows_machine_domain: pulumi.Input[Optional[_builtins.str]] = None,
-            tpsp_windows_user_domain: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            third_party_signal_providers: pulumi.Input[Optional[Union['DeviceAssuranceWindowsThirdPartySignalProvidersArgs', 'DeviceAssuranceWindowsThirdPartySignalProvidersArgsDict', 'outputs.DeviceAssuranceWindowsThirdPartySignalProviders']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["createdBy"] = created_by
-        __props__["createdDate"] = created_date
-        __props__["diskEncryptionTypes"] = disk_encryption_types
-        __props__["lastUpdate"] = last_update
+        __props__["diskEncryptionType"] = disk_encryption_type
+        __props__["displayRemediationMode"] = display_remediation_mode
+        __props__["gracePeriod"] = grace_period
         __props__["lastUpdatedBy"] = last_updated_by
         __props__["name"] = name
         __props__["osVersion"] = os_version
+        __props__["osVersionConstraints"] = os_version_constraints
         __props__["platform"] = platform
-        __props__["screenlockTypes"] = screenlock_types
+        __props__["screenLockType"] = screen_lock_type
         __props__["secureHardwarePresent"] = secure_hardware_present
         __props__["thirdPartySignalProviders"] = third_party_signal_providers
-        __props__["tpspBrowserVersion"] = tpsp_browser_version
-        __props__["tpspBuiltinDnsClientEnabled"] = tpsp_builtin_dns_client_enabled
-        __props__["tpspChromeRemoteDesktopAppBlocked"] = tpsp_chrome_remote_desktop_app_blocked
-        __props__["tpspCrowdStrikeAgentId"] = tpsp_crowd_strike_agent_id
-        __props__["tpspCrowdStrikeCustomerId"] = tpsp_crowd_strike_customer_id
-        __props__["tpspDeviceEnrollmentDomain"] = tpsp_device_enrollment_domain
-        __props__["tpspDiskEncrypted"] = tpsp_disk_encrypted
-        __props__["tpspKeyTrustLevel"] = tpsp_key_trust_level
-        __props__["tpspOsFirewall"] = tpsp_os_firewall
-        __props__["tpspOsVersion"] = tpsp_os_version
-        __props__["tpspPasswordProctectionWarningTrigger"] = tpsp_password_proctection_warning_trigger
-        __props__["tpspRealtimeUrlCheckMode"] = tpsp_realtime_url_check_mode
-        __props__["tpspSafeBrowsingProtectionLevel"] = tpsp_safe_browsing_protection_level
-        __props__["tpspScreenLockSecured"] = tpsp_screen_lock_secured
-        __props__["tpspSecureBootEnabled"] = tpsp_secure_boot_enabled
-        __props__["tpspSiteIsolationEnabled"] = tpsp_site_isolation_enabled
-        __props__["tpspThirdPartyBlockingEnabled"] = tpsp_third_party_blocking_enabled
-        __props__["tpspWindowsMachineDomain"] = tpsp_windows_machine_domain
-        __props__["tpspWindowsUserDomain"] = tpsp_windows_user_domain
         return pulumi.runtime.exists_resource(None, 'okta:policy/deviceAssuranceWindows:DeviceAssuranceWindows', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="createdBy")
     def created_by(self) -> pulumi.Output[_builtins.str]:
         """
-        Created by
+        CreatedBy
         """
         return pulumi.get(self, "created_by")
 
     @_builtins.property
-    @pulumi.getter(name="createdDate")
-    def created_date(self) -> pulumi.Output[_builtins.str]:
+    @pulumi.getter(name="diskEncryptionType")
+    def disk_encryption_type(self) -> pulumi.Output[Optional['outputs.DeviceAssuranceWindowsDiskEncryptionType']]:
         """
-        Created date
+        List of disk encryption type, can be `FULL`, `USER`
         """
-        return pulumi.get(self, "created_date")
+        return pulumi.get(self, "disk_encryption_type")
 
     @_builtins.property
-    @pulumi.getter(name="diskEncryptionTypes")
-    def disk_encryption_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+    @pulumi.getter(name="displayRemediationMode")
+    def display_remediation_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
+        Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
         """
-        return pulumi.get(self, "disk_encryption_types")
+        return pulumi.get(self, "display_remediation_mode")
 
     @_builtins.property
-    @pulumi.getter(name="lastUpdate")
-    def last_update(self) -> pulumi.Output[_builtins.str]:
+    @pulumi.getter(name="gracePeriod")
+    def grace_period(self) -> pulumi.Output[Optional['outputs.DeviceAssuranceWindowsGracePeriod']]:
         """
-        Last update
+        Represents the Grace Period configuration for the device assurance policy
         """
-        return pulumi.get(self, "last_update")
+        return pulumi.get(self, "grace_period")
 
     @_builtins.property
     @pulumi.getter(name="lastUpdatedBy")
     def last_updated_by(self) -> pulumi.Output[_builtins.str]:
         """
-        Last updated by
+        LastUpdatedBy
         """
         return pulumi.get(self, "last_updated_by")
 
@@ -1379,199 +761,55 @@ class DeviceAssuranceWindows(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of the device assurance policy.
+        Display name of the device assurance policy
         """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="osVersion")
-    def os_version(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def os_version(self) -> pulumi.Output[Optional['outputs.DeviceAssuranceWindowsOsVersion']]:
         """
-        Minimum os version of the device in the device assurance policy.
+        Current version of the operating system (maximum of four components in the versioning scheme)
         """
         return pulumi.get(self, "os_version")
+
+    @_builtins.property
+    @pulumi.getter(name="osVersionConstraints")
+    def os_version_constraints(self) -> pulumi.Output[Optional[Sequence['outputs.DeviceAssuranceWindowsOsVersionConstraint']]]:
+        """
+        Specifies the OS version requirements.
+        """
+        return pulumi.get(self, "os_version_constraints")
 
     @_builtins.property
     @pulumi.getter
     def platform(self) -> pulumi.Output[_builtins.str]:
         """
-        Policy device assurance platform
+        Discriminator field identifying the variant type. Must be set to "WINDOWS".
         """
         return pulumi.get(self, "platform")
 
     @_builtins.property
-    @pulumi.getter(name="screenlockTypes")
-    def screenlock_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+    @pulumi.getter(name="screenLockType")
+    def screen_lock_type(self) -> pulumi.Output[Optional['outputs.DeviceAssuranceWindowsScreenLockType']]:
         """
         List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
         """
-        return pulumi.get(self, "screenlock_types")
+        return pulumi.get(self, "screen_lock_type")
 
     @_builtins.property
     @pulumi.getter(name="secureHardwarePresent")
     def secure_hardware_present(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Is the device secure with hardware in the device assurance policy.
+        Indicates if the device contains a secure hardware functionality
         """
         return pulumi.get(self, "secure_hardware_present")
 
     @_builtins.property
     @pulumi.getter(name="thirdPartySignalProviders")
-    def third_party_signal_providers(self) -> pulumi.Output[Optional[_builtins.bool]]:
+    def third_party_signal_providers(self) -> pulumi.Output[Optional['outputs.DeviceAssuranceWindowsThirdPartySignalProviders']]:
         """
-        Check to include third party signal provider
+        Settings for third-party signal providers (based on the `WINDOWS` platform)
         """
         return pulumi.get(self, "third_party_signal_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspBrowserVersion")
-    def tpsp_browser_version(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider minimum browser version
-        """
-        return pulumi.get(self, "tpsp_browser_version")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspBuiltinDnsClientEnabled")
-    def tpsp_builtin_dns_client_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider builtin dns client enable
-        """
-        return pulumi.get(self, "tpsp_builtin_dns_client_enabled")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspChromeRemoteDesktopAppBlocked")
-    def tpsp_chrome_remote_desktop_app_blocked(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider chrome remote desktop app blocked
-        """
-        return pulumi.get(self, "tpsp_chrome_remote_desktop_app_blocked")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspCrowdStrikeAgentId")
-    def tpsp_crowd_strike_agent_id(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider crowdstrike agent id
-        """
-        return pulumi.get(self, "tpsp_crowd_strike_agent_id")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspCrowdStrikeCustomerId")
-    def tpsp_crowd_strike_customer_id(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider crowdstrike user id
-        """
-        return pulumi.get(self, "tpsp_crowd_strike_customer_id")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspDeviceEnrollmentDomain")
-    def tpsp_device_enrollment_domain(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider device enrollment domain
-        """
-        return pulumi.get(self, "tpsp_device_enrollment_domain")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspDiskEncrypted")
-    def tpsp_disk_encrypted(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider disk encrypted
-        """
-        return pulumi.get(self, "tpsp_disk_encrypted")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspKeyTrustLevel")
-    def tpsp_key_trust_level(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider key trust level
-        """
-        return pulumi.get(self, "tpsp_key_trust_level")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspOsFirewall")
-    def tpsp_os_firewall(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider os firewall
-        """
-        return pulumi.get(self, "tpsp_os_firewall")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspOsVersion")
-    def tpsp_os_version(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider minimum os version
-        """
-        return pulumi.get(self, "tpsp_os_version")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspPasswordProctectionWarningTrigger")
-    def tpsp_password_proctection_warning_trigger(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider password protection warning trigger
-        """
-        return pulumi.get(self, "tpsp_password_proctection_warning_trigger")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspRealtimeUrlCheckMode")
-    def tpsp_realtime_url_check_mode(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider realtime url check mode
-        """
-        return pulumi.get(self, "tpsp_realtime_url_check_mode")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspSafeBrowsingProtectionLevel")
-    def tpsp_safe_browsing_protection_level(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider safe browsing protection level
-        """
-        return pulumi.get(self, "tpsp_safe_browsing_protection_level")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspScreenLockSecured")
-    def tpsp_screen_lock_secured(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider screen lock secure
-        """
-        return pulumi.get(self, "tpsp_screen_lock_secured")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspSecureBootEnabled")
-    def tpsp_secure_boot_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider secure boot enabled
-        """
-        return pulumi.get(self, "tpsp_secure_boot_enabled")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspSiteIsolationEnabled")
-    def tpsp_site_isolation_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider site isolation enabled
-        """
-        return pulumi.get(self, "tpsp_site_isolation_enabled")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspThirdPartyBlockingEnabled")
-    def tpsp_third_party_blocking_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
-        """
-        Third party signal provider third party blocking enabled
-        """
-        return pulumi.get(self, "tpsp_third_party_blocking_enabled")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspWindowsMachineDomain")
-    def tpsp_windows_machine_domain(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider windows machine domain
-        """
-        return pulumi.get(self, "tpsp_windows_machine_domain")
-
-    @_builtins.property
-    @pulumi.getter(name="tpspWindowsUserDomain")
-    def tpsp_windows_user_domain(self) -> pulumi.Output[Optional[_builtins.str]]:
-        """
-        Third party signal provider windows user domain
-        """
-        return pulumi.get(self, "tpsp_windows_user_domain")
 

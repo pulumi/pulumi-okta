@@ -35,6 +35,36 @@ export const getDefaultPolicy: typeof import("./getDefaultPolicy").getDefaultPol
 export const getDefaultPolicyOutput: typeof import("./getDefaultPolicy").getDefaultPolicyOutput = null as any;
 utilities.lazyLoad(exports, ["getDefaultPolicy","getDefaultPolicyOutput"], () => require("./getDefaultPolicy"));
 
+export { GetDeviceAssuranceAndroidArgs, GetDeviceAssuranceAndroidResult, GetDeviceAssuranceAndroidOutputArgs } from "./getDeviceAssuranceAndroid";
+export const getDeviceAssuranceAndroid: typeof import("./getDeviceAssuranceAndroid").getDeviceAssuranceAndroid = null as any;
+export const getDeviceAssuranceAndroidOutput: typeof import("./getDeviceAssuranceAndroid").getDeviceAssuranceAndroidOutput = null as any;
+utilities.lazyLoad(exports, ["getDeviceAssuranceAndroid","getDeviceAssuranceAndroidOutput"], () => require("./getDeviceAssuranceAndroid"));
+
+export { GetDeviceAssuranceChromeosArgs, GetDeviceAssuranceChromeosResult, GetDeviceAssuranceChromeosOutputArgs } from "./getDeviceAssuranceChromeos";
+export const getDeviceAssuranceChromeos: typeof import("./getDeviceAssuranceChromeos").getDeviceAssuranceChromeos = null as any;
+export const getDeviceAssuranceChromeosOutput: typeof import("./getDeviceAssuranceChromeos").getDeviceAssuranceChromeosOutput = null as any;
+utilities.lazyLoad(exports, ["getDeviceAssuranceChromeos","getDeviceAssuranceChromeosOutput"], () => require("./getDeviceAssuranceChromeos"));
+
+export { GetDeviceAssuranceIosArgs, GetDeviceAssuranceIosResult, GetDeviceAssuranceIosOutputArgs } from "./getDeviceAssuranceIos";
+export const getDeviceAssuranceIos: typeof import("./getDeviceAssuranceIos").getDeviceAssuranceIos = null as any;
+export const getDeviceAssuranceIosOutput: typeof import("./getDeviceAssuranceIos").getDeviceAssuranceIosOutput = null as any;
+utilities.lazyLoad(exports, ["getDeviceAssuranceIos","getDeviceAssuranceIosOutput"], () => require("./getDeviceAssuranceIos"));
+
+export { GetDeviceAssuranceMacosArgs, GetDeviceAssuranceMacosResult, GetDeviceAssuranceMacosOutputArgs } from "./getDeviceAssuranceMacos";
+export const getDeviceAssuranceMacos: typeof import("./getDeviceAssuranceMacos").getDeviceAssuranceMacos = null as any;
+export const getDeviceAssuranceMacosOutput: typeof import("./getDeviceAssuranceMacos").getDeviceAssuranceMacosOutput = null as any;
+utilities.lazyLoad(exports, ["getDeviceAssuranceMacos","getDeviceAssuranceMacosOutput"], () => require("./getDeviceAssuranceMacos"));
+
+export { GetDeviceAssuranceWindowsArgs, GetDeviceAssuranceWindowsResult, GetDeviceAssuranceWindowsOutputArgs } from "./getDeviceAssuranceWindows";
+export const getDeviceAssuranceWindows: typeof import("./getDeviceAssuranceWindows").getDeviceAssuranceWindows = null as any;
+export const getDeviceAssuranceWindowsOutput: typeof import("./getDeviceAssuranceWindows").getDeviceAssuranceWindowsOutput = null as any;
+utilities.lazyLoad(exports, ["getDeviceAssuranceWindows","getDeviceAssuranceWindowsOutput"], () => require("./getDeviceAssuranceWindows"));
+
+export { GetDeviceAssurancesArgs, GetDeviceAssurancesResult, GetDeviceAssurancesOutputArgs } from "./getDeviceAssurances";
+export const getDeviceAssurances: typeof import("./getDeviceAssurances").getDeviceAssurances = null as any;
+export const getDeviceAssurancesOutput: typeof import("./getDeviceAssurances").getDeviceAssurancesOutput = null as any;
+utilities.lazyLoad(exports, ["getDeviceAssurances","getDeviceAssurancesOutput"], () => require("./getDeviceAssurances"));
+
 export { GetPolicyArgs, GetPolicyResult, GetPolicyOutputArgs } from "./getPolicy";
 export const getPolicy: typeof import("./getPolicy").getPolicy = null as any;
 export const getPolicyOutput: typeof import("./getPolicy").getPolicyOutput = null as any;

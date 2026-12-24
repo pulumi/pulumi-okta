@@ -9,14 +9,74 @@ import com.pulumi.deployment.Deployment;
 import com.pulumi.deployment.InvokeOptions;
 import com.pulumi.deployment.InvokeOutputOptions;
 import com.pulumi.okta.Utilities;
+import com.pulumi.okta.inputs.GetA2aServersArgs;
+import com.pulumi.okta.inputs.GetA2aServersAuthorizationServerArgs;
+import com.pulumi.okta.inputs.GetA2aServersAuthorizationServerPlainArgs;
+import com.pulumi.okta.inputs.GetA2aServersAuthorizationServersArgs;
+import com.pulumi.okta.inputs.GetA2aServersAuthorizationServersPlainArgs;
+import com.pulumi.okta.inputs.GetA2aServersPlainArgs;
 import com.pulumi.okta.inputs.GetAdminRoleCustomArgs;
 import com.pulumi.okta.inputs.GetAdminRoleCustomPlainArgs;
+import com.pulumi.okta.inputs.GetAgentGatewayArgs;
+import com.pulumi.okta.inputs.GetAgentGatewayPlainArgs;
+import com.pulumi.okta.inputs.GetAgentGatewaysArgs;
+import com.pulumi.okta.inputs.GetAgentGatewaysAuthorizationServerArgs;
+import com.pulumi.okta.inputs.GetAgentGatewaysAuthorizationServerPlainArgs;
+import com.pulumi.okta.inputs.GetAgentGatewaysAuthorizationServersArgs;
+import com.pulumi.okta.inputs.GetAgentGatewaysAuthorizationServersPlainArgs;
+import com.pulumi.okta.inputs.GetAgentGatewaysPlainArgs;
+import com.pulumi.okta.inputs.GetAgentGatewaysToolArgs;
+import com.pulumi.okta.inputs.GetAgentGatewaysToolPlainArgs;
+import com.pulumi.okta.inputs.GetAgentGatewaysToolsArgs;
+import com.pulumi.okta.inputs.GetAgentGatewaysToolsPlainArgs;
+import com.pulumi.okta.inputs.GetAgentPoolArgs;
+import com.pulumi.okta.inputs.GetAgentPoolPlainArgs;
 import com.pulumi.okta.inputs.GetAgentPoolUpdateArgs;
 import com.pulumi.okta.inputs.GetAgentPoolUpdatePlainArgs;
+import com.pulumi.okta.inputs.GetAgentPoolsUpdatesSettingArgs;
+import com.pulumi.okta.inputs.GetAgentPoolsUpdatesSettingPlainArgs;
+import com.pulumi.okta.inputs.GetAiAgentArgs;
+import com.pulumi.okta.inputs.GetAiAgentPlainArgs;
+import com.pulumi.okta.inputs.GetAiAgentProviderArgs;
+import com.pulumi.okta.inputs.GetAiAgentProviderPlainArgs;
+import com.pulumi.okta.inputs.GetAiAgentProvidersArgs;
+import com.pulumi.okta.inputs.GetAiAgentProvidersPlainArgs;
+import com.pulumi.okta.inputs.GetAiAgentProvidersProfileMappingArgs;
+import com.pulumi.okta.inputs.GetAiAgentProvidersProfileMappingPlainArgs;
+import com.pulumi.okta.inputs.GetAiAgentProvidersStagingArgs;
+import com.pulumi.okta.inputs.GetAiAgentProvidersStagingPlainArgs;
+import com.pulumi.okta.inputs.GetAiAgentProvidersStagingStatArgs;
+import com.pulumi.okta.inputs.GetAiAgentProvidersStagingStatPlainArgs;
+import com.pulumi.okta.inputs.GetAiAgentProvidersStagingsArgs;
+import com.pulumi.okta.inputs.GetAiAgentProvidersStagingsPlainArgs;
+import com.pulumi.okta.inputs.GetAiAgentsArgs;
+import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwkEcArgs;
+import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwkEcPlainArgs;
+import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwkRsaArgs;
+import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwkRsaPlainArgs;
+import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwksArgs;
+import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwksPlainArgs;
+import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwksUriArgs;
+import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwksUriPlainArgs;
+import com.pulumi.okta.inputs.GetAiAgentsCredentialsPublicKeyModeArgs;
+import com.pulumi.okta.inputs.GetAiAgentsCredentialsPublicKeyModePlainArgs;
+import com.pulumi.okta.inputs.GetAiAgentsCredentialsSecretArgs;
+import com.pulumi.okta.inputs.GetAiAgentsCredentialsSecretPlainArgs;
+import com.pulumi.okta.inputs.GetAiAgentsPlainArgs;
+import com.pulumi.okta.inputs.GetAiAgentsSchemaDefaultArgs;
+import com.pulumi.okta.inputs.GetAiAgentsSchemaDefaultPlainArgs;
+import com.pulumi.okta.inputs.GetApiServerArgs;
+import com.pulumi.okta.inputs.GetApiServerPlainArgs;
+import com.pulumi.okta.inputs.GetApiServersArgs;
+import com.pulumi.okta.inputs.GetApiServersAuthorizationServersArgs;
+import com.pulumi.okta.inputs.GetApiServersAuthorizationServersPlainArgs;
+import com.pulumi.okta.inputs.GetApiServersPlainArgs;
 import com.pulumi.okta.inputs.GetApiServiceIntegrationArgs;
 import com.pulumi.okta.inputs.GetApiServiceIntegrationPlainArgs;
 import com.pulumi.okta.inputs.GetApiTokenArgs;
 import com.pulumi.okta.inputs.GetApiTokenPlainArgs;
+import com.pulumi.okta.inputs.GetApiTokensArgs;
+import com.pulumi.okta.inputs.GetApiTokensPlainArgs;
 import com.pulumi.okta.inputs.GetAppGroupAssignmentsArgs;
 import com.pulumi.okta.inputs.GetAppGroupAssignmentsPlainArgs;
 import com.pulumi.okta.inputs.GetAppSignonPolicyArgs;
@@ -24,39 +84,93 @@ import com.pulumi.okta.inputs.GetAppSignonPolicyPlainArgs;
 import com.pulumi.okta.inputs.GetAppUserAssignmentsArgs;
 import com.pulumi.okta.inputs.GetAppUserAssignmentsPlainArgs;
 import com.pulumi.okta.inputs.GetAppsArgs;
+import com.pulumi.okta.inputs.GetAppsInterclientAllowedAppArgs;
+import com.pulumi.okta.inputs.GetAppsInterclientAllowedAppPlainArgs;
+import com.pulumi.okta.inputs.GetAppsInterclientTargetAppArgs;
+import com.pulumi.okta.inputs.GetAppsInterclientTargetAppPlainArgs;
 import com.pulumi.okta.inputs.GetAppsPlainArgs;
 import com.pulumi.okta.inputs.GetAuthServerClaimArgs;
 import com.pulumi.okta.inputs.GetAuthServerClaimPlainArgs;
 import com.pulumi.okta.inputs.GetAuthServerClaimsArgs;
 import com.pulumi.okta.inputs.GetAuthServerClaimsPlainArgs;
+import com.pulumi.okta.inputs.GetAuthenticatorAaguidArgs;
+import com.pulumi.okta.inputs.GetAuthenticatorAaguidPlainArgs;
 import com.pulumi.okta.inputs.GetAuthenticatorArgs;
 import com.pulumi.okta.inputs.GetAuthenticatorMethodWebauthnArgs;
 import com.pulumi.okta.inputs.GetAuthenticatorMethodWebauthnPlainArgs;
 import com.pulumi.okta.inputs.GetAuthenticatorPlainArgs;
+import com.pulumi.okta.inputs.GetAuthenticatorTacArgs;
+import com.pulumi.okta.inputs.GetAuthenticatorTacPlainArgs;
 import com.pulumi.okta.inputs.GetAuthenticatorWebauthnCustomAaguidsArgs;
 import com.pulumi.okta.inputs.GetAuthenticatorWebauthnCustomAaguidsPlainArgs;
+import com.pulumi.okta.inputs.GetAuthorizationServerCredentialKeysArgs;
+import com.pulumi.okta.inputs.GetAuthorizationServerCredentialKeysPlainArgs;
+import com.pulumi.okta.inputs.GetAuthorizationServerPolicyRulesArgs;
+import com.pulumi.okta.inputs.GetAuthorizationServerPolicyRulesPlainArgs;
 import com.pulumi.okta.inputs.GetAuthorizationServersPoliciesRuleArgs;
 import com.pulumi.okta.inputs.GetAuthorizationServersPoliciesRulePlainArgs;
+import com.pulumi.okta.inputs.GetBehaviorAnomalousDeviceArgs;
+import com.pulumi.okta.inputs.GetBehaviorAnomalousDevicePlainArgs;
+import com.pulumi.okta.inputs.GetBehaviorAnomalousIpArgs;
+import com.pulumi.okta.inputs.GetBehaviorAnomalousIpPlainArgs;
+import com.pulumi.okta.inputs.GetBehaviorAnomalousLocationArgs;
+import com.pulumi.okta.inputs.GetBehaviorAnomalousLocationPlainArgs;
+import com.pulumi.okta.inputs.GetBehaviorNewAsnArgs;
+import com.pulumi.okta.inputs.GetBehaviorNewAsnPlainArgs;
+import com.pulumi.okta.inputs.GetBehaviorVelocityArgs;
+import com.pulumi.okta.inputs.GetBehaviorVelocityPlainArgs;
 import com.pulumi.okta.inputs.GetBehaviourArgs;
 import com.pulumi.okta.inputs.GetBehaviourPlainArgs;
 import com.pulumi.okta.inputs.GetBehavioursArgs;
 import com.pulumi.okta.inputs.GetBehavioursPlainArgs;
+import com.pulumi.okta.inputs.GetBotProtectionConfigurationArgs;
+import com.pulumi.okta.inputs.GetBotProtectionConfigurationPlainArgs;
 import com.pulumi.okta.inputs.GetBrandArgs;
 import com.pulumi.okta.inputs.GetBrandPlainArgs;
+import com.pulumi.okta.inputs.GetBrandsPagesSignOutCustomizedArgs;
+import com.pulumi.okta.inputs.GetBrandsPagesSignOutCustomizedPlainArgs;
+import com.pulumi.okta.inputs.GetBreachedCredentialProtectionConfigurationArgs;
+import com.pulumi.okta.inputs.GetBreachedCredentialProtectionConfigurationPlainArgs;
 import com.pulumi.okta.inputs.GetCampaignArgs;
 import com.pulumi.okta.inputs.GetCampaignPlainArgs;
 import com.pulumi.okta.inputs.GetCaptchaArgs;
 import com.pulumi.okta.inputs.GetCaptchaPlainArgs;
+import com.pulumi.okta.inputs.GetCaptchasArgs;
+import com.pulumi.okta.inputs.GetCaptchasPlainArgs;
 import com.pulumi.okta.inputs.GetCatalogEntryDefaultArgs;
 import com.pulumi.okta.inputs.GetCatalogEntryDefaultPlainArgs;
 import com.pulumi.okta.inputs.GetCatalogEntryUserAccessRequestFieldsArgs;
 import com.pulumi.okta.inputs.GetCatalogEntryUserAccessRequestFieldsPlainArgs;
+import com.pulumi.okta.inputs.GetClientAuthSettingArgs;
+import com.pulumi.okta.inputs.GetClientAuthSettingPlainArgs;
+import com.pulumi.okta.inputs.GetClientAuthSettingsArgs;
+import com.pulumi.okta.inputs.GetClientAuthSettingsPlainArgs;
+import com.pulumi.okta.inputs.GetCollectionArgs;
+import com.pulumi.okta.inputs.GetCollectionPlainArgs;
+import com.pulumi.okta.inputs.GetCollectionsArgs;
+import com.pulumi.okta.inputs.GetCollectionsAssignmentArgs;
+import com.pulumi.okta.inputs.GetCollectionsAssignmentPlainArgs;
+import com.pulumi.okta.inputs.GetCollectionsPlainArgs;
+import com.pulumi.okta.inputs.GetCollectionsResourceArgs;
+import com.pulumi.okta.inputs.GetCollectionsResourcePlainArgs;
+import com.pulumi.okta.inputs.GetConnectionArgs;
+import com.pulumi.okta.inputs.GetConnectionPlainArgs;
+import com.pulumi.okta.inputs.GetConnectionsArgs;
+import com.pulumi.okta.inputs.GetConnectionsPlainArgs;
 import com.pulumi.okta.inputs.GetDefaultSigninPageArgs;
 import com.pulumi.okta.inputs.GetDefaultSigninPagePlainArgs;
+import com.pulumi.okta.inputs.GetDelegationLinkArgs;
+import com.pulumi.okta.inputs.GetDelegationLinkPlainArgs;
+import com.pulumi.okta.inputs.GetDelegationLinksArgs;
+import com.pulumi.okta.inputs.GetDelegationLinksPlainArgs;
 import com.pulumi.okta.inputs.GetDeviceArgs;
-import com.pulumi.okta.inputs.GetDeviceAssurancePolicyArgs;
-import com.pulumi.okta.inputs.GetDeviceAssurancePolicyPlainArgs;
 import com.pulumi.okta.inputs.GetDevicePlainArgs;
+import com.pulumi.okta.inputs.GetDevicePostureCheckArgs;
+import com.pulumi.okta.inputs.GetDevicePostureCheckPlainArgs;
+import com.pulumi.okta.inputs.GetDevicePostureChecksArgs;
+import com.pulumi.okta.inputs.GetDevicePostureChecksDefaultArgs;
+import com.pulumi.okta.inputs.GetDevicePostureChecksDefaultPlainArgs;
+import com.pulumi.okta.inputs.GetDevicePostureChecksPlainArgs;
 import com.pulumi.okta.inputs.GetDomainArgs;
 import com.pulumi.okta.inputs.GetDomainPlainArgs;
 import com.pulumi.okta.inputs.GetEmailCustomizationArgs;
@@ -73,6 +187,8 @@ import com.pulumi.okta.inputs.GetEntitlementBundlePlainArgs;
 import com.pulumi.okta.inputs.GetEntitlementPlainArgs;
 import com.pulumi.okta.inputs.GetFeaturesArgs;
 import com.pulumi.okta.inputs.GetFeaturesPlainArgs;
+import com.pulumi.okta.inputs.GetFirstPartyAppSettingArgs;
+import com.pulumi.okta.inputs.GetFirstPartyAppSettingPlainArgs;
 import com.pulumi.okta.inputs.GetGroupsArgs;
 import com.pulumi.okta.inputs.GetGroupsPlainArgs;
 import com.pulumi.okta.inputs.GetHookKeyArgs;
@@ -93,14 +209,32 @@ import com.pulumi.okta.inputs.GetLabelArgs;
 import com.pulumi.okta.inputs.GetLabelPlainArgs;
 import com.pulumi.okta.inputs.GetLogStreamArgs;
 import com.pulumi.okta.inputs.GetLogStreamPlainArgs;
+import com.pulumi.okta.inputs.GetMcpServerArgs;
+import com.pulumi.okta.inputs.GetMcpServerPlainArgs;
+import com.pulumi.okta.inputs.GetMcpServersArgs;
+import com.pulumi.okta.inputs.GetMcpServersAuthorizationServerArgs;
+import com.pulumi.okta.inputs.GetMcpServersAuthorizationServerPlainArgs;
+import com.pulumi.okta.inputs.GetMcpServersAuthorizationServersArgs;
+import com.pulumi.okta.inputs.GetMcpServersAuthorizationServersPlainArgs;
+import com.pulumi.okta.inputs.GetMcpServersMetadataDiscoveriesArgs;
+import com.pulumi.okta.inputs.GetMcpServersMetadataDiscoveriesPlainArgs;
+import com.pulumi.okta.inputs.GetMcpServersMetadataDiscoveryArgs;
+import com.pulumi.okta.inputs.GetMcpServersMetadataDiscoveryPlainArgs;
+import com.pulumi.okta.inputs.GetMcpServersPlainArgs;
+import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+import com.pulumi.okta.inputs.GetMcpServersToolPlainArgs;
+import com.pulumi.okta.inputs.GetMcpServersToolsArgs;
+import com.pulumi.okta.inputs.GetMcpServersToolsPlainArgs;
 import com.pulumi.okta.inputs.GetNetworkZoneArgs;
 import com.pulumi.okta.inputs.GetNetworkZonePlainArgs;
 import com.pulumi.okta.inputs.GetOauthAuthorizationServerArgs;
 import com.pulumi.okta.inputs.GetOauthAuthorizationServerPlainArgs;
+import com.pulumi.okta.inputs.GetOrgArgs;
 import com.pulumi.okta.inputs.GetOrgCaptchaArgs;
 import com.pulumi.okta.inputs.GetOrgCaptchaPlainArgs;
 import com.pulumi.okta.inputs.GetOrgMetadataArgs;
 import com.pulumi.okta.inputs.GetOrgMetadataPlainArgs;
+import com.pulumi.okta.inputs.GetOrgPlainArgs;
 import com.pulumi.okta.inputs.GetPrincipalEntitlementsArgs;
 import com.pulumi.okta.inputs.GetPrincipalEntitlementsPlainArgs;
 import com.pulumi.okta.inputs.GetPrincipalRateLimitsArgs;
@@ -111,6 +245,8 @@ import com.pulumi.okta.inputs.GetPushGroupsArgs;
 import com.pulumi.okta.inputs.GetPushGroupsPlainArgs;
 import com.pulumi.okta.inputs.GetPushProviderArgs;
 import com.pulumi.okta.inputs.GetPushProviderPlainArgs;
+import com.pulumi.okta.inputs.GetPushProvidersArgs;
+import com.pulumi.okta.inputs.GetPushProvidersPlainArgs;
 import com.pulumi.okta.inputs.GetRealmArgs;
 import com.pulumi.okta.inputs.GetRealmAssignmentArgs;
 import com.pulumi.okta.inputs.GetRealmAssignmentPlainArgs;
@@ -155,30 +291,88 @@ import com.pulumi.okta.inputs.GetUiSchemaArgs;
 import com.pulumi.okta.inputs.GetUiSchemaPlainArgs;
 import com.pulumi.okta.inputs.GetUserSecurityQuestionsArgs;
 import com.pulumi.okta.inputs.GetUserSecurityQuestionsPlainArgs;
+import com.pulumi.okta.outputs.GetA2aServersAuthorizationServerResult;
+import com.pulumi.okta.outputs.GetA2aServersAuthorizationServersResult;
+import com.pulumi.okta.outputs.GetA2aServersResult;
 import com.pulumi.okta.outputs.GetAdminRoleCustomResult;
+import com.pulumi.okta.outputs.GetAgentGatewayResult;
+import com.pulumi.okta.outputs.GetAgentGatewaysAuthorizationServerResult;
+import com.pulumi.okta.outputs.GetAgentGatewaysAuthorizationServersResult;
+import com.pulumi.okta.outputs.GetAgentGatewaysResult;
+import com.pulumi.okta.outputs.GetAgentGatewaysToolResult;
+import com.pulumi.okta.outputs.GetAgentGatewaysToolsResult;
+import com.pulumi.okta.outputs.GetAgentPoolResult;
 import com.pulumi.okta.outputs.GetAgentPoolUpdateResult;
+import com.pulumi.okta.outputs.GetAgentPoolsUpdatesSettingResult;
+import com.pulumi.okta.outputs.GetAiAgentProviderResult;
+import com.pulumi.okta.outputs.GetAiAgentProvidersProfileMappingResult;
+import com.pulumi.okta.outputs.GetAiAgentProvidersResult;
+import com.pulumi.okta.outputs.GetAiAgentProvidersStagingResult;
+import com.pulumi.okta.outputs.GetAiAgentProvidersStagingStatResult;
+import com.pulumi.okta.outputs.GetAiAgentProvidersStagingsResult;
+import com.pulumi.okta.outputs.GetAiAgentResult;
+import com.pulumi.okta.outputs.GetAiAgentsCredentialsJwkEcResult;
+import com.pulumi.okta.outputs.GetAiAgentsCredentialsJwkRsaResult;
+import com.pulumi.okta.outputs.GetAiAgentsCredentialsJwksResult;
+import com.pulumi.okta.outputs.GetAiAgentsCredentialsJwksUriResult;
+import com.pulumi.okta.outputs.GetAiAgentsCredentialsPublicKeyModeResult;
+import com.pulumi.okta.outputs.GetAiAgentsCredentialsSecretResult;
+import com.pulumi.okta.outputs.GetAiAgentsResult;
+import com.pulumi.okta.outputs.GetAiAgentsSchemaDefaultResult;
+import com.pulumi.okta.outputs.GetApiServerResult;
+import com.pulumi.okta.outputs.GetApiServersAuthorizationServersResult;
+import com.pulumi.okta.outputs.GetApiServersResult;
 import com.pulumi.okta.outputs.GetApiServiceIntegrationResult;
 import com.pulumi.okta.outputs.GetApiTokenResult;
+import com.pulumi.okta.outputs.GetApiTokensResult;
 import com.pulumi.okta.outputs.GetAppGroupAssignmentsResult;
 import com.pulumi.okta.outputs.GetAppSignonPolicyResult;
 import com.pulumi.okta.outputs.GetAppUserAssignmentsResult;
+import com.pulumi.okta.outputs.GetAppsInterclientAllowedAppResult;
+import com.pulumi.okta.outputs.GetAppsInterclientTargetAppResult;
 import com.pulumi.okta.outputs.GetAppsResult;
 import com.pulumi.okta.outputs.GetAuthServerClaimResult;
 import com.pulumi.okta.outputs.GetAuthServerClaimsResult;
+import com.pulumi.okta.outputs.GetAuthenticatorAaguidResult;
 import com.pulumi.okta.outputs.GetAuthenticatorMethodWebauthnResult;
 import com.pulumi.okta.outputs.GetAuthenticatorResult;
+import com.pulumi.okta.outputs.GetAuthenticatorSettingResult;
+import com.pulumi.okta.outputs.GetAuthenticatorTacResult;
 import com.pulumi.okta.outputs.GetAuthenticatorWebauthnCustomAaguidsResult;
+import com.pulumi.okta.outputs.GetAuthorizationServerCredentialKeysResult;
+import com.pulumi.okta.outputs.GetAuthorizationServerPolicyRulesResult;
 import com.pulumi.okta.outputs.GetAuthorizationServersPoliciesRuleResult;
+import com.pulumi.okta.outputs.GetBehaviorAnomalousDeviceResult;
+import com.pulumi.okta.outputs.GetBehaviorAnomalousIpResult;
+import com.pulumi.okta.outputs.GetBehaviorAnomalousLocationResult;
+import com.pulumi.okta.outputs.GetBehaviorNewAsnResult;
+import com.pulumi.okta.outputs.GetBehaviorVelocityResult;
 import com.pulumi.okta.outputs.GetBehaviourResult;
 import com.pulumi.okta.outputs.GetBehavioursResult;
+import com.pulumi.okta.outputs.GetBotProtectionConfigurationResult;
 import com.pulumi.okta.outputs.GetBrandResult;
+import com.pulumi.okta.outputs.GetBrandsPagesSignOutCustomizedResult;
 import com.pulumi.okta.outputs.GetBrandsResult;
+import com.pulumi.okta.outputs.GetBreachedCredentialProtectionConfigurationResult;
 import com.pulumi.okta.outputs.GetCampaignResult;
 import com.pulumi.okta.outputs.GetCaptchaResult;
+import com.pulumi.okta.outputs.GetCaptchasResult;
 import com.pulumi.okta.outputs.GetCatalogEntryDefaultResult;
 import com.pulumi.okta.outputs.GetCatalogEntryUserAccessRequestFieldsResult;
+import com.pulumi.okta.outputs.GetClientAuthSettingResult;
+import com.pulumi.okta.outputs.GetClientAuthSettingsResult;
+import com.pulumi.okta.outputs.GetCollectionResult;
+import com.pulumi.okta.outputs.GetCollectionsAssignmentResult;
+import com.pulumi.okta.outputs.GetCollectionsResourceResult;
+import com.pulumi.okta.outputs.GetCollectionsResult;
+import com.pulumi.okta.outputs.GetConnectionResult;
+import com.pulumi.okta.outputs.GetConnectionsResult;
 import com.pulumi.okta.outputs.GetDefaultSigninPageResult;
-import com.pulumi.okta.outputs.GetDeviceAssurancePolicyResult;
+import com.pulumi.okta.outputs.GetDelegationLinkResult;
+import com.pulumi.okta.outputs.GetDelegationLinksResult;
+import com.pulumi.okta.outputs.GetDevicePostureCheckResult;
+import com.pulumi.okta.outputs.GetDevicePostureChecksDefaultResult;
+import com.pulumi.okta.outputs.GetDevicePostureChecksResult;
 import com.pulumi.okta.outputs.GetDeviceResult;
 import com.pulumi.okta.outputs.GetDomainResult;
 import com.pulumi.okta.outputs.GetEmailCustomizationResult;
@@ -189,6 +383,7 @@ import com.pulumi.okta.outputs.GetEntitlementBundleResult;
 import com.pulumi.okta.outputs.GetEntitlementResult;
 import com.pulumi.okta.outputs.GetEntityRiskPolicyResult;
 import com.pulumi.okta.outputs.GetFeaturesResult;
+import com.pulumi.okta.outputs.GetFirstPartyAppSettingResult;
 import com.pulumi.okta.outputs.GetGroupsResult;
 import com.pulumi.okta.outputs.GetHookKeyResult;
 import com.pulumi.okta.outputs.GetIamAssigneesUserResult;
@@ -199,16 +394,26 @@ import com.pulumi.okta.outputs.GetIdentitySourceSessionsResult;
 import com.pulumi.okta.outputs.GetIdentitySourceUsersResult;
 import com.pulumi.okta.outputs.GetLabelResult;
 import com.pulumi.okta.outputs.GetLogStreamResult;
+import com.pulumi.okta.outputs.GetMcpServerResult;
+import com.pulumi.okta.outputs.GetMcpServersAuthorizationServerResult;
+import com.pulumi.okta.outputs.GetMcpServersAuthorizationServersResult;
+import com.pulumi.okta.outputs.GetMcpServersMetadataDiscoveriesResult;
+import com.pulumi.okta.outputs.GetMcpServersMetadataDiscoveryResult;
+import com.pulumi.okta.outputs.GetMcpServersResult;
+import com.pulumi.okta.outputs.GetMcpServersToolResult;
+import com.pulumi.okta.outputs.GetMcpServersToolsResult;
 import com.pulumi.okta.outputs.GetNetworkZoneResult;
 import com.pulumi.okta.outputs.GetOauthAuthorizationServerResult;
 import com.pulumi.okta.outputs.GetOrgCaptchaResult;
 import com.pulumi.okta.outputs.GetOrgMetadataResult;
+import com.pulumi.okta.outputs.GetOrgResult;
 import com.pulumi.okta.outputs.GetPostAuthSessionPolicyResult;
 import com.pulumi.okta.outputs.GetPrincipalEntitlementsResult;
 import com.pulumi.okta.outputs.GetPrincipalRateLimitsResult;
 import com.pulumi.okta.outputs.GetPushGroupResult;
 import com.pulumi.okta.outputs.GetPushGroupsResult;
 import com.pulumi.okta.outputs.GetPushProviderResult;
+import com.pulumi.okta.outputs.GetPushProvidersResult;
 import com.pulumi.okta.outputs.GetRateLimitAdminNotificationSettingsResult;
 import com.pulumi.okta.outputs.GetRateLimitWarningThresholdPercentageResult;
 import com.pulumi.okta.outputs.GetRealmAssignmentResult;
@@ -238,6 +443,319 @@ import com.pulumi.resources.InvokeArgs;
 import java.util.concurrent.CompletableFuture;
 
 public final class OktaFunctions {
+    /**
+     * Lists the Agent-to-Agent (A2A) servers registered in the org, optionally filtered with a search expression on the resource URL. Every page of results is read, and items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetA2aServersResult> getA2aServers() {
+        return getA2aServers(GetA2aServersArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the Agent-to-Agent (A2A) servers registered in the org, optionally filtered with a search expression on the resource URL. Every page of results is read, and items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetA2aServersResult> getA2aServersPlain() {
+        return getA2aServersPlain(GetA2aServersPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the Agent-to-Agent (A2A) servers registered in the org, optionally filtered with a search expression on the resource URL. Every page of results is read, and items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetA2aServersResult> getA2aServers(GetA2aServersArgs args) {
+        return getA2aServers(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the Agent-to-Agent (A2A) servers registered in the org, optionally filtered with a search expression on the resource URL. Every page of results is read, and items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetA2aServersResult> getA2aServersPlain(GetA2aServersPlainArgs args) {
+        return getA2aServersPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the Agent-to-Agent (A2A) servers registered in the org, optionally filtered with a search expression on the resource URL. Every page of results is read, and items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetA2aServersResult> getA2aServers(GetA2aServersArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getA2aServers:getA2aServers", TypeShape.of(GetA2aServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the Agent-to-Agent (A2A) servers registered in the org, optionally filtered with a search expression on the resource URL. Every page of results is read, and items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetA2aServersResult> getA2aServers(GetA2aServersArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getA2aServers:getA2aServers", TypeShape.of(GetA2aServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the Agent-to-Agent (A2A) servers registered in the org, optionally filtered with a search expression on the resource URL. Every page of results is read, and items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetA2aServersResult> getA2aServersPlain(GetA2aServersPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getA2aServers:getA2aServers", TypeShape.of(GetA2aServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the link between an Okta Agent-to-Agent (A2A) server and an authorization server, by the authorization server&#39;s ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetA2aServersAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getA2aServersAuthorizationServer(GetA2aServersAuthorizationServerArgs.builder()
+     *             .id("<authorization-server-id>")
+     *             .a2aServerId("<a2a-server-id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetA2aServersAuthorizationServerResult> getA2aServersAuthorizationServer(GetA2aServersAuthorizationServerArgs args) {
+        return getA2aServersAuthorizationServer(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the link between an Okta Agent-to-Agent (A2A) server and an authorization server, by the authorization server&#39;s ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetA2aServersAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getA2aServersAuthorizationServer(GetA2aServersAuthorizationServerArgs.builder()
+     *             .id("<authorization-server-id>")
+     *             .a2aServerId("<a2a-server-id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetA2aServersAuthorizationServerResult> getA2aServersAuthorizationServerPlain(GetA2aServersAuthorizationServerPlainArgs args) {
+        return getA2aServersAuthorizationServerPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the link between an Okta Agent-to-Agent (A2A) server and an authorization server, by the authorization server&#39;s ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetA2aServersAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getA2aServersAuthorizationServer(GetA2aServersAuthorizationServerArgs.builder()
+     *             .id("<authorization-server-id>")
+     *             .a2aServerId("<a2a-server-id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetA2aServersAuthorizationServerResult> getA2aServersAuthorizationServer(GetA2aServersAuthorizationServerArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getA2aServersAuthorizationServer:getA2aServersAuthorizationServer", TypeShape.of(GetA2aServersAuthorizationServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the link between an Okta Agent-to-Agent (A2A) server and an authorization server, by the authorization server&#39;s ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetA2aServersAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getA2aServersAuthorizationServer(GetA2aServersAuthorizationServerArgs.builder()
+     *             .id("<authorization-server-id>")
+     *             .a2aServerId("<a2a-server-id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetA2aServersAuthorizationServerResult> getA2aServersAuthorizationServer(GetA2aServersAuthorizationServerArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getA2aServersAuthorizationServer:getA2aServersAuthorizationServer", TypeShape.of(GetA2aServersAuthorizationServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the link between an Okta Agent-to-Agent (A2A) server and an authorization server, by the authorization server&#39;s ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetA2aServersAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getA2aServersAuthorizationServer(GetA2aServersAuthorizationServerArgs.builder()
+     *             .id("<authorization-server-id>")
+     *             .a2aServerId("<a2a-server-id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetA2aServersAuthorizationServerResult> getA2aServersAuthorizationServerPlain(GetA2aServersAuthorizationServerPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getA2aServersAuthorizationServer:getA2aServersAuthorizationServer", TypeShape.of(GetA2aServersAuthorizationServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the authorization servers linked to an Agent-to-Agent (A2A) server, optionally filtered by status. Every page of results is read. To read one link, use `okta.A2aServersAuthorizationServer`; to create one, use the `okta.A2aServersAuthorizationServer` resource.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetA2aServersAuthorizationServersResult> getA2aServersAuthorizationServers(GetA2aServersAuthorizationServersArgs args) {
+        return getA2aServersAuthorizationServers(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the authorization servers linked to an Agent-to-Agent (A2A) server, optionally filtered by status. Every page of results is read. To read one link, use `okta.A2aServersAuthorizationServer`; to create one, use the `okta.A2aServersAuthorizationServer` resource.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetA2aServersAuthorizationServersResult> getA2aServersAuthorizationServersPlain(GetA2aServersAuthorizationServersPlainArgs args) {
+        return getA2aServersAuthorizationServersPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the authorization servers linked to an Agent-to-Agent (A2A) server, optionally filtered by status. Every page of results is read. To read one link, use `okta.A2aServersAuthorizationServer`; to create one, use the `okta.A2aServersAuthorizationServer` resource.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetA2aServersAuthorizationServersResult> getA2aServersAuthorizationServers(GetA2aServersAuthorizationServersArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getA2aServersAuthorizationServers:getA2aServersAuthorizationServers", TypeShape.of(GetA2aServersAuthorizationServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the authorization servers linked to an Agent-to-Agent (A2A) server, optionally filtered by status. Every page of results is read. To read one link, use `okta.A2aServersAuthorizationServer`; to create one, use the `okta.A2aServersAuthorizationServer` resource.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetA2aServersAuthorizationServersResult> getA2aServersAuthorizationServers(GetA2aServersAuthorizationServersArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getA2aServersAuthorizationServers:getA2aServersAuthorizationServers", TypeShape.of(GetA2aServersAuthorizationServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the authorization servers linked to an Agent-to-Agent (A2A) server, optionally filtered by status. Every page of results is read. To read one link, use `okta.A2aServersAuthorizationServer`; to create one, use the `okta.A2aServersAuthorizationServer` resource.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetA2aServersAuthorizationServersResult> getA2aServersAuthorizationServersPlain(GetA2aServersAuthorizationServersPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getA2aServersAuthorizationServers:getA2aServersAuthorizationServers", TypeShape.of(GetA2aServersAuthorizationServersResult.class), args, Utilities.withVersion(options));
+    }
     /**
      * Use this data source to retrieve a custom admin role from Okta.
      * 
@@ -437,6 +955,1206 @@ public final class OktaFunctions {
      */
     public static CompletableFuture<GetAdminRoleCustomResult> getAdminRoleCustomPlain(GetAdminRoleCustomPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("okta:index/getAdminRoleCustom:getAdminRoleCustom", TypeShape.of(GetAdminRoleCustomResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves an agent gateway by its unique identifier. Agent gateways are communication bridges used to facilitate secure connections between AI agents and Okta systems.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewayArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAgentGateway(GetAgentGatewayArgs.builder()
+     *             .id("agw_abc123def456")
+     *             .build());
+     * 
+     *         ctx.export("gatewayStatus", example.status());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAgentGatewayResult> getAgentGateway(GetAgentGatewayArgs args) {
+        return getAgentGateway(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves an agent gateway by its unique identifier. Agent gateways are communication bridges used to facilitate secure connections between AI agents and Okta systems.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewayArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAgentGateway(GetAgentGatewayArgs.builder()
+     *             .id("agw_abc123def456")
+     *             .build());
+     * 
+     *         ctx.export("gatewayStatus", example.status());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAgentGatewayResult> getAgentGatewayPlain(GetAgentGatewayPlainArgs args) {
+        return getAgentGatewayPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves an agent gateway by its unique identifier. Agent gateways are communication bridges used to facilitate secure connections between AI agents and Okta systems.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewayArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAgentGateway(GetAgentGatewayArgs.builder()
+     *             .id("agw_abc123def456")
+     *             .build());
+     * 
+     *         ctx.export("gatewayStatus", example.status());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAgentGatewayResult> getAgentGateway(GetAgentGatewayArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentGateway:getAgentGateway", TypeShape.of(GetAgentGatewayResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves an agent gateway by its unique identifier. Agent gateways are communication bridges used to facilitate secure connections between AI agents and Okta systems.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewayArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAgentGateway(GetAgentGatewayArgs.builder()
+     *             .id("agw_abc123def456")
+     *             .build());
+     * 
+     *         ctx.export("gatewayStatus", example.status());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAgentGatewayResult> getAgentGateway(GetAgentGatewayArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentGateway:getAgentGateway", TypeShape.of(GetAgentGatewayResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves an agent gateway by its unique identifier. Agent gateways are communication bridges used to facilitate secure connections between AI agents and Okta systems.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewayArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAgentGateway(GetAgentGatewayArgs.builder()
+     *             .id("agw_abc123def456")
+     *             .build());
+     * 
+     *         ctx.export("gatewayStatus", example.status());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAgentGatewayResult> getAgentGatewayPlain(GetAgentGatewayPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAgentGateway:getAgentGateway", TypeShape.of(GetAgentGatewayResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the agent gateways registered in the org, optionally filtered by status or display name. Every page of results is read, and items are sorted by `id`. To read a single agent gateway, use `okta.AgentGateway`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentGatewaysResult> getAgentGateways() {
+        return getAgentGateways(GetAgentGatewaysArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the agent gateways registered in the org, optionally filtered by status or display name. Every page of results is read, and items are sorted by `id`. To read a single agent gateway, use `okta.AgentGateway`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAgentGatewaysResult> getAgentGatewaysPlain() {
+        return getAgentGatewaysPlain(GetAgentGatewaysPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the agent gateways registered in the org, optionally filtered by status or display name. Every page of results is read, and items are sorted by `id`. To read a single agent gateway, use `okta.AgentGateway`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentGatewaysResult> getAgentGateways(GetAgentGatewaysArgs args) {
+        return getAgentGateways(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the agent gateways registered in the org, optionally filtered by status or display name. Every page of results is read, and items are sorted by `id`. To read a single agent gateway, use `okta.AgentGateway`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAgentGatewaysResult> getAgentGatewaysPlain(GetAgentGatewaysPlainArgs args) {
+        return getAgentGatewaysPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the agent gateways registered in the org, optionally filtered by status or display name. Every page of results is read, and items are sorted by `id`. To read a single agent gateway, use `okta.AgentGateway`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentGatewaysResult> getAgentGateways(GetAgentGatewaysArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentGateways:getAgentGateways", TypeShape.of(GetAgentGatewaysResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the agent gateways registered in the org, optionally filtered by status or display name. Every page of results is read, and items are sorted by `id`. To read a single agent gateway, use `okta.AgentGateway`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentGatewaysResult> getAgentGateways(GetAgentGatewaysArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentGateways:getAgentGateways", TypeShape.of(GetAgentGatewaysResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the agent gateways registered in the org, optionally filtered by status or display name. Every page of results is read, and items are sorted by `id`. To read a single agent gateway, use `okta.AgentGateway`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAgentGatewaysResult> getAgentGatewaysPlain(GetAgentGatewaysPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAgentGateways:getAgentGateways", TypeShape.of(GetAgentGatewaysResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a specific authorization server that is linked to an agent gateway by ID. Authorization servers define the OAuth 2.0 endpoints and credentials needed for agent authentication.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewaysAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAgentGatewaysAuthorizationServer(GetAgentGatewaysAuthorizationServerArgs.builder()
+     *             .id("as_abc123def456")
+     *             .agentGatewayId("agw_xyz789")
+     *             .build());
+     * 
+     *         ctx.export("authorizationServer", Map.ofEntries(
+     *             Map.entry("id", example.id()),
+     *             Map.entry("issuer", example.issuer()),
+     *             Map.entry("status", example.status())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Example: Check Authorization Server Status
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewaysAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var gatewayId = config.require("gatewayId");
+     *         final var authServerId = config.require("authServerId");
+     *         final var check = OktaFunctions.getAgentGatewaysAuthorizationServer(GetAgentGatewaysAuthorizationServerArgs.builder()
+     *             .id(authServerId)
+     *             .agentGatewayId(gatewayId)
+     *             .build());
+     * 
+     *         final var isActive = check.status() == "ACTIVE";
+     * 
+     *         ctx.export("authServerStatus", Map.ofEntries(
+     *             Map.entry("id", check.id()),
+     *             Map.entry("active", isActive),
+     *             Map.entry("lastUpdated", check.lastUpdated())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source retrieves authorization servers linked to a specific agent gateway
+     * - Authorization servers must be in an `ACTIVE` state to authenticate agents
+     * - The metadata block contains OAuth 2.0 configuration details needed for credential exchanges
+     * - Use the ORN field to reference the authorization server in other Okta resources
+     * 
+     */
+    public static Output<GetAgentGatewaysAuthorizationServerResult> getAgentGatewaysAuthorizationServer(GetAgentGatewaysAuthorizationServerArgs args) {
+        return getAgentGatewaysAuthorizationServer(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a specific authorization server that is linked to an agent gateway by ID. Authorization servers define the OAuth 2.0 endpoints and credentials needed for agent authentication.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewaysAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAgentGatewaysAuthorizationServer(GetAgentGatewaysAuthorizationServerArgs.builder()
+     *             .id("as_abc123def456")
+     *             .agentGatewayId("agw_xyz789")
+     *             .build());
+     * 
+     *         ctx.export("authorizationServer", Map.ofEntries(
+     *             Map.entry("id", example.id()),
+     *             Map.entry("issuer", example.issuer()),
+     *             Map.entry("status", example.status())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Example: Check Authorization Server Status
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewaysAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var gatewayId = config.require("gatewayId");
+     *         final var authServerId = config.require("authServerId");
+     *         final var check = OktaFunctions.getAgentGatewaysAuthorizationServer(GetAgentGatewaysAuthorizationServerArgs.builder()
+     *             .id(authServerId)
+     *             .agentGatewayId(gatewayId)
+     *             .build());
+     * 
+     *         final var isActive = check.status() == "ACTIVE";
+     * 
+     *         ctx.export("authServerStatus", Map.ofEntries(
+     *             Map.entry("id", check.id()),
+     *             Map.entry("active", isActive),
+     *             Map.entry("lastUpdated", check.lastUpdated())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source retrieves authorization servers linked to a specific agent gateway
+     * - Authorization servers must be in an `ACTIVE` state to authenticate agents
+     * - The metadata block contains OAuth 2.0 configuration details needed for credential exchanges
+     * - Use the ORN field to reference the authorization server in other Okta resources
+     * 
+     */
+    public static CompletableFuture<GetAgentGatewaysAuthorizationServerResult> getAgentGatewaysAuthorizationServerPlain(GetAgentGatewaysAuthorizationServerPlainArgs args) {
+        return getAgentGatewaysAuthorizationServerPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a specific authorization server that is linked to an agent gateway by ID. Authorization servers define the OAuth 2.0 endpoints and credentials needed for agent authentication.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewaysAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAgentGatewaysAuthorizationServer(GetAgentGatewaysAuthorizationServerArgs.builder()
+     *             .id("as_abc123def456")
+     *             .agentGatewayId("agw_xyz789")
+     *             .build());
+     * 
+     *         ctx.export("authorizationServer", Map.ofEntries(
+     *             Map.entry("id", example.id()),
+     *             Map.entry("issuer", example.issuer()),
+     *             Map.entry("status", example.status())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Example: Check Authorization Server Status
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewaysAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var gatewayId = config.require("gatewayId");
+     *         final var authServerId = config.require("authServerId");
+     *         final var check = OktaFunctions.getAgentGatewaysAuthorizationServer(GetAgentGatewaysAuthorizationServerArgs.builder()
+     *             .id(authServerId)
+     *             .agentGatewayId(gatewayId)
+     *             .build());
+     * 
+     *         final var isActive = check.status() == "ACTIVE";
+     * 
+     *         ctx.export("authServerStatus", Map.ofEntries(
+     *             Map.entry("id", check.id()),
+     *             Map.entry("active", isActive),
+     *             Map.entry("lastUpdated", check.lastUpdated())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source retrieves authorization servers linked to a specific agent gateway
+     * - Authorization servers must be in an `ACTIVE` state to authenticate agents
+     * - The metadata block contains OAuth 2.0 configuration details needed for credential exchanges
+     * - Use the ORN field to reference the authorization server in other Okta resources
+     * 
+     */
+    public static Output<GetAgentGatewaysAuthorizationServerResult> getAgentGatewaysAuthorizationServer(GetAgentGatewaysAuthorizationServerArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentGatewaysAuthorizationServer:getAgentGatewaysAuthorizationServer", TypeShape.of(GetAgentGatewaysAuthorizationServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a specific authorization server that is linked to an agent gateway by ID. Authorization servers define the OAuth 2.0 endpoints and credentials needed for agent authentication.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewaysAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAgentGatewaysAuthorizationServer(GetAgentGatewaysAuthorizationServerArgs.builder()
+     *             .id("as_abc123def456")
+     *             .agentGatewayId("agw_xyz789")
+     *             .build());
+     * 
+     *         ctx.export("authorizationServer", Map.ofEntries(
+     *             Map.entry("id", example.id()),
+     *             Map.entry("issuer", example.issuer()),
+     *             Map.entry("status", example.status())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Example: Check Authorization Server Status
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewaysAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var gatewayId = config.require("gatewayId");
+     *         final var authServerId = config.require("authServerId");
+     *         final var check = OktaFunctions.getAgentGatewaysAuthorizationServer(GetAgentGatewaysAuthorizationServerArgs.builder()
+     *             .id(authServerId)
+     *             .agentGatewayId(gatewayId)
+     *             .build());
+     * 
+     *         final var isActive = check.status() == "ACTIVE";
+     * 
+     *         ctx.export("authServerStatus", Map.ofEntries(
+     *             Map.entry("id", check.id()),
+     *             Map.entry("active", isActive),
+     *             Map.entry("lastUpdated", check.lastUpdated())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source retrieves authorization servers linked to a specific agent gateway
+     * - Authorization servers must be in an `ACTIVE` state to authenticate agents
+     * - The metadata block contains OAuth 2.0 configuration details needed for credential exchanges
+     * - Use the ORN field to reference the authorization server in other Okta resources
+     * 
+     */
+    public static Output<GetAgentGatewaysAuthorizationServerResult> getAgentGatewaysAuthorizationServer(GetAgentGatewaysAuthorizationServerArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentGatewaysAuthorizationServer:getAgentGatewaysAuthorizationServer", TypeShape.of(GetAgentGatewaysAuthorizationServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a specific authorization server that is linked to an agent gateway by ID. Authorization servers define the OAuth 2.0 endpoints and credentials needed for agent authentication.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewaysAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAgentGatewaysAuthorizationServer(GetAgentGatewaysAuthorizationServerArgs.builder()
+     *             .id("as_abc123def456")
+     *             .agentGatewayId("agw_xyz789")
+     *             .build());
+     * 
+     *         ctx.export("authorizationServer", Map.ofEntries(
+     *             Map.entry("id", example.id()),
+     *             Map.entry("issuer", example.issuer()),
+     *             Map.entry("status", example.status())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Example: Check Authorization Server Status
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewaysAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var gatewayId = config.require("gatewayId");
+     *         final var authServerId = config.require("authServerId");
+     *         final var check = OktaFunctions.getAgentGatewaysAuthorizationServer(GetAgentGatewaysAuthorizationServerArgs.builder()
+     *             .id(authServerId)
+     *             .agentGatewayId(gatewayId)
+     *             .build());
+     * 
+     *         final var isActive = check.status() == "ACTIVE";
+     * 
+     *         ctx.export("authServerStatus", Map.ofEntries(
+     *             Map.entry("id", check.id()),
+     *             Map.entry("active", isActive),
+     *             Map.entry("lastUpdated", check.lastUpdated())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source retrieves authorization servers linked to a specific agent gateway
+     * - Authorization servers must be in an `ACTIVE` state to authenticate agents
+     * - The metadata block contains OAuth 2.0 configuration details needed for credential exchanges
+     * - Use the ORN field to reference the authorization server in other Okta resources
+     * 
+     */
+    public static CompletableFuture<GetAgentGatewaysAuthorizationServerResult> getAgentGatewaysAuthorizationServerPlain(GetAgentGatewaysAuthorizationServerPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAgentGatewaysAuthorizationServer:getAgentGatewaysAuthorizationServer", TypeShape.of(GetAgentGatewaysAuthorizationServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the authorization servers linked to an agent gateway, optionally filtered by status. Every page of results is read. To read one link, use `okta.getAgentGatewaysAuthorizationServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentGatewaysAuthorizationServersResult> getAgentGatewaysAuthorizationServers(GetAgentGatewaysAuthorizationServersArgs args) {
+        return getAgentGatewaysAuthorizationServers(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the authorization servers linked to an agent gateway, optionally filtered by status. Every page of results is read. To read one link, use `okta.getAgentGatewaysAuthorizationServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAgentGatewaysAuthorizationServersResult> getAgentGatewaysAuthorizationServersPlain(GetAgentGatewaysAuthorizationServersPlainArgs args) {
+        return getAgentGatewaysAuthorizationServersPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the authorization servers linked to an agent gateway, optionally filtered by status. Every page of results is read. To read one link, use `okta.getAgentGatewaysAuthorizationServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentGatewaysAuthorizationServersResult> getAgentGatewaysAuthorizationServers(GetAgentGatewaysAuthorizationServersArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentGatewaysAuthorizationServers:getAgentGatewaysAuthorizationServers", TypeShape.of(GetAgentGatewaysAuthorizationServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the authorization servers linked to an agent gateway, optionally filtered by status. Every page of results is read. To read one link, use `okta.getAgentGatewaysAuthorizationServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentGatewaysAuthorizationServersResult> getAgentGatewaysAuthorizationServers(GetAgentGatewaysAuthorizationServersArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentGatewaysAuthorizationServers:getAgentGatewaysAuthorizationServers", TypeShape.of(GetAgentGatewaysAuthorizationServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the authorization servers linked to an agent gateway, optionally filtered by status. Every page of results is read. To read one link, use `okta.getAgentGatewaysAuthorizationServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAgentGatewaysAuthorizationServersResult> getAgentGatewaysAuthorizationServersPlain(GetAgentGatewaysAuthorizationServersPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAgentGatewaysAuthorizationServers:getAgentGatewaysAuthorizationServers", TypeShape.of(GetAgentGatewaysAuthorizationServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a specific tool that has been selected for an agent gateway by ID. Tools represent capabilities that agents can access through the gateway.
+     * 
+     * ## Example: Check Tool Validity
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewaysToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var check = OktaFunctions.getAgentGatewaysTool(GetAgentGatewaysToolArgs.builder()
+     *             .id("tool_integration")
+     *             .agentGatewayId("agw_main")
+     *             .build());
+     * 
+     *         final var toolValid = check.status() == "VALID";
+     * 
+     *         ctx.export("toolValidation", Map.ofEntries(
+     *             Map.entry("id", check.id()),
+     *             Map.entry("valid", toolValid),
+     *             Map.entry("status", check.status())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source retrieves tools selected for a specific agent gateway
+     * - Tools represent MCP server capabilities exposed through the gateway
+     * - The `alias` field allows administrators to customize how the tool appears to agents
+     * - Tool status indicates whether the tool is still valid relative to the upstream MCP server
+     * - The `connectionOrn` and `sourceOrn` fields track the connection and tool source in Okta&#39;s resource namespace
+     * 
+     */
+    public static Output<GetAgentGatewaysToolResult> getAgentGatewaysTool(GetAgentGatewaysToolArgs args) {
+        return getAgentGatewaysTool(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a specific tool that has been selected for an agent gateway by ID. Tools represent capabilities that agents can access through the gateway.
+     * 
+     * ## Example: Check Tool Validity
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewaysToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var check = OktaFunctions.getAgentGatewaysTool(GetAgentGatewaysToolArgs.builder()
+     *             .id("tool_integration")
+     *             .agentGatewayId("agw_main")
+     *             .build());
+     * 
+     *         final var toolValid = check.status() == "VALID";
+     * 
+     *         ctx.export("toolValidation", Map.ofEntries(
+     *             Map.entry("id", check.id()),
+     *             Map.entry("valid", toolValid),
+     *             Map.entry("status", check.status())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source retrieves tools selected for a specific agent gateway
+     * - Tools represent MCP server capabilities exposed through the gateway
+     * - The `alias` field allows administrators to customize how the tool appears to agents
+     * - Tool status indicates whether the tool is still valid relative to the upstream MCP server
+     * - The `connectionOrn` and `sourceOrn` fields track the connection and tool source in Okta&#39;s resource namespace
+     * 
+     */
+    public static CompletableFuture<GetAgentGatewaysToolResult> getAgentGatewaysToolPlain(GetAgentGatewaysToolPlainArgs args) {
+        return getAgentGatewaysToolPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a specific tool that has been selected for an agent gateway by ID. Tools represent capabilities that agents can access through the gateway.
+     * 
+     * ## Example: Check Tool Validity
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewaysToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var check = OktaFunctions.getAgentGatewaysTool(GetAgentGatewaysToolArgs.builder()
+     *             .id("tool_integration")
+     *             .agentGatewayId("agw_main")
+     *             .build());
+     * 
+     *         final var toolValid = check.status() == "VALID";
+     * 
+     *         ctx.export("toolValidation", Map.ofEntries(
+     *             Map.entry("id", check.id()),
+     *             Map.entry("valid", toolValid),
+     *             Map.entry("status", check.status())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source retrieves tools selected for a specific agent gateway
+     * - Tools represent MCP server capabilities exposed through the gateway
+     * - The `alias` field allows administrators to customize how the tool appears to agents
+     * - Tool status indicates whether the tool is still valid relative to the upstream MCP server
+     * - The `connectionOrn` and `sourceOrn` fields track the connection and tool source in Okta&#39;s resource namespace
+     * 
+     */
+    public static Output<GetAgentGatewaysToolResult> getAgentGatewaysTool(GetAgentGatewaysToolArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentGatewaysTool:getAgentGatewaysTool", TypeShape.of(GetAgentGatewaysToolResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a specific tool that has been selected for an agent gateway by ID. Tools represent capabilities that agents can access through the gateway.
+     * 
+     * ## Example: Check Tool Validity
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewaysToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var check = OktaFunctions.getAgentGatewaysTool(GetAgentGatewaysToolArgs.builder()
+     *             .id("tool_integration")
+     *             .agentGatewayId("agw_main")
+     *             .build());
+     * 
+     *         final var toolValid = check.status() == "VALID";
+     * 
+     *         ctx.export("toolValidation", Map.ofEntries(
+     *             Map.entry("id", check.id()),
+     *             Map.entry("valid", toolValid),
+     *             Map.entry("status", check.status())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source retrieves tools selected for a specific agent gateway
+     * - Tools represent MCP server capabilities exposed through the gateway
+     * - The `alias` field allows administrators to customize how the tool appears to agents
+     * - Tool status indicates whether the tool is still valid relative to the upstream MCP server
+     * - The `connectionOrn` and `sourceOrn` fields track the connection and tool source in Okta&#39;s resource namespace
+     * 
+     */
+    public static Output<GetAgentGatewaysToolResult> getAgentGatewaysTool(GetAgentGatewaysToolArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentGatewaysTool:getAgentGatewaysTool", TypeShape.of(GetAgentGatewaysToolResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a specific tool that has been selected for an agent gateway by ID. Tools represent capabilities that agents can access through the gateway.
+     * 
+     * ## Example: Check Tool Validity
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAgentGatewaysToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var check = OktaFunctions.getAgentGatewaysTool(GetAgentGatewaysToolArgs.builder()
+     *             .id("tool_integration")
+     *             .agentGatewayId("agw_main")
+     *             .build());
+     * 
+     *         final var toolValid = check.status() == "VALID";
+     * 
+     *         ctx.export("toolValidation", Map.ofEntries(
+     *             Map.entry("id", check.id()),
+     *             Map.entry("valid", toolValid),
+     *             Map.entry("status", check.status())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source retrieves tools selected for a specific agent gateway
+     * - Tools represent MCP server capabilities exposed through the gateway
+     * - The `alias` field allows administrators to customize how the tool appears to agents
+     * - Tool status indicates whether the tool is still valid relative to the upstream MCP server
+     * - The `connectionOrn` and `sourceOrn` fields track the connection and tool source in Okta&#39;s resource namespace
+     * 
+     */
+    public static CompletableFuture<GetAgentGatewaysToolResult> getAgentGatewaysToolPlain(GetAgentGatewaysToolPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAgentGatewaysTool:getAgentGatewaysTool", TypeShape.of(GetAgentGatewaysToolResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the tools selected on an agent gateway. A gateway&#39;s tools come from the MCP servers routed through it. Every page of results is read, and items are sorted by `id`. To read a single tool, use `okta.getAgentGatewaysTool`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentGatewaysToolsResult> getAgentGatewaysTools(GetAgentGatewaysToolsArgs args) {
+        return getAgentGatewaysTools(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the tools selected on an agent gateway. A gateway&#39;s tools come from the MCP servers routed through it. Every page of results is read, and items are sorted by `id`. To read a single tool, use `okta.getAgentGatewaysTool`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAgentGatewaysToolsResult> getAgentGatewaysToolsPlain(GetAgentGatewaysToolsPlainArgs args) {
+        return getAgentGatewaysToolsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the tools selected on an agent gateway. A gateway&#39;s tools come from the MCP servers routed through it. Every page of results is read, and items are sorted by `id`. To read a single tool, use `okta.getAgentGatewaysTool`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentGatewaysToolsResult> getAgentGatewaysTools(GetAgentGatewaysToolsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentGatewaysTools:getAgentGatewaysTools", TypeShape.of(GetAgentGatewaysToolsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the tools selected on an agent gateway. A gateway&#39;s tools come from the MCP servers routed through it. Every page of results is read, and items are sorted by `id`. To read a single tool, use `okta.getAgentGatewaysTool`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentGatewaysToolsResult> getAgentGatewaysTools(GetAgentGatewaysToolsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentGatewaysTools:getAgentGatewaysTools", TypeShape.of(GetAgentGatewaysToolsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the tools selected on an agent gateway. A gateway&#39;s tools come from the MCP servers routed through it. Every page of results is read, and items are sorted by `id`. To read a single tool, use `okta.getAgentGatewaysTool`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAgentGatewaysToolsResult> getAgentGatewaysToolsPlain(GetAgentGatewaysToolsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAgentGatewaysTools:getAgentGatewaysTools", TypeShape.of(GetAgentGatewaysToolsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all directory agent pools in the org (for example Active Directory, LDAP, or RADIUS agent pools). Agent pools are created outside Terraform, when a directory agent is installed; use this data source to look up a pool&#39;s ID for resources such as `okta.AgentPoolsUpdatesSetting`.
+     * 
+     * Pools are returned sorted by `id`. Pool IDs are not unique across pool types (for example, the RADIUS and OPP pools can share an ID), so select pools by `type` (and `name`) rather than by list position.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentPoolResult> getAgentPool() {
+        return getAgentPool(GetAgentPoolArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all directory agent pools in the org (for example Active Directory, LDAP, or RADIUS agent pools). Agent pools are created outside Terraform, when a directory agent is installed; use this data source to look up a pool&#39;s ID for resources such as `okta.AgentPoolsUpdatesSetting`.
+     * 
+     * Pools are returned sorted by `id`. Pool IDs are not unique across pool types (for example, the RADIUS and OPP pools can share an ID), so select pools by `type` (and `name`) rather than by list position.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAgentPoolResult> getAgentPoolPlain() {
+        return getAgentPoolPlain(GetAgentPoolPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all directory agent pools in the org (for example Active Directory, LDAP, or RADIUS agent pools). Agent pools are created outside Terraform, when a directory agent is installed; use this data source to look up a pool&#39;s ID for resources such as `okta.AgentPoolsUpdatesSetting`.
+     * 
+     * Pools are returned sorted by `id`. Pool IDs are not unique across pool types (for example, the RADIUS and OPP pools can share an ID), so select pools by `type` (and `name`) rather than by list position.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentPoolResult> getAgentPool(GetAgentPoolArgs args) {
+        return getAgentPool(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all directory agent pools in the org (for example Active Directory, LDAP, or RADIUS agent pools). Agent pools are created outside Terraform, when a directory agent is installed; use this data source to look up a pool&#39;s ID for resources such as `okta.AgentPoolsUpdatesSetting`.
+     * 
+     * Pools are returned sorted by `id`. Pool IDs are not unique across pool types (for example, the RADIUS and OPP pools can share an ID), so select pools by `type` (and `name`) rather than by list position.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAgentPoolResult> getAgentPoolPlain(GetAgentPoolPlainArgs args) {
+        return getAgentPoolPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all directory agent pools in the org (for example Active Directory, LDAP, or RADIUS agent pools). Agent pools are created outside Terraform, when a directory agent is installed; use this data source to look up a pool&#39;s ID for resources such as `okta.AgentPoolsUpdatesSetting`.
+     * 
+     * Pools are returned sorted by `id`. Pool IDs are not unique across pool types (for example, the RADIUS and OPP pools can share an ID), so select pools by `type` (and `name`) rather than by list position.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentPoolResult> getAgentPool(GetAgentPoolArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentPool:getAgentPool", TypeShape.of(GetAgentPoolResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all directory agent pools in the org (for example Active Directory, LDAP, or RADIUS agent pools). Agent pools are created outside Terraform, when a directory agent is installed; use this data source to look up a pool&#39;s ID for resources such as `okta.AgentPoolsUpdatesSetting`.
+     * 
+     * Pools are returned sorted by `id`. Pool IDs are not unique across pool types (for example, the RADIUS and OPP pools can share an ID), so select pools by `type` (and `name`) rather than by list position.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentPoolResult> getAgentPool(GetAgentPoolArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentPool:getAgentPool", TypeShape.of(GetAgentPoolResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all directory agent pools in the org (for example Active Directory, LDAP, or RADIUS agent pools). Agent pools are created outside Terraform, when a directory agent is installed; use this data source to look up a pool&#39;s ID for resources such as `okta.AgentPoolsUpdatesSetting`.
+     * 
+     * Pools are returned sorted by `id`. Pool IDs are not unique across pool types (for example, the RADIUS and OPP pools can share an ID), so select pools by `type` (and `name`) rather than by list position.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAgentPoolResult> getAgentPoolPlain(GetAgentPoolPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAgentPool:getAgentPool", TypeShape.of(GetAgentPoolResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Retrieves an Okta Agent Pool Update. Agent pool updates allow you to schedule and manage updates for agent pools.
@@ -642,6 +2360,3129 @@ public final class OktaFunctions {
      */
     public static CompletableFuture<GetAgentPoolUpdateResult> getAgentPoolUpdatePlain(GetAgentPoolUpdatePlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("okta:index/getAgentPoolUpdate:getAgentPoolUpdate", TypeShape.of(GetAgentPoolUpdateResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the current auto-update settings of a directory agent pool.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentPoolsUpdatesSettingResult> getAgentPoolsUpdatesSetting(GetAgentPoolsUpdatesSettingArgs args) {
+        return getAgentPoolsUpdatesSetting(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the current auto-update settings of a directory agent pool.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAgentPoolsUpdatesSettingResult> getAgentPoolsUpdatesSettingPlain(GetAgentPoolsUpdatesSettingPlainArgs args) {
+        return getAgentPoolsUpdatesSettingPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the current auto-update settings of a directory agent pool.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentPoolsUpdatesSettingResult> getAgentPoolsUpdatesSetting(GetAgentPoolsUpdatesSettingArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentPoolsUpdatesSetting:getAgentPoolsUpdatesSetting", TypeShape.of(GetAgentPoolsUpdatesSettingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the current auto-update settings of a directory agent pool.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAgentPoolsUpdatesSettingResult> getAgentPoolsUpdatesSetting(GetAgentPoolsUpdatesSettingArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAgentPoolsUpdatesSetting:getAgentPoolsUpdatesSetting", TypeShape.of(GetAgentPoolsUpdatesSettingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the current auto-update settings of a directory agent pool.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAgentPoolsUpdatesSettingResult> getAgentPoolsUpdatesSettingPlain(GetAgentPoolsUpdatesSettingPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAgentPoolsUpdatesSetting:getAgentPoolsUpdatesSetting", TypeShape.of(GetAgentPoolsUpdatesSettingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a registered AI agent by its unique identifier from Okta&#39;s AI Agents registry in Universal Directory.
+     * 
+     * ## Example: Conditional Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentArgs;
+     * import com.pulumi.null_.Resource;
+     * import com.pulumi.null_.ResourceArgs;
+     * import com.pulumi.codegen.internal.KeyedValue;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var requiredAgentId = config.require("requiredAgentId");
+     *         final var required = OktaFunctions.getAiAgent(GetAiAgentArgs.builder()
+     *             .id(requiredAgentId)
+     *             .build());
+     * 
+     *         final var agentAvailable = required.status() == "ACTIVE";
+     * 
+     *         final var agentDetails = required.profile()[0];
+     * 
+     *         for (var i = 0; i < agentAvailable ? 1 : 0; i++) {
+     *             new Resource("validateAgent-" + i, ResourceArgs.builder()
+     *                 .triggers(Map.ofEntries(
+     *                     Map.entry("agentId", required.id()),
+     *                     Map.entry("agentName", agentDetails.name())
+     *                 ))
+     *                 .build());
+     * 
+     *         
+     * }
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source is read-only
+     * - AI agents must be registered in Universal Directory before they can be queried
+     * - Status values typically include: `ACTIVE`, `INACTIVE`, `STAGED`, etc.
+     * - The ORN can be used to reference the agent in other contexts
+     * - OAuth client credentials should be handled securely if exposed
+     * 
+     */
+    public static Output<GetAiAgentResult> getAiAgent(GetAiAgentArgs args) {
+        return getAiAgent(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a registered AI agent by its unique identifier from Okta&#39;s AI Agents registry in Universal Directory.
+     * 
+     * ## Example: Conditional Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentArgs;
+     * import com.pulumi.null_.Resource;
+     * import com.pulumi.null_.ResourceArgs;
+     * import com.pulumi.codegen.internal.KeyedValue;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var requiredAgentId = config.require("requiredAgentId");
+     *         final var required = OktaFunctions.getAiAgent(GetAiAgentArgs.builder()
+     *             .id(requiredAgentId)
+     *             .build());
+     * 
+     *         final var agentAvailable = required.status() == "ACTIVE";
+     * 
+     *         final var agentDetails = required.profile()[0];
+     * 
+     *         for (var i = 0; i < agentAvailable ? 1 : 0; i++) {
+     *             new Resource("validateAgent-" + i, ResourceArgs.builder()
+     *                 .triggers(Map.ofEntries(
+     *                     Map.entry("agentId", required.id()),
+     *                     Map.entry("agentName", agentDetails.name())
+     *                 ))
+     *                 .build());
+     * 
+     *         
+     * }
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source is read-only
+     * - AI agents must be registered in Universal Directory before they can be queried
+     * - Status values typically include: `ACTIVE`, `INACTIVE`, `STAGED`, etc.
+     * - The ORN can be used to reference the agent in other contexts
+     * - OAuth client credentials should be handled securely if exposed
+     * 
+     */
+    public static CompletableFuture<GetAiAgentResult> getAiAgentPlain(GetAiAgentPlainArgs args) {
+        return getAiAgentPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a registered AI agent by its unique identifier from Okta&#39;s AI Agents registry in Universal Directory.
+     * 
+     * ## Example: Conditional Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentArgs;
+     * import com.pulumi.null_.Resource;
+     * import com.pulumi.null_.ResourceArgs;
+     * import com.pulumi.codegen.internal.KeyedValue;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var requiredAgentId = config.require("requiredAgentId");
+     *         final var required = OktaFunctions.getAiAgent(GetAiAgentArgs.builder()
+     *             .id(requiredAgentId)
+     *             .build());
+     * 
+     *         final var agentAvailable = required.status() == "ACTIVE";
+     * 
+     *         final var agentDetails = required.profile()[0];
+     * 
+     *         for (var i = 0; i < agentAvailable ? 1 : 0; i++) {
+     *             new Resource("validateAgent-" + i, ResourceArgs.builder()
+     *                 .triggers(Map.ofEntries(
+     *                     Map.entry("agentId", required.id()),
+     *                     Map.entry("agentName", agentDetails.name())
+     *                 ))
+     *                 .build());
+     * 
+     *         
+     * }
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source is read-only
+     * - AI agents must be registered in Universal Directory before they can be queried
+     * - Status values typically include: `ACTIVE`, `INACTIVE`, `STAGED`, etc.
+     * - The ORN can be used to reference the agent in other contexts
+     * - OAuth client credentials should be handled securely if exposed
+     * 
+     */
+    public static Output<GetAiAgentResult> getAiAgent(GetAiAgentArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgent:getAiAgent", TypeShape.of(GetAiAgentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a registered AI agent by its unique identifier from Okta&#39;s AI Agents registry in Universal Directory.
+     * 
+     * ## Example: Conditional Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentArgs;
+     * import com.pulumi.null_.Resource;
+     * import com.pulumi.null_.ResourceArgs;
+     * import com.pulumi.codegen.internal.KeyedValue;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var requiredAgentId = config.require("requiredAgentId");
+     *         final var required = OktaFunctions.getAiAgent(GetAiAgentArgs.builder()
+     *             .id(requiredAgentId)
+     *             .build());
+     * 
+     *         final var agentAvailable = required.status() == "ACTIVE";
+     * 
+     *         final var agentDetails = required.profile()[0];
+     * 
+     *         for (var i = 0; i < agentAvailable ? 1 : 0; i++) {
+     *             new Resource("validateAgent-" + i, ResourceArgs.builder()
+     *                 .triggers(Map.ofEntries(
+     *                     Map.entry("agentId", required.id()),
+     *                     Map.entry("agentName", agentDetails.name())
+     *                 ))
+     *                 .build());
+     * 
+     *         
+     * }
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source is read-only
+     * - AI agents must be registered in Universal Directory before they can be queried
+     * - Status values typically include: `ACTIVE`, `INACTIVE`, `STAGED`, etc.
+     * - The ORN can be used to reference the agent in other contexts
+     * - OAuth client credentials should be handled securely if exposed
+     * 
+     */
+    public static Output<GetAiAgentResult> getAiAgent(GetAiAgentArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgent:getAiAgent", TypeShape.of(GetAiAgentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a registered AI agent by its unique identifier from Okta&#39;s AI Agents registry in Universal Directory.
+     * 
+     * ## Example: Conditional Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentArgs;
+     * import com.pulumi.null_.Resource;
+     * import com.pulumi.null_.ResourceArgs;
+     * import com.pulumi.codegen.internal.KeyedValue;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var requiredAgentId = config.require("requiredAgentId");
+     *         final var required = OktaFunctions.getAiAgent(GetAiAgentArgs.builder()
+     *             .id(requiredAgentId)
+     *             .build());
+     * 
+     *         final var agentAvailable = required.status() == "ACTIVE";
+     * 
+     *         final var agentDetails = required.profile()[0];
+     * 
+     *         for (var i = 0; i < agentAvailable ? 1 : 0; i++) {
+     *             new Resource("validateAgent-" + i, ResourceArgs.builder()
+     *                 .triggers(Map.ofEntries(
+     *                     Map.entry("agentId", required.id()),
+     *                     Map.entry("agentName", agentDetails.name())
+     *                 ))
+     *                 .build());
+     * 
+     *         
+     * }
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source is read-only
+     * - AI agents must be registered in Universal Directory before they can be queried
+     * - Status values typically include: `ACTIVE`, `INACTIVE`, `STAGED`, etc.
+     * - The ORN can be used to reference the agent in other contexts
+     * - OAuth client credentials should be handled securely if exposed
+     * 
+     */
+    public static CompletableFuture<GetAiAgentResult> getAiAgentPlain(GetAiAgentPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAiAgent:getAiAgent", TypeShape.of(GetAiAgentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves an AI agent provider by ID. An AI agent provider connects a source app, such as AWS IAM Identity Center or Microsoft Office 365, so Okta can import the AI agents registered there.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProviderArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvider(GetAiAgentProviderArgs.builder()
+     *             .id("<ai-agent-provider-id>")
+     *             .build());
+     * 
+     *         ctx.export("providerSource", Map.ofEntries(
+     *             Map.entry("name", example.sourceName()),
+     *             Map.entry("status", example.status())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentProviderResult> getAiAgentProvider(GetAiAgentProviderArgs args) {
+        return getAiAgentProvider(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves an AI agent provider by ID. An AI agent provider connects a source app, such as AWS IAM Identity Center or Microsoft Office 365, so Okta can import the AI agents registered there.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProviderArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvider(GetAiAgentProviderArgs.builder()
+     *             .id("<ai-agent-provider-id>")
+     *             .build());
+     * 
+     *         ctx.export("providerSource", Map.ofEntries(
+     *             Map.entry("name", example.sourceName()),
+     *             Map.entry("status", example.status())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentProviderResult> getAiAgentProviderPlain(GetAiAgentProviderPlainArgs args) {
+        return getAiAgentProviderPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves an AI agent provider by ID. An AI agent provider connects a source app, such as AWS IAM Identity Center or Microsoft Office 365, so Okta can import the AI agents registered there.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProviderArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvider(GetAiAgentProviderArgs.builder()
+     *             .id("<ai-agent-provider-id>")
+     *             .build());
+     * 
+     *         ctx.export("providerSource", Map.ofEntries(
+     *             Map.entry("name", example.sourceName()),
+     *             Map.entry("status", example.status())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentProviderResult> getAiAgentProvider(GetAiAgentProviderArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentProvider:getAiAgentProvider", TypeShape.of(GetAiAgentProviderResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves an AI agent provider by ID. An AI agent provider connects a source app, such as AWS IAM Identity Center or Microsoft Office 365, so Okta can import the AI agents registered there.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProviderArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvider(GetAiAgentProviderArgs.builder()
+     *             .id("<ai-agent-provider-id>")
+     *             .build());
+     * 
+     *         ctx.export("providerSource", Map.ofEntries(
+     *             Map.entry("name", example.sourceName()),
+     *             Map.entry("status", example.status())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentProviderResult> getAiAgentProvider(GetAiAgentProviderArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentProvider:getAiAgentProvider", TypeShape.of(GetAiAgentProviderResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves an AI agent provider by ID. An AI agent provider connects a source app, such as AWS IAM Identity Center or Microsoft Office 365, so Okta can import the AI agents registered there.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProviderArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvider(GetAiAgentProviderArgs.builder()
+     *             .id("<ai-agent-provider-id>")
+     *             .build());
+     * 
+     *         ctx.export("providerSource", Map.ofEntries(
+     *             Map.entry("name", example.sourceName()),
+     *             Map.entry("status", example.status())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentProviderResult> getAiAgentProviderPlain(GetAiAgentProviderPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAiAgentProvider:getAiAgentProvider", TypeShape.of(GetAiAgentProviderResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the AI agent providers integrated in the org: the sources AI agents are imported from. Every page of results is read, and items are sorted by `id`. To read a single provider, use `okta.AiAgentProvider`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAiAgentProvidersResult> getAiAgentProviders() {
+        return getAiAgentProviders(GetAiAgentProvidersArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the AI agent providers integrated in the org: the sources AI agents are imported from. Every page of results is read, and items are sorted by `id`. To read a single provider, use `okta.AiAgentProvider`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAiAgentProvidersResult> getAiAgentProvidersPlain() {
+        return getAiAgentProvidersPlain(GetAiAgentProvidersPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the AI agent providers integrated in the org: the sources AI agents are imported from. Every page of results is read, and items are sorted by `id`. To read a single provider, use `okta.AiAgentProvider`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAiAgentProvidersResult> getAiAgentProviders(GetAiAgentProvidersArgs args) {
+        return getAiAgentProviders(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the AI agent providers integrated in the org: the sources AI agents are imported from. Every page of results is read, and items are sorted by `id`. To read a single provider, use `okta.AiAgentProvider`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAiAgentProvidersResult> getAiAgentProvidersPlain(GetAiAgentProvidersPlainArgs args) {
+        return getAiAgentProvidersPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the AI agent providers integrated in the org: the sources AI agents are imported from. Every page of results is read, and items are sorted by `id`. To read a single provider, use `okta.AiAgentProvider`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAiAgentProvidersResult> getAiAgentProviders(GetAiAgentProvidersArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentProviders:getAiAgentProviders", TypeShape.of(GetAiAgentProvidersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the AI agent providers integrated in the org: the sources AI agents are imported from. Every page of results is read, and items are sorted by `id`. To read a single provider, use `okta.AiAgentProvider`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAiAgentProvidersResult> getAiAgentProviders(GetAiAgentProvidersArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentProviders:getAiAgentProviders", TypeShape.of(GetAiAgentProvidersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the AI agent providers integrated in the org: the sources AI agents are imported from. Every page of results is read, and items are sorted by `id`. To read a single provider, use `okta.AiAgentProvider`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAiAgentProvidersResult> getAiAgentProvidersPlain(GetAiAgentProvidersPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAiAgentProviders:getAiAgentProviders", TypeShape.of(GetAiAgentProvidersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the AI agent provider&#39;s profile mappings that define how source app attributes are mapped to AI agent profile attributes during import.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProvidersProfileMappingArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvidersProfileMapping(GetAiAgentProvidersProfileMappingArgs.builder()
+     *             .providerId(exampleOktaAiAgentProvider.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### With Filters
+     * 
+     * ## Notes
+     * 
+     * - This data source is read-only and retrieves existing profile mappings
+     * - Profile mappings are managed through the AI Agent Providers API
+     * - The `sourceExpression` field contains OEL expressions used to transform source attributes during the import process
+     * - Use this data source to audit or reference existing mappings in your Terraform configuration
+     * 
+     */
+    public static Output<GetAiAgentProvidersProfileMappingResult> getAiAgentProvidersProfileMapping(GetAiAgentProvidersProfileMappingArgs args) {
+        return getAiAgentProvidersProfileMapping(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the AI agent provider&#39;s profile mappings that define how source app attributes are mapped to AI agent profile attributes during import.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProvidersProfileMappingArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvidersProfileMapping(GetAiAgentProvidersProfileMappingArgs.builder()
+     *             .providerId(exampleOktaAiAgentProvider.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### With Filters
+     * 
+     * ## Notes
+     * 
+     * - This data source is read-only and retrieves existing profile mappings
+     * - Profile mappings are managed through the AI Agent Providers API
+     * - The `sourceExpression` field contains OEL expressions used to transform source attributes during the import process
+     * - Use this data source to audit or reference existing mappings in your Terraform configuration
+     * 
+     */
+    public static CompletableFuture<GetAiAgentProvidersProfileMappingResult> getAiAgentProvidersProfileMappingPlain(GetAiAgentProvidersProfileMappingPlainArgs args) {
+        return getAiAgentProvidersProfileMappingPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the AI agent provider&#39;s profile mappings that define how source app attributes are mapped to AI agent profile attributes during import.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProvidersProfileMappingArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvidersProfileMapping(GetAiAgentProvidersProfileMappingArgs.builder()
+     *             .providerId(exampleOktaAiAgentProvider.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### With Filters
+     * 
+     * ## Notes
+     * 
+     * - This data source is read-only and retrieves existing profile mappings
+     * - Profile mappings are managed through the AI Agent Providers API
+     * - The `sourceExpression` field contains OEL expressions used to transform source attributes during the import process
+     * - Use this data source to audit or reference existing mappings in your Terraform configuration
+     * 
+     */
+    public static Output<GetAiAgentProvidersProfileMappingResult> getAiAgentProvidersProfileMapping(GetAiAgentProvidersProfileMappingArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentProvidersProfileMapping:getAiAgentProvidersProfileMapping", TypeShape.of(GetAiAgentProvidersProfileMappingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the AI agent provider&#39;s profile mappings that define how source app attributes are mapped to AI agent profile attributes during import.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProvidersProfileMappingArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvidersProfileMapping(GetAiAgentProvidersProfileMappingArgs.builder()
+     *             .providerId(exampleOktaAiAgentProvider.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### With Filters
+     * 
+     * ## Notes
+     * 
+     * - This data source is read-only and retrieves existing profile mappings
+     * - Profile mappings are managed through the AI Agent Providers API
+     * - The `sourceExpression` field contains OEL expressions used to transform source attributes during the import process
+     * - Use this data source to audit or reference existing mappings in your Terraform configuration
+     * 
+     */
+    public static Output<GetAiAgentProvidersProfileMappingResult> getAiAgentProvidersProfileMapping(GetAiAgentProvidersProfileMappingArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentProvidersProfileMapping:getAiAgentProvidersProfileMapping", TypeShape.of(GetAiAgentProvidersProfileMappingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the AI agent provider&#39;s profile mappings that define how source app attributes are mapped to AI agent profile attributes during import.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProvidersProfileMappingArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvidersProfileMapping(GetAiAgentProvidersProfileMappingArgs.builder()
+     *             .providerId(exampleOktaAiAgentProvider.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### With Filters
+     * 
+     * ## Notes
+     * 
+     * - This data source is read-only and retrieves existing profile mappings
+     * - Profile mappings are managed through the AI Agent Providers API
+     * - The `sourceExpression` field contains OEL expressions used to transform source attributes during the import process
+     * - Use this data source to audit or reference existing mappings in your Terraform configuration
+     * 
+     */
+    public static CompletableFuture<GetAiAgentProvidersProfileMappingResult> getAiAgentProvidersProfileMappingPlain(GetAiAgentProvidersProfileMappingPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAiAgentProvidersProfileMapping:getAiAgentProvidersProfileMapping", TypeShape.of(GetAiAgentProvidersProfileMappingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a staging item for the specified AI agent provider. Staging items represent agents that are being prepared for import or comparison during the AI agent provisioning workflow.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProvidersStagingArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvidersStaging(GetAiAgentProvidersStagingArgs.builder()
+     *             .id("staging-item-id")
+     *             .providerId(exampleOktaAiAgentProvider.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentProvidersStagingResult> getAiAgentProvidersStaging(GetAiAgentProvidersStagingArgs args) {
+        return getAiAgentProvidersStaging(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a staging item for the specified AI agent provider. Staging items represent agents that are being prepared for import or comparison during the AI agent provisioning workflow.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProvidersStagingArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvidersStaging(GetAiAgentProvidersStagingArgs.builder()
+     *             .id("staging-item-id")
+     *             .providerId(exampleOktaAiAgentProvider.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentProvidersStagingResult> getAiAgentProvidersStagingPlain(GetAiAgentProvidersStagingPlainArgs args) {
+        return getAiAgentProvidersStagingPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a staging item for the specified AI agent provider. Staging items represent agents that are being prepared for import or comparison during the AI agent provisioning workflow.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProvidersStagingArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvidersStaging(GetAiAgentProvidersStagingArgs.builder()
+     *             .id("staging-item-id")
+     *             .providerId(exampleOktaAiAgentProvider.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentProvidersStagingResult> getAiAgentProvidersStaging(GetAiAgentProvidersStagingArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentProvidersStaging:getAiAgentProvidersStaging", TypeShape.of(GetAiAgentProvidersStagingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a staging item for the specified AI agent provider. Staging items represent agents that are being prepared for import or comparison during the AI agent provisioning workflow.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProvidersStagingArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvidersStaging(GetAiAgentProvidersStagingArgs.builder()
+     *             .id("staging-item-id")
+     *             .providerId(exampleOktaAiAgentProvider.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentProvidersStagingResult> getAiAgentProvidersStaging(GetAiAgentProvidersStagingArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentProvidersStaging:getAiAgentProvidersStaging", TypeShape.of(GetAiAgentProvidersStagingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a staging item for the specified AI agent provider. Staging items represent agents that are being prepared for import or comparison during the AI agent provisioning workflow.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProvidersStagingArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvidersStaging(GetAiAgentProvidersStagingArgs.builder()
+     *             .id("staging-item-id")
+     *             .providerId(exampleOktaAiAgentProvider.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentProvidersStagingResult> getAiAgentProvidersStagingPlain(GetAiAgentProvidersStagingPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAiAgentProvidersStaging:getAiAgentProvidersStaging", TypeShape.of(GetAiAgentProvidersStagingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the counts of staging items broken down by type (`NEW`, `DUPLICATE`, `IGNORED`) for the specified AI agent provider.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProvidersStagingStatArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvidersStagingStat(GetAiAgentProvidersStagingStatArgs.builder()
+     *             .providerId(exampleOktaAiAgentProvider.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("stagingCounts", Map.ofEntries(
+     *             Map.entry("new", example.items()[0].newCount()),
+     *             Map.entry("duplicate", example.items()[0].duplicateCount()),
+     *             Map.entry("ignored", example.items()[0].ignoredCount())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentProvidersStagingStatResult> getAiAgentProvidersStagingStat(GetAiAgentProvidersStagingStatArgs args) {
+        return getAiAgentProvidersStagingStat(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the counts of staging items broken down by type (`NEW`, `DUPLICATE`, `IGNORED`) for the specified AI agent provider.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProvidersStagingStatArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvidersStagingStat(GetAiAgentProvidersStagingStatArgs.builder()
+     *             .providerId(exampleOktaAiAgentProvider.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("stagingCounts", Map.ofEntries(
+     *             Map.entry("new", example.items()[0].newCount()),
+     *             Map.entry("duplicate", example.items()[0].duplicateCount()),
+     *             Map.entry("ignored", example.items()[0].ignoredCount())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentProvidersStagingStatResult> getAiAgentProvidersStagingStatPlain(GetAiAgentProvidersStagingStatPlainArgs args) {
+        return getAiAgentProvidersStagingStatPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the counts of staging items broken down by type (`NEW`, `DUPLICATE`, `IGNORED`) for the specified AI agent provider.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProvidersStagingStatArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvidersStagingStat(GetAiAgentProvidersStagingStatArgs.builder()
+     *             .providerId(exampleOktaAiAgentProvider.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("stagingCounts", Map.ofEntries(
+     *             Map.entry("new", example.items()[0].newCount()),
+     *             Map.entry("duplicate", example.items()[0].duplicateCount()),
+     *             Map.entry("ignored", example.items()[0].ignoredCount())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentProvidersStagingStatResult> getAiAgentProvidersStagingStat(GetAiAgentProvidersStagingStatArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentProvidersStagingStat:getAiAgentProvidersStagingStat", TypeShape.of(GetAiAgentProvidersStagingStatResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the counts of staging items broken down by type (`NEW`, `DUPLICATE`, `IGNORED`) for the specified AI agent provider.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProvidersStagingStatArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvidersStagingStat(GetAiAgentProvidersStagingStatArgs.builder()
+     *             .providerId(exampleOktaAiAgentProvider.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("stagingCounts", Map.ofEntries(
+     *             Map.entry("new", example.items()[0].newCount()),
+     *             Map.entry("duplicate", example.items()[0].duplicateCount()),
+     *             Map.entry("ignored", example.items()[0].ignoredCount())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentProvidersStagingStatResult> getAiAgentProvidersStagingStat(GetAiAgentProvidersStagingStatArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentProvidersStagingStat:getAiAgentProvidersStagingStat", TypeShape.of(GetAiAgentProvidersStagingStatResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the counts of staging items broken down by type (`NEW`, `DUPLICATE`, `IGNORED`) for the specified AI agent provider.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentProvidersStagingStatArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentProvidersStagingStat(GetAiAgentProvidersStagingStatArgs.builder()
+     *             .providerId(exampleOktaAiAgentProvider.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("stagingCounts", Map.ofEntries(
+     *             Map.entry("new", example.items()[0].newCount()),
+     *             Map.entry("duplicate", example.items()[0].duplicateCount()),
+     *             Map.entry("ignored", example.items()[0].ignoredCount())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentProvidersStagingStatResult> getAiAgentProvidersStagingStatPlain(GetAiAgentProvidersStagingStatPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAiAgentProvidersStagingStat:getAiAgentProvidersStagingStat", TypeShape.of(GetAiAgentProvidersStagingStatResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the agents an AI agent provider has staged for import, optionally filtered by staging type. Each item pairs the incoming agent from the provider with the existing Okta agent it matches, if any. Every page of results is read, and items are sorted by `id`. To read a single staging item, use `okta.getAiAgentProvidersStaging`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAiAgentProvidersStagingsResult> getAiAgentProvidersStagings(GetAiAgentProvidersStagingsArgs args) {
+        return getAiAgentProvidersStagings(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the agents an AI agent provider has staged for import, optionally filtered by staging type. Each item pairs the incoming agent from the provider with the existing Okta agent it matches, if any. Every page of results is read, and items are sorted by `id`. To read a single staging item, use `okta.getAiAgentProvidersStaging`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAiAgentProvidersStagingsResult> getAiAgentProvidersStagingsPlain(GetAiAgentProvidersStagingsPlainArgs args) {
+        return getAiAgentProvidersStagingsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the agents an AI agent provider has staged for import, optionally filtered by staging type. Each item pairs the incoming agent from the provider with the existing Okta agent it matches, if any. Every page of results is read, and items are sorted by `id`. To read a single staging item, use `okta.getAiAgentProvidersStaging`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAiAgentProvidersStagingsResult> getAiAgentProvidersStagings(GetAiAgentProvidersStagingsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentProvidersStagings:getAiAgentProvidersStagings", TypeShape.of(GetAiAgentProvidersStagingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the agents an AI agent provider has staged for import, optionally filtered by staging type. Each item pairs the incoming agent from the provider with the existing Okta agent it matches, if any. Every page of results is read, and items are sorted by `id`. To read a single staging item, use `okta.getAiAgentProvidersStaging`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAiAgentProvidersStagingsResult> getAiAgentProvidersStagings(GetAiAgentProvidersStagingsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentProvidersStagings:getAiAgentProvidersStagings", TypeShape.of(GetAiAgentProvidersStagingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the agents an AI agent provider has staged for import, optionally filtered by staging type. Each item pairs the incoming agent from the provider with the existing Okta agent it matches, if any. Every page of results is read, and items are sorted by `id`. To read a single staging item, use `okta.getAiAgentProvidersStaging`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAiAgentProvidersStagingsResult> getAiAgentProvidersStagingsPlain(GetAiAgentProvidersStagingsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAiAgentProvidersStagings:getAiAgentProvidersStagings", TypeShape.of(GetAiAgentProvidersStagingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the AI agents registered in the org, optionally filtered. Every page of results is read, and items are sorted by `id`. To read a single AI agent, use `okta.AiAgent`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAiAgentsResult> getAiAgents() {
+        return getAiAgents(GetAiAgentsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the AI agents registered in the org, optionally filtered. Every page of results is read, and items are sorted by `id`. To read a single AI agent, use `okta.AiAgent`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsResult> getAiAgentsPlain() {
+        return getAiAgentsPlain(GetAiAgentsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the AI agents registered in the org, optionally filtered. Every page of results is read, and items are sorted by `id`. To read a single AI agent, use `okta.AiAgent`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAiAgentsResult> getAiAgents(GetAiAgentsArgs args) {
+        return getAiAgents(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the AI agents registered in the org, optionally filtered. Every page of results is read, and items are sorted by `id`. To read a single AI agent, use `okta.AiAgent`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsResult> getAiAgentsPlain(GetAiAgentsPlainArgs args) {
+        return getAiAgentsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the AI agents registered in the org, optionally filtered. Every page of results is read, and items are sorted by `id`. To read a single AI agent, use `okta.AiAgent`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAiAgentsResult> getAiAgents(GetAiAgentsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgents:getAiAgents", TypeShape.of(GetAiAgentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the AI agents registered in the org, optionally filtered. Every page of results is read, and items are sorted by `id`. To read a single AI agent, use `okta.AiAgent`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAiAgentsResult> getAiAgents(GetAiAgentsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgents:getAiAgents", TypeShape.of(GetAiAgentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the AI agents registered in the org, optionally filtered. Every page of results is read, and items are sorted by `id`. To read a single AI agent, use `okta.AiAgent`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsResult> getAiAgentsPlain(GetAiAgentsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAiAgents:getAiAgents", TypeShape.of(GetAiAgentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves an AI agent&#39;s elliptic-curve (EC) JSON Web Key by key ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwkEcArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsJwkEc(GetAiAgentsCredentialsJwkEcArgs.builder()
+     *             .id(exampleOktaAiAgentsCredentialsJwkEc.get("id"))
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsJwkEcResult> getAiAgentsCredentialsJwkEc(GetAiAgentsCredentialsJwkEcArgs args) {
+        return getAiAgentsCredentialsJwkEc(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves an AI agent&#39;s elliptic-curve (EC) JSON Web Key by key ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwkEcArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsJwkEc(GetAiAgentsCredentialsJwkEcArgs.builder()
+     *             .id(exampleOktaAiAgentsCredentialsJwkEc.get("id"))
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsCredentialsJwkEcResult> getAiAgentsCredentialsJwkEcPlain(GetAiAgentsCredentialsJwkEcPlainArgs args) {
+        return getAiAgentsCredentialsJwkEcPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves an AI agent&#39;s elliptic-curve (EC) JSON Web Key by key ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwkEcArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsJwkEc(GetAiAgentsCredentialsJwkEcArgs.builder()
+     *             .id(exampleOktaAiAgentsCredentialsJwkEc.get("id"))
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsJwkEcResult> getAiAgentsCredentialsJwkEc(GetAiAgentsCredentialsJwkEcArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentsCredentialsJwkEc:getAiAgentsCredentialsJwkEc", TypeShape.of(GetAiAgentsCredentialsJwkEcResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves an AI agent&#39;s elliptic-curve (EC) JSON Web Key by key ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwkEcArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsJwkEc(GetAiAgentsCredentialsJwkEcArgs.builder()
+     *             .id(exampleOktaAiAgentsCredentialsJwkEc.get("id"))
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsJwkEcResult> getAiAgentsCredentialsJwkEc(GetAiAgentsCredentialsJwkEcArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentsCredentialsJwkEc:getAiAgentsCredentialsJwkEc", TypeShape.of(GetAiAgentsCredentialsJwkEcResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves an AI agent&#39;s elliptic-curve (EC) JSON Web Key by key ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwkEcArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsJwkEc(GetAiAgentsCredentialsJwkEcArgs.builder()
+     *             .id(exampleOktaAiAgentsCredentialsJwkEc.get("id"))
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsCredentialsJwkEcResult> getAiAgentsCredentialsJwkEcPlain(GetAiAgentsCredentialsJwkEcPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAiAgentsCredentialsJwkEc:getAiAgentsCredentialsJwkEc", TypeShape.of(GetAiAgentsCredentialsJwkEcResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves an AI agent&#39;s RSA JSON Web Key by key ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwkRsaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsJwkRsa(GetAiAgentsCredentialsJwkRsaArgs.builder()
+     *             .id(exampleOktaAiAgentsCredentialsJwkRsa.get("id"))
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsJwkRsaResult> getAiAgentsCredentialsJwkRsa(GetAiAgentsCredentialsJwkRsaArgs args) {
+        return getAiAgentsCredentialsJwkRsa(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves an AI agent&#39;s RSA JSON Web Key by key ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwkRsaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsJwkRsa(GetAiAgentsCredentialsJwkRsaArgs.builder()
+     *             .id(exampleOktaAiAgentsCredentialsJwkRsa.get("id"))
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsCredentialsJwkRsaResult> getAiAgentsCredentialsJwkRsaPlain(GetAiAgentsCredentialsJwkRsaPlainArgs args) {
+        return getAiAgentsCredentialsJwkRsaPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves an AI agent&#39;s RSA JSON Web Key by key ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwkRsaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsJwkRsa(GetAiAgentsCredentialsJwkRsaArgs.builder()
+     *             .id(exampleOktaAiAgentsCredentialsJwkRsa.get("id"))
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsJwkRsaResult> getAiAgentsCredentialsJwkRsa(GetAiAgentsCredentialsJwkRsaArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentsCredentialsJwkRsa:getAiAgentsCredentialsJwkRsa", TypeShape.of(GetAiAgentsCredentialsJwkRsaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves an AI agent&#39;s RSA JSON Web Key by key ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwkRsaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsJwkRsa(GetAiAgentsCredentialsJwkRsaArgs.builder()
+     *             .id(exampleOktaAiAgentsCredentialsJwkRsa.get("id"))
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsJwkRsaResult> getAiAgentsCredentialsJwkRsa(GetAiAgentsCredentialsJwkRsaArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentsCredentialsJwkRsa:getAiAgentsCredentialsJwkRsa", TypeShape.of(GetAiAgentsCredentialsJwkRsaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves an AI agent&#39;s RSA JSON Web Key by key ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwkRsaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsJwkRsa(GetAiAgentsCredentialsJwkRsaArgs.builder()
+     *             .id(exampleOktaAiAgentsCredentialsJwkRsa.get("id"))
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsCredentialsJwkRsaResult> getAiAgentsCredentialsJwkRsaPlain(GetAiAgentsCredentialsJwkRsaPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAiAgentsCredentialsJwkRsa:getAiAgentsCredentialsJwkRsa", TypeShape.of(GetAiAgentsCredentialsJwkRsaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the JSON Web Keys (JWKs) an AI agent authenticates with: RSA and EC keys. Every page of results is read, and items are sorted by `id`. To manage keys, use the `okta.AiAgentsCredentialsJwkRsa` and `okta.AiAgentsCredentialsJwkEc` resources.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsJwksResult> getAiAgentsCredentialsJwks(GetAiAgentsCredentialsJwksArgs args) {
+        return getAiAgentsCredentialsJwks(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the JSON Web Keys (JWKs) an AI agent authenticates with: RSA and EC keys. Every page of results is read, and items are sorted by `id`. To manage keys, use the `okta.AiAgentsCredentialsJwkRsa` and `okta.AiAgentsCredentialsJwkEc` resources.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsCredentialsJwksResult> getAiAgentsCredentialsJwksPlain(GetAiAgentsCredentialsJwksPlainArgs args) {
+        return getAiAgentsCredentialsJwksPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the JSON Web Keys (JWKs) an AI agent authenticates with: RSA and EC keys. Every page of results is read, and items are sorted by `id`. To manage keys, use the `okta.AiAgentsCredentialsJwkRsa` and `okta.AiAgentsCredentialsJwkEc` resources.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsJwksResult> getAiAgentsCredentialsJwks(GetAiAgentsCredentialsJwksArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentsCredentialsJwks:getAiAgentsCredentialsJwks", TypeShape.of(GetAiAgentsCredentialsJwksResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the JSON Web Keys (JWKs) an AI agent authenticates with: RSA and EC keys. Every page of results is read, and items are sorted by `id`. To manage keys, use the `okta.AiAgentsCredentialsJwkRsa` and `okta.AiAgentsCredentialsJwkEc` resources.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsJwksResult> getAiAgentsCredentialsJwks(GetAiAgentsCredentialsJwksArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentsCredentialsJwks:getAiAgentsCredentialsJwks", TypeShape.of(GetAiAgentsCredentialsJwksResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the JSON Web Keys (JWKs) an AI agent authenticates with: RSA and EC keys. Every page of results is read, and items are sorted by `id`. To manage keys, use the `okta.AiAgentsCredentialsJwkRsa` and `okta.AiAgentsCredentialsJwkEc` resources.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsCredentialsJwksResult> getAiAgentsCredentialsJwksPlain(GetAiAgentsCredentialsJwksPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAiAgentsCredentialsJwks:getAiAgentsCredentialsJwks", TypeShape.of(GetAiAgentsCredentialsJwksResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the stored external JWKS URI for an AI agent. Each agent has at most one JWKS URI; it is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwksUriArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsJwksUri(GetAiAgentsCredentialsJwksUriArgs.builder()
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("agentJwksUri", example.items()[0].jwksUri());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsJwksUriResult> getAiAgentsCredentialsJwksUri(GetAiAgentsCredentialsJwksUriArgs args) {
+        return getAiAgentsCredentialsJwksUri(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the stored external JWKS URI for an AI agent. Each agent has at most one JWKS URI; it is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwksUriArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsJwksUri(GetAiAgentsCredentialsJwksUriArgs.builder()
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("agentJwksUri", example.items()[0].jwksUri());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsCredentialsJwksUriResult> getAiAgentsCredentialsJwksUriPlain(GetAiAgentsCredentialsJwksUriPlainArgs args) {
+        return getAiAgentsCredentialsJwksUriPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the stored external JWKS URI for an AI agent. Each agent has at most one JWKS URI; it is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwksUriArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsJwksUri(GetAiAgentsCredentialsJwksUriArgs.builder()
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("agentJwksUri", example.items()[0].jwksUri());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsJwksUriResult> getAiAgentsCredentialsJwksUri(GetAiAgentsCredentialsJwksUriArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentsCredentialsJwksUri:getAiAgentsCredentialsJwksUri", TypeShape.of(GetAiAgentsCredentialsJwksUriResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the stored external JWKS URI for an AI agent. Each agent has at most one JWKS URI; it is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwksUriArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsJwksUri(GetAiAgentsCredentialsJwksUriArgs.builder()
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("agentJwksUri", example.items()[0].jwksUri());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsJwksUriResult> getAiAgentsCredentialsJwksUri(GetAiAgentsCredentialsJwksUriArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentsCredentialsJwksUri:getAiAgentsCredentialsJwksUri", TypeShape.of(GetAiAgentsCredentialsJwksUriResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the stored external JWKS URI for an AI agent. Each agent has at most one JWKS URI; it is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsJwksUriArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsJwksUri(GetAiAgentsCredentialsJwksUriArgs.builder()
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("agentJwksUri", example.items()[0].jwksUri());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsCredentialsJwksUriResult> getAiAgentsCredentialsJwksUriPlain(GetAiAgentsCredentialsJwksUriPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAiAgentsCredentialsJwksUri:getAiAgentsCredentialsJwksUri", TypeShape.of(GetAiAgentsCredentialsJwksUriResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the active key source mode for an AI agent: whether Okta verifies the agent&#39;s tokens against its stored JSON Web Keys (`JWKS`) or against an external JWKS URI (`JWKS_URI`). It is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsPublicKeyModeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsPublicKeyMode(GetAiAgentsCredentialsPublicKeyModeArgs.builder()
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("agentKeyMode", example.items()[0].mode());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsPublicKeyModeResult> getAiAgentsCredentialsPublicKeyMode(GetAiAgentsCredentialsPublicKeyModeArgs args) {
+        return getAiAgentsCredentialsPublicKeyMode(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the active key source mode for an AI agent: whether Okta verifies the agent&#39;s tokens against its stored JSON Web Keys (`JWKS`) or against an external JWKS URI (`JWKS_URI`). It is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsPublicKeyModeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsPublicKeyMode(GetAiAgentsCredentialsPublicKeyModeArgs.builder()
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("agentKeyMode", example.items()[0].mode());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsCredentialsPublicKeyModeResult> getAiAgentsCredentialsPublicKeyModePlain(GetAiAgentsCredentialsPublicKeyModePlainArgs args) {
+        return getAiAgentsCredentialsPublicKeyModePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the active key source mode for an AI agent: whether Okta verifies the agent&#39;s tokens against its stored JSON Web Keys (`JWKS`) or against an external JWKS URI (`JWKS_URI`). It is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsPublicKeyModeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsPublicKeyMode(GetAiAgentsCredentialsPublicKeyModeArgs.builder()
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("agentKeyMode", example.items()[0].mode());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsPublicKeyModeResult> getAiAgentsCredentialsPublicKeyMode(GetAiAgentsCredentialsPublicKeyModeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentsCredentialsPublicKeyMode:getAiAgentsCredentialsPublicKeyMode", TypeShape.of(GetAiAgentsCredentialsPublicKeyModeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the active key source mode for an AI agent: whether Okta verifies the agent&#39;s tokens against its stored JSON Web Keys (`JWKS`) or against an external JWKS URI (`JWKS_URI`). It is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsPublicKeyModeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsPublicKeyMode(GetAiAgentsCredentialsPublicKeyModeArgs.builder()
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("agentKeyMode", example.items()[0].mode());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsPublicKeyModeResult> getAiAgentsCredentialsPublicKeyMode(GetAiAgentsCredentialsPublicKeyModeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentsCredentialsPublicKeyMode:getAiAgentsCredentialsPublicKeyMode", TypeShape.of(GetAiAgentsCredentialsPublicKeyModeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the active key source mode for an AI agent: whether Okta verifies the agent&#39;s tokens against its stored JSON Web Keys (`JWKS`) or against an external JWKS URI (`JWKS_URI`). It is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsPublicKeyModeArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsPublicKeyMode(GetAiAgentsCredentialsPublicKeyModeArgs.builder()
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("agentKeyMode", example.items()[0].mode());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsCredentialsPublicKeyModeResult> getAiAgentsCredentialsPublicKeyModePlain(GetAiAgentsCredentialsPublicKeyModePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAiAgentsCredentialsPublicKeyMode:getAiAgentsCredentialsPublicKeyMode", TypeShape.of(GetAiAgentsCredentialsPublicKeyModeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the metadata for an AI agent client secret by secret ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsSecretArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsSecret(GetAiAgentsCredentialsSecretArgs.builder()
+     *             .id(exampleOktaAiAgentsCredentialsSecret.get("id"))
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsSecretResult> getAiAgentsCredentialsSecret(GetAiAgentsCredentialsSecretArgs args) {
+        return getAiAgentsCredentialsSecret(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the metadata for an AI agent client secret by secret ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsSecretArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsSecret(GetAiAgentsCredentialsSecretArgs.builder()
+     *             .id(exampleOktaAiAgentsCredentialsSecret.get("id"))
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsCredentialsSecretResult> getAiAgentsCredentialsSecretPlain(GetAiAgentsCredentialsSecretPlainArgs args) {
+        return getAiAgentsCredentialsSecretPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the metadata for an AI agent client secret by secret ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsSecretArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsSecret(GetAiAgentsCredentialsSecretArgs.builder()
+     *             .id(exampleOktaAiAgentsCredentialsSecret.get("id"))
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsSecretResult> getAiAgentsCredentialsSecret(GetAiAgentsCredentialsSecretArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentsCredentialsSecret:getAiAgentsCredentialsSecret", TypeShape.of(GetAiAgentsCredentialsSecretResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the metadata for an AI agent client secret by secret ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsSecretArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsSecret(GetAiAgentsCredentialsSecretArgs.builder()
+     *             .id(exampleOktaAiAgentsCredentialsSecret.get("id"))
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsCredentialsSecretResult> getAiAgentsCredentialsSecret(GetAiAgentsCredentialsSecretArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentsCredentialsSecret:getAiAgentsCredentialsSecret", TypeShape.of(GetAiAgentsCredentialsSecretResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the metadata for an AI agent client secret by secret ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsCredentialsSecretArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsCredentialsSecret(GetAiAgentsCredentialsSecretArgs.builder()
+     *             .id(exampleOktaAiAgentsCredentialsSecret.get("id"))
+     *             .agentId(exampleOktaAiAgent.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsCredentialsSecretResult> getAiAgentsCredentialsSecretPlain(GetAiAgentsCredentialsSecretPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAiAgentsCredentialsSecret:getAiAgentsCredentialsSecret", TypeShape.of(GetAiAgentsCredentialsSecretResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the org&#39;s AI agent schema, which defines the base attributes and org-defined custom attributes for AI agents.
+     * 
+     * Each org has exactly one AI agent schema. It is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsSchemaDefaultArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsSchemaDefault(GetAiAgentsSchemaDefaultArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("aiAgentSchemaTitle", example.items()[0].title());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsSchemaDefaultResult> getAiAgentsSchemaDefault() {
+        return getAiAgentsSchemaDefault(GetAiAgentsSchemaDefaultArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the org&#39;s AI agent schema, which defines the base attributes and org-defined custom attributes for AI agents.
+     * 
+     * Each org has exactly one AI agent schema. It is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsSchemaDefaultArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsSchemaDefault(GetAiAgentsSchemaDefaultArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("aiAgentSchemaTitle", example.items()[0].title());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsSchemaDefaultResult> getAiAgentsSchemaDefaultPlain() {
+        return getAiAgentsSchemaDefaultPlain(GetAiAgentsSchemaDefaultPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the org&#39;s AI agent schema, which defines the base attributes and org-defined custom attributes for AI agents.
+     * 
+     * Each org has exactly one AI agent schema. It is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsSchemaDefaultArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsSchemaDefault(GetAiAgentsSchemaDefaultArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("aiAgentSchemaTitle", example.items()[0].title());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsSchemaDefaultResult> getAiAgentsSchemaDefault(GetAiAgentsSchemaDefaultArgs args) {
+        return getAiAgentsSchemaDefault(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the org&#39;s AI agent schema, which defines the base attributes and org-defined custom attributes for AI agents.
+     * 
+     * Each org has exactly one AI agent schema. It is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsSchemaDefaultArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsSchemaDefault(GetAiAgentsSchemaDefaultArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("aiAgentSchemaTitle", example.items()[0].title());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsSchemaDefaultResult> getAiAgentsSchemaDefaultPlain(GetAiAgentsSchemaDefaultPlainArgs args) {
+        return getAiAgentsSchemaDefaultPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the org&#39;s AI agent schema, which defines the base attributes and org-defined custom attributes for AI agents.
+     * 
+     * Each org has exactly one AI agent schema. It is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsSchemaDefaultArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsSchemaDefault(GetAiAgentsSchemaDefaultArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("aiAgentSchemaTitle", example.items()[0].title());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsSchemaDefaultResult> getAiAgentsSchemaDefault(GetAiAgentsSchemaDefaultArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentsSchemaDefault:getAiAgentsSchemaDefault", TypeShape.of(GetAiAgentsSchemaDefaultResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the org&#39;s AI agent schema, which defines the base attributes and org-defined custom attributes for AI agents.
+     * 
+     * Each org has exactly one AI agent schema. It is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsSchemaDefaultArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsSchemaDefault(GetAiAgentsSchemaDefaultArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("aiAgentSchemaTitle", example.items()[0].title());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAiAgentsSchemaDefaultResult> getAiAgentsSchemaDefault(GetAiAgentsSchemaDefaultArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAiAgentsSchemaDefault:getAiAgentsSchemaDefault", TypeShape.of(GetAiAgentsSchemaDefaultResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the org&#39;s AI agent schema, which defines the base attributes and org-defined custom attributes for AI agents.
+     * 
+     * Each org has exactly one AI agent schema. It is returned as a one-element `items` list.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAiAgentsSchemaDefaultArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAiAgentsSchemaDefault(GetAiAgentsSchemaDefaultArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("aiAgentSchemaTitle", example.items()[0].title());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAiAgentsSchemaDefaultResult> getAiAgentsSchemaDefaultPlain(GetAiAgentsSchemaDefaultPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAiAgentsSchemaDefault:getAiAgentsSchemaDefault", TypeShape.of(GetAiAgentsSchemaDefaultResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves an API server registered in Okta by ID. An API server is an API resource server that AI agents can be granted access to.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetApiServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getApiServer(GetApiServerArgs.builder()
+     *             .id("<api-server-id>")
+     *             .build());
+     * 
+     *         ctx.export("apiServerScopes", example.metadata().scopesSupporteds());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetApiServerResult> getApiServer(GetApiServerArgs args) {
+        return getApiServer(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves an API server registered in Okta by ID. An API server is an API resource server that AI agents can be granted access to.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetApiServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getApiServer(GetApiServerArgs.builder()
+     *             .id("<api-server-id>")
+     *             .build());
+     * 
+     *         ctx.export("apiServerScopes", example.metadata().scopesSupporteds());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetApiServerResult> getApiServerPlain(GetApiServerPlainArgs args) {
+        return getApiServerPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves an API server registered in Okta by ID. An API server is an API resource server that AI agents can be granted access to.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetApiServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getApiServer(GetApiServerArgs.builder()
+     *             .id("<api-server-id>")
+     *             .build());
+     * 
+     *         ctx.export("apiServerScopes", example.metadata().scopesSupporteds());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetApiServerResult> getApiServer(GetApiServerArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getApiServer:getApiServer", TypeShape.of(GetApiServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves an API server registered in Okta by ID. An API server is an API resource server that AI agents can be granted access to.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetApiServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getApiServer(GetApiServerArgs.builder()
+     *             .id("<api-server-id>")
+     *             .build());
+     * 
+     *         ctx.export("apiServerScopes", example.metadata().scopesSupporteds());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetApiServerResult> getApiServer(GetApiServerArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getApiServer:getApiServer", TypeShape.of(GetApiServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves an API server registered in Okta by ID. An API server is an API resource server that AI agents can be granted access to.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetApiServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getApiServer(GetApiServerArgs.builder()
+     *             .id("<api-server-id>")
+     *             .build());
+     * 
+     *         ctx.export("apiServerScopes", example.metadata().scopesSupporteds());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetApiServerResult> getApiServerPlain(GetApiServerPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getApiServer:getApiServer", TypeShape.of(GetApiServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the API servers registered in the org, optionally filtered by status or display name. Every page of results is read, and items are sorted by `id`. To read a single API server, use `okta.ApiServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetApiServersResult> getApiServers() {
+        return getApiServers(GetApiServersArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the API servers registered in the org, optionally filtered by status or display name. Every page of results is read, and items are sorted by `id`. To read a single API server, use `okta.ApiServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetApiServersResult> getApiServersPlain() {
+        return getApiServersPlain(GetApiServersPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the API servers registered in the org, optionally filtered by status or display name. Every page of results is read, and items are sorted by `id`. To read a single API server, use `okta.ApiServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetApiServersResult> getApiServers(GetApiServersArgs args) {
+        return getApiServers(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the API servers registered in the org, optionally filtered by status or display name. Every page of results is read, and items are sorted by `id`. To read a single API server, use `okta.ApiServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetApiServersResult> getApiServersPlain(GetApiServersPlainArgs args) {
+        return getApiServersPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the API servers registered in the org, optionally filtered by status or display name. Every page of results is read, and items are sorted by `id`. To read a single API server, use `okta.ApiServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetApiServersResult> getApiServers(GetApiServersArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getApiServers:getApiServers", TypeShape.of(GetApiServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the API servers registered in the org, optionally filtered by status or display name. Every page of results is read, and items are sorted by `id`. To read a single API server, use `okta.ApiServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetApiServersResult> getApiServers(GetApiServersArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getApiServers:getApiServers", TypeShape.of(GetApiServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the API servers registered in the org, optionally filtered by status or display name. Every page of results is read, and items are sorted by `id`. To read a single API server, use `okta.ApiServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetApiServersResult> getApiServersPlain(GetApiServersPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getApiServers:getApiServers", TypeShape.of(GetApiServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the authorization servers linked to an API server, optionally filtered by status. Every page of results is read. To read one link, use `okta.ApiServersAuthorizationServer`; to create one, use the `okta.ApiServersAuthorizationServer` resource.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetApiServersAuthorizationServersResult> getApiServersAuthorizationServers(GetApiServersAuthorizationServersArgs args) {
+        return getApiServersAuthorizationServers(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the authorization servers linked to an API server, optionally filtered by status. Every page of results is read. To read one link, use `okta.ApiServersAuthorizationServer`; to create one, use the `okta.ApiServersAuthorizationServer` resource.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetApiServersAuthorizationServersResult> getApiServersAuthorizationServersPlain(GetApiServersAuthorizationServersPlainArgs args) {
+        return getApiServersAuthorizationServersPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the authorization servers linked to an API server, optionally filtered by status. Every page of results is read. To read one link, use `okta.ApiServersAuthorizationServer`; to create one, use the `okta.ApiServersAuthorizationServer` resource.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetApiServersAuthorizationServersResult> getApiServersAuthorizationServers(GetApiServersAuthorizationServersArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getApiServersAuthorizationServers:getApiServersAuthorizationServers", TypeShape.of(GetApiServersAuthorizationServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the authorization servers linked to an API server, optionally filtered by status. Every page of results is read. To read one link, use `okta.ApiServersAuthorizationServer`; to create one, use the `okta.ApiServersAuthorizationServer` resource.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetApiServersAuthorizationServersResult> getApiServersAuthorizationServers(GetApiServersAuthorizationServersArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getApiServersAuthorizationServers:getApiServersAuthorizationServers", TypeShape.of(GetApiServersAuthorizationServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the authorization servers linked to an API server, optionally filtered by status. Every page of results is read. To read one link, use `okta.ApiServersAuthorizationServer`; to create one, use the `okta.ApiServersAuthorizationServer` resource.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetApiServersAuthorizationServersResult> getApiServersAuthorizationServersPlain(GetApiServersAuthorizationServersPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getApiServersAuthorizationServers:getApiServersAuthorizationServers", TypeShape.of(GetApiServersAuthorizationServersResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Retrieves an API Service Integration instance by id
@@ -1107,6 +5948,55 @@ public final class OktaFunctions {
      */
     public static CompletableFuture<GetApiTokenResult> getApiTokenPlain(GetApiTokenPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("okta:index/getApiToken:getApiToken", TypeShape.of(GetApiTokenResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the metadata of all active API tokens in the org. Every page of results is read, and items are sorted by `id`. Token values are never returned by the API.
+     * 
+     */
+    public static Output<GetApiTokensResult> getApiTokens() {
+        return getApiTokens(GetApiTokensArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the metadata of all active API tokens in the org. Every page of results is read, and items are sorted by `id`. Token values are never returned by the API.
+     * 
+     */
+    public static CompletableFuture<GetApiTokensResult> getApiTokensPlain() {
+        return getApiTokensPlain(GetApiTokensPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the metadata of all active API tokens in the org. Every page of results is read, and items are sorted by `id`. Token values are never returned by the API.
+     * 
+     */
+    public static Output<GetApiTokensResult> getApiTokens(GetApiTokensArgs args) {
+        return getApiTokens(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the metadata of all active API tokens in the org. Every page of results is read, and items are sorted by `id`. Token values are never returned by the API.
+     * 
+     */
+    public static CompletableFuture<GetApiTokensResult> getApiTokensPlain(GetApiTokensPlainArgs args) {
+        return getApiTokensPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the metadata of all active API tokens in the org. Every page of results is read, and items are sorted by `id`. Token values are never returned by the API.
+     * 
+     */
+    public static Output<GetApiTokensResult> getApiTokens(GetApiTokensArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getApiTokens:getApiTokens", TypeShape.of(GetApiTokensResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the metadata of all active API tokens in the org. Every page of results is read, and items are sorted by `id`. Token values are never returned by the API.
+     * 
+     */
+    public static Output<GetApiTokensResult> getApiTokens(GetApiTokensArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getApiTokens:getApiTokens", TypeShape.of(GetApiTokensResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the metadata of all active API tokens in the org. Every page of results is read, and items are sorted by `id`. Token values are never returned by the API.
+     * 
+     */
+    public static CompletableFuture<GetApiTokensResult> getApiTokensPlain(GetApiTokensPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getApiTokens:getApiTokens", TypeShape.of(GetApiTokensResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Get a set of groups assigned to an Okta application.
@@ -1768,6 +6658,76 @@ public final class OktaFunctions {
     }
     public static CompletableFuture<GetAppsResult> getAppsPlain(GetAppsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("okta:index/getApps:getApps", TypeShape.of(GetAppsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all apps allowed by this app to request interclient SSO using the interclient token
+     * 
+     */
+    public static Output<GetAppsInterclientAllowedAppResult> getAppsInterclientAllowedApp(GetAppsInterclientAllowedAppArgs args) {
+        return getAppsInterclientAllowedApp(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all apps allowed by this app to request interclient SSO using the interclient token
+     * 
+     */
+    public static CompletableFuture<GetAppsInterclientAllowedAppResult> getAppsInterclientAllowedAppPlain(GetAppsInterclientAllowedAppPlainArgs args) {
+        return getAppsInterclientAllowedAppPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all apps allowed by this app to request interclient SSO using the interclient token
+     * 
+     */
+    public static Output<GetAppsInterclientAllowedAppResult> getAppsInterclientAllowedApp(GetAppsInterclientAllowedAppArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAppsInterclientAllowedApp:getAppsInterclientAllowedApp", TypeShape.of(GetAppsInterclientAllowedAppResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all apps allowed by this app to request interclient SSO using the interclient token
+     * 
+     */
+    public static Output<GetAppsInterclientAllowedAppResult> getAppsInterclientAllowedApp(GetAppsInterclientAllowedAppArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAppsInterclientAllowedApp:getAppsInterclientAllowedApp", TypeShape.of(GetAppsInterclientAllowedAppResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all apps allowed by this app to request interclient SSO using the interclient token
+     * 
+     */
+    public static CompletableFuture<GetAppsInterclientAllowedAppResult> getAppsInterclientAllowedAppPlain(GetAppsInterclientAllowedAppPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAppsInterclientAllowedApp:getAppsInterclientAllowedApp", TypeShape.of(GetAppsInterclientAllowedAppResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all the target apps that allow this app to request interclient SSO using an interclient token
+     * 
+     */
+    public static Output<GetAppsInterclientTargetAppResult> getAppsInterclientTargetApp(GetAppsInterclientTargetAppArgs args) {
+        return getAppsInterclientTargetApp(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all the target apps that allow this app to request interclient SSO using an interclient token
+     * 
+     */
+    public static CompletableFuture<GetAppsInterclientTargetAppResult> getAppsInterclientTargetAppPlain(GetAppsInterclientTargetAppPlainArgs args) {
+        return getAppsInterclientTargetAppPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all the target apps that allow this app to request interclient SSO using an interclient token
+     * 
+     */
+    public static Output<GetAppsInterclientTargetAppResult> getAppsInterclientTargetApp(GetAppsInterclientTargetAppArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAppsInterclientTargetApp:getAppsInterclientTargetApp", TypeShape.of(GetAppsInterclientTargetAppResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all the target apps that allow this app to request interclient SSO using an interclient token
+     * 
+     */
+    public static Output<GetAppsInterclientTargetAppResult> getAppsInterclientTargetApp(GetAppsInterclientTargetAppArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAppsInterclientTargetApp:getAppsInterclientTargetApp", TypeShape.of(GetAppsInterclientTargetAppResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all the target apps that allow this app to request interclient SSO using an interclient token
+     * 
+     */
+    public static CompletableFuture<GetAppsInterclientTargetAppResult> getAppsInterclientTargetAppPlain(GetAppsInterclientTargetAppPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAppsInterclientTargetApp:getAppsInterclientTargetApp", TypeShape.of(GetAppsInterclientTargetAppResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Get authorization server claim from Okta.
@@ -2511,6 +7471,41 @@ public final class OktaFunctions {
         return Deployment.getInstance().invokeAsync("okta:index/getAuthenticator:getAuthenticator", TypeShape.of(GetAuthenticatorResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Retrieves a custom AAGUID
+     * 
+     */
+    public static Output<GetAuthenticatorAaguidResult> getAuthenticatorAaguid(GetAuthenticatorAaguidArgs args) {
+        return getAuthenticatorAaguid(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a custom AAGUID
+     * 
+     */
+    public static CompletableFuture<GetAuthenticatorAaguidResult> getAuthenticatorAaguidPlain(GetAuthenticatorAaguidPlainArgs args) {
+        return getAuthenticatorAaguidPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a custom AAGUID
+     * 
+     */
+    public static Output<GetAuthenticatorAaguidResult> getAuthenticatorAaguid(GetAuthenticatorAaguidArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAuthenticatorAaguid:getAuthenticatorAaguid", TypeShape.of(GetAuthenticatorAaguidResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a custom AAGUID
+     * 
+     */
+    public static Output<GetAuthenticatorAaguidResult> getAuthenticatorAaguid(GetAuthenticatorAaguidArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAuthenticatorAaguid:getAuthenticatorAaguid", TypeShape.of(GetAuthenticatorAaguidResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a custom AAGUID
+     * 
+     */
+    public static CompletableFuture<GetAuthenticatorAaguidResult> getAuthenticatorAaguidPlain(GetAuthenticatorAaguidPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAuthenticatorAaguid:getAuthenticatorAaguid", TypeShape.of(GetAuthenticatorAaguidResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * &gt; **WARNING:** This feature is only available as a part of the Identity Engine. Contact support for further information.
      * 
      * Reads the WebAuthn authenticator method settings, including AAGUID groups, user verification preferences, and passkey configuration.
@@ -2744,6 +7739,500 @@ public final class OktaFunctions {
      */
     public static CompletableFuture<GetAuthenticatorMethodWebauthnResult> getAuthenticatorMethodWebauthnPlain(GetAuthenticatorMethodWebauthnPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("okta:index/getAuthenticatorMethodWebauthn:getAuthenticatorMethodWebauthn", TypeShape.of(GetAuthenticatorMethodWebauthnResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the Authenticator Settings for an org
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAuthenticatorSetting(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAuthenticatorSettingResult> getAuthenticatorSetting() {
+        return getAuthenticatorSetting(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the Authenticator Settings for an org
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAuthenticatorSetting(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAuthenticatorSettingResult> getAuthenticatorSettingPlain() {
+        return getAuthenticatorSettingPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the Authenticator Settings for an org
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAuthenticatorSetting(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAuthenticatorSettingResult> getAuthenticatorSetting(InvokeArgs args) {
+        return getAuthenticatorSetting(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the Authenticator Settings for an org
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAuthenticatorSetting(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAuthenticatorSettingResult> getAuthenticatorSettingPlain(InvokeArgs args) {
+        return getAuthenticatorSettingPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the Authenticator Settings for an org
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAuthenticatorSetting(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAuthenticatorSettingResult> getAuthenticatorSetting(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAuthenticatorSetting:getAuthenticatorSetting", TypeShape.of(GetAuthenticatorSettingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the Authenticator Settings for an org
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAuthenticatorSetting(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAuthenticatorSettingResult> getAuthenticatorSetting(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAuthenticatorSetting:getAuthenticatorSetting", TypeShape.of(GetAuthenticatorSettingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the Authenticator Settings for an org
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getAuthenticatorSetting(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAuthenticatorSettingResult> getAuthenticatorSettingPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAuthenticatorSetting:getAuthenticatorSetting", TypeShape.of(GetAuthenticatorSettingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Temporary Access Code (TAC) authenticator from your Okta organization by `authenticatorId`.
+     * 
+     * The `id` must belong to an authenticator with key `tac`; reading any other authenticator type returns an error. Use the `okta.Authenticator` data source with `key = &#34;tac&#34;` to look up the ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAuthenticatorArgs;
+     * import com.pulumi.okta.inputs.GetAuthenticatorTacArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var tac = OktaFunctions.getAuthenticator(GetAuthenticatorArgs.builder()
+     *             .key("tac")
+     *             .build());
+     * 
+     *         final var example = OktaFunctions.getAuthenticatorTac(GetAuthenticatorTacArgs.builder()
+     *             .id(tac.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAuthenticatorTacResult> getAuthenticatorTac(GetAuthenticatorTacArgs args) {
+        return getAuthenticatorTac(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a Temporary Access Code (TAC) authenticator from your Okta organization by `authenticatorId`.
+     * 
+     * The `id` must belong to an authenticator with key `tac`; reading any other authenticator type returns an error. Use the `okta.Authenticator` data source with `key = &#34;tac&#34;` to look up the ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAuthenticatorArgs;
+     * import com.pulumi.okta.inputs.GetAuthenticatorTacArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var tac = OktaFunctions.getAuthenticator(GetAuthenticatorArgs.builder()
+     *             .key("tac")
+     *             .build());
+     * 
+     *         final var example = OktaFunctions.getAuthenticatorTac(GetAuthenticatorTacArgs.builder()
+     *             .id(tac.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAuthenticatorTacResult> getAuthenticatorTacPlain(GetAuthenticatorTacPlainArgs args) {
+        return getAuthenticatorTacPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a Temporary Access Code (TAC) authenticator from your Okta organization by `authenticatorId`.
+     * 
+     * The `id` must belong to an authenticator with key `tac`; reading any other authenticator type returns an error. Use the `okta.Authenticator` data source with `key = &#34;tac&#34;` to look up the ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAuthenticatorArgs;
+     * import com.pulumi.okta.inputs.GetAuthenticatorTacArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var tac = OktaFunctions.getAuthenticator(GetAuthenticatorArgs.builder()
+     *             .key("tac")
+     *             .build());
+     * 
+     *         final var example = OktaFunctions.getAuthenticatorTac(GetAuthenticatorTacArgs.builder()
+     *             .id(tac.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAuthenticatorTacResult> getAuthenticatorTac(GetAuthenticatorTacArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAuthenticatorTac:getAuthenticatorTac", TypeShape.of(GetAuthenticatorTacResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Temporary Access Code (TAC) authenticator from your Okta organization by `authenticatorId`.
+     * 
+     * The `id` must belong to an authenticator with key `tac`; reading any other authenticator type returns an error. Use the `okta.Authenticator` data source with `key = &#34;tac&#34;` to look up the ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAuthenticatorArgs;
+     * import com.pulumi.okta.inputs.GetAuthenticatorTacArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var tac = OktaFunctions.getAuthenticator(GetAuthenticatorArgs.builder()
+     *             .key("tac")
+     *             .build());
+     * 
+     *         final var example = OktaFunctions.getAuthenticatorTac(GetAuthenticatorTacArgs.builder()
+     *             .id(tac.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAuthenticatorTacResult> getAuthenticatorTac(GetAuthenticatorTacArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAuthenticatorTac:getAuthenticatorTac", TypeShape.of(GetAuthenticatorTacResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Temporary Access Code (TAC) authenticator from your Okta organization by `authenticatorId`.
+     * 
+     * The `id` must belong to an authenticator with key `tac`; reading any other authenticator type returns an error. Use the `okta.Authenticator` data source with `key = &#34;tac&#34;` to look up the ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetAuthenticatorArgs;
+     * import com.pulumi.okta.inputs.GetAuthenticatorTacArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var tac = OktaFunctions.getAuthenticator(GetAuthenticatorArgs.builder()
+     *             .key("tac")
+     *             .build());
+     * 
+     *         final var example = OktaFunctions.getAuthenticatorTac(GetAuthenticatorTacArgs.builder()
+     *             .id(tac.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAuthenticatorTacResult> getAuthenticatorTacPlain(GetAuthenticatorTacPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAuthenticatorTac:getAuthenticatorTac", TypeShape.of(GetAuthenticatorTacResult.class), args, Utilities.withVersion(options));
     }
     /**
      * &gt; **WARNING:** This feature is only available as a part of the Identity Engine. Contact support for further information.
@@ -2981,6 +8470,86 @@ public final class OktaFunctions {
         return Deployment.getInstance().invokeAsync("okta:index/getAuthenticatorWebauthnCustomAaguids:getAuthenticatorWebauthnCustomAaguids", TypeShape.of(GetAuthenticatorWebauthnCustomAaguidsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Lists the JSON Web Keys (JWKs) an authorization server uses to sign the tokens it issues. Every page of results is read. To read a single key by its `kid`, use `okta.auth.getServerKeys`.
+     * 
+     */
+    public static Output<GetAuthorizationServerCredentialKeysResult> getAuthorizationServerCredentialKeys(GetAuthorizationServerCredentialKeysArgs args) {
+        return getAuthorizationServerCredentialKeys(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the JSON Web Keys (JWKs) an authorization server uses to sign the tokens it issues. Every page of results is read. To read a single key by its `kid`, use `okta.auth.getServerKeys`.
+     * 
+     */
+    public static CompletableFuture<GetAuthorizationServerCredentialKeysResult> getAuthorizationServerCredentialKeysPlain(GetAuthorizationServerCredentialKeysPlainArgs args) {
+        return getAuthorizationServerCredentialKeysPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the JSON Web Keys (JWKs) an authorization server uses to sign the tokens it issues. Every page of results is read. To read a single key by its `kid`, use `okta.auth.getServerKeys`.
+     * 
+     */
+    public static Output<GetAuthorizationServerCredentialKeysResult> getAuthorizationServerCredentialKeys(GetAuthorizationServerCredentialKeysArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAuthorizationServerCredentialKeys:getAuthorizationServerCredentialKeys", TypeShape.of(GetAuthorizationServerCredentialKeysResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the JSON Web Keys (JWKs) an authorization server uses to sign the tokens it issues. Every page of results is read. To read a single key by its `kid`, use `okta.auth.getServerKeys`.
+     * 
+     */
+    public static Output<GetAuthorizationServerCredentialKeysResult> getAuthorizationServerCredentialKeys(GetAuthorizationServerCredentialKeysArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAuthorizationServerCredentialKeys:getAuthorizationServerCredentialKeys", TypeShape.of(GetAuthorizationServerCredentialKeysResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the JSON Web Keys (JWKs) an authorization server uses to sign the tokens it issues. Every page of results is read. To read a single key by its `kid`, use `okta.auth.getServerKeys`.
+     * 
+     */
+    public static CompletableFuture<GetAuthorizationServerCredentialKeysResult> getAuthorizationServerCredentialKeysPlain(GetAuthorizationServerCredentialKeysPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAuthorizationServerCredentialKeys:getAuthorizationServerCredentialKeys", TypeShape.of(GetAuthorizationServerCredentialKeysResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all rules of an authorization server policy. Every page of results is read, and items are sorted by `id`. To read a single rule, use `okta.getAuthorizationServersPoliciesRule`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAuthorizationServerPolicyRulesResult> getAuthorizationServerPolicyRules(GetAuthorizationServerPolicyRulesArgs args) {
+        return getAuthorizationServerPolicyRules(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all rules of an authorization server policy. Every page of results is read, and items are sorted by `id`. To read a single rule, use `okta.getAuthorizationServersPoliciesRule`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAuthorizationServerPolicyRulesResult> getAuthorizationServerPolicyRulesPlain(GetAuthorizationServerPolicyRulesPlainArgs args) {
+        return getAuthorizationServerPolicyRulesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all rules of an authorization server policy. Every page of results is read, and items are sorted by `id`. To read a single rule, use `okta.getAuthorizationServersPoliciesRule`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAuthorizationServerPolicyRulesResult> getAuthorizationServerPolicyRules(GetAuthorizationServerPolicyRulesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAuthorizationServerPolicyRules:getAuthorizationServerPolicyRules", TypeShape.of(GetAuthorizationServerPolicyRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all rules of an authorization server policy. Every page of results is read, and items are sorted by `id`. To read a single rule, use `okta.getAuthorizationServersPoliciesRule`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetAuthorizationServerPolicyRulesResult> getAuthorizationServerPolicyRules(GetAuthorizationServerPolicyRulesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getAuthorizationServerPolicyRules:getAuthorizationServerPolicyRules", TypeShape.of(GetAuthorizationServerPolicyRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all rules of an authorization server policy. Every page of results is read, and items are sorted by `id`. To read a single rule, use `okta.getAuthorizationServersPoliciesRule`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetAuthorizationServerPolicyRulesResult> getAuthorizationServerPolicyRulesPlain(GetAuthorizationServerPolicyRulesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getAuthorizationServerPolicyRules:getAuthorizationServerPolicyRules", TypeShape.of(GetAuthorizationServerPolicyRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * Retrieves an authorization server policy rule by `ruleId` from Okta.
      * 
      * ## Example Usage
@@ -3191,7 +8760,359 @@ public final class OktaFunctions {
         return Deployment.getInstance().invokeAsync("okta:index/getAuthorizationServersPoliciesRule:getAuthorizationServersPoliciesRule", TypeShape.of(GetAuthorizationServersPoliciesRuleResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static Output<GetBehaviorAnomalousDeviceResult> getBehaviorAnomalousDevice(GetBehaviorAnomalousDeviceArgs args) {
+        return getBehaviorAnomalousDevice(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static CompletableFuture<GetBehaviorAnomalousDeviceResult> getBehaviorAnomalousDevicePlain(GetBehaviorAnomalousDevicePlainArgs args) {
+        return getBehaviorAnomalousDevicePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static Output<GetBehaviorAnomalousDeviceResult> getBehaviorAnomalousDevice(GetBehaviorAnomalousDeviceArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBehaviorAnomalousDevice:getBehaviorAnomalousDevice", TypeShape.of(GetBehaviorAnomalousDeviceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static Output<GetBehaviorAnomalousDeviceResult> getBehaviorAnomalousDevice(GetBehaviorAnomalousDeviceArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBehaviorAnomalousDevice:getBehaviorAnomalousDevice", TypeShape.of(GetBehaviorAnomalousDeviceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static CompletableFuture<GetBehaviorAnomalousDeviceResult> getBehaviorAnomalousDevicePlain(GetBehaviorAnomalousDevicePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getBehaviorAnomalousDevice:getBehaviorAnomalousDevice", TypeShape.of(GetBehaviorAnomalousDeviceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static Output<GetBehaviorAnomalousIpResult> getBehaviorAnomalousIp(GetBehaviorAnomalousIpArgs args) {
+        return getBehaviorAnomalousIp(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static CompletableFuture<GetBehaviorAnomalousIpResult> getBehaviorAnomalousIpPlain(GetBehaviorAnomalousIpPlainArgs args) {
+        return getBehaviorAnomalousIpPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static Output<GetBehaviorAnomalousIpResult> getBehaviorAnomalousIp(GetBehaviorAnomalousIpArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBehaviorAnomalousIp:getBehaviorAnomalousIp", TypeShape.of(GetBehaviorAnomalousIpResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static Output<GetBehaviorAnomalousIpResult> getBehaviorAnomalousIp(GetBehaviorAnomalousIpArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBehaviorAnomalousIp:getBehaviorAnomalousIp", TypeShape.of(GetBehaviorAnomalousIpResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static CompletableFuture<GetBehaviorAnomalousIpResult> getBehaviorAnomalousIpPlain(GetBehaviorAnomalousIpPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getBehaviorAnomalousIp:getBehaviorAnomalousIp", TypeShape.of(GetBehaviorAnomalousIpResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static Output<GetBehaviorAnomalousLocationResult> getBehaviorAnomalousLocation(GetBehaviorAnomalousLocationArgs args) {
+        return getBehaviorAnomalousLocation(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static CompletableFuture<GetBehaviorAnomalousLocationResult> getBehaviorAnomalousLocationPlain(GetBehaviorAnomalousLocationPlainArgs args) {
+        return getBehaviorAnomalousLocationPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static Output<GetBehaviorAnomalousLocationResult> getBehaviorAnomalousLocation(GetBehaviorAnomalousLocationArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBehaviorAnomalousLocation:getBehaviorAnomalousLocation", TypeShape.of(GetBehaviorAnomalousLocationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static Output<GetBehaviorAnomalousLocationResult> getBehaviorAnomalousLocation(GetBehaviorAnomalousLocationArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBehaviorAnomalousLocation:getBehaviorAnomalousLocation", TypeShape.of(GetBehaviorAnomalousLocationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static CompletableFuture<GetBehaviorAnomalousLocationResult> getBehaviorAnomalousLocationPlain(GetBehaviorAnomalousLocationPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getBehaviorAnomalousLocation:getBehaviorAnomalousLocation", TypeShape.of(GetBehaviorAnomalousLocationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a New ASN (Autonomous System Number) Behavior Detection Rule by `behaviorId`. The lookup fails if the ID belongs to a behavior rule of a different type (for example, `ANOMALOUS_IP` or `VELOCITY`).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetBehaviorNewAsnArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getBehaviorNewAsn(GetBehaviorNewAsnArgs.builder()
+     *             .id("<behavior_id>")
+     *             .build());
+     * 
+     *         ctx.export("behaviorNewAsnStatus", example.status());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetBehaviorNewAsnResult> getBehaviorNewAsn(GetBehaviorNewAsnArgs args) {
+        return getBehaviorNewAsn(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a New ASN (Autonomous System Number) Behavior Detection Rule by `behaviorId`. The lookup fails if the ID belongs to a behavior rule of a different type (for example, `ANOMALOUS_IP` or `VELOCITY`).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetBehaviorNewAsnArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getBehaviorNewAsn(GetBehaviorNewAsnArgs.builder()
+     *             .id("<behavior_id>")
+     *             .build());
+     * 
+     *         ctx.export("behaviorNewAsnStatus", example.status());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetBehaviorNewAsnResult> getBehaviorNewAsnPlain(GetBehaviorNewAsnPlainArgs args) {
+        return getBehaviorNewAsnPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a New ASN (Autonomous System Number) Behavior Detection Rule by `behaviorId`. The lookup fails if the ID belongs to a behavior rule of a different type (for example, `ANOMALOUS_IP` or `VELOCITY`).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetBehaviorNewAsnArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getBehaviorNewAsn(GetBehaviorNewAsnArgs.builder()
+     *             .id("<behavior_id>")
+     *             .build());
+     * 
+     *         ctx.export("behaviorNewAsnStatus", example.status());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetBehaviorNewAsnResult> getBehaviorNewAsn(GetBehaviorNewAsnArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBehaviorNewAsn:getBehaviorNewAsn", TypeShape.of(GetBehaviorNewAsnResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a New ASN (Autonomous System Number) Behavior Detection Rule by `behaviorId`. The lookup fails if the ID belongs to a behavior rule of a different type (for example, `ANOMALOUS_IP` or `VELOCITY`).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetBehaviorNewAsnArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getBehaviorNewAsn(GetBehaviorNewAsnArgs.builder()
+     *             .id("<behavior_id>")
+     *             .build());
+     * 
+     *         ctx.export("behaviorNewAsnStatus", example.status());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetBehaviorNewAsnResult> getBehaviorNewAsn(GetBehaviorNewAsnArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBehaviorNewAsn:getBehaviorNewAsn", TypeShape.of(GetBehaviorNewAsnResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a New ASN (Autonomous System Number) Behavior Detection Rule by `behaviorId`. The lookup fails if the ID belongs to a behavior rule of a different type (for example, `ANOMALOUS_IP` or `VELOCITY`).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetBehaviorNewAsnArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getBehaviorNewAsn(GetBehaviorNewAsnArgs.builder()
+     *             .id("<behavior_id>")
+     *             .build());
+     * 
+     *         ctx.export("behaviorNewAsnStatus", example.status());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetBehaviorNewAsnResult> getBehaviorNewAsnPlain(GetBehaviorNewAsnPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getBehaviorNewAsn:getBehaviorNewAsn", TypeShape.of(GetBehaviorNewAsnResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static Output<GetBehaviorVelocityResult> getBehaviorVelocity(GetBehaviorVelocityArgs args) {
+        return getBehaviorVelocity(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static CompletableFuture<GetBehaviorVelocityResult> getBehaviorVelocityPlain(GetBehaviorVelocityPlainArgs args) {
+        return getBehaviorVelocityPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static Output<GetBehaviorVelocityResult> getBehaviorVelocity(GetBehaviorVelocityArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBehaviorVelocity:getBehaviorVelocity", TypeShape.of(GetBehaviorVelocityResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static Output<GetBehaviorVelocityResult> getBehaviorVelocity(GetBehaviorVelocityArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBehaviorVelocity:getBehaviorVelocity", TypeShape.of(GetBehaviorVelocityResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Behavior Detection Rule by `behaviorId`
+     * 
+     */
+    public static CompletableFuture<GetBehaviorVelocityResult> getBehaviorVelocityPlain(GetBehaviorVelocityPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getBehaviorVelocity:getBehaviorVelocity", TypeShape.of(GetBehaviorVelocityResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * Get a behavior by name or ID.
+     * 
+     * &gt; **DEPRECATION WARNING: The `okta.Behaviour` data source is deprecated and will be removed in a future release. Users of this data source should consider migrating to the following data sources:**
+     * 
+     * - `okta.BehaviorAnomalousDevice`
+     * - `okta.BehaviorAnomalousIp`
+     * - `okta.BehaviorAnomalousLocation`
+     * - `okta.BehaviorVelocity`
      * 
      * ## Example Usage
      * 
@@ -3233,6 +9154,13 @@ public final class OktaFunctions {
     /**
      * Get a behavior by name or ID.
      * 
+     * &gt; **DEPRECATION WARNING: The `okta.Behaviour` data source is deprecated and will be removed in a future release. Users of this data source should consider migrating to the following data sources:**
+     * 
+     * - `okta.BehaviorAnomalousDevice`
+     * - `okta.BehaviorAnomalousIp`
+     * - `okta.BehaviorAnomalousLocation`
+     * - `okta.BehaviorVelocity`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -3272,6 +9200,13 @@ public final class OktaFunctions {
     }
     /**
      * Get a behavior by name or ID.
+     * 
+     * &gt; **DEPRECATION WARNING: The `okta.Behaviour` data source is deprecated and will be removed in a future release. Users of this data source should consider migrating to the following data sources:**
+     * 
+     * - `okta.BehaviorAnomalousDevice`
+     * - `okta.BehaviorAnomalousIp`
+     * - `okta.BehaviorAnomalousLocation`
+     * - `okta.BehaviorVelocity`
      * 
      * ## Example Usage
      * 
@@ -3313,6 +9248,13 @@ public final class OktaFunctions {
     /**
      * Get a behavior by name or ID.
      * 
+     * &gt; **DEPRECATION WARNING: The `okta.Behaviour` data source is deprecated and will be removed in a future release. Users of this data source should consider migrating to the following data sources:**
+     * 
+     * - `okta.BehaviorAnomalousDevice`
+     * - `okta.BehaviorAnomalousIp`
+     * - `okta.BehaviorAnomalousLocation`
+     * - `okta.BehaviorVelocity`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -3352,6 +9294,13 @@ public final class OktaFunctions {
     }
     /**
      * Get a behavior by name or ID.
+     * 
+     * &gt; **DEPRECATION WARNING: The `okta.Behaviour` data source is deprecated and will be removed in a future release. Users of this data source should consider migrating to the following data sources:**
+     * 
+     * - `okta.BehaviorAnomalousDevice`
+     * - `okta.BehaviorAnomalousIp`
+     * - `okta.BehaviorAnomalousLocation`
+     * - `okta.BehaviorVelocity`
      * 
      * ## Example Usage
      * 
@@ -3393,6 +9342,13 @@ public final class OktaFunctions {
     /**
      * Get a behavior by name or ID.
      * 
+     * &gt; **DEPRECATION WARNING: The `okta.Behaviour` data source is deprecated and will be removed in a future release. Users of this data source should consider migrating to the following data sources:**
+     * 
+     * - `okta.BehaviorAnomalousDevice`
+     * - `okta.BehaviorAnomalousIp`
+     * - `okta.BehaviorAnomalousLocation`
+     * - `okta.BehaviorVelocity`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -3432,6 +9388,13 @@ public final class OktaFunctions {
     }
     /**
      * Get a behavior by name or ID.
+     * 
+     * &gt; **DEPRECATION WARNING: The `okta.Behaviour` data source is deprecated and will be removed in a future release. Users of this data source should consider migrating to the following data sources:**
+     * 
+     * - `okta.BehaviorAnomalousDevice`
+     * - `okta.BehaviorAnomalousIp`
+     * - `okta.BehaviorAnomalousLocation`
+     * - `okta.BehaviorVelocity`
      * 
      * ## Example Usage
      * 
@@ -3749,6 +9712,55 @@ public final class OktaFunctions {
      */
     public static CompletableFuture<GetBehavioursResult> getBehavioursPlain(GetBehavioursPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("okta:index/getBehaviours:getBehaviours", TypeShape.of(GetBehavioursResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the bot protection configuration for your org
+     * 
+     */
+    public static Output<GetBotProtectionConfigurationResult> getBotProtectionConfiguration() {
+        return getBotProtectionConfiguration(GetBotProtectionConfigurationArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the bot protection configuration for your org
+     * 
+     */
+    public static CompletableFuture<GetBotProtectionConfigurationResult> getBotProtectionConfigurationPlain() {
+        return getBotProtectionConfigurationPlain(GetBotProtectionConfigurationPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the bot protection configuration for your org
+     * 
+     */
+    public static Output<GetBotProtectionConfigurationResult> getBotProtectionConfiguration(GetBotProtectionConfigurationArgs args) {
+        return getBotProtectionConfiguration(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the bot protection configuration for your org
+     * 
+     */
+    public static CompletableFuture<GetBotProtectionConfigurationResult> getBotProtectionConfigurationPlain(GetBotProtectionConfigurationPlainArgs args) {
+        return getBotProtectionConfigurationPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the bot protection configuration for your org
+     * 
+     */
+    public static Output<GetBotProtectionConfigurationResult> getBotProtectionConfiguration(GetBotProtectionConfigurationArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBotProtectionConfiguration:getBotProtectionConfiguration", TypeShape.of(GetBotProtectionConfigurationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the bot protection configuration for your org
+     * 
+     */
+    public static Output<GetBotProtectionConfigurationResult> getBotProtectionConfiguration(GetBotProtectionConfigurationArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBotProtectionConfiguration:getBotProtectionConfiguration", TypeShape.of(GetBotProtectionConfigurationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the bot protection configuration for your org
+     * 
+     */
+    public static CompletableFuture<GetBotProtectionConfigurationResult> getBotProtectionConfigurationPlain(GetBotProtectionConfigurationPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getBotProtectionConfiguration:getBotProtectionConfiguration", TypeShape.of(GetBotProtectionConfigurationResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Get a single Brand from Okta.
@@ -4238,6 +10250,90 @@ public final class OktaFunctions {
      */
     public static CompletableFuture<GetBrandsResult> getBrandsPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("okta:index/getBrands:getBrands", TypeShape.of(GetBrandsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the sign-out page settings
+     * 
+     */
+    public static Output<GetBrandsPagesSignOutCustomizedResult> getBrandsPagesSignOutCustomized(GetBrandsPagesSignOutCustomizedArgs args) {
+        return getBrandsPagesSignOutCustomized(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the sign-out page settings
+     * 
+     */
+    public static CompletableFuture<GetBrandsPagesSignOutCustomizedResult> getBrandsPagesSignOutCustomizedPlain(GetBrandsPagesSignOutCustomizedPlainArgs args) {
+        return getBrandsPagesSignOutCustomizedPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the sign-out page settings
+     * 
+     */
+    public static Output<GetBrandsPagesSignOutCustomizedResult> getBrandsPagesSignOutCustomized(GetBrandsPagesSignOutCustomizedArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBrandsPagesSignOutCustomized:getBrandsPagesSignOutCustomized", TypeShape.of(GetBrandsPagesSignOutCustomizedResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the sign-out page settings
+     * 
+     */
+    public static Output<GetBrandsPagesSignOutCustomizedResult> getBrandsPagesSignOutCustomized(GetBrandsPagesSignOutCustomizedArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBrandsPagesSignOutCustomized:getBrandsPagesSignOutCustomized", TypeShape.of(GetBrandsPagesSignOutCustomizedResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the sign-out page settings
+     * 
+     */
+    public static CompletableFuture<GetBrandsPagesSignOutCustomizedResult> getBrandsPagesSignOutCustomizedPlain(GetBrandsPagesSignOutCustomizedPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getBrandsPagesSignOutCustomized:getBrandsPagesSignOutCustomized", TypeShape.of(GetBrandsPagesSignOutCustomizedResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the breached credential protection configuration for your org  &gt; **Note:** This API is only available to orgs with Identity Threat Protection enabled.
+     * 
+     */
+    public static Output<GetBreachedCredentialProtectionConfigurationResult> getBreachedCredentialProtectionConfiguration() {
+        return getBreachedCredentialProtectionConfiguration(GetBreachedCredentialProtectionConfigurationArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the breached credential protection configuration for your org  &gt; **Note:** This API is only available to orgs with Identity Threat Protection enabled.
+     * 
+     */
+    public static CompletableFuture<GetBreachedCredentialProtectionConfigurationResult> getBreachedCredentialProtectionConfigurationPlain() {
+        return getBreachedCredentialProtectionConfigurationPlain(GetBreachedCredentialProtectionConfigurationPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the breached credential protection configuration for your org  &gt; **Note:** This API is only available to orgs with Identity Threat Protection enabled.
+     * 
+     */
+    public static Output<GetBreachedCredentialProtectionConfigurationResult> getBreachedCredentialProtectionConfiguration(GetBreachedCredentialProtectionConfigurationArgs args) {
+        return getBreachedCredentialProtectionConfiguration(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the breached credential protection configuration for your org  &gt; **Note:** This API is only available to orgs with Identity Threat Protection enabled.
+     * 
+     */
+    public static CompletableFuture<GetBreachedCredentialProtectionConfigurationResult> getBreachedCredentialProtectionConfigurationPlain(GetBreachedCredentialProtectionConfigurationPlainArgs args) {
+        return getBreachedCredentialProtectionConfigurationPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the breached credential protection configuration for your org  &gt; **Note:** This API is only available to orgs with Identity Threat Protection enabled.
+     * 
+     */
+    public static Output<GetBreachedCredentialProtectionConfigurationResult> getBreachedCredentialProtectionConfiguration(GetBreachedCredentialProtectionConfigurationArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBreachedCredentialProtectionConfiguration:getBreachedCredentialProtectionConfiguration", TypeShape.of(GetBreachedCredentialProtectionConfigurationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the breached credential protection configuration for your org  &gt; **Note:** This API is only available to orgs with Identity Threat Protection enabled.
+     * 
+     */
+    public static Output<GetBreachedCredentialProtectionConfigurationResult> getBreachedCredentialProtectionConfiguration(GetBreachedCredentialProtectionConfigurationArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getBreachedCredentialProtectionConfiguration:getBreachedCredentialProtectionConfiguration", TypeShape.of(GetBreachedCredentialProtectionConfigurationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the breached credential protection configuration for your org  &gt; **Note:** This API is only available to orgs with Identity Threat Protection enabled.
+     * 
+     */
+    public static CompletableFuture<GetBreachedCredentialProtectionConfigurationResult> getBreachedCredentialProtectionConfigurationPlain(GetBreachedCredentialProtectionConfigurationPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getBreachedCredentialProtectionConfiguration:getBreachedCredentialProtectionConfiguration", TypeShape.of(GetBreachedCredentialProtectionConfigurationResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Get the campaign belonging to an Okta organization.
@@ -4765,6 +10861,69 @@ public final class OktaFunctions {
         return Deployment.getInstance().invokeAsync("okta:index/getCaptcha:getCaptcha", TypeShape.of(GetCaptchaResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Lists all CAPTCHA instances in the org. Every page of results is read, and items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetCaptchasResult> getCaptchas() {
+        return getCaptchas(GetCaptchasArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all CAPTCHA instances in the org. Every page of results is read, and items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetCaptchasResult> getCaptchasPlain() {
+        return getCaptchasPlain(GetCaptchasPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all CAPTCHA instances in the org. Every page of results is read, and items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetCaptchasResult> getCaptchas(GetCaptchasArgs args) {
+        return getCaptchas(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all CAPTCHA instances in the org. Every page of results is read, and items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetCaptchasResult> getCaptchasPlain(GetCaptchasPlainArgs args) {
+        return getCaptchasPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all CAPTCHA instances in the org. Every page of results is read, and items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetCaptchasResult> getCaptchas(GetCaptchasArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getCaptchas:getCaptchas", TypeShape.of(GetCaptchasResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all CAPTCHA instances in the org. Every page of results is read, and items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetCaptchasResult> getCaptchas(GetCaptchasArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getCaptchas:getCaptchas", TypeShape.of(GetCaptchasResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all CAPTCHA instances in the org. Every page of results is read, and items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetCaptchasResult> getCaptchasPlain(GetCaptchasPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getCaptchas:getCaptchas", TypeShape.of(GetCaptchasResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * Retrieves a catalog entry.
      * 
      * ## Example Usage
@@ -5154,6 +11313,1040 @@ public final class OktaFunctions {
     public static CompletableFuture<GetCatalogEntryUserAccessRequestFieldsResult> getCatalogEntryUserAccessRequestFieldsPlain(GetCatalogEntryUserAccessRequestFieldsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("okta:index/getCatalogEntryUserAccessRequestFields:getCatalogEntryUserAccessRequestFields", TypeShape.of(GetCatalogEntryUserAccessRequestFieldsResult.class), args, Utilities.withVersion(options));
     }
+    public static Output<GetClientAuthSettingResult> getClientAuthSetting(GetClientAuthSettingArgs args) {
+        return getClientAuthSetting(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetClientAuthSettingResult> getClientAuthSettingPlain(GetClientAuthSettingPlainArgs args) {
+        return getClientAuthSettingPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetClientAuthSettingResult> getClientAuthSetting(GetClientAuthSettingArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getClientAuthSetting:getClientAuthSetting", TypeShape.of(GetClientAuthSettingResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetClientAuthSettingResult> getClientAuthSetting(GetClientAuthSettingArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getClientAuthSetting:getClientAuthSetting", TypeShape.of(GetClientAuthSettingResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetClientAuthSettingResult> getClientAuthSettingPlain(GetClientAuthSettingPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getClientAuthSetting:getClientAuthSetting", TypeShape.of(GetClientAuthSettingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the client authentication settings in the org: how Okta authenticates to a resource (for agent import or STS). Every page of results is read, and items are sorted by `id`. Client secrets are never returned. To read a single setting, use `okta.ClientAuthSetting`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetClientAuthSettingsResult> getClientAuthSettings() {
+        return getClientAuthSettings(GetClientAuthSettingsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the client authentication settings in the org: how Okta authenticates to a resource (for agent import or STS). Every page of results is read, and items are sorted by `id`. Client secrets are never returned. To read a single setting, use `okta.ClientAuthSetting`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetClientAuthSettingsResult> getClientAuthSettingsPlain() {
+        return getClientAuthSettingsPlain(GetClientAuthSettingsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the client authentication settings in the org: how Okta authenticates to a resource (for agent import or STS). Every page of results is read, and items are sorted by `id`. Client secrets are never returned. To read a single setting, use `okta.ClientAuthSetting`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetClientAuthSettingsResult> getClientAuthSettings(GetClientAuthSettingsArgs args) {
+        return getClientAuthSettings(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the client authentication settings in the org: how Okta authenticates to a resource (for agent import or STS). Every page of results is read, and items are sorted by `id`. Client secrets are never returned. To read a single setting, use `okta.ClientAuthSetting`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetClientAuthSettingsResult> getClientAuthSettingsPlain(GetClientAuthSettingsPlainArgs args) {
+        return getClientAuthSettingsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the client authentication settings in the org: how Okta authenticates to a resource (for agent import or STS). Every page of results is read, and items are sorted by `id`. Client secrets are never returned. To read a single setting, use `okta.ClientAuthSetting`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetClientAuthSettingsResult> getClientAuthSettings(GetClientAuthSettingsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getClientAuthSettings:getClientAuthSettings", TypeShape.of(GetClientAuthSettingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the client authentication settings in the org: how Okta authenticates to a resource (for agent import or STS). Every page of results is read, and items are sorted by `id`. Client secrets are never returned. To read a single setting, use `okta.ClientAuthSetting`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetClientAuthSettingsResult> getClientAuthSettings(GetClientAuthSettingsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getClientAuthSettings:getClientAuthSettings", TypeShape.of(GetClientAuthSettingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the client authentication settings in the org: how Okta authenticates to a resource (for agent import or STS). Every page of results is read, and items are sorted by `id`. Client secrets are never returned. To read a single setting, use `okta.ClientAuthSetting`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetClientAuthSettingsResult> getClientAuthSettingsPlain(GetClientAuthSettingsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getClientAuthSettings:getClientAuthSettings", TypeShape.of(GetClientAuthSettingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a resource [Collection](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/) by ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetCollectionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getCollection(GetCollectionArgs.builder()
+     *             .id("col1example2AbCdE1d7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCollectionResult> getCollection(GetCollectionArgs args) {
+        return getCollection(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a resource [Collection](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/) by ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetCollectionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getCollection(GetCollectionArgs.builder()
+     *             .id("col1example2AbCdE1d7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCollectionResult> getCollectionPlain(GetCollectionPlainArgs args) {
+        return getCollectionPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a resource [Collection](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/) by ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetCollectionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getCollection(GetCollectionArgs.builder()
+     *             .id("col1example2AbCdE1d7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCollectionResult> getCollection(GetCollectionArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getCollection:getCollection", TypeShape.of(GetCollectionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a resource [Collection](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/) by ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetCollectionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getCollection(GetCollectionArgs.builder()
+     *             .id("col1example2AbCdE1d7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCollectionResult> getCollection(GetCollectionArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getCollection:getCollection", TypeShape.of(GetCollectionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a resource [Collection](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/) by ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetCollectionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getCollection(GetCollectionArgs.builder()
+     *             .id("col1example2AbCdE1d7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCollectionResult> getCollectionPlain(GetCollectionPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getCollection:getCollection", TypeShape.of(GetCollectionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists [collections](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/), optionally narrowed by a filter. The provider reads every page, so `collections` holds all matching collections.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetCollectionsResult> getCollections() {
+        return getCollections(GetCollectionsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists [collections](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/), optionally narrowed by a filter. The provider reads every page, so `collections` holds all matching collections.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetCollectionsResult> getCollectionsPlain() {
+        return getCollectionsPlain(GetCollectionsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists [collections](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/), optionally narrowed by a filter. The provider reads every page, so `collections` holds all matching collections.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetCollectionsResult> getCollections(GetCollectionsArgs args) {
+        return getCollections(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists [collections](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/), optionally narrowed by a filter. The provider reads every page, so `collections` holds all matching collections.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetCollectionsResult> getCollectionsPlain(GetCollectionsPlainArgs args) {
+        return getCollectionsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists [collections](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/), optionally narrowed by a filter. The provider reads every page, so `collections` holds all matching collections.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetCollectionsResult> getCollections(GetCollectionsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getCollections:getCollections", TypeShape.of(GetCollectionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists [collections](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/), optionally narrowed by a filter. The provider reads every page, so `collections` holds all matching collections.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetCollectionsResult> getCollections(GetCollectionsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getCollections:getCollections", TypeShape.of(GetCollectionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists [collections](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/), optionally narrowed by a filter. The provider reads every page, so `collections` holds all matching collections.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetCollectionsResult> getCollectionsPlain(GetCollectionsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getCollections:getCollections", TypeShape.of(GetCollectionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists every assignment of a resource [Collection](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/). The API returns the most recently assigned principals first.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetCollectionsAssignmentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getCollectionsAssignment(GetCollectionsAssignmentArgs.builder()
+     *             .collectionId("col1example2AbCdE1d7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCollectionsAssignmentResult> getCollectionsAssignment(GetCollectionsAssignmentArgs args) {
+        return getCollectionsAssignment(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists every assignment of a resource [Collection](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/). The API returns the most recently assigned principals first.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetCollectionsAssignmentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getCollectionsAssignment(GetCollectionsAssignmentArgs.builder()
+     *             .collectionId("col1example2AbCdE1d7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCollectionsAssignmentResult> getCollectionsAssignmentPlain(GetCollectionsAssignmentPlainArgs args) {
+        return getCollectionsAssignmentPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists every assignment of a resource [Collection](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/). The API returns the most recently assigned principals first.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetCollectionsAssignmentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getCollectionsAssignment(GetCollectionsAssignmentArgs.builder()
+     *             .collectionId("col1example2AbCdE1d7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCollectionsAssignmentResult> getCollectionsAssignment(GetCollectionsAssignmentArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getCollectionsAssignment:getCollectionsAssignment", TypeShape.of(GetCollectionsAssignmentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists every assignment of a resource [Collection](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/). The API returns the most recently assigned principals first.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetCollectionsAssignmentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getCollectionsAssignment(GetCollectionsAssignmentArgs.builder()
+     *             .collectionId("col1example2AbCdE1d7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCollectionsAssignmentResult> getCollectionsAssignment(GetCollectionsAssignmentArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getCollectionsAssignment:getCollectionsAssignment", TypeShape.of(GetCollectionsAssignmentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists every assignment of a resource [Collection](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/). The API returns the most recently assigned principals first.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetCollectionsAssignmentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getCollectionsAssignment(GetCollectionsAssignmentArgs.builder()
+     *             .collectionId("col1example2AbCdE1d7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCollectionsAssignmentResult> getCollectionsAssignmentPlain(GetCollectionsAssignmentPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getCollectionsAssignment:getCollectionsAssignment", TypeShape.of(GetCollectionsAssignmentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a resource (an app, group, or push group) in a resource [Collection](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/), with the entitlements included for it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetCollectionsResourceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getCollectionsResource(GetCollectionsResourceArgs.builder()
+     *             .collectionId("col1example2AbCdE1d7")
+     *             .id("res1example2AbCdE1d7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCollectionsResourceResult> getCollectionsResource(GetCollectionsResourceArgs args) {
+        return getCollectionsResource(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a resource (an app, group, or push group) in a resource [Collection](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/), with the entitlements included for it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetCollectionsResourceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getCollectionsResource(GetCollectionsResourceArgs.builder()
+     *             .collectionId("col1example2AbCdE1d7")
+     *             .id("res1example2AbCdE1d7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCollectionsResourceResult> getCollectionsResourcePlain(GetCollectionsResourcePlainArgs args) {
+        return getCollectionsResourcePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a resource (an app, group, or push group) in a resource [Collection](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/), with the entitlements included for it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetCollectionsResourceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getCollectionsResource(GetCollectionsResourceArgs.builder()
+     *             .collectionId("col1example2AbCdE1d7")
+     *             .id("res1example2AbCdE1d7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCollectionsResourceResult> getCollectionsResource(GetCollectionsResourceArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getCollectionsResource:getCollectionsResource", TypeShape.of(GetCollectionsResourceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a resource (an app, group, or push group) in a resource [Collection](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/), with the entitlements included for it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetCollectionsResourceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getCollectionsResource(GetCollectionsResourceArgs.builder()
+     *             .collectionId("col1example2AbCdE1d7")
+     *             .id("res1example2AbCdE1d7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCollectionsResourceResult> getCollectionsResource(GetCollectionsResourceArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getCollectionsResource:getCollectionsResource", TypeShape.of(GetCollectionsResourceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a resource (an app, group, or push group) in a resource [Collection](https://developer.okta.com/docs/api/iga/openapi/governance.api/tag/Collections/), with the entitlements included for it.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetCollectionsResourceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getCollectionsResource(GetCollectionsResourceArgs.builder()
+     *             .collectionId("col1example2AbCdE1d7")
+     *             .id("res1example2AbCdE1d7")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCollectionsResourceResult> getCollectionsResourcePlain(GetCollectionsResourcePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getCollectionsResource:getCollectionsResource", TypeShape.of(GetCollectionsResourceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a resource connection by ID. A connection lets a workload principal (the actor, such as an AI agent) obtain a credential for a target resource, such as an MCP server, API server, or A2A server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetConnectionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getConnection(GetConnectionArgs.builder()
+     *             .id("<connection-id>")
+     *             .build());
+     * 
+     *         ctx.export("connectionTarget", Map.ofEntries(
+     *             Map.entry("actor", example.actor().wlpId()),
+     *             Map.entry("protocol", example.protocol().protocolType()),
+     *             Map.entry("resource", example.resource().displayName())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetConnectionResult> getConnection(GetConnectionArgs args) {
+        return getConnection(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a resource connection by ID. A connection lets a workload principal (the actor, such as an AI agent) obtain a credential for a target resource, such as an MCP server, API server, or A2A server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetConnectionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getConnection(GetConnectionArgs.builder()
+     *             .id("<connection-id>")
+     *             .build());
+     * 
+     *         ctx.export("connectionTarget", Map.ofEntries(
+     *             Map.entry("actor", example.actor().wlpId()),
+     *             Map.entry("protocol", example.protocol().protocolType()),
+     *             Map.entry("resource", example.resource().displayName())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetConnectionResult> getConnectionPlain(GetConnectionPlainArgs args) {
+        return getConnectionPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a resource connection by ID. A connection lets a workload principal (the actor, such as an AI agent) obtain a credential for a target resource, such as an MCP server, API server, or A2A server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetConnectionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getConnection(GetConnectionArgs.builder()
+     *             .id("<connection-id>")
+     *             .build());
+     * 
+     *         ctx.export("connectionTarget", Map.ofEntries(
+     *             Map.entry("actor", example.actor().wlpId()),
+     *             Map.entry("protocol", example.protocol().protocolType()),
+     *             Map.entry("resource", example.resource().displayName())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetConnectionResult> getConnection(GetConnectionArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getConnection:getConnection", TypeShape.of(GetConnectionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a resource connection by ID. A connection lets a workload principal (the actor, such as an AI agent) obtain a credential for a target resource, such as an MCP server, API server, or A2A server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetConnectionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getConnection(GetConnectionArgs.builder()
+     *             .id("<connection-id>")
+     *             .build());
+     * 
+     *         ctx.export("connectionTarget", Map.ofEntries(
+     *             Map.entry("actor", example.actor().wlpId()),
+     *             Map.entry("protocol", example.protocol().protocolType()),
+     *             Map.entry("resource", example.resource().displayName())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetConnectionResult> getConnection(GetConnectionArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getConnection:getConnection", TypeShape.of(GetConnectionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a resource connection by ID. A connection lets a workload principal (the actor, such as an AI agent) obtain a credential for a target resource, such as an MCP server, API server, or A2A server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetConnectionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getConnection(GetConnectionArgs.builder()
+     *             .id("<connection-id>")
+     *             .build());
+     * 
+     *         ctx.export("connectionTarget", Map.ofEntries(
+     *             Map.entry("actor", example.actor().wlpId()),
+     *             Map.entry("protocol", example.protocol().protocolType()),
+     *             Map.entry("resource", example.resource().displayName())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetConnectionResult> getConnectionPlain(GetConnectionPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getConnection:getConnection", TypeShape.of(GetConnectionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the connections between workload principals (such as AI agents) and resources, optionally filtered. Every page of results is read, and items are sorted by `id`. To read a single connection, use `okta.Connection`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetConnectionsResult> getConnections() {
+        return getConnections(GetConnectionsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the connections between workload principals (such as AI agents) and resources, optionally filtered. Every page of results is read, and items are sorted by `id`. To read a single connection, use `okta.Connection`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetConnectionsResult> getConnectionsPlain() {
+        return getConnectionsPlain(GetConnectionsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the connections between workload principals (such as AI agents) and resources, optionally filtered. Every page of results is read, and items are sorted by `id`. To read a single connection, use `okta.Connection`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetConnectionsResult> getConnections(GetConnectionsArgs args) {
+        return getConnections(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the connections between workload principals (such as AI agents) and resources, optionally filtered. Every page of results is read, and items are sorted by `id`. To read a single connection, use `okta.Connection`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetConnectionsResult> getConnectionsPlain(GetConnectionsPlainArgs args) {
+        return getConnectionsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the connections between workload principals (such as AI agents) and resources, optionally filtered. Every page of results is read, and items are sorted by `id`. To read a single connection, use `okta.Connection`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetConnectionsResult> getConnections(GetConnectionsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getConnections:getConnections", TypeShape.of(GetConnectionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the connections between workload principals (such as AI agents) and resources, optionally filtered. Every page of results is read, and items are sorted by `id`. To read a single connection, use `okta.Connection`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetConnectionsResult> getConnections(GetConnectionsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getConnections:getConnections", TypeShape.of(GetConnectionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the connections between workload principals (such as AI agents) and resources, optionally filtered. Every page of results is read, and items are sorted by `id`. To read a single connection, use `okta.Connection`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetConnectionsResult> getConnectionsPlain(GetConnectionsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getConnections:getConnections", TypeShape.of(GetConnectionsResult.class), args, Utilities.withVersion(options));
+    }
     /**
      * Retrieve the default signin page of a brand
      * 
@@ -5188,6 +12381,256 @@ public final class OktaFunctions {
      */
     public static CompletableFuture<GetDefaultSigninPageResult> getDefaultSigninPagePlain(GetDefaultSigninPagePlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("okta:index/getDefaultSigninPage:getDefaultSigninPage", TypeShape.of(GetDefaultSigninPageResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a delegation link by its unique identifier.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetDelegationLinkArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getDelegationLink(GetDelegationLinkArgs.builder()
+     *             .id("dl_abc123def456")
+     *             .build());
+     * 
+     *         ctx.export("delegationLinkTokenType", example.from().tokenType());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDelegationLinkResult> getDelegationLink(GetDelegationLinkArgs args) {
+        return getDelegationLink(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a delegation link by its unique identifier.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetDelegationLinkArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getDelegationLink(GetDelegationLinkArgs.builder()
+     *             .id("dl_abc123def456")
+     *             .build());
+     * 
+     *         ctx.export("delegationLinkTokenType", example.from().tokenType());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDelegationLinkResult> getDelegationLinkPlain(GetDelegationLinkPlainArgs args) {
+        return getDelegationLinkPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a delegation link by its unique identifier.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetDelegationLinkArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getDelegationLink(GetDelegationLinkArgs.builder()
+     *             .id("dl_abc123def456")
+     *             .build());
+     * 
+     *         ctx.export("delegationLinkTokenType", example.from().tokenType());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDelegationLinkResult> getDelegationLink(GetDelegationLinkArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getDelegationLink:getDelegationLink", TypeShape.of(GetDelegationLinkResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a delegation link by its unique identifier.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetDelegationLinkArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getDelegationLink(GetDelegationLinkArgs.builder()
+     *             .id("dl_abc123def456")
+     *             .build());
+     * 
+     *         ctx.export("delegationLinkTokenType", example.from().tokenType());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDelegationLinkResult> getDelegationLink(GetDelegationLinkArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getDelegationLink:getDelegationLink", TypeShape.of(GetDelegationLinkResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a delegation link by its unique identifier.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetDelegationLinkArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getDelegationLink(GetDelegationLinkArgs.builder()
+     *             .id("dl_abc123def456")
+     *             .build());
+     * 
+     *         ctx.export("delegationLinkTokenType", example.from().tokenType());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDelegationLinkResult> getDelegationLinkPlain(GetDelegationLinkPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getDelegationLink:getDelegationLink", TypeShape.of(GetDelegationLinkResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the delegation links matching a filter. Every page of results is read, and items are sorted by `id`. To read a single delegation link, use `okta.DelegationLink`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDelegationLinksResult> getDelegationLinks(GetDelegationLinksArgs args) {
+        return getDelegationLinks(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the delegation links matching a filter. Every page of results is read, and items are sorted by `id`. To read a single delegation link, use `okta.DelegationLink`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetDelegationLinksResult> getDelegationLinksPlain(GetDelegationLinksPlainArgs args) {
+        return getDelegationLinksPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the delegation links matching a filter. Every page of results is read, and items are sorted by `id`. To read a single delegation link, use `okta.DelegationLink`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDelegationLinksResult> getDelegationLinks(GetDelegationLinksArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getDelegationLinks:getDelegationLinks", TypeShape.of(GetDelegationLinksResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the delegation links matching a filter. Every page of results is read, and items are sorted by `id`. To read a single delegation link, use `okta.DelegationLink`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDelegationLinksResult> getDelegationLinks(GetDelegationLinksArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getDelegationLinks:getDelegationLinks", TypeShape.of(GetDelegationLinksResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the delegation links matching a filter. Every page of results is read, and items are sorted by `id`. To read a single delegation link, use `okta.DelegationLink`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetDelegationLinksResult> getDelegationLinksPlain(GetDelegationLinksPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getDelegationLinks:getDelegationLinks", TypeShape.of(GetDelegationLinksResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Get information about a device in Okta.
@@ -5390,53 +12833,165 @@ public final class OktaFunctions {
         return Deployment.getInstance().invokeAsync("okta:index/getDevice:getDevice", TypeShape.of(GetDeviceResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Get a policy assurance from Okta.
+     * Retrieves a device posture check by ID.
      * 
      */
-    public static Output<GetDeviceAssurancePolicyResult> getDeviceAssurancePolicy() {
-        return getDeviceAssurancePolicy(GetDeviceAssurancePolicyArgs.Empty, InvokeOptions.Empty);
+    public static Output<GetDevicePostureCheckResult> getDevicePostureCheck(GetDevicePostureCheckArgs args) {
+        return getDevicePostureCheck(args, InvokeOptions.Empty);
     }
     /**
-     * Get a policy assurance from Okta.
+     * Retrieves a device posture check by ID.
      * 
      */
-    public static CompletableFuture<GetDeviceAssurancePolicyResult> getDeviceAssurancePolicyPlain() {
-        return getDeviceAssurancePolicyPlain(GetDeviceAssurancePolicyPlainArgs.Empty, InvokeOptions.Empty);
+    public static CompletableFuture<GetDevicePostureCheckResult> getDevicePostureCheckPlain(GetDevicePostureCheckPlainArgs args) {
+        return getDevicePostureCheckPlain(args, InvokeOptions.Empty);
     }
     /**
-     * Get a policy assurance from Okta.
+     * Retrieves a device posture check by ID.
      * 
      */
-    public static Output<GetDeviceAssurancePolicyResult> getDeviceAssurancePolicy(GetDeviceAssurancePolicyArgs args) {
-        return getDeviceAssurancePolicy(args, InvokeOptions.Empty);
+    public static Output<GetDevicePostureCheckResult> getDevicePostureCheck(GetDevicePostureCheckArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getDevicePostureCheck:getDevicePostureCheck", TypeShape.of(GetDevicePostureCheckResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Get a policy assurance from Okta.
+     * Retrieves a device posture check by ID.
      * 
      */
-    public static CompletableFuture<GetDeviceAssurancePolicyResult> getDeviceAssurancePolicyPlain(GetDeviceAssurancePolicyPlainArgs args) {
-        return getDeviceAssurancePolicyPlain(args, InvokeOptions.Empty);
+    public static Output<GetDevicePostureCheckResult> getDevicePostureCheck(GetDevicePostureCheckArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getDevicePostureCheck:getDevicePostureCheck", TypeShape.of(GetDevicePostureCheckResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Get a policy assurance from Okta.
+     * Retrieves a device posture check by ID.
      * 
      */
-    public static Output<GetDeviceAssurancePolicyResult> getDeviceAssurancePolicy(GetDeviceAssurancePolicyArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("okta:index/getDeviceAssurancePolicy:getDeviceAssurancePolicy", TypeShape.of(GetDeviceAssurancePolicyResult.class), args, Utilities.withVersion(options));
+    public static CompletableFuture<GetDevicePostureCheckResult> getDevicePostureCheckPlain(GetDevicePostureCheckPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getDevicePostureCheck:getDevicePostureCheck", TypeShape.of(GetDevicePostureCheckResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Get a policy assurance from Okta.
+     * Lists the org&#39;s device posture checks. Every page of results is read, and items are sorted by `id`. To list only the checks Okta provides, use `okta.getDevicePostureChecksDefault`.
+     * 
+     * ## Example Usage
      * 
      */
-    public static Output<GetDeviceAssurancePolicyResult> getDeviceAssurancePolicy(GetDeviceAssurancePolicyArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("okta:index/getDeviceAssurancePolicy:getDeviceAssurancePolicy", TypeShape.of(GetDeviceAssurancePolicyResult.class), args, Utilities.withVersion(options));
+    public static Output<GetDevicePostureChecksResult> getDevicePostureChecks() {
+        return getDevicePostureChecks(GetDevicePostureChecksArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * Get a policy assurance from Okta.
+     * Lists the org&#39;s device posture checks. Every page of results is read, and items are sorted by `id`. To list only the checks Okta provides, use `okta.getDevicePostureChecksDefault`.
+     * 
+     * ## Example Usage
      * 
      */
-    public static CompletableFuture<GetDeviceAssurancePolicyResult> getDeviceAssurancePolicyPlain(GetDeviceAssurancePolicyPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("okta:index/getDeviceAssurancePolicy:getDeviceAssurancePolicy", TypeShape.of(GetDeviceAssurancePolicyResult.class), args, Utilities.withVersion(options));
+    public static CompletableFuture<GetDevicePostureChecksResult> getDevicePostureChecksPlain() {
+        return getDevicePostureChecksPlain(GetDevicePostureChecksPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the org&#39;s device posture checks. Every page of results is read, and items are sorted by `id`. To list only the checks Okta provides, use `okta.getDevicePostureChecksDefault`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDevicePostureChecksResult> getDevicePostureChecks(GetDevicePostureChecksArgs args) {
+        return getDevicePostureChecks(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the org&#39;s device posture checks. Every page of results is read, and items are sorted by `id`. To list only the checks Okta provides, use `okta.getDevicePostureChecksDefault`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetDevicePostureChecksResult> getDevicePostureChecksPlain(GetDevicePostureChecksPlainArgs args) {
+        return getDevicePostureChecksPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the org&#39;s device posture checks. Every page of results is read, and items are sorted by `id`. To list only the checks Okta provides, use `okta.getDevicePostureChecksDefault`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDevicePostureChecksResult> getDevicePostureChecks(GetDevicePostureChecksArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getDevicePostureChecks:getDevicePostureChecks", TypeShape.of(GetDevicePostureChecksResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the org&#39;s device posture checks. Every page of results is read, and items are sorted by `id`. To list only the checks Okta provides, use `okta.getDevicePostureChecksDefault`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDevicePostureChecksResult> getDevicePostureChecks(GetDevicePostureChecksArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getDevicePostureChecks:getDevicePostureChecks", TypeShape.of(GetDevicePostureChecksResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the org&#39;s device posture checks. Every page of results is read, and items are sorted by `id`. To list only the checks Okta provides, use `okta.getDevicePostureChecksDefault`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetDevicePostureChecksResult> getDevicePostureChecksPlain(GetDevicePostureChecksPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getDevicePostureChecks:getDevicePostureChecks", TypeShape.of(GetDevicePostureChecksResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the default device posture checks Okta provides on every org (`type` = `BUILTIN`). They cannot be created, changed or deleted. Default checks have no ID of their own: each one is identified by its `variableName`, which is also its `id`. Items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDevicePostureChecksDefaultResult> getDevicePostureChecksDefault() {
+        return getDevicePostureChecksDefault(GetDevicePostureChecksDefaultArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the default device posture checks Okta provides on every org (`type` = `BUILTIN`). They cannot be created, changed or deleted. Default checks have no ID of their own: each one is identified by its `variableName`, which is also its `id`. Items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetDevicePostureChecksDefaultResult> getDevicePostureChecksDefaultPlain() {
+        return getDevicePostureChecksDefaultPlain(GetDevicePostureChecksDefaultPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the default device posture checks Okta provides on every org (`type` = `BUILTIN`). They cannot be created, changed or deleted. Default checks have no ID of their own: each one is identified by its `variableName`, which is also its `id`. Items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDevicePostureChecksDefaultResult> getDevicePostureChecksDefault(GetDevicePostureChecksDefaultArgs args) {
+        return getDevicePostureChecksDefault(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the default device posture checks Okta provides on every org (`type` = `BUILTIN`). They cannot be created, changed or deleted. Default checks have no ID of their own: each one is identified by its `variableName`, which is also its `id`. Items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetDevicePostureChecksDefaultResult> getDevicePostureChecksDefaultPlain(GetDevicePostureChecksDefaultPlainArgs args) {
+        return getDevicePostureChecksDefaultPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the default device posture checks Okta provides on every org (`type` = `BUILTIN`). They cannot be created, changed or deleted. Default checks have no ID of their own: each one is identified by its `variableName`, which is also its `id`. Items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDevicePostureChecksDefaultResult> getDevicePostureChecksDefault(GetDevicePostureChecksDefaultArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getDevicePostureChecksDefault:getDevicePostureChecksDefault", TypeShape.of(GetDevicePostureChecksDefaultResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the default device posture checks Okta provides on every org (`type` = `BUILTIN`). They cannot be created, changed or deleted. Default checks have no ID of their own: each one is identified by its `variableName`, which is also its `id`. Items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetDevicePostureChecksDefaultResult> getDevicePostureChecksDefault(GetDevicePostureChecksDefaultArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getDevicePostureChecksDefault:getDevicePostureChecksDefault", TypeShape.of(GetDevicePostureChecksDefaultResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the default device posture checks Okta provides on every org (`type` = `BUILTIN`). They cannot be created, changed or deleted. Default checks have no ID of their own: each one is identified by its `variableName`, which is also its `id`. Items are sorted by `id`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetDevicePostureChecksDefaultResult> getDevicePostureChecksDefaultPlain(GetDevicePostureChecksDefaultPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getDevicePostureChecksDefault:getDevicePostureChecksDefault", TypeShape.of(GetDevicePostureChecksDefaultResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Get a domain from Okta.
@@ -7793,6 +15348,211 @@ public final class OktaFunctions {
         return Deployment.getInstance().invokeAsync("okta:index/getFeatures:getFeatures", TypeShape.of(GetFeaturesResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Retrieves the settings for an Okta app (also known as an Okta first-party app)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetFirstPartyAppSettingArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // The only supported app name is "admin-console".
+     *         final var example = OktaFunctions.getFirstPartyAppSetting(GetFirstPartyAppSettingArgs.builder()
+     *             .id("admin-console")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFirstPartyAppSettingResult> getFirstPartyAppSetting(GetFirstPartyAppSettingArgs args) {
+        return getFirstPartyAppSetting(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the settings for an Okta app (also known as an Okta first-party app)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetFirstPartyAppSettingArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // The only supported app name is "admin-console".
+     *         final var example = OktaFunctions.getFirstPartyAppSetting(GetFirstPartyAppSettingArgs.builder()
+     *             .id("admin-console")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFirstPartyAppSettingResult> getFirstPartyAppSettingPlain(GetFirstPartyAppSettingPlainArgs args) {
+        return getFirstPartyAppSettingPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the settings for an Okta app (also known as an Okta first-party app)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetFirstPartyAppSettingArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // The only supported app name is "admin-console".
+     *         final var example = OktaFunctions.getFirstPartyAppSetting(GetFirstPartyAppSettingArgs.builder()
+     *             .id("admin-console")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFirstPartyAppSettingResult> getFirstPartyAppSetting(GetFirstPartyAppSettingArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getFirstPartyAppSetting:getFirstPartyAppSetting", TypeShape.of(GetFirstPartyAppSettingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the settings for an Okta app (also known as an Okta first-party app)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetFirstPartyAppSettingArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // The only supported app name is "admin-console".
+     *         final var example = OktaFunctions.getFirstPartyAppSetting(GetFirstPartyAppSettingArgs.builder()
+     *             .id("admin-console")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFirstPartyAppSettingResult> getFirstPartyAppSetting(GetFirstPartyAppSettingArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getFirstPartyAppSetting:getFirstPartyAppSetting", TypeShape.of(GetFirstPartyAppSettingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the settings for an Okta app (also known as an Okta first-party app)
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetFirstPartyAppSettingArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // The only supported app name is "admin-console".
+     *         final var example = OktaFunctions.getFirstPartyAppSetting(GetFirstPartyAppSettingArgs.builder()
+     *             .id("admin-console")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFirstPartyAppSettingResult> getFirstPartyAppSettingPlain(GetFirstPartyAppSettingPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getFirstPartyAppSetting:getFirstPartyAppSetting", TypeShape.of(GetFirstPartyAppSettingResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * Get a list of groups from Okta.
      * 
      * ## Example Usage
@@ -9705,6 +17465,1524 @@ public final class OktaFunctions {
         return Deployment.getInstance().invokeAsync("okta:index/getLogStream:getLogStream", TypeShape.of(GetLogStreamResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Retrieves a third-party Model Context Protocol (MCP) server by ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServer(GetMcpServerArgs.builder()
+     *             .id("<mcp-server-id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMcpServerResult> getMcpServer(GetMcpServerArgs args) {
+        return getMcpServer(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a third-party Model Context Protocol (MCP) server by ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServer(GetMcpServerArgs.builder()
+     *             .id("<mcp-server-id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMcpServerResult> getMcpServerPlain(GetMcpServerPlainArgs args) {
+        return getMcpServerPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a third-party Model Context Protocol (MCP) server by ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServer(GetMcpServerArgs.builder()
+     *             .id("<mcp-server-id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMcpServerResult> getMcpServer(GetMcpServerArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServer:getMcpServer", TypeShape.of(GetMcpServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a third-party Model Context Protocol (MCP) server by ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServer(GetMcpServerArgs.builder()
+     *             .id("<mcp-server-id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMcpServerResult> getMcpServer(GetMcpServerArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServer:getMcpServer", TypeShape.of(GetMcpServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a third-party Model Context Protocol (MCP) server by ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServer(GetMcpServerArgs.builder()
+     *             .id("<mcp-server-id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMcpServerResult> getMcpServerPlain(GetMcpServerPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getMcpServer:getMcpServer", TypeShape.of(GetMcpServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the MCP servers registered in the org, optionally filtered by status, display name or resource. Every page of results is read, and items are sorted by `id`. To read a single MCP server, use `okta.McpServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetMcpServersResult> getMcpServers() {
+        return getMcpServers(GetMcpServersArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the MCP servers registered in the org, optionally filtered by status, display name or resource. Every page of results is read, and items are sorted by `id`. To read a single MCP server, use `okta.McpServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetMcpServersResult> getMcpServersPlain() {
+        return getMcpServersPlain(GetMcpServersPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the MCP servers registered in the org, optionally filtered by status, display name or resource. Every page of results is read, and items are sorted by `id`. To read a single MCP server, use `okta.McpServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetMcpServersResult> getMcpServers(GetMcpServersArgs args) {
+        return getMcpServers(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the MCP servers registered in the org, optionally filtered by status, display name or resource. Every page of results is read, and items are sorted by `id`. To read a single MCP server, use `okta.McpServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetMcpServersResult> getMcpServersPlain(GetMcpServersPlainArgs args) {
+        return getMcpServersPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the MCP servers registered in the org, optionally filtered by status, display name or resource. Every page of results is read, and items are sorted by `id`. To read a single MCP server, use `okta.McpServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetMcpServersResult> getMcpServers(GetMcpServersArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServers:getMcpServers", TypeShape.of(GetMcpServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the MCP servers registered in the org, optionally filtered by status, display name or resource. Every page of results is read, and items are sorted by `id`. To read a single MCP server, use `okta.McpServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetMcpServersResult> getMcpServers(GetMcpServersArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServers:getMcpServers", TypeShape.of(GetMcpServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the MCP servers registered in the org, optionally filtered by status, display name or resource. Every page of results is read, and items are sorted by `id`. To read a single MCP server, use `okta.McpServer`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetMcpServersResult> getMcpServersPlain(GetMcpServersPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getMcpServers:getMcpServers", TypeShape.of(GetMcpServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the link between an Okta MCP server and an authorization server, by the authorization server&#39;s ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServersAuthorizationServer(GetMcpServersAuthorizationServerArgs.builder()
+     *             .id("<authorization-server-id>")
+     *             .mcpServerId("<mcp-server-id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMcpServersAuthorizationServerResult> getMcpServersAuthorizationServer(GetMcpServersAuthorizationServerArgs args) {
+        return getMcpServersAuthorizationServer(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the link between an Okta MCP server and an authorization server, by the authorization server&#39;s ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServersAuthorizationServer(GetMcpServersAuthorizationServerArgs.builder()
+     *             .id("<authorization-server-id>")
+     *             .mcpServerId("<mcp-server-id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMcpServersAuthorizationServerResult> getMcpServersAuthorizationServerPlain(GetMcpServersAuthorizationServerPlainArgs args) {
+        return getMcpServersAuthorizationServerPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the link between an Okta MCP server and an authorization server, by the authorization server&#39;s ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServersAuthorizationServer(GetMcpServersAuthorizationServerArgs.builder()
+     *             .id("<authorization-server-id>")
+     *             .mcpServerId("<mcp-server-id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMcpServersAuthorizationServerResult> getMcpServersAuthorizationServer(GetMcpServersAuthorizationServerArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServersAuthorizationServer:getMcpServersAuthorizationServer", TypeShape.of(GetMcpServersAuthorizationServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the link between an Okta MCP server and an authorization server, by the authorization server&#39;s ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServersAuthorizationServer(GetMcpServersAuthorizationServerArgs.builder()
+     *             .id("<authorization-server-id>")
+     *             .mcpServerId("<mcp-server-id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMcpServersAuthorizationServerResult> getMcpServersAuthorizationServer(GetMcpServersAuthorizationServerArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServersAuthorizationServer:getMcpServersAuthorizationServer", TypeShape.of(GetMcpServersAuthorizationServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the link between an Okta MCP server and an authorization server, by the authorization server&#39;s ID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersAuthorizationServerArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServersAuthorizationServer(GetMcpServersAuthorizationServerArgs.builder()
+     *             .id("<authorization-server-id>")
+     *             .mcpServerId("<mcp-server-id>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMcpServersAuthorizationServerResult> getMcpServersAuthorizationServerPlain(GetMcpServersAuthorizationServerPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getMcpServersAuthorizationServer:getMcpServersAuthorizationServer", TypeShape.of(GetMcpServersAuthorizationServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the authorization servers linked to an MCP server, optionally filtered by status. Every page of results is read. To read one link, use `okta.McpServersAuthorizationServer`; to create one, use the `okta.McpServersAuthorizationServer` resource.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetMcpServersAuthorizationServersResult> getMcpServersAuthorizationServers(GetMcpServersAuthorizationServersArgs args) {
+        return getMcpServersAuthorizationServers(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the authorization servers linked to an MCP server, optionally filtered by status. Every page of results is read. To read one link, use `okta.McpServersAuthorizationServer`; to create one, use the `okta.McpServersAuthorizationServer` resource.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetMcpServersAuthorizationServersResult> getMcpServersAuthorizationServersPlain(GetMcpServersAuthorizationServersPlainArgs args) {
+        return getMcpServersAuthorizationServersPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the authorization servers linked to an MCP server, optionally filtered by status. Every page of results is read. To read one link, use `okta.McpServersAuthorizationServer`; to create one, use the `okta.McpServersAuthorizationServer` resource.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetMcpServersAuthorizationServersResult> getMcpServersAuthorizationServers(GetMcpServersAuthorizationServersArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServersAuthorizationServers:getMcpServersAuthorizationServers", TypeShape.of(GetMcpServersAuthorizationServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the authorization servers linked to an MCP server, optionally filtered by status. Every page of results is read. To read one link, use `okta.McpServersAuthorizationServer`; to create one, use the `okta.McpServersAuthorizationServer` resource.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetMcpServersAuthorizationServersResult> getMcpServersAuthorizationServers(GetMcpServersAuthorizationServersArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServersAuthorizationServers:getMcpServersAuthorizationServers", TypeShape.of(GetMcpServersAuthorizationServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the authorization servers linked to an MCP server, optionally filtered by status. Every page of results is read. To read one link, use `okta.McpServersAuthorizationServer`; to create one, use the `okta.McpServersAuthorizationServer` resource.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetMcpServersAuthorizationServersResult> getMcpServersAuthorizationServersPlain(GetMcpServersAuthorizationServersPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getMcpServersAuthorizationServers:getMcpServersAuthorizationServers", TypeShape.of(GetMcpServersAuthorizationServersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the metadata discovery records of an MCP server: one per credential the server&#39;s tools were discovered with. Every page of results is read, and items are sorted by `id`. To read a single record, use `okta.getMcpServersMetadataDiscovery`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetMcpServersMetadataDiscoveriesResult> getMcpServersMetadataDiscoveries(GetMcpServersMetadataDiscoveriesArgs args) {
+        return getMcpServersMetadataDiscoveries(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the metadata discovery records of an MCP server: one per credential the server&#39;s tools were discovered with. Every page of results is read, and items are sorted by `id`. To read a single record, use `okta.getMcpServersMetadataDiscovery`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetMcpServersMetadataDiscoveriesResult> getMcpServersMetadataDiscoveriesPlain(GetMcpServersMetadataDiscoveriesPlainArgs args) {
+        return getMcpServersMetadataDiscoveriesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the metadata discovery records of an MCP server: one per credential the server&#39;s tools were discovered with. Every page of results is read, and items are sorted by `id`. To read a single record, use `okta.getMcpServersMetadataDiscovery`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetMcpServersMetadataDiscoveriesResult> getMcpServersMetadataDiscoveries(GetMcpServersMetadataDiscoveriesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServersMetadataDiscoveries:getMcpServersMetadataDiscoveries", TypeShape.of(GetMcpServersMetadataDiscoveriesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the metadata discovery records of an MCP server: one per credential the server&#39;s tools were discovered with. Every page of results is read, and items are sorted by `id`. To read a single record, use `okta.getMcpServersMetadataDiscovery`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetMcpServersMetadataDiscoveriesResult> getMcpServersMetadataDiscoveries(GetMcpServersMetadataDiscoveriesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServersMetadataDiscoveries:getMcpServersMetadataDiscoveries", TypeShape.of(GetMcpServersMetadataDiscoveriesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the metadata discovery records of an MCP server: one per credential the server&#39;s tools were discovered with. Every page of results is read, and items are sorted by `id`. To read a single record, use `okta.getMcpServersMetadataDiscovery`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetMcpServersMetadataDiscoveriesResult> getMcpServersMetadataDiscoveriesPlain(GetMcpServersMetadataDiscoveriesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getMcpServersMetadataDiscoveries:getMcpServersMetadataDiscoveries", TypeShape.of(GetMcpServersMetadataDiscoveriesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the discovery metadata for a third-party Model Context Protocol (MCP) server. This includes information about available resources, tools, and capabilities that the MCP server exposes.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersMetadataDiscoveryArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServersMetadataDiscovery(GetMcpServersMetadataDiscoveryArgs.builder()
+     *             .id("meta_abc123def456")
+     *             .mcpServerId("mcp_xyz789")
+     *             .build());
+     * 
+     *         ctx.export("mcpMetadata", Map.ofEntries(
+     *             Map.entry("id", example.id()),
+     *             Map.entry("status", example.status()),
+     *             Map.entry("lastDiscoveredAt", example.lastDiscoveredAt()),
+     *             Map.entry("toolsCount", example.toolsCount())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMcpServersMetadataDiscoveryResult> getMcpServersMetadataDiscovery(GetMcpServersMetadataDiscoveryArgs args) {
+        return getMcpServersMetadataDiscovery(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the discovery metadata for a third-party Model Context Protocol (MCP) server. This includes information about available resources, tools, and capabilities that the MCP server exposes.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersMetadataDiscoveryArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServersMetadataDiscovery(GetMcpServersMetadataDiscoveryArgs.builder()
+     *             .id("meta_abc123def456")
+     *             .mcpServerId("mcp_xyz789")
+     *             .build());
+     * 
+     *         ctx.export("mcpMetadata", Map.ofEntries(
+     *             Map.entry("id", example.id()),
+     *             Map.entry("status", example.status()),
+     *             Map.entry("lastDiscoveredAt", example.lastDiscoveredAt()),
+     *             Map.entry("toolsCount", example.toolsCount())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMcpServersMetadataDiscoveryResult> getMcpServersMetadataDiscoveryPlain(GetMcpServersMetadataDiscoveryPlainArgs args) {
+        return getMcpServersMetadataDiscoveryPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the discovery metadata for a third-party Model Context Protocol (MCP) server. This includes information about available resources, tools, and capabilities that the MCP server exposes.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersMetadataDiscoveryArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServersMetadataDiscovery(GetMcpServersMetadataDiscoveryArgs.builder()
+     *             .id("meta_abc123def456")
+     *             .mcpServerId("mcp_xyz789")
+     *             .build());
+     * 
+     *         ctx.export("mcpMetadata", Map.ofEntries(
+     *             Map.entry("id", example.id()),
+     *             Map.entry("status", example.status()),
+     *             Map.entry("lastDiscoveredAt", example.lastDiscoveredAt()),
+     *             Map.entry("toolsCount", example.toolsCount())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMcpServersMetadataDiscoveryResult> getMcpServersMetadataDiscovery(GetMcpServersMetadataDiscoveryArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServersMetadataDiscovery:getMcpServersMetadataDiscovery", TypeShape.of(GetMcpServersMetadataDiscoveryResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the discovery metadata for a third-party Model Context Protocol (MCP) server. This includes information about available resources, tools, and capabilities that the MCP server exposes.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersMetadataDiscoveryArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServersMetadataDiscovery(GetMcpServersMetadataDiscoveryArgs.builder()
+     *             .id("meta_abc123def456")
+     *             .mcpServerId("mcp_xyz789")
+     *             .build());
+     * 
+     *         ctx.export("mcpMetadata", Map.ofEntries(
+     *             Map.entry("id", example.id()),
+     *             Map.entry("status", example.status()),
+     *             Map.entry("lastDiscoveredAt", example.lastDiscoveredAt()),
+     *             Map.entry("toolsCount", example.toolsCount())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMcpServersMetadataDiscoveryResult> getMcpServersMetadataDiscovery(GetMcpServersMetadataDiscoveryArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServersMetadataDiscovery:getMcpServersMetadataDiscovery", TypeShape.of(GetMcpServersMetadataDiscoveryResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the discovery metadata for a third-party Model Context Protocol (MCP) server. This includes information about available resources, tools, and capabilities that the MCP server exposes.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersMetadataDiscoveryArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServersMetadataDiscovery(GetMcpServersMetadataDiscoveryArgs.builder()
+     *             .id("meta_abc123def456")
+     *             .mcpServerId("mcp_xyz789")
+     *             .build());
+     * 
+     *         ctx.export("mcpMetadata", Map.ofEntries(
+     *             Map.entry("id", example.id()),
+     *             Map.entry("status", example.status()),
+     *             Map.entry("lastDiscoveredAt", example.lastDiscoveredAt()),
+     *             Map.entry("toolsCount", example.toolsCount())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMcpServersMetadataDiscoveryResult> getMcpServersMetadataDiscoveryPlain(GetMcpServersMetadataDiscoveryPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getMcpServersMetadataDiscovery:getMcpServersMetadataDiscovery", TypeShape.of(GetMcpServersMetadataDiscoveryResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a specific tool that has been discovered from a third-party Model Context Protocol (MCP) server. Tools represent capabilities or functions that agents can invoke through the MCP server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServersTool(GetMcpServersToolArgs.builder()
+     *             .id("tool_abc123def456")
+     *             .mcpServerId("mcp_xyz789")
+     *             .build());
+     * 
+     *         ctx.export("toolDetails", Map.ofEntries(
+     *             Map.entry("id", example.id()),
+     *             Map.entry("name", example.name()),
+     *             Map.entry("description", example.description()),
+     *             Map.entry("created", example.created()),
+     *             Map.entry("lastUpdated", example.lastUpdated())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Example: Retrieve Tool Information
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var githubListRepos = OktaFunctions.getMcpServersTool(GetMcpServersToolArgs.builder()
+     *             .id("tool_github_list_repos")
+     *             .mcpServerId("mcp_github")
+     *             .build());
+     * 
+     *         ctx.export("githubToolInfo", Map.ofEntries(
+     *             Map.entry("name", githubListRepos.name()),
+     *             Map.entry("description", githubListRepos.description()),
+     *             Map.entry("created", githubListRepos.created()),
+     *             Map.entry("lastUpdated", githubListRepos.lastUpdated())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Example: Query Multiple Tools
+     * 
+     * ## Example: Inspect Tool Input Schema
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var createIssue = OktaFunctions.getMcpServersTool(GetMcpServersToolArgs.builder()
+     *             .id("tool_create_github_issue")
+     *             .mcpServerId("mcp_github")
+     *             .build());
+     * 
+     *         ctx.export("toolSchema", Map.ofEntries(
+     *             Map.entry("name", createIssue.name()),
+     *             Map.entry("description", createIssue.description()),
+     *             Map.entry("inputSchema", createIssue.inputSchema())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source is read-only and retrieves metadata about discovered tools
+     * - Tools are discovered from MCP servers during the metadata discovery process
+     * - The `inputSchema` provides JSON Schema information about the tool&#39;s parameters
+     * - Use this data source to understand what capabilities are available from an MCP server
+     * 
+     */
+    public static Output<GetMcpServersToolResult> getMcpServersTool(GetMcpServersToolArgs args) {
+        return getMcpServersTool(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a specific tool that has been discovered from a third-party Model Context Protocol (MCP) server. Tools represent capabilities or functions that agents can invoke through the MCP server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServersTool(GetMcpServersToolArgs.builder()
+     *             .id("tool_abc123def456")
+     *             .mcpServerId("mcp_xyz789")
+     *             .build());
+     * 
+     *         ctx.export("toolDetails", Map.ofEntries(
+     *             Map.entry("id", example.id()),
+     *             Map.entry("name", example.name()),
+     *             Map.entry("description", example.description()),
+     *             Map.entry("created", example.created()),
+     *             Map.entry("lastUpdated", example.lastUpdated())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Example: Retrieve Tool Information
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var githubListRepos = OktaFunctions.getMcpServersTool(GetMcpServersToolArgs.builder()
+     *             .id("tool_github_list_repos")
+     *             .mcpServerId("mcp_github")
+     *             .build());
+     * 
+     *         ctx.export("githubToolInfo", Map.ofEntries(
+     *             Map.entry("name", githubListRepos.name()),
+     *             Map.entry("description", githubListRepos.description()),
+     *             Map.entry("created", githubListRepos.created()),
+     *             Map.entry("lastUpdated", githubListRepos.lastUpdated())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Example: Query Multiple Tools
+     * 
+     * ## Example: Inspect Tool Input Schema
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var createIssue = OktaFunctions.getMcpServersTool(GetMcpServersToolArgs.builder()
+     *             .id("tool_create_github_issue")
+     *             .mcpServerId("mcp_github")
+     *             .build());
+     * 
+     *         ctx.export("toolSchema", Map.ofEntries(
+     *             Map.entry("name", createIssue.name()),
+     *             Map.entry("description", createIssue.description()),
+     *             Map.entry("inputSchema", createIssue.inputSchema())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source is read-only and retrieves metadata about discovered tools
+     * - Tools are discovered from MCP servers during the metadata discovery process
+     * - The `inputSchema` provides JSON Schema information about the tool&#39;s parameters
+     * - Use this data source to understand what capabilities are available from an MCP server
+     * 
+     */
+    public static CompletableFuture<GetMcpServersToolResult> getMcpServersToolPlain(GetMcpServersToolPlainArgs args) {
+        return getMcpServersToolPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a specific tool that has been discovered from a third-party Model Context Protocol (MCP) server. Tools represent capabilities or functions that agents can invoke through the MCP server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServersTool(GetMcpServersToolArgs.builder()
+     *             .id("tool_abc123def456")
+     *             .mcpServerId("mcp_xyz789")
+     *             .build());
+     * 
+     *         ctx.export("toolDetails", Map.ofEntries(
+     *             Map.entry("id", example.id()),
+     *             Map.entry("name", example.name()),
+     *             Map.entry("description", example.description()),
+     *             Map.entry("created", example.created()),
+     *             Map.entry("lastUpdated", example.lastUpdated())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Example: Retrieve Tool Information
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var githubListRepos = OktaFunctions.getMcpServersTool(GetMcpServersToolArgs.builder()
+     *             .id("tool_github_list_repos")
+     *             .mcpServerId("mcp_github")
+     *             .build());
+     * 
+     *         ctx.export("githubToolInfo", Map.ofEntries(
+     *             Map.entry("name", githubListRepos.name()),
+     *             Map.entry("description", githubListRepos.description()),
+     *             Map.entry("created", githubListRepos.created()),
+     *             Map.entry("lastUpdated", githubListRepos.lastUpdated())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Example: Query Multiple Tools
+     * 
+     * ## Example: Inspect Tool Input Schema
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var createIssue = OktaFunctions.getMcpServersTool(GetMcpServersToolArgs.builder()
+     *             .id("tool_create_github_issue")
+     *             .mcpServerId("mcp_github")
+     *             .build());
+     * 
+     *         ctx.export("toolSchema", Map.ofEntries(
+     *             Map.entry("name", createIssue.name()),
+     *             Map.entry("description", createIssue.description()),
+     *             Map.entry("inputSchema", createIssue.inputSchema())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source is read-only and retrieves metadata about discovered tools
+     * - Tools are discovered from MCP servers during the metadata discovery process
+     * - The `inputSchema` provides JSON Schema information about the tool&#39;s parameters
+     * - Use this data source to understand what capabilities are available from an MCP server
+     * 
+     */
+    public static Output<GetMcpServersToolResult> getMcpServersTool(GetMcpServersToolArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServersTool:getMcpServersTool", TypeShape.of(GetMcpServersToolResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a specific tool that has been discovered from a third-party Model Context Protocol (MCP) server. Tools represent capabilities or functions that agents can invoke through the MCP server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServersTool(GetMcpServersToolArgs.builder()
+     *             .id("tool_abc123def456")
+     *             .mcpServerId("mcp_xyz789")
+     *             .build());
+     * 
+     *         ctx.export("toolDetails", Map.ofEntries(
+     *             Map.entry("id", example.id()),
+     *             Map.entry("name", example.name()),
+     *             Map.entry("description", example.description()),
+     *             Map.entry("created", example.created()),
+     *             Map.entry("lastUpdated", example.lastUpdated())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Example: Retrieve Tool Information
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var githubListRepos = OktaFunctions.getMcpServersTool(GetMcpServersToolArgs.builder()
+     *             .id("tool_github_list_repos")
+     *             .mcpServerId("mcp_github")
+     *             .build());
+     * 
+     *         ctx.export("githubToolInfo", Map.ofEntries(
+     *             Map.entry("name", githubListRepos.name()),
+     *             Map.entry("description", githubListRepos.description()),
+     *             Map.entry("created", githubListRepos.created()),
+     *             Map.entry("lastUpdated", githubListRepos.lastUpdated())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Example: Query Multiple Tools
+     * 
+     * ## Example: Inspect Tool Input Schema
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var createIssue = OktaFunctions.getMcpServersTool(GetMcpServersToolArgs.builder()
+     *             .id("tool_create_github_issue")
+     *             .mcpServerId("mcp_github")
+     *             .build());
+     * 
+     *         ctx.export("toolSchema", Map.ofEntries(
+     *             Map.entry("name", createIssue.name()),
+     *             Map.entry("description", createIssue.description()),
+     *             Map.entry("inputSchema", createIssue.inputSchema())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source is read-only and retrieves metadata about discovered tools
+     * - Tools are discovered from MCP servers during the metadata discovery process
+     * - The `inputSchema` provides JSON Schema information about the tool&#39;s parameters
+     * - Use this data source to understand what capabilities are available from an MCP server
+     * 
+     */
+    public static Output<GetMcpServersToolResult> getMcpServersTool(GetMcpServersToolArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServersTool:getMcpServersTool", TypeShape.of(GetMcpServersToolResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a specific tool that has been discovered from a third-party Model Context Protocol (MCP) server. Tools represent capabilities or functions that agents can invoke through the MCP server.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = OktaFunctions.getMcpServersTool(GetMcpServersToolArgs.builder()
+     *             .id("tool_abc123def456")
+     *             .mcpServerId("mcp_xyz789")
+     *             .build());
+     * 
+     *         ctx.export("toolDetails", Map.ofEntries(
+     *             Map.entry("id", example.id()),
+     *             Map.entry("name", example.name()),
+     *             Map.entry("description", example.description()),
+     *             Map.entry("created", example.created()),
+     *             Map.entry("lastUpdated", example.lastUpdated())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Example: Retrieve Tool Information
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var githubListRepos = OktaFunctions.getMcpServersTool(GetMcpServersToolArgs.builder()
+     *             .id("tool_github_list_repos")
+     *             .mcpServerId("mcp_github")
+     *             .build());
+     * 
+     *         ctx.export("githubToolInfo", Map.ofEntries(
+     *             Map.entry("name", githubListRepos.name()),
+     *             Map.entry("description", githubListRepos.description()),
+     *             Map.entry("created", githubListRepos.created()),
+     *             Map.entry("lastUpdated", githubListRepos.lastUpdated())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Example: Query Multiple Tools
+     * 
+     * ## Example: Inspect Tool Input Schema
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetMcpServersToolArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var createIssue = OktaFunctions.getMcpServersTool(GetMcpServersToolArgs.builder()
+     *             .id("tool_create_github_issue")
+     *             .mcpServerId("mcp_github")
+     *             .build());
+     * 
+     *         ctx.export("toolSchema", Map.ofEntries(
+     *             Map.entry("name", createIssue.name()),
+     *             Map.entry("description", createIssue.description()),
+     *             Map.entry("inputSchema", createIssue.inputSchema())
+     *         ));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Notes
+     * 
+     * - This data source is read-only and retrieves metadata about discovered tools
+     * - Tools are discovered from MCP servers during the metadata discovery process
+     * - The `inputSchema` provides JSON Schema information about the tool&#39;s parameters
+     * - Use this data source to understand what capabilities are available from an MCP server
+     * 
+     */
+    public static CompletableFuture<GetMcpServersToolResult> getMcpServersToolPlain(GetMcpServersToolPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getMcpServersTool:getMcpServersTool", TypeShape.of(GetMcpServersToolResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the tools discovered on an MCP server with a given credential. Every page of results is read, and items are sorted by `id`. To read a single tool, use `okta.getMcpServersTool`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetMcpServersToolsResult> getMcpServersTools(GetMcpServersToolsArgs args) {
+        return getMcpServersTools(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the tools discovered on an MCP server with a given credential. Every page of results is read, and items are sorted by `id`. To read a single tool, use `okta.getMcpServersTool`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetMcpServersToolsResult> getMcpServersToolsPlain(GetMcpServersToolsPlainArgs args) {
+        return getMcpServersToolsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the tools discovered on an MCP server with a given credential. Every page of results is read, and items are sorted by `id`. To read a single tool, use `okta.getMcpServersTool`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetMcpServersToolsResult> getMcpServersTools(GetMcpServersToolsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServersTools:getMcpServersTools", TypeShape.of(GetMcpServersToolsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the tools discovered on an MCP server with a given credential. Every page of results is read, and items are sorted by `id`. To read a single tool, use `okta.getMcpServersTool`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetMcpServersToolsResult> getMcpServersTools(GetMcpServersToolsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getMcpServersTools:getMcpServersTools", TypeShape.of(GetMcpServersToolsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the tools discovered on an MCP server with a given credential. Every page of results is read, and items are sorted by `id`. To read a single tool, use `okta.getMcpServersTool`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetMcpServersToolsResult> getMcpServersToolsPlain(GetMcpServersToolsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getMcpServersTools:getMcpServersTools", TypeShape.of(GetMcpServersToolsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * Gets Okta Network Zone.
      * 
      * ## Example Usage
@@ -10004,6 +19282,293 @@ public final class OktaFunctions {
     }
     public static CompletableFuture<GetOauthAuthorizationServerResult> getOauthAuthorizationServerPlain(GetOauthAuthorizationServerPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("okta:index/getOauthAuthorizationServer:getOauthAuthorizationServer", TypeShape.of(GetOauthAuthorizationServerResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the Org General Settings
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetOrgArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Data source without corresponding resource
+     *         // Reads the org singleton (GET /api/v1/org); no inputs or parent resources required.
+     *         final var test = OktaFunctions.getOrg(GetOrgArgs.builder()
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOrgResult> getOrg() {
+        return getOrg(GetOrgArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the Org General Settings
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetOrgArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Data source without corresponding resource
+     *         // Reads the org singleton (GET /api/v1/org); no inputs or parent resources required.
+     *         final var test = OktaFunctions.getOrg(GetOrgArgs.builder()
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOrgResult> getOrgPlain() {
+        return getOrgPlain(GetOrgPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the Org General Settings
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetOrgArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Data source without corresponding resource
+     *         // Reads the org singleton (GET /api/v1/org); no inputs or parent resources required.
+     *         final var test = OktaFunctions.getOrg(GetOrgArgs.builder()
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOrgResult> getOrg(GetOrgArgs args) {
+        return getOrg(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the Org General Settings
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetOrgArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Data source without corresponding resource
+     *         // Reads the org singleton (GET /api/v1/org); no inputs or parent resources required.
+     *         final var test = OktaFunctions.getOrg(GetOrgArgs.builder()
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOrgResult> getOrgPlain(GetOrgPlainArgs args) {
+        return getOrgPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves the Org General Settings
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetOrgArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Data source without corresponding resource
+     *         // Reads the org singleton (GET /api/v1/org); no inputs or parent resources required.
+     *         final var test = OktaFunctions.getOrg(GetOrgArgs.builder()
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOrgResult> getOrg(GetOrgArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getOrg:getOrg", TypeShape.of(GetOrgResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the Org General Settings
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetOrgArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Data source without corresponding resource
+     *         // Reads the org singleton (GET /api/v1/org); no inputs or parent resources required.
+     *         final var test = OktaFunctions.getOrg(GetOrgArgs.builder()
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOrgResult> getOrg(GetOrgArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getOrg:getOrg", TypeShape.of(GetOrgResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves the Org General Settings
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.okta.OktaFunctions;
+     * import com.pulumi.okta.inputs.GetOrgArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Data source without corresponding resource
+     *         // Reads the org singleton (GET /api/v1/org); no inputs or parent resources required.
+     *         final var test = OktaFunctions.getOrg(GetOrgArgs.builder()
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOrgResult> getOrgPlain(GetOrgPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getOrg:getOrg", TypeShape.of(GetOrgResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Retrieves the CAPTCHA settings object for your organization. &gt; **Note**: If the current organization hasn&#39;t configured CAPTCHA Settings, the request returns an empty object.
@@ -12350,6 +21915,69 @@ public final class OktaFunctions {
      */
     public static CompletableFuture<GetPushProviderResult> getPushProviderPlain(GetPushProviderPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("okta:index/getPushProvider:getPushProvider", TypeShape.of(GetPushProviderResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the org&#39;s push providers (Apple Push Notification service and Firebase Cloud Messaging), optionally filtered by provider type. Every page of results is read, and items are sorted by `id`. Provider configuration (keys and service account details) is not part of the list; read a single provider with `okta.PushProvider`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetPushProvidersResult> getPushProviders() {
+        return getPushProviders(GetPushProvidersArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the org&#39;s push providers (Apple Push Notification service and Firebase Cloud Messaging), optionally filtered by provider type. Every page of results is read, and items are sorted by `id`. Provider configuration (keys and service account details) is not part of the list; read a single provider with `okta.PushProvider`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetPushProvidersResult> getPushProvidersPlain() {
+        return getPushProvidersPlain(GetPushProvidersPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the org&#39;s push providers (Apple Push Notification service and Firebase Cloud Messaging), optionally filtered by provider type. Every page of results is read, and items are sorted by `id`. Provider configuration (keys and service account details) is not part of the list; read a single provider with `okta.PushProvider`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetPushProvidersResult> getPushProviders(GetPushProvidersArgs args) {
+        return getPushProviders(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the org&#39;s push providers (Apple Push Notification service and Firebase Cloud Messaging), optionally filtered by provider type. Every page of results is read, and items are sorted by `id`. Provider configuration (keys and service account details) is not part of the list; read a single provider with `okta.PushProvider`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetPushProvidersResult> getPushProvidersPlain(GetPushProvidersPlainArgs args) {
+        return getPushProvidersPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists the org&#39;s push providers (Apple Push Notification service and Firebase Cloud Messaging), optionally filtered by provider type. Every page of results is read, and items are sorted by `id`. Provider configuration (keys and service account details) is not part of the list; read a single provider with `okta.PushProvider`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetPushProvidersResult> getPushProviders(GetPushProvidersArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getPushProviders:getPushProviders", TypeShape.of(GetPushProvidersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the org&#39;s push providers (Apple Push Notification service and Firebase Cloud Messaging), optionally filtered by provider type. Every page of results is read, and items are sorted by `id`. Provider configuration (keys and service account details) is not part of the list; read a single provider with `okta.PushProvider`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetPushProvidersResult> getPushProviders(GetPushProvidersArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("okta:index/getPushProviders:getPushProviders", TypeShape.of(GetPushProvidersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists the org&#39;s push providers (Apple Push Notification service and Firebase Cloud Messaging), optionally filtered by provider type. Every page of results is read, and items are sorted by `id`. Provider configuration (keys and service account details) is not part of the list; read a single provider with `okta.PushProvider`.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetPushProvidersResult> getPushProvidersPlain(GetPushProvidersPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("okta:index/getPushProviders:getPushProviders", TypeShape.of(GetPushProvidersResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Retrieves the currently configured Rate Limit Admin Notification Settings

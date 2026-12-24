@@ -172,6 +172,12 @@ namespace Pulumi.Okta
         public Output<int?> PasswordMaxAgeDays { get; private set; } = null!;
 
         /// <summary>
+        /// Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+        /// </summary>
+        [Output("passwordMaxConsecutiveRepeatingCharacters")]
+        public Output<int?> PasswordMaxConsecutiveRepeatingCharacters { get; private set; } = null!;
+
+        /// <summary>
         /// Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
         /// </summary>
         [Output("passwordMaxLockoutAttempts")]
@@ -212,6 +218,12 @@ namespace Pulumi.Okta
         /// </summary>
         [Output("passwordMinUppercase")]
         public Output<int?> PasswordMinUppercase { get; private set; } = null!;
+
+        /// <summary>
+        /// An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
+        /// </summary>
+        [Output("passwordOelStatement")]
+        public Output<string?> PasswordOelStatement { get; private set; } = null!;
 
         /// <summary>
         /// If a user should be informed when their account is locked. Default: `False`
@@ -398,6 +410,12 @@ namespace Pulumi.Okta
         public Input<int>? PasswordMaxAgeDays { get; set; }
 
         /// <summary>
+        /// Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+        /// </summary>
+        [Input("passwordMaxConsecutiveRepeatingCharacters")]
+        public Input<int>? PasswordMaxConsecutiveRepeatingCharacters { get; set; }
+
+        /// <summary>
         /// Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
         /// </summary>
         [Input("passwordMaxLockoutAttempts")]
@@ -438,6 +456,12 @@ namespace Pulumi.Okta
         /// </summary>
         [Input("passwordMinUppercase")]
         public Input<int>? PasswordMinUppercase { get; set; }
+
+        /// <summary>
+        /// An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
+        /// </summary>
+        [Input("passwordOelStatement")]
+        public Input<string>? PasswordOelStatement { get; set; }
 
         /// <summary>
         /// If a user should be informed when their account is locked. Default: `False`
@@ -598,6 +622,12 @@ namespace Pulumi.Okta
         public Input<int>? PasswordMaxAgeDays { get; set; }
 
         /// <summary>
+        /// Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+        /// </summary>
+        [Input("passwordMaxConsecutiveRepeatingCharacters")]
+        public Input<int>? PasswordMaxConsecutiveRepeatingCharacters { get; set; }
+
+        /// <summary>
         /// Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
         /// </summary>
         [Input("passwordMaxLockoutAttempts")]
@@ -638,6 +668,12 @@ namespace Pulumi.Okta
         /// </summary>
         [Input("passwordMinUppercase")]
         public Input<int>? PasswordMinUppercase { get; set; }
+
+        /// <summary>
+        /// An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains('Word1') OR password.value.contains('Word2')`. Only available on Okta Identity Engine orgs with the feature enabled.
+        /// </summary>
+        [Input("passwordOelStatement")]
+        public Input<string>? PasswordOelStatement { get; set; }
 
         /// <summary>
         /// If a user should be informed when their account is locked. Default: `False`

@@ -111,6 +111,22 @@ import javax.annotation.Nullable;
  *                 )))
  *             .build());
  * 
+ *         // Alphanumeric email OTP codes require the configurable email OTP feature.
+ *         var email = new Authenticator("email", AuthenticatorArgs.builder()
+ *             .name("Email")
+ *             .key("okta_email")
+ *             .status("ACTIVE")
+ *             .settings(serializeJson(
+ *                 jsonObject(
+ *                     jsonProperty("allowedFor", "any"),
+ *                     jsonProperty("tokenLifetimeInMinutes", 10),
+ *                     jsonProperty("tokenSettings", jsonObject(
+ *                         jsonProperty("characterSet", "ALPHANUMERIC"),
+ *                         jsonProperty("codeLength", 8)
+ *                     ))
+ *                 )))
+ *             .build());
+ * 
  *     }
  * }
  * }
@@ -322,14 +338,14 @@ public class Authenticator extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.providerUserNameTemplate);
     }
     /**
-     * Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`
+     * Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
      * 
      */
     @Export(name="settings", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> settings;
 
     /**
-     * @return Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`
+     * @return Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
      * 
      */
     public Output<Optional<String>> settings() {

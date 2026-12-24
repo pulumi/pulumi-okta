@@ -15,10 +15,70 @@ else:
 from . import _utilities
 
 __all__ = [
+    'A2aServersAuthorizationServerAuthorizationServerArgs',
+    'A2aServersAuthorizationServerAuthorizationServerArgsDict',
+    'AgentGatewayProfileArgs',
+    'AgentGatewayProfileArgsDict',
     'AgentPoolUpdateAgentArgs',
     'AgentPoolUpdateAgentArgsDict',
     'AgentPoolUpdateScheduleArgs',
     'AgentPoolUpdateScheduleArgsDict',
+    'AiAgentOauthClientArgs',
+    'AiAgentOauthClientArgsDict',
+    'AiAgentProfileArgs',
+    'AiAgentProfileArgsDict',
+    'AiAgentProviderOwnersArgs',
+    'AiAgentProviderOwnersArgsDict',
+    'AiAgentProviderScheduleArgs',
+    'AiAgentProviderScheduleArgsDict',
+    'AiAgentSignOnProviderArgs',
+    'AiAgentSignOnProviderArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsArgs',
+    'AiAgentsSchemaDefaultDefinitionsArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBaseArgs',
+    'AiAgentsSchemaDefaultDefinitionsBaseArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionMasterArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionMasterArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionOneOfArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionOneOfArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionPermissionArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionPermissionArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdMasterArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdMasterArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdOneOfArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdOneOfArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdPermissionArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdPermissionArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesNameArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesNameArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesNameMasterArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesNameMasterArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesNameOneOfArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesNameOneOfArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesNamePermissionArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesNamePermissionArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformMasterArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformMasterArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformOneOfArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformOneOfArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformPermissionArgs',
+    'AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformPermissionArgsDict',
+    'AiAgentsSchemaDefaultDefinitionsCustomArgs',
+    'AiAgentsSchemaDefaultDefinitionsCustomArgsDict',
+    'ApiServerMetadataArgs',
+    'ApiServerMetadataArgsDict',
+    'ApiServerMetadataAppArgs',
+    'ApiServerMetadataAppArgsDict',
+    'ApiServersAuthorizationServerAuthorizationServerArgs',
+    'ApiServersAuthorizationServerAuthorizationServerArgsDict',
     'ApiServiceIntegrationGrantedScopeArgs',
     'ApiServiceIntegrationGrantedScopeArgsDict',
     'ApiTokenNetworkArgs',
@@ -33,16 +93,36 @@ __all__ = [
     'AppUserSchemaPropertyArrayOneOfArgsDict',
     'AppUserSchemaPropertyOneOfArgs',
     'AppUserSchemaPropertyOneOfArgsDict',
+    'AuthenticatorAaguidAttestationRootCertificateArgs',
+    'AuthenticatorAaguidAttestationRootCertificateArgsDict',
+    'AuthenticatorAaguidAuthenticatorCharacteristicsArgs',
+    'AuthenticatorAaguidAuthenticatorCharacteristicsArgsDict',
     'AuthenticatorMethodWebauthnAaguidGroupArgs',
     'AuthenticatorMethodWebauthnAaguidGroupArgsDict',
     'AuthenticatorMethodWebauthnRpIdArgs',
     'AuthenticatorMethodWebauthnRpIdArgsDict',
     'AuthenticatorMethodWebauthnRpIdDomainArgs',
     'AuthenticatorMethodWebauthnRpIdDomainArgsDict',
+    'AuthenticatorTacProviderTacArgs',
+    'AuthenticatorTacProviderTacArgsDict',
+    'AuthenticatorTacProviderTacConfigurationArgs',
+    'AuthenticatorTacProviderTacConfigurationArgsDict',
+    'AuthenticatorTacProviderTacConfigurationComplexityArgs',
+    'AuthenticatorTacProviderTacConfigurationComplexityArgsDict',
     'AuthenticatorWebauthnCustomAaguidAttestationRootCertificateArgs',
     'AuthenticatorWebauthnCustomAaguidAttestationRootCertificateArgsDict',
     'AuthenticatorWebauthnCustomAaguidAuthenticatorCharacteristicsArgs',
     'AuthenticatorWebauthnCustomAaguidAuthenticatorCharacteristicsArgsDict',
+    'BehaviorAnomalousDeviceSettingsArgs',
+    'BehaviorAnomalousDeviceSettingsArgsDict',
+    'BehaviorAnomalousIpSettingsArgs',
+    'BehaviorAnomalousIpSettingsArgsDict',
+    'BehaviorAnomalousLocationSettingsArgs',
+    'BehaviorAnomalousLocationSettingsArgsDict',
+    'BehaviorNewAsnSettingsArgs',
+    'BehaviorNewAsnSettingsArgsDict',
+    'BehaviorVelocitySettingsArgs',
+    'BehaviorVelocitySettingsArgsDict',
     'CampaignNotificationSettingsArgs',
     'CampaignNotificationSettingsArgsDict',
     'CampaignPrincipalScopeSettingsArgs',
@@ -77,10 +157,60 @@ __all__ = [
     'CampaignScheduleSettingsArgsDict',
     'CampaignScheduleSettingsRecurrenceArgs',
     'CampaignScheduleSettingsRecurrenceArgsDict',
+    'ClientAuthSettingAuthorizationServerConfigurationArgs',
+    'ClientAuthSettingAuthorizationServerConfigurationArgsDict',
+    'ClientAuthSettingOauthClientConfigurationArgs',
+    'ClientAuthSettingOauthClientConfigurationArgsDict',
+    'ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgs',
+    'ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgsDict',
+    'ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs',
+    'ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgsDict',
+    'ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgs',
+    'ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgsDict',
+    'ClientAuthSettingOauthClientConfigurationClientCredentialsArgs',
+    'ClientAuthSettingOauthClientConfigurationClientCredentialsArgsDict',
+    'CollectionCountsArgs',
+    'CollectionCountsArgsDict',
+    'CollectionsAssignmentPrincipalArgs',
+    'CollectionsAssignmentPrincipalArgsDict',
+    'CollectionsAssignmentPrincipalProfileArgs',
+    'CollectionsAssignmentPrincipalProfileArgsDict',
+    'CollectionsResourceEntitlementArgs',
+    'CollectionsResourceEntitlementArgsDict',
+    'CollectionsResourceEntitlementValueArgs',
+    'CollectionsResourceEntitlementValueArgsDict',
+    'CollectionsResourceResourceConfigurationArgs',
+    'CollectionsResourceResourceConfigurationArgsDict',
+    'CollectionsResourceResourceConfigurationCountsArgs',
+    'CollectionsResourceResourceConfigurationCountsArgsDict',
+    'CollectionsResourceResourceProfileArgs',
+    'CollectionsResourceResourceProfileArgsDict',
+    'ConnectionActorArgs',
+    'ConnectionActorArgsDict',
+    'ConnectionAuthorizationServerArgs',
+    'ConnectionAuthorizationServerArgsDict',
+    'ConnectionProtocolArgs',
+    'ConnectionProtocolArgsDict',
+    'ConnectionProtocolCredentialArgs',
+    'ConnectionProtocolCredentialArgsDict',
+    'ConnectionResourceArgs',
+    'ConnectionResourceArgsDict',
+    'ConnectionResourceAppInstanceArgs',
+    'ConnectionResourceAppInstanceArgsDict',
     'CustomizedSigninPageContentSecurityPolicySettingArgs',
     'CustomizedSigninPageContentSecurityPolicySettingArgsDict',
     'CustomizedSigninPageWidgetCustomizationsArgs',
     'CustomizedSigninPageWidgetCustomizationsArgsDict',
+    'DelegationLinkFromArgs',
+    'DelegationLinkFromArgsDict',
+    'DelegationLinkToArgs',
+    'DelegationLinkToArgsDict',
+    'DevicePostureCheckRemediationSettingsArgs',
+    'DevicePostureCheckRemediationSettingsArgsDict',
+    'DevicePostureCheckRemediationSettingsLinkArgs',
+    'DevicePostureCheckRemediationSettingsLinkArgsDict',
+    'DevicePostureCheckRemediationSettingsMessageArgs',
+    'DevicePostureCheckRemediationSettingsMessageArgsDict',
     'DomainDnsRecordArgs',
     'DomainDnsRecordArgsDict',
     'EmailDomainDnsValidationRecordArgs',
@@ -145,8 +275,32 @@ __all__ = [
     'LabelValueMetadataArgsDict',
     'LogStreamSettingsArgs',
     'LogStreamSettingsArgsDict',
-    'PolicyRuleProfileEnrollmentProfileAttributeArgs',
-    'PolicyRuleProfileEnrollmentProfileAttributeArgsDict',
+    'McpServerMetadataArgs',
+    'McpServerMetadataArgsDict',
+    'McpServerOauthClientArgs',
+    'McpServerOauthClientArgsDict',
+    'McpServerOrgConfigPropertyValueArgs',
+    'McpServerOrgConfigPropertyValueArgsDict',
+    'McpServersAuthorizationServerAuthorizationServerArgs',
+    'McpServersAuthorizationServerAuthorizationServerArgsDict',
+    'McpServersAuthorizationServerAuthorizationServerMetadataArgs',
+    'McpServersAuthorizationServerAuthorizationServerMetadataArgsDict',
+    'McpServersAuthorizationServerProtocolConfigurationsArgs',
+    'McpServersAuthorizationServerProtocolConfigurationsArgsDict',
+    'McpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgs',
+    'McpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgsDict',
+    'McpServersAuthorizationServerProtocolConfigurationsStsArgs',
+    'McpServersAuthorizationServerProtocolConfigurationsStsArgsDict',
+    'PolicyRuleProfileEnrollmentActionsArgs',
+    'PolicyRuleProfileEnrollmentActionsArgsDict',
+    'PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgs',
+    'PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgsDict',
+    'PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgs',
+    'PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgsDict',
+    'PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgs',
+    'PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgsDict',
+    'PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs',
+    'PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgsDict',
     'PreviewSigninPageContentSecurityPolicySettingArgs',
     'PreviewSigninPageContentSecurityPolicySettingArgsDict',
     'PreviewSigninPageWidgetCustomizationsArgs',
@@ -217,24 +371,188 @@ __all__ = [
     'UserSchemaPropertyMasterOverridePriorityArgsDict',
     'UserSchemaPropertyOneOfArgs',
     'UserSchemaPropertyOneOfArgsDict',
+    'GetA2aServersAuthorizationServerAuthorizationServerArgs',
+    'GetA2aServersAuthorizationServerAuthorizationServerArgsDict',
+    'GetA2aServersAuthorizationServerAuthorizationServerMetadataArgs',
+    'GetA2aServersAuthorizationServerAuthorizationServerMetadataArgsDict',
+    'GetA2aServersAuthorizationServersItemArgs',
+    'GetA2aServersAuthorizationServersItemArgsDict',
+    'GetA2aServersAuthorizationServersItemAuthorizationServerArgs',
+    'GetA2aServersAuthorizationServersItemAuthorizationServerArgsDict',
+    'GetA2aServersAuthorizationServersItemAuthorizationServerMetadataArgs',
+    'GetA2aServersAuthorizationServersItemAuthorizationServerMetadataArgsDict',
+    'GetA2aServersItemArgs',
+    'GetA2aServersItemArgsDict',
+    'GetAgentGatewayProfileArgs',
+    'GetAgentGatewayProfileArgsDict',
+    'GetAgentGatewaysAuthorizationServerAuthorizationServerArgs',
+    'GetAgentGatewaysAuthorizationServerAuthorizationServerArgsDict',
+    'GetAgentGatewaysAuthorizationServerAuthorizationServerMetadataArgs',
+    'GetAgentGatewaysAuthorizationServerAuthorizationServerMetadataArgsDict',
+    'GetAgentGatewaysAuthorizationServersItemArgs',
+    'GetAgentGatewaysAuthorizationServersItemArgsDict',
+    'GetAgentGatewaysAuthorizationServersItemAuthorizationServerArgs',
+    'GetAgentGatewaysAuthorizationServersItemAuthorizationServerArgsDict',
+    'GetAgentGatewaysAuthorizationServersItemAuthorizationServerMetadataArgs',
+    'GetAgentGatewaysAuthorizationServersItemAuthorizationServerMetadataArgsDict',
+    'GetAgentGatewaysItemArgs',
+    'GetAgentGatewaysItemArgsDict',
+    'GetAgentGatewaysItemProfileArgs',
+    'GetAgentGatewaysItemProfileArgsDict',
+    'GetAgentGatewaysToolProfileArgs',
+    'GetAgentGatewaysToolProfileArgsDict',
+    'GetAgentGatewaysToolsItemArgs',
+    'GetAgentGatewaysToolsItemArgsDict',
+    'GetAgentGatewaysToolsItemProfileArgs',
+    'GetAgentGatewaysToolsItemProfileArgsDict',
+    'GetAgentPoolItemArgs',
+    'GetAgentPoolItemArgsDict',
     'GetAgentPoolUpdateAgentArgs',
     'GetAgentPoolUpdateAgentArgsDict',
     'GetAgentPoolUpdateScheduleArgs',
     'GetAgentPoolUpdateScheduleArgsDict',
+    'GetAgentPoolsUpdatesSettingItemArgs',
+    'GetAgentPoolsUpdatesSettingItemArgsDict',
+    'GetAiAgentOauthClientArgs',
+    'GetAiAgentOauthClientArgsDict',
+    'GetAiAgentProfileArgs',
+    'GetAiAgentProfileArgsDict',
+    'GetAiAgentProviderOwnersArgs',
+    'GetAiAgentProviderOwnersArgsDict',
+    'GetAiAgentProviderScheduleArgs',
+    'GetAiAgentProviderScheduleArgsDict',
+    'GetAiAgentProvidersItemArgs',
+    'GetAiAgentProvidersItemArgsDict',
+    'GetAiAgentProvidersItemOwnersArgs',
+    'GetAiAgentProvidersItemOwnersArgsDict',
+    'GetAiAgentProvidersItemScheduleArgs',
+    'GetAiAgentProvidersItemScheduleArgsDict',
+    'GetAiAgentProvidersProfileMappingItemArgs',
+    'GetAiAgentProvidersProfileMappingItemArgsDict',
+    'GetAiAgentProvidersStagingExistingAgentArgs',
+    'GetAiAgentProvidersStagingExistingAgentArgsDict',
+    'GetAiAgentProvidersStagingExistingAgentOauthClientArgs',
+    'GetAiAgentProvidersStagingExistingAgentOauthClientArgsDict',
+    'GetAiAgentProvidersStagingExistingAgentProfileArgs',
+    'GetAiAgentProvidersStagingExistingAgentProfileArgsDict',
+    'GetAiAgentProvidersStagingExistingAgentSignOnProviderArgs',
+    'GetAiAgentProvidersStagingExistingAgentSignOnProviderArgsDict',
+    'GetAiAgentProvidersStagingIncomingAgentArgs',
+    'GetAiAgentProvidersStagingIncomingAgentArgsDict',
+    'GetAiAgentProvidersStagingIncomingAgentOauthClientArgs',
+    'GetAiAgentProvidersStagingIncomingAgentOauthClientArgsDict',
+    'GetAiAgentProvidersStagingIncomingAgentProfileArgs',
+    'GetAiAgentProvidersStagingIncomingAgentProfileArgsDict',
+    'GetAiAgentProvidersStagingIncomingAgentSignOnProviderArgs',
+    'GetAiAgentProvidersStagingIncomingAgentSignOnProviderArgsDict',
+    'GetAiAgentProvidersStagingStatItemArgs',
+    'GetAiAgentProvidersStagingStatItemArgsDict',
+    'GetAiAgentProvidersStagingsItemArgs',
+    'GetAiAgentProvidersStagingsItemArgsDict',
+    'GetAiAgentProvidersStagingsItemExistingAgentArgs',
+    'GetAiAgentProvidersStagingsItemExistingAgentArgsDict',
+    'GetAiAgentProvidersStagingsItemExistingAgentOauthClientArgs',
+    'GetAiAgentProvidersStagingsItemExistingAgentOauthClientArgsDict',
+    'GetAiAgentProvidersStagingsItemExistingAgentProfileArgs',
+    'GetAiAgentProvidersStagingsItemExistingAgentProfileArgsDict',
+    'GetAiAgentProvidersStagingsItemExistingAgentSignOnProviderArgs',
+    'GetAiAgentProvidersStagingsItemExistingAgentSignOnProviderArgsDict',
+    'GetAiAgentProvidersStagingsItemIncomingAgentArgs',
+    'GetAiAgentProvidersStagingsItemIncomingAgentArgsDict',
+    'GetAiAgentProvidersStagingsItemIncomingAgentOauthClientArgs',
+    'GetAiAgentProvidersStagingsItemIncomingAgentOauthClientArgsDict',
+    'GetAiAgentProvidersStagingsItemIncomingAgentProfileArgs',
+    'GetAiAgentProvidersStagingsItemIncomingAgentProfileArgsDict',
+    'GetAiAgentProvidersStagingsItemIncomingAgentSignOnProviderArgs',
+    'GetAiAgentProvidersStagingsItemIncomingAgentSignOnProviderArgsDict',
+    'GetAiAgentSignOnProviderArgs',
+    'GetAiAgentSignOnProviderArgsDict',
+    'GetAiAgentsCredentialsJwksItemArgs',
+    'GetAiAgentsCredentialsJwksItemArgsDict',
+    'GetAiAgentsCredentialsJwksUriItemArgs',
+    'GetAiAgentsCredentialsJwksUriItemArgsDict',
+    'GetAiAgentsCredentialsPublicKeyModeItemArgs',
+    'GetAiAgentsCredentialsPublicKeyModeItemArgsDict',
+    'GetAiAgentsItemArgs',
+    'GetAiAgentsItemArgsDict',
+    'GetAiAgentsItemOauthClientArgs',
+    'GetAiAgentsItemOauthClientArgsDict',
+    'GetAiAgentsItemProfileArgs',
+    'GetAiAgentsItemProfileArgsDict',
+    'GetAiAgentsItemSignOnProviderArgs',
+    'GetAiAgentsItemSignOnProviderArgsDict',
+    'GetAiAgentsSchemaDefaultItemArgs',
+    'GetAiAgentsSchemaDefaultItemArgsDict',
+    'GetApiServerMetadataArgs',
+    'GetApiServerMetadataArgsDict',
+    'GetApiServerMetadataAppArgs',
+    'GetApiServerMetadataAppArgsDict',
+    'GetApiServersAuthorizationServersItemArgs',
+    'GetApiServersAuthorizationServersItemArgsDict',
+    'GetApiServersAuthorizationServersItemAuthorizationServerArgs',
+    'GetApiServersAuthorizationServersItemAuthorizationServerArgsDict',
+    'GetApiServersAuthorizationServersItemAuthorizationServerMetadataArgs',
+    'GetApiServersAuthorizationServersItemAuthorizationServerMetadataArgsDict',
+    'GetApiServersItemArgs',
+    'GetApiServersItemArgsDict',
+    'GetApiServersItemMetadataArgs',
+    'GetApiServersItemMetadataArgsDict',
+    'GetApiServersItemMetadataAppArgs',
+    'GetApiServersItemMetadataAppArgsDict',
     'GetApiServiceIntegrationGrantedScopeArgs',
     'GetApiServiceIntegrationGrantedScopeArgsDict',
     'GetApiTokenNetworkArgs',
     'GetApiTokenNetworkArgsDict',
+    'GetApiTokensItemArgs',
+    'GetApiTokensItemArgsDict',
+    'GetApiTokensItemNetworkArgs',
+    'GetApiTokensItemNetworkArgsDict',
+    'GetAppsInterclientAllowedAppItemArgs',
+    'GetAppsInterclientAllowedAppItemArgsDict',
+    'GetAppsInterclientTargetAppItemArgs',
+    'GetAppsInterclientTargetAppItemArgsDict',
+    'GetAuthenticatorAaguidAuthenticatorCharacteristicsArgs',
+    'GetAuthenticatorAaguidAuthenticatorCharacteristicsArgsDict',
     'GetAuthenticatorMethodWebauthnAaguidGroupArgs',
     'GetAuthenticatorMethodWebauthnAaguidGroupArgsDict',
     'GetAuthenticatorMethodWebauthnRpIdArgs',
     'GetAuthenticatorMethodWebauthnRpIdArgsDict',
     'GetAuthenticatorMethodWebauthnRpIdDomainArgs',
     'GetAuthenticatorMethodWebauthnRpIdDomainArgsDict',
+    'GetAuthenticatorTacProviderTacArgs',
+    'GetAuthenticatorTacProviderTacArgsDict',
+    'GetAuthenticatorTacProviderTacConfigurationArgs',
+    'GetAuthenticatorTacProviderTacConfigurationArgsDict',
+    'GetAuthenticatorTacProviderTacConfigurationComplexityArgs',
+    'GetAuthenticatorTacProviderTacConfigurationComplexityArgsDict',
     'GetAuthenticatorWebauthnCustomAaguidsCustomAaguidArgs',
     'GetAuthenticatorWebauthnCustomAaguidsCustomAaguidArgsDict',
     'GetAuthenticatorWebauthnCustomAaguidsCustomAaguidAuthenticatorCharacteristicsArgs',
     'GetAuthenticatorWebauthnCustomAaguidsCustomAaguidAuthenticatorCharacteristicsArgsDict',
+    'GetAuthorizationServerCredentialKeysItemArgs',
+    'GetAuthorizationServerCredentialKeysItemArgsDict',
+    'GetAuthorizationServerPolicyRulesItemArgs',
+    'GetAuthorizationServerPolicyRulesItemArgsDict',
+    'GetAuthorizationServerPolicyRulesItemActionsArgs',
+    'GetAuthorizationServerPolicyRulesItemActionsArgsDict',
+    'GetAuthorizationServerPolicyRulesItemActionsTokenArgs',
+    'GetAuthorizationServerPolicyRulesItemActionsTokenArgsDict',
+    'GetAuthorizationServerPolicyRulesItemActionsTokenInlineHookArgs',
+    'GetAuthorizationServerPolicyRulesItemActionsTokenInlineHookArgsDict',
+    'GetAuthorizationServerPolicyRulesItemConditionsArgs',
+    'GetAuthorizationServerPolicyRulesItemConditionsArgsDict',
+    'GetAuthorizationServerPolicyRulesItemConditionsGrantTypesArgs',
+    'GetAuthorizationServerPolicyRulesItemConditionsGrantTypesArgsDict',
+    'GetAuthorizationServerPolicyRulesItemConditionsPeopleArgs',
+    'GetAuthorizationServerPolicyRulesItemConditionsPeopleArgsDict',
+    'GetAuthorizationServerPolicyRulesItemConditionsPeopleGroupsArgs',
+    'GetAuthorizationServerPolicyRulesItemConditionsPeopleGroupsArgsDict',
+    'GetAuthorizationServerPolicyRulesItemConditionsPeopleUsersArgs',
+    'GetAuthorizationServerPolicyRulesItemConditionsPeopleUsersArgsDict',
+    'GetAuthorizationServerPolicyRulesItemConditionsScopesArgs',
+    'GetAuthorizationServerPolicyRulesItemConditionsScopesArgsDict',
+    'GetAuthorizationServerPolicyRulesItemConditionsXaaSupportedIdentityProviderArgs',
+    'GetAuthorizationServerPolicyRulesItemConditionsXaaSupportedIdentityProviderArgsDict',
     'GetAuthorizationServersPoliciesRuleActionsArgs',
     'GetAuthorizationServersPoliciesRuleActionsArgsDict',
     'GetAuthorizationServersPoliciesRuleActionsTokenArgs',
@@ -253,6 +571,22 @@ __all__ = [
     'GetAuthorizationServersPoliciesRuleConditionsPeopleUsersArgsDict',
     'GetAuthorizationServersPoliciesRuleConditionsScopesArgs',
     'GetAuthorizationServersPoliciesRuleConditionsScopesArgsDict',
+    'GetBehaviorAnomalousDeviceSettingsArgs',
+    'GetBehaviorAnomalousDeviceSettingsArgsDict',
+    'GetBehaviorAnomalousIpSettingsArgs',
+    'GetBehaviorAnomalousIpSettingsArgsDict',
+    'GetBehaviorAnomalousLocationSettingsArgs',
+    'GetBehaviorAnomalousLocationSettingsArgsDict',
+    'GetBehaviorNewAsnSettingsArgs',
+    'GetBehaviorNewAsnSettingsArgsDict',
+    'GetBehaviorVelocitySettingsArgs',
+    'GetBehaviorVelocitySettingsArgsDict',
+    'GetBotProtectionConfigurationItemArgs',
+    'GetBotProtectionConfigurationItemArgsDict',
+    'GetBrandsPagesSignOutCustomizedItemArgs',
+    'GetBrandsPagesSignOutCustomizedItemArgsDict',
+    'GetBreachedCredentialProtectionConfigurationItemArgs',
+    'GetBreachedCredentialProtectionConfigurationItemArgsDict',
     'GetCampaignNotificationSettingsArgs',
     'GetCampaignNotificationSettingsArgsDict',
     'GetCampaignPrincipalScopeSettingsArgs',
@@ -287,6 +621,8 @@ __all__ = [
     'GetCampaignScheduleSettingsArgsDict',
     'GetCampaignScheduleSettingsRecurrenceArgs',
     'GetCampaignScheduleSettingsRecurrenceArgsDict',
+    'GetCaptchasItemArgs',
+    'GetCaptchasItemArgsDict',
     'GetCatalogEntryDefaultCountsArgs',
     'GetCatalogEntryDefaultCountsArgsDict',
     'GetCatalogEntryDefaultCountsResourceCountsArgs',
@@ -299,18 +635,94 @@ __all__ = [
     'GetCatalogEntryUserAccessRequestFieldsDataArgsDict',
     'GetCatalogEntryUserAccessRequestFieldsDataChoiceArgs',
     'GetCatalogEntryUserAccessRequestFieldsDataChoiceArgsDict',
+    'GetClientAuthSettingAuthorizationServerConfigurationArgs',
+    'GetClientAuthSettingAuthorizationServerConfigurationArgsDict',
+    'GetClientAuthSettingOauthClientConfigurationArgs',
+    'GetClientAuthSettingOauthClientConfigurationArgsDict',
+    'GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgs',
+    'GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgsDict',
+    'GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs',
+    'GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgsDict',
+    'GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgs',
+    'GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgsDict',
+    'GetClientAuthSettingOauthClientConfigurationClientCredentialsArgs',
+    'GetClientAuthSettingOauthClientConfigurationClientCredentialsArgsDict',
+    'GetClientAuthSettingsItemArgs',
+    'GetClientAuthSettingsItemArgsDict',
+    'GetClientAuthSettingsItemAuthorizationServerConfigurationArgs',
+    'GetClientAuthSettingsItemAuthorizationServerConfigurationArgsDict',
+    'GetClientAuthSettingsItemOauthClientConfigurationArgs',
+    'GetClientAuthSettingsItemOauthClientConfigurationArgsDict',
+    'GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersArgs',
+    'GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersArgsDict',
+    'GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs',
+    'GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersAuthorizeArgsDict',
+    'GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersTokenArgs',
+    'GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersTokenArgsDict',
+    'GetClientAuthSettingsItemOauthClientConfigurationClientCredentialsArgs',
+    'GetClientAuthSettingsItemOauthClientConfigurationClientCredentialsArgsDict',
+    'GetCollectionCountsArgs',
+    'GetCollectionCountsArgsDict',
+    'GetCollectionsAssignmentItemArgs',
+    'GetCollectionsAssignmentItemArgsDict',
+    'GetCollectionsResourceResourceConfigurationArgs',
+    'GetCollectionsResourceResourceConfigurationArgsDict',
+    'GetCollectionsResourceResourceConfigurationCountsArgs',
+    'GetCollectionsResourceResourceConfigurationCountsArgsDict',
+    'GetCollectionsResourceResourceProfileArgs',
+    'GetCollectionsResourceResourceProfileArgsDict',
+    'GetConnectionActorArgs',
+    'GetConnectionActorArgsDict',
+    'GetConnectionAuthorizationServerArgs',
+    'GetConnectionAuthorizationServerArgsDict',
+    'GetConnectionProtocolArgs',
+    'GetConnectionProtocolArgsDict',
+    'GetConnectionProtocolCredentialArgs',
+    'GetConnectionProtocolCredentialArgsDict',
+    'GetConnectionResourceArgs',
+    'GetConnectionResourceArgsDict',
+    'GetConnectionResourceAppInstanceArgs',
+    'GetConnectionResourceAppInstanceArgsDict',
+    'GetConnectionsItemArgs',
+    'GetConnectionsItemArgsDict',
+    'GetConnectionsItemActorArgs',
+    'GetConnectionsItemActorArgsDict',
+    'GetConnectionsItemAuthorizationServerArgs',
+    'GetConnectionsItemAuthorizationServerArgsDict',
     'GetDefaultSigninPageContentSecurityPolicySettingArgs',
     'GetDefaultSigninPageContentSecurityPolicySettingArgsDict',
     'GetDefaultSigninPageWidgetCustomizationsArgs',
     'GetDefaultSigninPageWidgetCustomizationsArgsDict',
-    'GetDeviceAssurancePolicyThirdPartySignalProviderArgs',
-    'GetDeviceAssurancePolicyThirdPartySignalProviderArgsDict',
-    'GetDeviceAssurancePolicyThirdPartySignalProviderDtcArgs',
-    'GetDeviceAssurancePolicyThirdPartySignalProviderDtcArgsDict',
-    'GetDeviceAssurancePolicyThirdPartySignalProviderDtcBrowserVersionArgs',
-    'GetDeviceAssurancePolicyThirdPartySignalProviderDtcBrowserVersionArgsDict',
-    'GetDeviceAssurancePolicyThirdPartySignalProviderDtcOsVersionArgs',
-    'GetDeviceAssurancePolicyThirdPartySignalProviderDtcOsVersionArgsDict',
+    'GetDelegationLinkFromArgs',
+    'GetDelegationLinkFromArgsDict',
+    'GetDelegationLinkToArgs',
+    'GetDelegationLinkToArgsDict',
+    'GetDelegationLinksItemArgs',
+    'GetDelegationLinksItemArgsDict',
+    'GetDelegationLinksItemToArgs',
+    'GetDelegationLinksItemToArgsDict',
+    'GetDevicePostureCheckRemediationSettingsArgs',
+    'GetDevicePostureCheckRemediationSettingsArgsDict',
+    'GetDevicePostureCheckRemediationSettingsLinkArgs',
+    'GetDevicePostureCheckRemediationSettingsLinkArgsDict',
+    'GetDevicePostureCheckRemediationSettingsMessageArgs',
+    'GetDevicePostureCheckRemediationSettingsMessageArgsDict',
+    'GetDevicePostureChecksDefaultItemArgs',
+    'GetDevicePostureChecksDefaultItemArgsDict',
+    'GetDevicePostureChecksDefaultItemRemediationSettingsArgs',
+    'GetDevicePostureChecksDefaultItemRemediationSettingsArgsDict',
+    'GetDevicePostureChecksDefaultItemRemediationSettingsLinkArgs',
+    'GetDevicePostureChecksDefaultItemRemediationSettingsLinkArgsDict',
+    'GetDevicePostureChecksDefaultItemRemediationSettingsMessageArgs',
+    'GetDevicePostureChecksDefaultItemRemediationSettingsMessageArgsDict',
+    'GetDevicePostureChecksItemArgs',
+    'GetDevicePostureChecksItemArgsDict',
+    'GetDevicePostureChecksItemRemediationSettingsArgs',
+    'GetDevicePostureChecksItemRemediationSettingsArgsDict',
+    'GetDevicePostureChecksItemRemediationSettingsLinkArgs',
+    'GetDevicePostureChecksItemRemediationSettingsLinkArgsDict',
+    'GetDevicePostureChecksItemRemediationSettingsMessageArgs',
+    'GetDevicePostureChecksItemRemediationSettingsMessageArgsDict',
     'GetDeviceProfileArgs',
     'GetDeviceProfileArgsDict',
     'GetDeviceResourceDisplayNameArgs',
@@ -347,6 +759,52 @@ __all__ = [
     'GetLabelValueMetadataArgsDict',
     'GetLogStreamSettingsArgs',
     'GetLogStreamSettingsArgsDict',
+    'GetMcpServerMetadataArgs',
+    'GetMcpServerMetadataArgsDict',
+    'GetMcpServerOauthClientArgs',
+    'GetMcpServerOauthClientArgsDict',
+    'GetMcpServersAuthorizationServerAuthorizationServerArgs',
+    'GetMcpServersAuthorizationServerAuthorizationServerArgsDict',
+    'GetMcpServersAuthorizationServerAuthorizationServerMetadataArgs',
+    'GetMcpServersAuthorizationServerAuthorizationServerMetadataArgsDict',
+    'GetMcpServersAuthorizationServerProtocolConfigurationsArgs',
+    'GetMcpServersAuthorizationServerProtocolConfigurationsArgsDict',
+    'GetMcpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgs',
+    'GetMcpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgsDict',
+    'GetMcpServersAuthorizationServerProtocolConfigurationsStsArgs',
+    'GetMcpServersAuthorizationServerProtocolConfigurationsStsArgsDict',
+    'GetMcpServersAuthorizationServersItemArgs',
+    'GetMcpServersAuthorizationServersItemArgsDict',
+    'GetMcpServersAuthorizationServersItemAuthorizationServerArgs',
+    'GetMcpServersAuthorizationServersItemAuthorizationServerArgsDict',
+    'GetMcpServersAuthorizationServersItemAuthorizationServerMetadataArgs',
+    'GetMcpServersAuthorizationServersItemAuthorizationServerMetadataArgsDict',
+    'GetMcpServersAuthorizationServersItemProtocolConfigurationsArgs',
+    'GetMcpServersAuthorizationServersItemProtocolConfigurationsArgsDict',
+    'GetMcpServersAuthorizationServersItemProtocolConfigurationsIdentityAssertionArgs',
+    'GetMcpServersAuthorizationServersItemProtocolConfigurationsIdentityAssertionArgsDict',
+    'GetMcpServersAuthorizationServersItemProtocolConfigurationsStsArgs',
+    'GetMcpServersAuthorizationServersItemProtocolConfigurationsStsArgsDict',
+    'GetMcpServersItemArgs',
+    'GetMcpServersItemArgsDict',
+    'GetMcpServersItemMetadataArgs',
+    'GetMcpServersItemMetadataArgsDict',
+    'GetMcpServersItemOauthClientArgs',
+    'GetMcpServersItemOauthClientArgsDict',
+    'GetMcpServersMetadataDiscoveriesItemArgs',
+    'GetMcpServersMetadataDiscoveriesItemArgsDict',
+    'GetMcpServersMetadataDiscoveriesItemCredentialArgs',
+    'GetMcpServersMetadataDiscoveriesItemCredentialArgsDict',
+    'GetMcpServersMetadataDiscoveryCredentialArgs',
+    'GetMcpServersMetadataDiscoveryCredentialArgsDict',
+    'GetMcpServersToolCredentialArgs',
+    'GetMcpServersToolCredentialArgsDict',
+    'GetMcpServersToolsItemArgs',
+    'GetMcpServersToolsItemArgsDict',
+    'GetMcpServersToolsItemCredentialArgs',
+    'GetMcpServersToolsItemCredentialArgsDict',
+    'GetOrgItemArgs',
+    'GetOrgItemArgsDict',
     'GetOrgMetadataDomainsArgs',
     'GetOrgMetadataDomainsArgsDict',
     'GetOrgMetadataSettingsArgs',
@@ -371,6 +829,8 @@ __all__ = [
     'GetPushProviderConfigurationFcmConfigurationArgsDict',
     'GetPushProviderConfigurationFcmConfigurationServiceAccountJsonArgs',
     'GetPushProviderConfigurationFcmConfigurationServiceAccountJsonArgsDict',
+    'GetPushProvidersItemArgs',
+    'GetPushProvidersItemArgsDict',
     'GetRequestConditionAccessScopeSettingsArgs',
     'GetRequestConditionAccessScopeSettingsArgsDict',
     'GetRequestConditionAccessScopeSettingsIdArgs',
@@ -442,6 +902,133 @@ __all__ = [
     'GetUiSchemaUiSchemaElementOptionsArgs',
     'GetUiSchemaUiSchemaElementOptionsArgsDict',
 ]
+
+class A2aServersAuthorizationServerAuthorizationServerArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    issuer: pulumi.Input[_builtins.str]
+    orn: pulumi.Input[_builtins.str]
+    status: pulumi.Input[_builtins.str]
+    subject_mapping_expression: pulumi.Input[_builtins.str]
+    type: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class A2aServersAuthorizationServerAuthorizationServerArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 issuer: pulumi.Input[_builtins.str],
+                 orn: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 subject_mapping_expression: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "issuer", issuer)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "subject_mapping_expression", subject_mapping_expression)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def issuer(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "issuer")
+
+    @issuer.setter
+    def issuer(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "issuer", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subjectMappingExpression")
+    def subject_mapping_expression(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "subject_mapping_expression")
+
+    @subject_mapping_expression.setter
+    def subject_mapping_expression(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "subject_mapping_expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class AgentGatewayProfileArgsDict(TypedDict):
+    display_name: pulumi.Input[_builtins.str]
+    """
+    Human-readable display name for the agent gateway
+    """
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Description of the agent gateway
+    """
+
+@pulumi.input_type
+class AgentGatewayProfileArgs:
+    def __init__(__self__, *,
+                 display_name: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] display_name: Human-readable display name for the agent gateway
+        :param pulumi.Input[_builtins.str] description: Description of the agent gateway
+        """
+        pulumi.set(__self__, "display_name", display_name)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Human-readable display name for the agent gateway
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Description of the agent gateway
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
 
 class AgentPoolUpdateAgentArgsDict(TypedDict):
     id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -599,6 +1186,2307 @@ class AgentPoolUpdateScheduleArgs:
     @timezone.setter
     def timezone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "timezone", value)
+
+
+class AiAgentOauthClientArgsDict(TypedDict):
+    client_id_match_pattern: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The HTTPS URL of the agent's Client ID Metadata Document (CIMD).
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    OAuth client type. Okta sets a default when omitted.
+    """
+
+@pulumi.input_type
+class AiAgentOauthClientArgs:
+    def __init__(__self__, *,
+                 client_id_match_pattern: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] client_id_match_pattern: The HTTPS URL of the agent's Client ID Metadata Document (CIMD).
+        :param pulumi.Input[_builtins.str] type: OAuth client type. Okta sets a default when omitted.
+        """
+        if client_id_match_pattern is not None:
+            pulumi.set(__self__, "client_id_match_pattern", client_id_match_pattern)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="clientIdMatchPattern")
+    def client_id_match_pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The HTTPS URL of the agent's Client ID Metadata Document (CIMD).
+        """
+        return pulumi.get(self, "client_id_match_pattern")
+
+    @client_id_match_pattern.setter
+    def client_id_match_pattern(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_id_match_pattern", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        OAuth client type. Okta sets a default when omitted.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class AiAgentProfileArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    Unique name of the AI agent.
+    """
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Description of the AI agent.
+    """
+    external_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Unique external ID for an AI agent.
+    """
+    platform: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The hosting platform of the AI agent.
+    """
+
+@pulumi.input_type
+class AiAgentProfileArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 external_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 platform: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Unique name of the AI agent.
+        :param pulumi.Input[_builtins.str] description: Description of the AI agent.
+        :param pulumi.Input[_builtins.str] external_id: Unique external ID for an AI agent.
+        :param pulumi.Input[_builtins.str] platform: The hosting platform of the AI agent.
+        """
+        pulumi.set(__self__, "name", name)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if external_id is not None:
+            pulumi.set(__self__, "external_id", external_id)
+        if platform is not None:
+            pulumi.set(__self__, "platform", platform)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique name of the AI agent.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Description of the AI agent.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalId")
+    def external_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Unique external ID for an AI agent.
+        """
+        return pulumi.get(self, "external_id")
+
+    @external_id.setter
+    def external_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "external_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def platform(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The hosting platform of the AI agent.
+        """
+        return pulumi.get(self, "platform")
+
+    @platform.setter
+    def platform(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "platform", value)
+
+
+class AiAgentProviderOwnersArgsDict(TypedDict):
+    group_orn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The resource-owner group [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn).
+    """
+    user_orns: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    List of resource-owner user [ORNs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn).
+    """
+
+@pulumi.input_type
+class AiAgentProviderOwnersArgs:
+    def __init__(__self__, *,
+                 group_orn: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_orns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] group_orn: The resource-owner group [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_orns: List of resource-owner user [ORNs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn).
+        """
+        if group_orn is not None:
+            pulumi.set(__self__, "group_orn", group_orn)
+        if user_orns is not None:
+            pulumi.set(__self__, "user_orns", user_orns)
+
+    @_builtins.property
+    @pulumi.getter(name="groupOrn")
+    def group_orn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The resource-owner group [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn).
+        """
+        return pulumi.get(self, "group_orn")
+
+    @group_orn.setter
+    def group_orn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "group_orn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userOrns")
+    def user_orns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        List of resource-owner user [ORNs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn).
+        """
+        return pulumi.get(self, "user_orns")
+
+    @user_orns.setter
+    def user_orns(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "user_orns", value)
+
+
+class AiAgentProviderScheduleArgsDict(TypedDict):
+    cron: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The import schedule in cron format, for example `"0 0 * * *"` for daily at midnight.
+    """
+    timezone: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Time zone the cron expression is evaluated in, for example `"America/New_York"`.
+    """
+
+@pulumi.input_type
+class AiAgentProviderScheduleArgs:
+    def __init__(__self__, *,
+                 cron: pulumi.Input[Optional[_builtins.str]] = None,
+                 timezone: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] cron: The import schedule in cron format, for example `"0 0 * * *"` for daily at midnight.
+        :param pulumi.Input[_builtins.str] timezone: Time zone the cron expression is evaluated in, for example `"America/New_York"`.
+        """
+        if cron is not None:
+            pulumi.set(__self__, "cron", cron)
+        if timezone is not None:
+            pulumi.set(__self__, "timezone", timezone)
+
+    @_builtins.property
+    @pulumi.getter
+    def cron(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The import schedule in cron format, for example `"0 0 * * *"` for daily at midnight.
+        """
+        return pulumi.get(self, "cron")
+
+    @cron.setter
+    def cron(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cron", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Time zone the cron expression is evaluated in, for example `"America/New_York"`.
+        """
+        return pulumi.get(self, "timezone")
+
+    @timezone.setter
+    def timezone(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "timezone", value)
+
+
+class AiAgentSignOnProviderArgsDict(TypedDict):
+    app_instance_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    ID of the app instance to bind the workload principal to.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Sign-on provider type.
+    """
+
+@pulumi.input_type
+class AiAgentSignOnProviderArgs:
+    def __init__(__self__, *,
+                 app_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] app_instance_id: ID of the app instance to bind the workload principal to.
+        :param pulumi.Input[_builtins.str] type: Sign-on provider type.
+        """
+        if app_instance_id is not None:
+            pulumi.set(__self__, "app_instance_id", app_instance_id)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="appInstanceId")
+    def app_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ID of the app instance to bind the workload principal to.
+        """
+        return pulumi.get(self, "app_instance_id")
+
+    @app_instance_id.setter
+    def app_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "app_instance_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Sign-on provider type.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsArgsDict(TypedDict):
+    base: NotRequired[pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBaseArgsDict']]]
+    """
+    The `#base` subschema: Okta's built-in attributes (`name`, `description`, `external_id`, `platform`). You normally leave this out of your configuration. Okta defines the base attributes, and they are only read back when you configure this block or import the resource.
+    """
+    custom: NotRequired[pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsCustomArgsDict']]]
+    """
+    The `#custom` subschema: attributes your org adds to AI agents.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsArgs:
+    def __init__(__self__, *,
+                 base: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBaseArgs']] = None,
+                 custom: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsCustomArgs']] = None):
+        """
+        :param pulumi.Input['AiAgentsSchemaDefaultDefinitionsBaseArgs'] base: The `#base` subschema: Okta's built-in attributes (`name`, `description`, `external_id`, `platform`). You normally leave this out of your configuration. Okta defines the base attributes, and they are only read back when you configure this block or import the resource.
+        :param pulumi.Input['AiAgentsSchemaDefaultDefinitionsCustomArgs'] custom: The `#custom` subschema: attributes your org adds to AI agents.
+        """
+        if base is not None:
+            pulumi.set(__self__, "base", base)
+        if custom is not None:
+            pulumi.set(__self__, "custom", custom)
+
+    @_builtins.property
+    @pulumi.getter
+    def base(self) -> pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBaseArgs']]:
+        """
+        The `#base` subschema: Okta's built-in attributes (`name`, `description`, `external_id`, `platform`). You normally leave this out of your configuration. Okta defines the base attributes, and they are only read back when you configure this block or import the resource.
+        """
+        return pulumi.get(self, "base")
+
+    @base.setter
+    def base(self, value: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBaseArgs']]):
+        pulumi.set(self, "base", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def custom(self) -> pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsCustomArgs']]:
+        """
+        The `#custom` subschema: attributes your org adds to AI agents.
+        """
+        return pulumi.get(self, "custom")
+
+    @custom.setter
+    def custom(self, value: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsCustomArgs']]):
+        pulumi.set(self, "custom", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBaseArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The subschema name.
+    """
+    properties: NotRequired[pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesArgsDict']]]
+    """
+    The `#base` object properties.
+    """
+    requireds: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Names of the base attributes that are required.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The object type.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBaseArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 properties: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesArgs']] = None,
+                 requireds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: The subschema name.
+        :param pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesArgs'] properties: The `#base` object properties.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] requireds: Names of the base attributes that are required.
+        :param pulumi.Input[_builtins.str] type: The object type.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if properties is not None:
+            pulumi.set(__self__, "properties", properties)
+        if requireds is not None:
+            pulumi.set(__self__, "requireds", requireds)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The subschema name.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def properties(self) -> pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesArgs']]:
+        """
+        The `#base` object properties.
+        """
+        return pulumi.get(self, "properties")
+
+    @properties.setter
+    def properties(self, value: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesArgs']]):
+        pulumi.set(self, "properties", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def requireds(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Names of the base attributes that are required.
+        """
+        return pulumi.get(self, "requireds")
+
+    @requireds.setter
+    def requireds(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "requireds", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The object type.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesArgsDict(TypedDict):
+    description: NotRequired[pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionArgsDict']]]
+    """
+    The AI agent's description.
+    """
+    external_id: NotRequired[pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdArgsDict']]]
+    """
+    The AI agent's ID on the external platform.
+    """
+    name: NotRequired[pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesNameArgsDict']]]
+    """
+    The AI agent's name.
+    """
+    platform: NotRequired[pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformArgsDict']]]
+    """
+    The platform the AI agent was built on.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionArgs']] = None,
+                 external_id: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdArgs']] = None,
+                 name: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesNameArgs']] = None,
+                 platform: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformArgs']] = None):
+        """
+        :param pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionArgs'] description: The AI agent's description.
+        :param pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdArgs'] external_id: The AI agent's ID on the external platform.
+        :param pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesNameArgs'] name: The AI agent's name.
+        :param pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformArgs'] platform: The platform the AI agent was built on.
+        """
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if external_id is not None:
+            pulumi.set(__self__, "external_id", external_id)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if platform is not None:
+            pulumi.set(__self__, "platform", platform)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionArgs']]:
+        """
+        The AI agent's description.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionArgs']]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalId")
+    def external_id(self) -> pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdArgs']]:
+        """
+        The AI agent's ID on the external platform.
+        """
+        return pulumi.get(self, "external_id")
+
+    @external_id.setter
+    def external_id(self, value: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdArgs']]):
+        pulumi.set(self, "external_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesNameArgs']]:
+        """
+        The AI agent's name.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesNameArgs']]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def platform(self) -> pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformArgs']]:
+        """
+        The platform the AI agent was built on.
+        """
+        return pulumi.get(self, "platform")
+
+    @platform.setter
+    def platform(self, value: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformArgs']]):
+        pulumi.set(self, "platform", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionArgsDict(TypedDict):
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Description for the schema.
+    """
+    enums: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Enumerated values of the property
+    """
+    master: NotRequired[pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionMasterArgsDict']]]
+    """
+    Defines the source of truth for the property value
+    """
+    max_length: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Maximum character length of a string property
+    """
+    min_length: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Minimum character length of a string property
+    """
+    mutability: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Defines the mutability of the property
+    """
+    one_ofs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionOneOfArgsDict']]]]]
+    """
+    Non-empty array of valid JSON schemas.
+    """
+    permissions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionPermissionArgsDict']]]]]
+    """
+    Access control permissions for the property
+    """
+    required: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Determines whether the property is required
+    """
+    scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Determines the property access scope
+    """
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name for the schema.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Type of the root schema.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enums: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 master: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionMasterArgs']] = None,
+                 max_length: pulumi.Input[Optional[_builtins.int]] = None,
+                 min_length: pulumi.Input[Optional[_builtins.int]] = None,
+                 mutability: pulumi.Input[Optional[_builtins.str]] = None,
+                 one_ofs: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionOneOfArgs']]]] = None,
+                 permissions: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionPermissionArgs']]]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] description: Description for the schema.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enums: Enumerated values of the property
+        :param pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionMasterArgs'] master: Defines the source of truth for the property value
+        :param pulumi.Input[_builtins.int] max_length: Maximum character length of a string property
+        :param pulumi.Input[_builtins.int] min_length: Minimum character length of a string property
+        :param pulumi.Input[_builtins.str] mutability: Defines the mutability of the property
+        :param pulumi.Input[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionOneOfArgs']]] one_ofs: Non-empty array of valid JSON schemas.
+        :param pulumi.Input[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionPermissionArgs']]] permissions: Access control permissions for the property
+        :param pulumi.Input[_builtins.bool] required: Determines whether the property is required
+        :param pulumi.Input[_builtins.str] scope: Determines the property access scope
+        :param pulumi.Input[_builtins.str] title: Display name for the schema.
+        :param pulumi.Input[_builtins.str] type: Type of the root schema.
+        """
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if enums is not None:
+            pulumi.set(__self__, "enums", enums)
+        if master is not None:
+            pulumi.set(__self__, "master", master)
+        if max_length is not None:
+            pulumi.set(__self__, "max_length", max_length)
+        if min_length is not None:
+            pulumi.set(__self__, "min_length", min_length)
+        if mutability is not None:
+            pulumi.set(__self__, "mutability", mutability)
+        if one_ofs is not None:
+            pulumi.set(__self__, "one_ofs", one_ofs)
+        if permissions is not None:
+            pulumi.set(__self__, "permissions", permissions)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+        if title is not None:
+            pulumi.set(__self__, "title", title)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Description for the schema.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enums(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Enumerated values of the property
+        """
+        return pulumi.get(self, "enums")
+
+    @enums.setter
+    def enums(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "enums", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def master(self) -> pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionMasterArgs']]:
+        """
+        Defines the source of truth for the property value
+        """
+        return pulumi.get(self, "master")
+
+    @master.setter
+    def master(self, value: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionMasterArgs']]):
+        pulumi.set(self, "master", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxLength")
+    def max_length(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum character length of a string property
+        """
+        return pulumi.get(self, "max_length")
+
+    @max_length.setter
+    def max_length(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_length", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minLength")
+    def min_length(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Minimum character length of a string property
+        """
+        return pulumi.get(self, "min_length")
+
+    @min_length.setter
+    def min_length(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "min_length", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mutability(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Defines the mutability of the property
+        """
+        return pulumi.get(self, "mutability")
+
+    @mutability.setter
+    def mutability(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mutability", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oneOfs")
+    def one_ofs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionOneOfArgs']]]]:
+        """
+        Non-empty array of valid JSON schemas.
+        """
+        return pulumi.get(self, "one_ofs")
+
+    @one_ofs.setter
+    def one_ofs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionOneOfArgs']]]]):
+        pulumi.set(self, "one_ofs", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def permissions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionPermissionArgs']]]]:
+        """
+        Access control permissions for the property
+        """
+        return pulumi.get(self, "permissions")
+
+    @permissions.setter
+    def permissions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionPermissionArgs']]]]):
+        pulumi.set(self, "permissions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Determines whether the property is required
+        """
+        return pulumi.get(self, "required")
+
+    @required.setter
+    def required(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "required", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Determines the property access scope
+        """
+        return pulumi.get(self, "scope")
+
+    @scope.setter
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scope", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name for the schema.
+        """
+        return pulumi.get(self, "title")
+
+    @title.setter
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "title", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Type of the root schema.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionMasterArgsDict(TypedDict):
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Type of the root schema.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionMasterArgs:
+    def __init__(__self__, *,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] type: Type of the root schema.
+        """
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Type of the root schema.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionOneOfArgsDict(TypedDict):
+    const: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The enumerated value
+    """
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name for the schema.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionOneOfArgs:
+    def __init__(__self__, *,
+                 const: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] const: The enumerated value
+        :param pulumi.Input[_builtins.str] title: Display name for the schema.
+        """
+        if const is not None:
+            pulumi.set(__self__, "const", const)
+        if title is not None:
+            pulumi.set(__self__, "title", title)
+
+    @_builtins.property
+    @pulumi.getter
+    def const(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The enumerated value
+        """
+        return pulumi.get(self, "const")
+
+    @const.setter
+    def const(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "const", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name for the schema.
+        """
+        return pulumi.get(self, "title")
+
+    @title.setter
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "title", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionPermissionArgsDict(TypedDict):
+    action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Allowed action for the property
+    """
+    principal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Security principal
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionPermissionArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[Optional[_builtins.str]] = None,
+                 principal: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action: Allowed action for the property
+        :param pulumi.Input[_builtins.str] principal: Security principal
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if principal is not None:
+            pulumi.set(__self__, "principal", principal)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Allowed action for the property
+        """
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def principal(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Security principal
+        """
+        return pulumi.get(self, "principal")
+
+    @principal.setter
+    def principal(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "principal", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdArgsDict(TypedDict):
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Description for the schema.
+    """
+    enums: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Enumerated values of the property
+    """
+    master: NotRequired[pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdMasterArgsDict']]]
+    """
+    Defines the source of truth for the property value
+    """
+    max_length: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Maximum character length of a string property
+    """
+    min_length: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Minimum character length of a string property
+    """
+    mutability: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Defines the mutability of the property
+    """
+    one_ofs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdOneOfArgsDict']]]]]
+    """
+    Non-empty array of valid JSON schemas.
+    """
+    permissions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdPermissionArgsDict']]]]]
+    """
+    Access control permissions for the property
+    """
+    required: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Determines whether the property is required
+    """
+    scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Determines the property access scope
+    """
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name for the schema.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Type of the root schema.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enums: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 master: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdMasterArgs']] = None,
+                 max_length: pulumi.Input[Optional[_builtins.int]] = None,
+                 min_length: pulumi.Input[Optional[_builtins.int]] = None,
+                 mutability: pulumi.Input[Optional[_builtins.str]] = None,
+                 one_ofs: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdOneOfArgs']]]] = None,
+                 permissions: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdPermissionArgs']]]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] description: Description for the schema.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enums: Enumerated values of the property
+        :param pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdMasterArgs'] master: Defines the source of truth for the property value
+        :param pulumi.Input[_builtins.int] max_length: Maximum character length of a string property
+        :param pulumi.Input[_builtins.int] min_length: Minimum character length of a string property
+        :param pulumi.Input[_builtins.str] mutability: Defines the mutability of the property
+        :param pulumi.Input[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdOneOfArgs']]] one_ofs: Non-empty array of valid JSON schemas.
+        :param pulumi.Input[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdPermissionArgs']]] permissions: Access control permissions for the property
+        :param pulumi.Input[_builtins.bool] required: Determines whether the property is required
+        :param pulumi.Input[_builtins.str] scope: Determines the property access scope
+        :param pulumi.Input[_builtins.str] title: Display name for the schema.
+        :param pulumi.Input[_builtins.str] type: Type of the root schema.
+        """
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if enums is not None:
+            pulumi.set(__self__, "enums", enums)
+        if master is not None:
+            pulumi.set(__self__, "master", master)
+        if max_length is not None:
+            pulumi.set(__self__, "max_length", max_length)
+        if min_length is not None:
+            pulumi.set(__self__, "min_length", min_length)
+        if mutability is not None:
+            pulumi.set(__self__, "mutability", mutability)
+        if one_ofs is not None:
+            pulumi.set(__self__, "one_ofs", one_ofs)
+        if permissions is not None:
+            pulumi.set(__self__, "permissions", permissions)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+        if title is not None:
+            pulumi.set(__self__, "title", title)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Description for the schema.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enums(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Enumerated values of the property
+        """
+        return pulumi.get(self, "enums")
+
+    @enums.setter
+    def enums(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "enums", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def master(self) -> pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdMasterArgs']]:
+        """
+        Defines the source of truth for the property value
+        """
+        return pulumi.get(self, "master")
+
+    @master.setter
+    def master(self, value: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdMasterArgs']]):
+        pulumi.set(self, "master", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxLength")
+    def max_length(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum character length of a string property
+        """
+        return pulumi.get(self, "max_length")
+
+    @max_length.setter
+    def max_length(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_length", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minLength")
+    def min_length(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Minimum character length of a string property
+        """
+        return pulumi.get(self, "min_length")
+
+    @min_length.setter
+    def min_length(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "min_length", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mutability(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Defines the mutability of the property
+        """
+        return pulumi.get(self, "mutability")
+
+    @mutability.setter
+    def mutability(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mutability", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oneOfs")
+    def one_ofs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdOneOfArgs']]]]:
+        """
+        Non-empty array of valid JSON schemas.
+        """
+        return pulumi.get(self, "one_ofs")
+
+    @one_ofs.setter
+    def one_ofs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdOneOfArgs']]]]):
+        pulumi.set(self, "one_ofs", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def permissions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdPermissionArgs']]]]:
+        """
+        Access control permissions for the property
+        """
+        return pulumi.get(self, "permissions")
+
+    @permissions.setter
+    def permissions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdPermissionArgs']]]]):
+        pulumi.set(self, "permissions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Determines whether the property is required
+        """
+        return pulumi.get(self, "required")
+
+    @required.setter
+    def required(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "required", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Determines the property access scope
+        """
+        return pulumi.get(self, "scope")
+
+    @scope.setter
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scope", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name for the schema.
+        """
+        return pulumi.get(self, "title")
+
+    @title.setter
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "title", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Type of the root schema.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdMasterArgsDict(TypedDict):
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Type of the root schema.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdMasterArgs:
+    def __init__(__self__, *,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] type: Type of the root schema.
+        """
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Type of the root schema.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdOneOfArgsDict(TypedDict):
+    const: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The enumerated value
+    """
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name for the schema.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdOneOfArgs:
+    def __init__(__self__, *,
+                 const: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] const: The enumerated value
+        :param pulumi.Input[_builtins.str] title: Display name for the schema.
+        """
+        if const is not None:
+            pulumi.set(__self__, "const", const)
+        if title is not None:
+            pulumi.set(__self__, "title", title)
+
+    @_builtins.property
+    @pulumi.getter
+    def const(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The enumerated value
+        """
+        return pulumi.get(self, "const")
+
+    @const.setter
+    def const(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "const", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name for the schema.
+        """
+        return pulumi.get(self, "title")
+
+    @title.setter
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "title", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdPermissionArgsDict(TypedDict):
+    action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Allowed action for the property
+    """
+    principal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Security principal
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdPermissionArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[Optional[_builtins.str]] = None,
+                 principal: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action: Allowed action for the property
+        :param pulumi.Input[_builtins.str] principal: Security principal
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if principal is not None:
+            pulumi.set(__self__, "principal", principal)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Allowed action for the property
+        """
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def principal(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Security principal
+        """
+        return pulumi.get(self, "principal")
+
+    @principal.setter
+    def principal(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "principal", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesNameArgsDict(TypedDict):
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Description for the schema.
+    """
+    enums: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Enumerated values of the property
+    """
+    master: NotRequired[pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesNameMasterArgsDict']]]
+    """
+    Defines the source of truth for the property value
+    """
+    max_length: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Maximum character length of a string property
+    """
+    min_length: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Minimum character length of a string property
+    """
+    mutability: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Defines the mutability of the property
+    """
+    one_ofs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesNameOneOfArgsDict']]]]]
+    """
+    Non-empty array of valid JSON schemas.
+    """
+    permissions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesNamePermissionArgsDict']]]]]
+    """
+    Access control permissions for the property
+    """
+    required: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Determines whether the property is required
+    """
+    scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Determines the property access scope
+    """
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name for the schema.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Type of the root schema.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesNameArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enums: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 master: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesNameMasterArgs']] = None,
+                 max_length: pulumi.Input[Optional[_builtins.int]] = None,
+                 min_length: pulumi.Input[Optional[_builtins.int]] = None,
+                 mutability: pulumi.Input[Optional[_builtins.str]] = None,
+                 one_ofs: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesNameOneOfArgs']]]] = None,
+                 permissions: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesNamePermissionArgs']]]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] description: Description for the schema.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enums: Enumerated values of the property
+        :param pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesNameMasterArgs'] master: Defines the source of truth for the property value
+        :param pulumi.Input[_builtins.int] max_length: Maximum character length of a string property
+        :param pulumi.Input[_builtins.int] min_length: Minimum character length of a string property
+        :param pulumi.Input[_builtins.str] mutability: Defines the mutability of the property
+        :param pulumi.Input[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesNameOneOfArgs']]] one_ofs: Non-empty array of valid JSON schemas.
+        :param pulumi.Input[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesNamePermissionArgs']]] permissions: Access control permissions for the property
+        :param pulumi.Input[_builtins.bool] required: Determines whether the property is required
+        :param pulumi.Input[_builtins.str] scope: Determines the property access scope
+        :param pulumi.Input[_builtins.str] title: Display name for the schema.
+        :param pulumi.Input[_builtins.str] type: Type of the root schema.
+        """
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if enums is not None:
+            pulumi.set(__self__, "enums", enums)
+        if master is not None:
+            pulumi.set(__self__, "master", master)
+        if max_length is not None:
+            pulumi.set(__self__, "max_length", max_length)
+        if min_length is not None:
+            pulumi.set(__self__, "min_length", min_length)
+        if mutability is not None:
+            pulumi.set(__self__, "mutability", mutability)
+        if one_ofs is not None:
+            pulumi.set(__self__, "one_ofs", one_ofs)
+        if permissions is not None:
+            pulumi.set(__self__, "permissions", permissions)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+        if title is not None:
+            pulumi.set(__self__, "title", title)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Description for the schema.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enums(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Enumerated values of the property
+        """
+        return pulumi.get(self, "enums")
+
+    @enums.setter
+    def enums(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "enums", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def master(self) -> pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesNameMasterArgs']]:
+        """
+        Defines the source of truth for the property value
+        """
+        return pulumi.get(self, "master")
+
+    @master.setter
+    def master(self, value: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesNameMasterArgs']]):
+        pulumi.set(self, "master", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxLength")
+    def max_length(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum character length of a string property
+        """
+        return pulumi.get(self, "max_length")
+
+    @max_length.setter
+    def max_length(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_length", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minLength")
+    def min_length(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Minimum character length of a string property
+        """
+        return pulumi.get(self, "min_length")
+
+    @min_length.setter
+    def min_length(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "min_length", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mutability(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Defines the mutability of the property
+        """
+        return pulumi.get(self, "mutability")
+
+    @mutability.setter
+    def mutability(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mutability", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oneOfs")
+    def one_ofs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesNameOneOfArgs']]]]:
+        """
+        Non-empty array of valid JSON schemas.
+        """
+        return pulumi.get(self, "one_ofs")
+
+    @one_ofs.setter
+    def one_ofs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesNameOneOfArgs']]]]):
+        pulumi.set(self, "one_ofs", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def permissions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesNamePermissionArgs']]]]:
+        """
+        Access control permissions for the property
+        """
+        return pulumi.get(self, "permissions")
+
+    @permissions.setter
+    def permissions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesNamePermissionArgs']]]]):
+        pulumi.set(self, "permissions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Determines whether the property is required
+        """
+        return pulumi.get(self, "required")
+
+    @required.setter
+    def required(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "required", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Determines the property access scope
+        """
+        return pulumi.get(self, "scope")
+
+    @scope.setter
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scope", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name for the schema.
+        """
+        return pulumi.get(self, "title")
+
+    @title.setter
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "title", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Type of the root schema.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesNameMasterArgsDict(TypedDict):
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Type of the root schema.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesNameMasterArgs:
+    def __init__(__self__, *,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] type: Type of the root schema.
+        """
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Type of the root schema.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesNameOneOfArgsDict(TypedDict):
+    const: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The enumerated value
+    """
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name for the schema.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesNameOneOfArgs:
+    def __init__(__self__, *,
+                 const: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] const: The enumerated value
+        :param pulumi.Input[_builtins.str] title: Display name for the schema.
+        """
+        if const is not None:
+            pulumi.set(__self__, "const", const)
+        if title is not None:
+            pulumi.set(__self__, "title", title)
+
+    @_builtins.property
+    @pulumi.getter
+    def const(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The enumerated value
+        """
+        return pulumi.get(self, "const")
+
+    @const.setter
+    def const(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "const", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name for the schema.
+        """
+        return pulumi.get(self, "title")
+
+    @title.setter
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "title", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesNamePermissionArgsDict(TypedDict):
+    action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Allowed action for the property
+    """
+    principal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Security principal
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesNamePermissionArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[Optional[_builtins.str]] = None,
+                 principal: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action: Allowed action for the property
+        :param pulumi.Input[_builtins.str] principal: Security principal
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if principal is not None:
+            pulumi.set(__self__, "principal", principal)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Allowed action for the property
+        """
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def principal(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Security principal
+        """
+        return pulumi.get(self, "principal")
+
+    @principal.setter
+    def principal(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "principal", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformArgsDict(TypedDict):
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Description for the schema.
+    """
+    enums: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Enumerated values of the property
+    """
+    master: NotRequired[pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformMasterArgsDict']]]
+    """
+    Defines the source of truth for the property value
+    """
+    max_length: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Maximum character length of a string property
+    """
+    min_length: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Minimum character length of a string property
+    """
+    mutability: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Defines the mutability of the property
+    """
+    one_ofs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformOneOfArgsDict']]]]]
+    """
+    Non-empty array of valid JSON schemas.
+    """
+    permissions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformPermissionArgsDict']]]]]
+    """
+    Access control permissions for the property
+    """
+    required: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Determines whether the property is required
+    """
+    scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Determines the property access scope
+    """
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name for the schema.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Type of the root schema.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enums: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 master: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformMasterArgs']] = None,
+                 max_length: pulumi.Input[Optional[_builtins.int]] = None,
+                 min_length: pulumi.Input[Optional[_builtins.int]] = None,
+                 mutability: pulumi.Input[Optional[_builtins.str]] = None,
+                 one_ofs: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformOneOfArgs']]]] = None,
+                 permissions: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformPermissionArgs']]]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] description: Description for the schema.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enums: Enumerated values of the property
+        :param pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformMasterArgs'] master: Defines the source of truth for the property value
+        :param pulumi.Input[_builtins.int] max_length: Maximum character length of a string property
+        :param pulumi.Input[_builtins.int] min_length: Minimum character length of a string property
+        :param pulumi.Input[_builtins.str] mutability: Defines the mutability of the property
+        :param pulumi.Input[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformOneOfArgs']]] one_ofs: Non-empty array of valid JSON schemas.
+        :param pulumi.Input[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformPermissionArgs']]] permissions: Access control permissions for the property
+        :param pulumi.Input[_builtins.bool] required: Determines whether the property is required
+        :param pulumi.Input[_builtins.str] scope: Determines the property access scope
+        :param pulumi.Input[_builtins.str] title: Display name for the schema.
+        :param pulumi.Input[_builtins.str] type: Type of the root schema.
+        """
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if enums is not None:
+            pulumi.set(__self__, "enums", enums)
+        if master is not None:
+            pulumi.set(__self__, "master", master)
+        if max_length is not None:
+            pulumi.set(__self__, "max_length", max_length)
+        if min_length is not None:
+            pulumi.set(__self__, "min_length", min_length)
+        if mutability is not None:
+            pulumi.set(__self__, "mutability", mutability)
+        if one_ofs is not None:
+            pulumi.set(__self__, "one_ofs", one_ofs)
+        if permissions is not None:
+            pulumi.set(__self__, "permissions", permissions)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+        if title is not None:
+            pulumi.set(__self__, "title", title)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Description for the schema.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enums(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Enumerated values of the property
+        """
+        return pulumi.get(self, "enums")
+
+    @enums.setter
+    def enums(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "enums", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def master(self) -> pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformMasterArgs']]:
+        """
+        Defines the source of truth for the property value
+        """
+        return pulumi.get(self, "master")
+
+    @master.setter
+    def master(self, value: pulumi.Input[Optional['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformMasterArgs']]):
+        pulumi.set(self, "master", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxLength")
+    def max_length(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum character length of a string property
+        """
+        return pulumi.get(self, "max_length")
+
+    @max_length.setter
+    def max_length(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_length", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minLength")
+    def min_length(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Minimum character length of a string property
+        """
+        return pulumi.get(self, "min_length")
+
+    @min_length.setter
+    def min_length(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "min_length", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mutability(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Defines the mutability of the property
+        """
+        return pulumi.get(self, "mutability")
+
+    @mutability.setter
+    def mutability(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mutability", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oneOfs")
+    def one_ofs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformOneOfArgs']]]]:
+        """
+        Non-empty array of valid JSON schemas.
+        """
+        return pulumi.get(self, "one_ofs")
+
+    @one_ofs.setter
+    def one_ofs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformOneOfArgs']]]]):
+        pulumi.set(self, "one_ofs", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def permissions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformPermissionArgs']]]]:
+        """
+        Access control permissions for the property
+        """
+        return pulumi.get(self, "permissions")
+
+    @permissions.setter
+    def permissions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformPermissionArgs']]]]):
+        pulumi.set(self, "permissions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Determines whether the property is required
+        """
+        return pulumi.get(self, "required")
+
+    @required.setter
+    def required(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "required", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Determines the property access scope
+        """
+        return pulumi.get(self, "scope")
+
+    @scope.setter
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scope", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name for the schema.
+        """
+        return pulumi.get(self, "title")
+
+    @title.setter
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "title", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Type of the root schema.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformMasterArgsDict(TypedDict):
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Type of the root schema.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformMasterArgs:
+    def __init__(__self__, *,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] type: Type of the root schema.
+        """
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Type of the root schema.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformOneOfArgsDict(TypedDict):
+    const: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The enumerated value
+    """
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name for the schema.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformOneOfArgs:
+    def __init__(__self__, *,
+                 const: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] const: The enumerated value
+        :param pulumi.Input[_builtins.str] title: Display name for the schema.
+        """
+        if const is not None:
+            pulumi.set(__self__, "const", const)
+        if title is not None:
+            pulumi.set(__self__, "title", title)
+
+    @_builtins.property
+    @pulumi.getter
+    def const(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The enumerated value
+        """
+        return pulumi.get(self, "const")
+
+    @const.setter
+    def const(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "const", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name for the schema.
+        """
+        return pulumi.get(self, "title")
+
+    @title.setter
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "title", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformPermissionArgsDict(TypedDict):
+    action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Allowed action for the property
+    """
+    principal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Security principal
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformPermissionArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[Optional[_builtins.str]] = None,
+                 principal: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action: Allowed action for the property
+        :param pulumi.Input[_builtins.str] principal: Security principal
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if principal is not None:
+            pulumi.set(__self__, "principal", principal)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Allowed action for the property
+        """
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def principal(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Security principal
+        """
+        return pulumi.get(self, "principal")
+
+    @principal.setter
+    def principal(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "principal", value)
+
+
+class AiAgentsSchemaDefaultDefinitionsCustomArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The subschema name.
+    """
+    properties: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    JSON object of custom attributes, keyed by attribute name. Each value is an attribute definition with fields such as `title`, `type`, `description`, `mutability` and `required`. Build it with `jsonencode()`.
+    """
+    requireds: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Names of the custom attributes that are required.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The object type.
+    """
+
+@pulumi.input_type
+class AiAgentsSchemaDefaultDefinitionsCustomArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 properties: pulumi.Input[Optional[_builtins.str]] = None,
+                 requireds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: The subschema name.
+        :param pulumi.Input[_builtins.str] properties: JSON object of custom attributes, keyed by attribute name. Each value is an attribute definition with fields such as `title`, `type`, `description`, `mutability` and `required`. Build it with `jsonencode()`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] requireds: Names of the custom attributes that are required.
+        :param pulumi.Input[_builtins.str] type: The object type.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if properties is not None:
+            pulumi.set(__self__, "properties", properties)
+        if requireds is not None:
+            pulumi.set(__self__, "requireds", requireds)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The subschema name.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def properties(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        JSON object of custom attributes, keyed by attribute name. Each value is an attribute definition with fields such as `title`, `type`, `description`, `mutability` and `required`. Build it with `jsonencode()`.
+        """
+        return pulumi.get(self, "properties")
+
+    @properties.setter
+    def properties(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "properties", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def requireds(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Names of the custom attributes that are required.
+        """
+        return pulumi.get(self, "requireds")
+
+    @requireds.setter
+    def requireds(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "requireds", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The object type.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class ApiServerMetadataArgsDict(TypedDict):
+    app: NotRequired[pulumi.Input[Optional['ApiServerMetadataAppArgsDict']]]
+    """
+    The app instance that represents the API resource server in the Cross App Access (XAA) flow.
+    """
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Description of the API server
+    """
+    display_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Human-readable display name for the API server
+    """
+    scopes_supporteds: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The OAuth 2.0 scopes that the API server supports. Provide these when you manually register an API server.
+    """
+
+@pulumi.input_type
+class ApiServerMetadataArgs:
+    def __init__(__self__, *,
+                 app: pulumi.Input[Optional['ApiServerMetadataAppArgs']] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes_supporteds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input['ApiServerMetadataAppArgs'] app: The app instance that represents the API resource server in the Cross App Access (XAA) flow.
+        :param pulumi.Input[_builtins.str] description: Description of the API server
+        :param pulumi.Input[_builtins.str] display_name: Human-readable display name for the API server
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes_supporteds: The OAuth 2.0 scopes that the API server supports. Provide these when you manually register an API server.
+        """
+        if app is not None:
+            pulumi.set(__self__, "app", app)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if display_name is not None:
+            pulumi.set(__self__, "display_name", display_name)
+        if scopes_supporteds is not None:
+            pulumi.set(__self__, "scopes_supporteds", scopes_supporteds)
+
+    @_builtins.property
+    @pulumi.getter
+    def app(self) -> pulumi.Input[Optional['ApiServerMetadataAppArgs']]:
+        """
+        The app instance that represents the API resource server in the Cross App Access (XAA) flow.
+        """
+        return pulumi.get(self, "app")
+
+    @app.setter
+    def app(self, value: pulumi.Input[Optional['ApiServerMetadataAppArgs']]):
+        pulumi.set(self, "app", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Description of the API server
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Human-readable display name for the API server
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="scopesSupporteds")
+    def scopes_supporteds(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The OAuth 2.0 scopes that the API server supports. Provide these when you manually register an API server.
+        """
+        return pulumi.get(self, "scopes_supporteds")
+
+    @scopes_supporteds.setter
+    def scopes_supporteds(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "scopes_supporteds", value)
+
+
+class ApiServerMetadataAppArgsDict(TypedDict):
+    orn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+    """
+
+@pulumi.input_type
+class ApiServerMetadataAppArgs:
+    def __init__(__self__, *,
+                 orn: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+        """
+        if orn is not None:
+            pulumi.set(__self__, "orn", orn)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "orn", value)
+
+
+class ApiServersAuthorizationServerAuthorizationServerArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    issuer: pulumi.Input[_builtins.str]
+    orn: pulumi.Input[_builtins.str]
+    status: pulumi.Input[_builtins.str]
+    subject_mapping_expression: pulumi.Input[_builtins.str]
+    type: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class ApiServersAuthorizationServerAuthorizationServerArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 issuer: pulumi.Input[_builtins.str],
+                 orn: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 subject_mapping_expression: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "issuer", issuer)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "subject_mapping_expression", subject_mapping_expression)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def issuer(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "issuer")
+
+    @issuer.setter
+    def issuer(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "issuer", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subjectMappingExpression")
+    def subject_mapping_expression(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "subject_mapping_expression")
+
+    @subject_mapping_expression.setter
+    def subject_mapping_expression(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "subject_mapping_expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
 
 
 class ApiServiceIntegrationGrantedScopeArgsDict(TypedDict):
@@ -963,6 +3851,104 @@ class AppUserSchemaPropertyOneOfArgs:
         pulumi.set(self, "title", value)
 
 
+class AuthenticatorAaguidAttestationRootCertificateArgsDict(TypedDict):
+    x5c: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    X.
+    """
+
+@pulumi.input_type
+class AuthenticatorAaguidAttestationRootCertificateArgs:
+    def __init__(__self__, *,
+                 x5c: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] x5c: X.
+        """
+        if x5c is not None:
+            pulumi.set(__self__, "x5c", x5c)
+
+    @_builtins.property
+    @pulumi.getter
+    def x5c(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        X.
+        """
+        return pulumi.get(self, "x5c")
+
+    @x5c.setter
+    def x5c(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "x5c", value)
+
+
+class AuthenticatorAaguidAuthenticatorCharacteristicsArgsDict(TypedDict):
+    fips_compliant: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether the authenticator meets Federal Information Processing Standards (FIPS) compliance requirements
+    """
+    hardware_protected: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether the authenticator stores the private key on a hardware component
+    """
+    platform_attached: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether the custom AAGUID is built into the authenticator (`true`) or if it's a separate, external authenticator
+    """
+
+@pulumi.input_type
+class AuthenticatorAaguidAuthenticatorCharacteristicsArgs:
+    def __init__(__self__, *,
+                 fips_compliant: pulumi.Input[Optional[_builtins.bool]] = None,
+                 hardware_protected: pulumi.Input[Optional[_builtins.bool]] = None,
+                 platform_attached: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] fips_compliant: Indicates whether the authenticator meets Federal Information Processing Standards (FIPS) compliance requirements
+        :param pulumi.Input[_builtins.bool] hardware_protected: Indicates whether the authenticator stores the private key on a hardware component
+        :param pulumi.Input[_builtins.bool] platform_attached: Indicates whether the custom AAGUID is built into the authenticator (`true`) or if it's a separate, external authenticator
+        """
+        if fips_compliant is not None:
+            pulumi.set(__self__, "fips_compliant", fips_compliant)
+        if hardware_protected is not None:
+            pulumi.set(__self__, "hardware_protected", hardware_protected)
+        if platform_attached is not None:
+            pulumi.set(__self__, "platform_attached", platform_attached)
+
+    @_builtins.property
+    @pulumi.getter(name="fipsCompliant")
+    def fips_compliant(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether the authenticator meets Federal Information Processing Standards (FIPS) compliance requirements
+        """
+        return pulumi.get(self, "fips_compliant")
+
+    @fips_compliant.setter
+    def fips_compliant(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "fips_compliant", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hardwareProtected")
+    def hardware_protected(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether the authenticator stores the private key on a hardware component
+        """
+        return pulumi.get(self, "hardware_protected")
+
+    @hardware_protected.setter
+    def hardware_protected(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "hardware_protected", value)
+
+    @_builtins.property
+    @pulumi.getter(name="platformAttached")
+    def platform_attached(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether the custom AAGUID is built into the authenticator (`true`) or if it's a separate, external authenticator
+        """
+        return pulumi.get(self, "platform_attached")
+
+    @platform_attached.setter
+    def platform_attached(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "platform_attached", value)
+
+
 class AuthenticatorMethodWebauthnAaguidGroupArgsDict(TypedDict):
     aaguids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
@@ -1106,6 +4092,253 @@ class AuthenticatorMethodWebauthnRpIdDomainArgs:
     @validation_status.setter
     def validation_status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "validation_status", value)
+
+
+class AuthenticatorTacProviderTacArgsDict(TypedDict):
+    configuration: NotRequired[pulumi.Input[Optional['AuthenticatorTacProviderTacConfigurationArgsDict']]]
+    """
+    Define the configuration settings of the TAC
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Provider type
+    """
+
+@pulumi.input_type
+class AuthenticatorTacProviderTacArgs:
+    def __init__(__self__, *,
+                 configuration: pulumi.Input[Optional['AuthenticatorTacProviderTacConfigurationArgs']] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input['AuthenticatorTacProviderTacConfigurationArgs'] configuration: Define the configuration settings of the TAC
+        :param pulumi.Input[_builtins.str] type: Provider type
+        """
+        if configuration is not None:
+            pulumi.set(__self__, "configuration", configuration)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def configuration(self) -> pulumi.Input[Optional['AuthenticatorTacProviderTacConfigurationArgs']]:
+        """
+        Define the configuration settings of the TAC
+        """
+        return pulumi.get(self, "configuration")
+
+    @configuration.setter
+    def configuration(self, value: pulumi.Input[Optional['AuthenticatorTacProviderTacConfigurationArgs']]):
+        pulumi.set(self, "configuration", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Provider type
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class AuthenticatorTacProviderTacConfigurationArgsDict(TypedDict):
+    complexity: NotRequired[pulumi.Input[Optional['AuthenticatorTacProviderTacConfigurationComplexityArgsDict']]]
+    """
+    Define the complexity of the TAC
+    """
+    default_ttl: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The default TTL in minutes when you create a TAC.
+    """
+    length: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Defines the number of characters in a TAC.
+    """
+    max_ttl: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Maximum TTL of the TAC in minutes.
+    """
+    min_ttl: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Minimum time-to-live (TTL) of the TAC in minutes.
+    """
+    multi_use_allowed: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether a TAC can be used multiple times.
+    """
+
+@pulumi.input_type
+class AuthenticatorTacProviderTacConfigurationArgs:
+    def __init__(__self__, *,
+                 complexity: pulumi.Input[Optional['AuthenticatorTacProviderTacConfigurationComplexityArgs']] = None,
+                 default_ttl: pulumi.Input[Optional[_builtins.int]] = None,
+                 length: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_ttl: pulumi.Input[Optional[_builtins.int]] = None,
+                 min_ttl: pulumi.Input[Optional[_builtins.int]] = None,
+                 multi_use_allowed: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['AuthenticatorTacProviderTacConfigurationComplexityArgs'] complexity: Define the complexity of the TAC
+        :param pulumi.Input[_builtins.int] default_ttl: The default TTL in minutes when you create a TAC.
+        :param pulumi.Input[_builtins.int] length: Defines the number of characters in a TAC.
+        :param pulumi.Input[_builtins.int] max_ttl: Maximum TTL of the TAC in minutes.
+        :param pulumi.Input[_builtins.int] min_ttl: Minimum time-to-live (TTL) of the TAC in minutes.
+        :param pulumi.Input[_builtins.bool] multi_use_allowed: Indicates whether a TAC can be used multiple times.
+        """
+        if complexity is not None:
+            pulumi.set(__self__, "complexity", complexity)
+        if default_ttl is not None:
+            pulumi.set(__self__, "default_ttl", default_ttl)
+        if length is not None:
+            pulumi.set(__self__, "length", length)
+        if max_ttl is not None:
+            pulumi.set(__self__, "max_ttl", max_ttl)
+        if min_ttl is not None:
+            pulumi.set(__self__, "min_ttl", min_ttl)
+        if multi_use_allowed is not None:
+            pulumi.set(__self__, "multi_use_allowed", multi_use_allowed)
+
+    @_builtins.property
+    @pulumi.getter
+    def complexity(self) -> pulumi.Input[Optional['AuthenticatorTacProviderTacConfigurationComplexityArgs']]:
+        """
+        Define the complexity of the TAC
+        """
+        return pulumi.get(self, "complexity")
+
+    @complexity.setter
+    def complexity(self, value: pulumi.Input[Optional['AuthenticatorTacProviderTacConfigurationComplexityArgs']]):
+        pulumi.set(self, "complexity", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultTtl")
+    def default_ttl(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The default TTL in minutes when you create a TAC.
+        """
+        return pulumi.get(self, "default_ttl")
+
+    @default_ttl.setter
+    def default_ttl(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "default_ttl", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def length(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Defines the number of characters in a TAC.
+        """
+        return pulumi.get(self, "length")
+
+    @length.setter
+    def length(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "length", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxTtl")
+    def max_ttl(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum TTL of the TAC in minutes.
+        """
+        return pulumi.get(self, "max_ttl")
+
+    @max_ttl.setter
+    def max_ttl(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_ttl", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minTtl")
+    def min_ttl(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Minimum time-to-live (TTL) of the TAC in minutes.
+        """
+        return pulumi.get(self, "min_ttl")
+
+    @min_ttl.setter
+    def min_ttl(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "min_ttl", value)
+
+    @_builtins.property
+    @pulumi.getter(name="multiUseAllowed")
+    def multi_use_allowed(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether a TAC can be used multiple times.
+        """
+        return pulumi.get(self, "multi_use_allowed")
+
+    @multi_use_allowed.setter
+    def multi_use_allowed(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "multi_use_allowed", value)
+
+
+class AuthenticatorTacProviderTacConfigurationComplexityArgsDict(TypedDict):
+    letters: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Use letters in the TAC
+    """
+    numbers: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Use numbers in the TAC.
+    """
+    special_characters: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Use special characters in the TAC
+    """
+
+@pulumi.input_type
+class AuthenticatorTacProviderTacConfigurationComplexityArgs:
+    def __init__(__self__, *,
+                 letters: pulumi.Input[Optional[_builtins.bool]] = None,
+                 numbers: pulumi.Input[Optional[_builtins.bool]] = None,
+                 special_characters: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] letters: Use letters in the TAC
+        :param pulumi.Input[_builtins.bool] numbers: Use numbers in the TAC.
+        :param pulumi.Input[_builtins.bool] special_characters: Use special characters in the TAC
+        """
+        if letters is not None:
+            pulumi.set(__self__, "letters", letters)
+        if numbers is not None:
+            pulumi.set(__self__, "numbers", numbers)
+        if special_characters is not None:
+            pulumi.set(__self__, "special_characters", special_characters)
+
+    @_builtins.property
+    @pulumi.getter
+    def letters(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Use letters in the TAC
+        """
+        return pulumi.get(self, "letters")
+
+    @letters.setter
+    def letters(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "letters", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def numbers(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Use numbers in the TAC.
+        """
+        return pulumi.get(self, "numbers")
+
+    @numbers.setter
+    def numbers(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "numbers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="specialCharacters")
+    def special_characters(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Use special characters in the TAC
+        """
+        return pulumi.get(self, "special_characters")
+
+    @special_characters.setter
+    def special_characters(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "special_characters", value)
 
 
 class AuthenticatorWebauthnCustomAaguidAttestationRootCertificateArgsDict(TypedDict):
@@ -1263,6 +4496,271 @@ class AuthenticatorWebauthnCustomAaguidAuthenticatorCharacteristicsArgs:
     @platform_attached.setter
     def platform_attached(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "platform_attached", value)
+
+
+class BehaviorAnomalousDeviceSettingsArgsDict(TypedDict):
+    max_events_used_for_evaluation: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    MaxEventsUsedForEvaluation
+    """
+    min_events_needed_for_evaluation: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    MinEventsNeededForEvaluation
+    """
+
+@pulumi.input_type
+class BehaviorAnomalousDeviceSettingsArgs:
+    def __init__(__self__, *,
+                 max_events_used_for_evaluation: pulumi.Input[Optional[_builtins.int]] = None,
+                 min_events_needed_for_evaluation: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] max_events_used_for_evaluation: MaxEventsUsedForEvaluation
+        :param pulumi.Input[_builtins.int] min_events_needed_for_evaluation: MinEventsNeededForEvaluation
+        """
+        if max_events_used_for_evaluation is not None:
+            pulumi.set(__self__, "max_events_used_for_evaluation", max_events_used_for_evaluation)
+        if min_events_needed_for_evaluation is not None:
+            pulumi.set(__self__, "min_events_needed_for_evaluation", min_events_needed_for_evaluation)
+
+    @_builtins.property
+    @pulumi.getter(name="maxEventsUsedForEvaluation")
+    def max_events_used_for_evaluation(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        MaxEventsUsedForEvaluation
+        """
+        return pulumi.get(self, "max_events_used_for_evaluation")
+
+    @max_events_used_for_evaluation.setter
+    def max_events_used_for_evaluation(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_events_used_for_evaluation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minEventsNeededForEvaluation")
+    def min_events_needed_for_evaluation(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        MinEventsNeededForEvaluation
+        """
+        return pulumi.get(self, "min_events_needed_for_evaluation")
+
+    @min_events_needed_for_evaluation.setter
+    def min_events_needed_for_evaluation(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "min_events_needed_for_evaluation", value)
+
+
+class BehaviorAnomalousIpSettingsArgsDict(TypedDict):
+    max_events_used_for_evaluation: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    MaxEventsUsedForEvaluation
+    """
+    min_events_needed_for_evaluation: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    MinEventsNeededForEvaluation
+    """
+
+@pulumi.input_type
+class BehaviorAnomalousIpSettingsArgs:
+    def __init__(__self__, *,
+                 max_events_used_for_evaluation: pulumi.Input[Optional[_builtins.int]] = None,
+                 min_events_needed_for_evaluation: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] max_events_used_for_evaluation: MaxEventsUsedForEvaluation
+        :param pulumi.Input[_builtins.int] min_events_needed_for_evaluation: MinEventsNeededForEvaluation
+        """
+        if max_events_used_for_evaluation is not None:
+            pulumi.set(__self__, "max_events_used_for_evaluation", max_events_used_for_evaluation)
+        if min_events_needed_for_evaluation is not None:
+            pulumi.set(__self__, "min_events_needed_for_evaluation", min_events_needed_for_evaluation)
+
+    @_builtins.property
+    @pulumi.getter(name="maxEventsUsedForEvaluation")
+    def max_events_used_for_evaluation(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        MaxEventsUsedForEvaluation
+        """
+        return pulumi.get(self, "max_events_used_for_evaluation")
+
+    @max_events_used_for_evaluation.setter
+    def max_events_used_for_evaluation(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_events_used_for_evaluation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minEventsNeededForEvaluation")
+    def min_events_needed_for_evaluation(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        MinEventsNeededForEvaluation
+        """
+        return pulumi.get(self, "min_events_needed_for_evaluation")
+
+    @min_events_needed_for_evaluation.setter
+    def min_events_needed_for_evaluation(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "min_events_needed_for_evaluation", value)
+
+
+class BehaviorAnomalousLocationSettingsArgsDict(TypedDict):
+    granularity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Granularity
+    """
+    max_events_used_for_evaluation: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    MaxEventsUsedForEvaluation
+    """
+    min_events_needed_for_evaluation: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    MinEventsNeededForEvaluation
+    """
+    radius_kilometers: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Required when `granularity` is `LAT_LONG`.
+    """
+
+@pulumi.input_type
+class BehaviorAnomalousLocationSettingsArgs:
+    def __init__(__self__, *,
+                 granularity: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_events_used_for_evaluation: pulumi.Input[Optional[_builtins.int]] = None,
+                 min_events_needed_for_evaluation: pulumi.Input[Optional[_builtins.int]] = None,
+                 radius_kilometers: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] granularity: Granularity
+        :param pulumi.Input[_builtins.int] max_events_used_for_evaluation: MaxEventsUsedForEvaluation
+        :param pulumi.Input[_builtins.int] min_events_needed_for_evaluation: MinEventsNeededForEvaluation
+        :param pulumi.Input[_builtins.int] radius_kilometers: Required when `granularity` is `LAT_LONG`.
+        """
+        if granularity is not None:
+            pulumi.set(__self__, "granularity", granularity)
+        if max_events_used_for_evaluation is not None:
+            pulumi.set(__self__, "max_events_used_for_evaluation", max_events_used_for_evaluation)
+        if min_events_needed_for_evaluation is not None:
+            pulumi.set(__self__, "min_events_needed_for_evaluation", min_events_needed_for_evaluation)
+        if radius_kilometers is not None:
+            pulumi.set(__self__, "radius_kilometers", radius_kilometers)
+
+    @_builtins.property
+    @pulumi.getter
+    def granularity(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Granularity
+        """
+        return pulumi.get(self, "granularity")
+
+    @granularity.setter
+    def granularity(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "granularity", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxEventsUsedForEvaluation")
+    def max_events_used_for_evaluation(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        MaxEventsUsedForEvaluation
+        """
+        return pulumi.get(self, "max_events_used_for_evaluation")
+
+    @max_events_used_for_evaluation.setter
+    def max_events_used_for_evaluation(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_events_used_for_evaluation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minEventsNeededForEvaluation")
+    def min_events_needed_for_evaluation(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        MinEventsNeededForEvaluation
+        """
+        return pulumi.get(self, "min_events_needed_for_evaluation")
+
+    @min_events_needed_for_evaluation.setter
+    def min_events_needed_for_evaluation(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "min_events_needed_for_evaluation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="radiusKilometers")
+    def radius_kilometers(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Required when `granularity` is `LAT_LONG`.
+        """
+        return pulumi.get(self, "radius_kilometers")
+
+    @radius_kilometers.setter
+    def radius_kilometers(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "radius_kilometers", value)
+
+
+class BehaviorNewAsnSettingsArgsDict(TypedDict):
+    max_events_used_for_evaluation: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    MaxEventsUsedForEvaluation
+    """
+    min_events_needed_for_evaluation: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    MinEventsNeededForEvaluation
+    """
+
+@pulumi.input_type
+class BehaviorNewAsnSettingsArgs:
+    def __init__(__self__, *,
+                 max_events_used_for_evaluation: pulumi.Input[Optional[_builtins.int]] = None,
+                 min_events_needed_for_evaluation: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] max_events_used_for_evaluation: MaxEventsUsedForEvaluation
+        :param pulumi.Input[_builtins.int] min_events_needed_for_evaluation: MinEventsNeededForEvaluation
+        """
+        if max_events_used_for_evaluation is not None:
+            pulumi.set(__self__, "max_events_used_for_evaluation", max_events_used_for_evaluation)
+        if min_events_needed_for_evaluation is not None:
+            pulumi.set(__self__, "min_events_needed_for_evaluation", min_events_needed_for_evaluation)
+
+    @_builtins.property
+    @pulumi.getter(name="maxEventsUsedForEvaluation")
+    def max_events_used_for_evaluation(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        MaxEventsUsedForEvaluation
+        """
+        return pulumi.get(self, "max_events_used_for_evaluation")
+
+    @max_events_used_for_evaluation.setter
+    def max_events_used_for_evaluation(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_events_used_for_evaluation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minEventsNeededForEvaluation")
+    def min_events_needed_for_evaluation(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        MinEventsNeededForEvaluation
+        """
+        return pulumi.get(self, "min_events_needed_for_evaluation")
+
+    @min_events_needed_for_evaluation.setter
+    def min_events_needed_for_evaluation(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "min_events_needed_for_evaluation", value)
+
+
+class BehaviorVelocitySettingsArgsDict(TypedDict):
+    velocity_kph: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    VelocityKph
+    """
+
+@pulumi.input_type
+class BehaviorVelocitySettingsArgs:
+    def __init__(__self__, *,
+                 velocity_kph: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] velocity_kph: VelocityKph
+        """
+        if velocity_kph is not None:
+            pulumi.set(__self__, "velocity_kph", velocity_kph)
+
+    @_builtins.property
+    @pulumi.getter(name="velocityKph")
+    def velocity_kph(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        VelocityKph
+        """
+        return pulumi.get(self, "velocity_kph")
+
+    @velocity_kph.setter
+    def velocity_kph(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "velocity_kph", value)
 
 
 class CampaignNotificationSettingsArgsDict(TypedDict):
@@ -2767,6 +6265,1436 @@ class CampaignScheduleSettingsRecurrenceArgs:
         pulumi.set(self, "repeat_on_type", value)
 
 
+class ClientAuthSettingAuthorizationServerConfigurationArgsDict(TypedDict):
+    authorize_endpoint: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The custom `/authorize` endpoint URL for the authorization server.
+    """
+    token_endpoint: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The custom `/token` endpoint URL for the authorization server.
+    """
+
+@pulumi.input_type
+class ClientAuthSettingAuthorizationServerConfigurationArgs:
+    def __init__(__self__, *,
+                 authorize_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_endpoint: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] authorize_endpoint: The custom `/authorize` endpoint URL for the authorization server.
+        :param pulumi.Input[_builtins.str] token_endpoint: The custom `/token` endpoint URL for the authorization server.
+        """
+        if authorize_endpoint is not None:
+            pulumi.set(__self__, "authorize_endpoint", authorize_endpoint)
+        if token_endpoint is not None:
+            pulumi.set(__self__, "token_endpoint", token_endpoint)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizeEndpoint")
+    def authorize_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The custom `/authorize` endpoint URL for the authorization server.
+        """
+        return pulumi.get(self, "authorize_endpoint")
+
+    @authorize_endpoint.setter
+    def authorize_endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "authorize_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpoint")
+    def token_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The custom `/token` endpoint URL for the authorization server.
+        """
+        return pulumi.get(self, "token_endpoint")
+
+    @token_endpoint.setter
+    def token_endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token_endpoint", value)
+
+
+class ClientAuthSettingOauthClientConfigurationArgsDict(TypedDict):
+    additional_request_parameters: NotRequired[pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgsDict']]]
+    """
+    Custom parameters appended to OAuth requests made by Okta on behalf of this connection.
+    """
+    client_credentials: NotRequired[pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationClientCredentialsArgsDict']]]
+    """
+    OAuth client credentials.
+    """
+    grant_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The OAuth 2.0 grant types used for this connection. Currently limited to a single value.
+    """
+    registration_method: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    How the OAuth client credentials for this connection are registered, for example `STATIC`. Changing this forces replacement.
+    """
+    scopes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    OAuth scopes to request when obtaining tokens.
+    """
+
+@pulumi.input_type
+class ClientAuthSettingOauthClientConfigurationArgs:
+    def __init__(__self__, *,
+                 additional_request_parameters: pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgs']] = None,
+                 client_credentials: pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationClientCredentialsArgs']] = None,
+                 grant_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 registration_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input['ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgs'] additional_request_parameters: Custom parameters appended to OAuth requests made by Okta on behalf of this connection.
+        :param pulumi.Input['ClientAuthSettingOauthClientConfigurationClientCredentialsArgs'] client_credentials: OAuth client credentials.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types: The OAuth 2.0 grant types used for this connection. Currently limited to a single value.
+        :param pulumi.Input[_builtins.str] registration_method: How the OAuth client credentials for this connection are registered, for example `STATIC`. Changing this forces replacement.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: OAuth scopes to request when obtaining tokens.
+        """
+        if additional_request_parameters is not None:
+            pulumi.set(__self__, "additional_request_parameters", additional_request_parameters)
+        if client_credentials is not None:
+            pulumi.set(__self__, "client_credentials", client_credentials)
+        if grant_types is not None:
+            pulumi.set(__self__, "grant_types", grant_types)
+        if registration_method is not None:
+            pulumi.set(__self__, "registration_method", registration_method)
+        if scopes is not None:
+            pulumi.set(__self__, "scopes", scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalRequestParameters")
+    def additional_request_parameters(self) -> pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgs']]:
+        """
+        Custom parameters appended to OAuth requests made by Okta on behalf of this connection.
+        """
+        return pulumi.get(self, "additional_request_parameters")
+
+    @additional_request_parameters.setter
+    def additional_request_parameters(self, value: pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgs']]):
+        pulumi.set(self, "additional_request_parameters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientCredentials")
+    def client_credentials(self) -> pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationClientCredentialsArgs']]:
+        """
+        OAuth client credentials.
+        """
+        return pulumi.get(self, "client_credentials")
+
+    @client_credentials.setter
+    def client_credentials(self, value: pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationClientCredentialsArgs']]):
+        pulumi.set(self, "client_credentials", value)
+
+    @_builtins.property
+    @pulumi.getter(name="grantTypes")
+    def grant_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The OAuth 2.0 grant types used for this connection. Currently limited to a single value.
+        """
+        return pulumi.get(self, "grant_types")
+
+    @grant_types.setter
+    def grant_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "grant_types", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registrationMethod")
+    def registration_method(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        How the OAuth client credentials for this connection are registered, for example `STATIC`. Changing this forces replacement.
+        """
+        return pulumi.get(self, "registration_method")
+
+    @registration_method.setter
+    def registration_method(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "registration_method", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        OAuth scopes to request when obtaining tokens.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "scopes", value)
+
+
+class ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgsDict(TypedDict):
+    authorize: NotRequired[pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgsDict']]]
+    """
+    Additional parameters for the `/authorize` endpoint, keyed by grant type.
+    """
+    token: NotRequired[pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgsDict']]]
+    """
+    Additional parameters for the `/token` endpoint, keyed by grant type.
+    """
+
+@pulumi.input_type
+class ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgs:
+    def __init__(__self__, *,
+                 authorize: pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs']] = None,
+                 token: pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgs']] = None):
+        """
+        :param pulumi.Input['ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs'] authorize: Additional parameters for the `/authorize` endpoint, keyed by grant type.
+        :param pulumi.Input['ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgs'] token: Additional parameters for the `/token` endpoint, keyed by grant type.
+        """
+        if authorize is not None:
+            pulumi.set(__self__, "authorize", authorize)
+        if token is not None:
+            pulumi.set(__self__, "token", token)
+
+    @_builtins.property
+    @pulumi.getter
+    def authorize(self) -> pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs']]:
+        """
+        Additional parameters for the `/authorize` endpoint, keyed by grant type.
+        """
+        return pulumi.get(self, "authorize")
+
+    @authorize.setter
+    def authorize(self, value: pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs']]):
+        pulumi.set(self, "authorize", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def token(self) -> pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgs']]:
+        """
+        Additional parameters for the `/token` endpoint, keyed by grant type.
+        """
+        return pulumi.get(self, "token")
+
+    @token.setter
+    def token(self, value: pulumi.Input[Optional['ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgs']]):
+        pulumi.set(self, "token", value)
+
+
+class ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgsDict(TypedDict):
+    authorization_code: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional parameters sent with `grant_type=authorization_code` requests to the `/authorize` endpoint.
+    """
+
+@pulumi.input_type
+class ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs:
+    def __init__(__self__, *,
+                 authorization_code: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] authorization_code: Additional parameters sent with `grant_type=authorization_code` requests to the `/authorize` endpoint.
+        """
+        if authorization_code is not None:
+            pulumi.set(__self__, "authorization_code", authorization_code)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationCode")
+    def authorization_code(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional parameters sent with `grant_type=authorization_code` requests to the `/authorize` endpoint.
+        """
+        return pulumi.get(self, "authorization_code")
+
+    @authorization_code.setter
+    def authorization_code(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "authorization_code", value)
+
+
+class ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgsDict(TypedDict):
+    authorization_code: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional parameters sent with `grant_type=authorization_code` requests to the `/token` endpoint.
+    """
+    client_credentials: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional parameters sent with `grant_type=client_credentials` requests to the `/token` endpoint.
+    """
+    refresh_token: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional parameters sent with `grant_type=refresh_token` requests to the `/token` endpoint.
+    """
+    urn_ietf_params_oauth_grant_type_jwt_bearer: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional parameters sent with JWT Bearer assertion grant requests to the `/token` endpoint.
+    """
+
+@pulumi.input_type
+class ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgs:
+    def __init__(__self__, *,
+                 authorization_code: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 client_credentials: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 refresh_token: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 urn_ietf_params_oauth_grant_type_jwt_bearer: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] authorization_code: Additional parameters sent with `grant_type=authorization_code` requests to the `/token` endpoint.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] client_credentials: Additional parameters sent with `grant_type=client_credentials` requests to the `/token` endpoint.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] refresh_token: Additional parameters sent with `grant_type=refresh_token` requests to the `/token` endpoint.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] urn_ietf_params_oauth_grant_type_jwt_bearer: Additional parameters sent with JWT Bearer assertion grant requests to the `/token` endpoint.
+        """
+        if authorization_code is not None:
+            pulumi.set(__self__, "authorization_code", authorization_code)
+        if client_credentials is not None:
+            pulumi.set(__self__, "client_credentials", client_credentials)
+        if refresh_token is not None:
+            pulumi.set(__self__, "refresh_token", refresh_token)
+        if urn_ietf_params_oauth_grant_type_jwt_bearer is not None:
+            pulumi.set(__self__, "urn_ietf_params_oauth_grant_type_jwt_bearer", urn_ietf_params_oauth_grant_type_jwt_bearer)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationCode")
+    def authorization_code(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional parameters sent with `grant_type=authorization_code` requests to the `/token` endpoint.
+        """
+        return pulumi.get(self, "authorization_code")
+
+    @authorization_code.setter
+    def authorization_code(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "authorization_code", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientCredentials")
+    def client_credentials(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional parameters sent with `grant_type=client_credentials` requests to the `/token` endpoint.
+        """
+        return pulumi.get(self, "client_credentials")
+
+    @client_credentials.setter
+    def client_credentials(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "client_credentials", value)
+
+    @_builtins.property
+    @pulumi.getter(name="refreshToken")
+    def refresh_token(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional parameters sent with `grant_type=refresh_token` requests to the `/token` endpoint.
+        """
+        return pulumi.get(self, "refresh_token")
+
+    @refresh_token.setter
+    def refresh_token(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "refresh_token", value)
+
+    @_builtins.property
+    @pulumi.getter(name="urnIetfParamsOauthGrantTypeJwtBearer")
+    def urn_ietf_params_oauth_grant_type_jwt_bearer(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional parameters sent with JWT Bearer assertion grant requests to the `/token` endpoint.
+        """
+        return pulumi.get(self, "urn_ietf_params_oauth_grant_type_jwt_bearer")
+
+    @urn_ietf_params_oauth_grant_type_jwt_bearer.setter
+    def urn_ietf_params_oauth_grant_type_jwt_bearer(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "urn_ietf_params_oauth_grant_type_jwt_bearer", value)
+
+
+class ClientAuthSettingOauthClientConfigurationClientCredentialsArgsDict(TypedDict):
+    client_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    OAuth client ID.
+    """
+    client_secret: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    OAuth client secret. The API never returns it, so Terraform keeps the configured value.
+    """
+    credential_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The type of client credential, Defaults to `CLIENT_SECRET`.
+    """
+
+@pulumi.input_type
+class ClientAuthSettingOauthClientConfigurationClientCredentialsArgs:
+    def __init__(__self__, *,
+                 client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 credential_type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] client_id: OAuth client ID.
+        :param pulumi.Input[_builtins.str] client_secret: OAuth client secret. The API never returns it, so Terraform keeps the configured value.
+        :param pulumi.Input[_builtins.str] credential_type: The type of client credential, Defaults to `CLIENT_SECRET`.
+        """
+        if client_id is not None:
+            pulumi.set(__self__, "client_id", client_id)
+        if client_secret is not None:
+            pulumi.set(__self__, "client_secret", client_secret)
+        if credential_type is not None:
+            pulumi.set(__self__, "credential_type", credential_type)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        OAuth client ID.
+        """
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecret")
+    def client_secret(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        OAuth client secret. The API never returns it, so Terraform keeps the configured value.
+        """
+        return pulumi.get(self, "client_secret")
+
+    @client_secret.setter
+    def client_secret(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="credentialType")
+    def credential_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of client credential, Defaults to `CLIENT_SECRET`.
+        """
+        return pulumi.get(self, "credential_type")
+
+    @credential_type.setter
+    def credential_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "credential_type", value)
+
+
+class CollectionCountsArgsDict(TypedDict):
+    principal_assignment_count: pulumi.Input[_builtins.int]
+    """
+    The number of principals the collection is assigned to.
+    """
+    resource_count: pulumi.Input[_builtins.int]
+    """
+    The number of resources in the collection.
+    """
+
+@pulumi.input_type
+class CollectionCountsArgs:
+    def __init__(__self__, *,
+                 principal_assignment_count: pulumi.Input[_builtins.int],
+                 resource_count: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] principal_assignment_count: The number of principals the collection is assigned to.
+        :param pulumi.Input[_builtins.int] resource_count: The number of resources in the collection.
+        """
+        pulumi.set(__self__, "principal_assignment_count", principal_assignment_count)
+        pulumi.set(__self__, "resource_count", resource_count)
+
+    @_builtins.property
+    @pulumi.getter(name="principalAssignmentCount")
+    def principal_assignment_count(self) -> pulumi.Input[_builtins.int]:
+        """
+        The number of principals the collection is assigned to.
+        """
+        return pulumi.get(self, "principal_assignment_count")
+
+    @principal_assignment_count.setter
+    def principal_assignment_count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "principal_assignment_count", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceCount")
+    def resource_count(self) -> pulumi.Input[_builtins.int]:
+        """
+        The number of resources in the collection.
+        """
+        return pulumi.get(self, "resource_count")
+
+    @resource_count.setter
+    def resource_count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "resource_count", value)
+
+
+class CollectionsAssignmentPrincipalArgsDict(TypedDict):
+    external_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The Okta user `id`.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The type of principal. Enum: `"OKTA_USER"`.
+    """
+
+@pulumi.input_type
+class CollectionsAssignmentPrincipalArgs:
+    def __init__(__self__, *,
+                 external_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] external_id: The Okta user `id`.
+        :param pulumi.Input[_builtins.str] type: The type of principal. Enum: `"OKTA_USER"`.
+        """
+        if external_id is not None:
+            pulumi.set(__self__, "external_id", external_id)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="externalId")
+    def external_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Okta user `id`.
+        """
+        return pulumi.get(self, "external_id")
+
+    @external_id.setter
+    def external_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "external_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of principal. Enum: `"OKTA_USER"`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class CollectionsAssignmentPrincipalProfileArgsDict(TypedDict):
+    email: pulumi.Input[_builtins.str]
+    """
+    The Okta user's email address.
+    """
+    first_name: pulumi.Input[_builtins.str]
+    """
+    The Okta user's first name.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    The Okta user `id`.
+    """
+    last_name: pulumi.Input[_builtins.str]
+    """
+    The Okta user's last name.
+    """
+    login: pulumi.Input[_builtins.str]
+    """
+    The Okta user's sign-in name.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    The Okta user's status.
+    """
+
+@pulumi.input_type
+class CollectionsAssignmentPrincipalProfileArgs:
+    def __init__(__self__, *,
+                 email: pulumi.Input[_builtins.str],
+                 first_name: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_name: pulumi.Input[_builtins.str],
+                 login: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] email: The Okta user's email address.
+        :param pulumi.Input[_builtins.str] first_name: The Okta user's first name.
+        :param pulumi.Input[_builtins.str] id: The Okta user `id`.
+        :param pulumi.Input[_builtins.str] last_name: The Okta user's last name.
+        :param pulumi.Input[_builtins.str] login: The Okta user's sign-in name.
+        :param pulumi.Input[_builtins.str] status: The Okta user's status.
+        """
+        pulumi.set(__self__, "email", email)
+        pulumi.set(__self__, "first_name", first_name)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_name", last_name)
+        pulumi.set(__self__, "login", login)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def email(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Okta user's email address.
+        """
+        return pulumi.get(self, "email")
+
+    @email.setter
+    def email(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "email", value)
+
+    @_builtins.property
+    @pulumi.getter(name="firstName")
+    def first_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Okta user's first name.
+        """
+        return pulumi.get(self, "first_name")
+
+    @first_name.setter
+    def first_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "first_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Okta user `id`.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastName")
+    def last_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Okta user's last name.
+        """
+        return pulumi.get(self, "last_name")
+
+    @last_name.setter
+    def last_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def login(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Okta user's sign-in name.
+        """
+        return pulumi.get(self, "login")
+
+    @login.setter
+    def login(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "login", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Okta user's status.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+
+class CollectionsResourceEntitlementArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The `id` of an entitlement.
+    """
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['CollectionsResourceEntitlementValueArgsDict']]]]]
+    """
+    Entitlement value identifiers .
+    """
+
+@pulumi.input_type
+class CollectionsResourceEntitlementArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input['CollectionsResourceEntitlementValueArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: The `id` of an entitlement.
+        :param pulumi.Input[Sequence[pulumi.Input['CollectionsResourceEntitlementValueArgs']]] values: Entitlement value identifiers .
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if values is not None:
+            pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The `id` of an entitlement.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CollectionsResourceEntitlementValueArgs']]]]:
+        """
+        Entitlement value identifiers .
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['CollectionsResourceEntitlementValueArgs']]]]):
+        pulumi.set(self, "values", value)
+
+
+class CollectionsResourceEntitlementValueArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The `id` of the entitlement value.
+    """
+
+@pulumi.input_type
+class CollectionsResourceEntitlementValueArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: The `id` of the entitlement value.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The `id` of the entitlement value.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+
+class CollectionsResourceResourceConfigurationArgsDict(TypedDict):
+    counts: pulumi.Input['CollectionsResourceResourceConfigurationCountsArgsDict']
+    """
+    Counts of related objects for this resource .
+    """
+    entitlement_management_enabled: pulumi.Input[_builtins.bool]
+    """
+    Whether entitlement management is enabled for the resource.
+    """
+    has_push_mapping: pulumi.Input[_builtins.bool]
+    """
+    Whether the group is mapped to apps through a push group.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    The resource type, for example `APPLICATION`.
+    """
+
+@pulumi.input_type
+class CollectionsResourceResourceConfigurationArgs:
+    def __init__(__self__, *,
+                 counts: pulumi.Input['CollectionsResourceResourceConfigurationCountsArgs'],
+                 entitlement_management_enabled: pulumi.Input[_builtins.bool],
+                 has_push_mapping: pulumi.Input[_builtins.bool],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input['CollectionsResourceResourceConfigurationCountsArgs'] counts: Counts of related objects for this resource .
+        :param pulumi.Input[_builtins.bool] entitlement_management_enabled: Whether entitlement management is enabled for the resource.
+        :param pulumi.Input[_builtins.bool] has_push_mapping: Whether the group is mapped to apps through a push group.
+        :param pulumi.Input[_builtins.str] type: The resource type, for example `APPLICATION`.
+        """
+        pulumi.set(__self__, "counts", counts)
+        pulumi.set(__self__, "entitlement_management_enabled", entitlement_management_enabled)
+        pulumi.set(__self__, "has_push_mapping", has_push_mapping)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def counts(self) -> pulumi.Input['CollectionsResourceResourceConfigurationCountsArgs']:
+        """
+        Counts of related objects for this resource .
+        """
+        return pulumi.get(self, "counts")
+
+    @counts.setter
+    def counts(self, value: pulumi.Input['CollectionsResourceResourceConfigurationCountsArgs']):
+        pulumi.set(self, "counts", value)
+
+    @_builtins.property
+    @pulumi.getter(name="entitlementManagementEnabled")
+    def entitlement_management_enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether entitlement management is enabled for the resource.
+        """
+        return pulumi.get(self, "entitlement_management_enabled")
+
+    @entitlement_management_enabled.setter
+    def entitlement_management_enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "entitlement_management_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hasPushMapping")
+    def has_push_mapping(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether the group is mapped to apps through a push group.
+        """
+        return pulumi.get(self, "has_push_mapping")
+
+    @has_push_mapping.setter
+    def has_push_mapping(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "has_push_mapping", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The resource type, for example `APPLICATION`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class CollectionsResourceResourceConfigurationCountsArgsDict(TypedDict):
+    entitlements: pulumi.Input[_builtins.int]
+    labels: pulumi.Input[_builtins.int]
+    push_groups: pulumi.Input[_builtins.int]
+    related_apps: pulumi.Input[_builtins.int]
+
+@pulumi.input_type
+class CollectionsResourceResourceConfigurationCountsArgs:
+    def __init__(__self__, *,
+                 entitlements: pulumi.Input[_builtins.int],
+                 labels: pulumi.Input[_builtins.int],
+                 push_groups: pulumi.Input[_builtins.int],
+                 related_apps: pulumi.Input[_builtins.int]):
+        pulumi.set(__self__, "entitlements", entitlements)
+        pulumi.set(__self__, "labels", labels)
+        pulumi.set(__self__, "push_groups", push_groups)
+        pulumi.set(__self__, "related_apps", related_apps)
+
+    @_builtins.property
+    @pulumi.getter
+    def entitlements(self) -> pulumi.Input[_builtins.int]:
+        return pulumi.get(self, "entitlements")
+
+    @entitlements.setter
+    def entitlements(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "entitlements", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def labels(self) -> pulumi.Input[_builtins.int]:
+        return pulumi.get(self, "labels")
+
+    @labels.setter
+    def labels(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "labels", value)
+
+    @_builtins.property
+    @pulumi.getter(name="pushGroups")
+    def push_groups(self) -> pulumi.Input[_builtins.int]:
+        return pulumi.get(self, "push_groups")
+
+    @push_groups.setter
+    def push_groups(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "push_groups", value)
+
+    @_builtins.property
+    @pulumi.getter(name="relatedApps")
+    def related_apps(self) -> pulumi.Input[_builtins.int]:
+        return pulumi.get(self, "related_apps")
+
+    @related_apps.setter
+    def related_apps(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "related_apps", value)
+
+
+class CollectionsResourceResourceProfileArgsDict(TypedDict):
+    description: pulumi.Input[_builtins.str]
+    id: pulumi.Input[_builtins.str]
+    label: pulumi.Input[_builtins.str]
+    logos: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    name: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class CollectionsResourceResourceProfileArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 label: pulumi.Input[_builtins.str],
+                 logos: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 name: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "label", label)
+        pulumi.set(__self__, "logos", logos)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def label(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "label")
+
+    @label.setter
+    def label(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "label", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def logos(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "logos")
+
+    @logos.setter
+    def logos(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "logos", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+
+class ConnectionActorArgsDict(TypedDict):
+    wlp_id: pulumi.Input[_builtins.str]
+    """
+    ID of the workload principal (for example, an AI agent or an MCP server)
+    """
+    display_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name of the workload principal
+    """
+    wlp_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Type of the workload principal that acts as the actor of the connection.
+    """
+
+@pulumi.input_type
+class ConnectionActorArgs:
+    def __init__(__self__, *,
+                 wlp_id: pulumi.Input[_builtins.str],
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 wlp_type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] wlp_id: ID of the workload principal (for example, an AI agent or an MCP server)
+        :param pulumi.Input[_builtins.str] display_name: Display name of the workload principal
+        :param pulumi.Input[_builtins.str] wlp_type: Type of the workload principal that acts as the actor of the connection.
+        """
+        pulumi.set(__self__, "wlp_id", wlp_id)
+        if display_name is not None:
+            pulumi.set(__self__, "display_name", display_name)
+        if wlp_type is not None:
+            pulumi.set(__self__, "wlp_type", wlp_type)
+
+    @_builtins.property
+    @pulumi.getter(name="wlpId")
+    def wlp_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        ID of the workload principal (for example, an AI agent or an MCP server)
+        """
+        return pulumi.get(self, "wlp_id")
+
+    @wlp_id.setter
+    def wlp_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "wlp_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name of the workload principal
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="wlpType")
+    def wlp_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Type of the workload principal that acts as the actor of the connection.
+        """
+        return pulumi.get(self, "wlp_type")
+
+    @wlp_type.setter
+    def wlp_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "wlp_type", value)
+
+
+class ConnectionAuthorizationServerArgsDict(TypedDict):
+    display_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name of the authorization server.
+    """
+    issuer_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Issuer URL of the authorization server.
+    """
+    orn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+    """
+
+@pulumi.input_type
+class ConnectionAuthorizationServerArgs:
+    def __init__(__self__, *,
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 issuer_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 orn: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] display_name: Display name of the authorization server.
+        :param pulumi.Input[_builtins.str] issuer_url: Issuer URL of the authorization server.
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+        """
+        if display_name is not None:
+            pulumi.set(__self__, "display_name", display_name)
+        if issuer_url is not None:
+            pulumi.set(__self__, "issuer_url", issuer_url)
+        if orn is not None:
+            pulumi.set(__self__, "orn", orn)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name of the authorization server.
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="issuerUrl")
+    def issuer_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Issuer URL of the authorization server.
+        """
+        return pulumi.get(self, "issuer_url")
+
+    @issuer_url.setter
+    def issuer_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "issuer_url", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "orn", value)
+
+
+class ConnectionProtocolArgsDict(TypedDict):
+    protocol_type: pulumi.Input[_builtins.str]
+    """
+    How the actor obtains the credential.
+    """
+    client_id_at_resource: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The OAuth client identifier that the actor is registered as at the external authorization server.
+    """
+    credential: NotRequired[pulumi.Input[Optional['ConnectionProtocolCredentialArgsDict']]]
+    """
+    The credential that the STS uses to obtain a token for the resource.
+    """
+    scope_condition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Determines how Okta evaluates requested scopes for the connection
+    """
+    scopes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Array of scopes.
+    """
+
+@pulumi.input_type
+class ConnectionProtocolArgs:
+    def __init__(__self__, *,
+                 protocol_type: pulumi.Input[_builtins.str],
+                 client_id_at_resource: pulumi.Input[Optional[_builtins.str]] = None,
+                 credential: pulumi.Input[Optional['ConnectionProtocolCredentialArgs']] = None,
+                 scope_condition: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] protocol_type: How the actor obtains the credential.
+        :param pulumi.Input[_builtins.str] client_id_at_resource: The OAuth client identifier that the actor is registered as at the external authorization server.
+        :param pulumi.Input['ConnectionProtocolCredentialArgs'] credential: The credential that the STS uses to obtain a token for the resource.
+        :param pulumi.Input[_builtins.str] scope_condition: Determines how Okta evaluates requested scopes for the connection
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: Array of scopes.
+        """
+        pulumi.set(__self__, "protocol_type", protocol_type)
+        if client_id_at_resource is not None:
+            pulumi.set(__self__, "client_id_at_resource", client_id_at_resource)
+        if credential is not None:
+            pulumi.set(__self__, "credential", credential)
+        if scope_condition is not None:
+            pulumi.set(__self__, "scope_condition", scope_condition)
+        if scopes is not None:
+            pulumi.set(__self__, "scopes", scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="protocolType")
+    def protocol_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        How the actor obtains the credential.
+        """
+        return pulumi.get(self, "protocol_type")
+
+    @protocol_type.setter
+    def protocol_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "protocol_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientIdAtResource")
+    def client_id_at_resource(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The OAuth client identifier that the actor is registered as at the external authorization server.
+        """
+        return pulumi.get(self, "client_id_at_resource")
+
+    @client_id_at_resource.setter
+    def client_id_at_resource(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_id_at_resource", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def credential(self) -> pulumi.Input[Optional['ConnectionProtocolCredentialArgs']]:
+        """
+        The credential that the STS uses to obtain a token for the resource.
+        """
+        return pulumi.get(self, "credential")
+
+    @credential.setter
+    def credential(self, value: pulumi.Input[Optional['ConnectionProtocolCredentialArgs']]):
+        pulumi.set(self, "credential", value)
+
+    @_builtins.property
+    @pulumi.getter(name="scopeCondition")
+    def scope_condition(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Determines how Okta evaluates requested scopes for the connection
+        """
+        return pulumi.get(self, "scope_condition")
+
+    @scope_condition.setter
+    def scope_condition(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scope_condition", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Array of scopes.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "scopes", value)
+
+
+class ConnectionProtocolCredentialArgsDict(TypedDict):
+    credential_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Type of the credential that the STS uses to obtain a token for the resource
+    """
+    display_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name of the credential
+    """
+    orn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client authentication settings.
+    """
+    scopes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The OAuth scopes configured on the client auth settings that back this credential.
+    """
+
+@pulumi.input_type
+class ConnectionProtocolCredentialArgs:
+    def __init__(__self__, *,
+                 credential_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 orn: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] credential_type: Type of the credential that the STS uses to obtain a token for the resource
+        :param pulumi.Input[_builtins.str] display_name: Display name of the credential
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client authentication settings.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The OAuth scopes configured on the client auth settings that back this credential.
+        """
+        if credential_type is not None:
+            pulumi.set(__self__, "credential_type", credential_type)
+        if display_name is not None:
+            pulumi.set(__self__, "display_name", display_name)
+        if orn is not None:
+            pulumi.set(__self__, "orn", orn)
+        if scopes is not None:
+            pulumi.set(__self__, "scopes", scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="credentialType")
+    def credential_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Type of the credential that the STS uses to obtain a token for the resource
+        """
+        return pulumi.get(self, "credential_type")
+
+    @credential_type.setter
+    def credential_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "credential_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name of the credential
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client authentication settings.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The OAuth scopes configured on the client auth settings that back this credential.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "scopes", value)
+
+
+class ConnectionResourceArgsDict(TypedDict):
+    app_instance: NotRequired[pulumi.Input[Optional['ConnectionResourceAppInstanceArgsDict']]]
+    """
+    The app instance that owns the resource.
+    """
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Description of the vaulted secret
+    """
+    display_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name of the vaulted secret
+    """
+    location: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Path of the secret in Okta Privileged Access.
+    """
+    orn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+    """
+    resource_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Type of the target resource.
+    """
+
+@pulumi.input_type
+class ConnectionResourceArgs:
+    def __init__(__self__, *,
+                 app_instance: pulumi.Input[Optional['ConnectionResourceAppInstanceArgs']] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 location: pulumi.Input[Optional[_builtins.str]] = None,
+                 orn: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input['ConnectionResourceAppInstanceArgs'] app_instance: The app instance that owns the resource.
+        :param pulumi.Input[_builtins.str] description: Description of the vaulted secret
+        :param pulumi.Input[_builtins.str] display_name: Display name of the vaulted secret
+        :param pulumi.Input[_builtins.str] location: Path of the secret in Okta Privileged Access.
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+        :param pulumi.Input[_builtins.str] resource_type: Type of the target resource.
+        """
+        if app_instance is not None:
+            pulumi.set(__self__, "app_instance", app_instance)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if display_name is not None:
+            pulumi.set(__self__, "display_name", display_name)
+        if location is not None:
+            pulumi.set(__self__, "location", location)
+        if orn is not None:
+            pulumi.set(__self__, "orn", orn)
+        if resource_type is not None:
+            pulumi.set(__self__, "resource_type", resource_type)
+
+    @_builtins.property
+    @pulumi.getter(name="appInstance")
+    def app_instance(self) -> pulumi.Input[Optional['ConnectionResourceAppInstanceArgs']]:
+        """
+        The app instance that owns the resource.
+        """
+        return pulumi.get(self, "app_instance")
+
+    @app_instance.setter
+    def app_instance(self, value: pulumi.Input[Optional['ConnectionResourceAppInstanceArgs']]):
+        pulumi.set(self, "app_instance", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Description of the vaulted secret
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name of the vaulted secret
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def location(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Path of the secret in Okta Privileged Access.
+        """
+        return pulumi.get(self, "location")
+
+    @location.setter
+    def location(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "location", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Type of the target resource.
+        """
+        return pulumi.get(self, "resource_type")
+
+    @resource_type.setter
+    def resource_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_type", value)
+
+
+class ConnectionResourceAppInstanceArgsDict(TypedDict):
+    display_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name of the app instance
+    """
+    logo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Image URL for the app logo
+    """
+    orn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+    """
+
+@pulumi.input_type
+class ConnectionResourceAppInstanceArgs:
+    def __init__(__self__, *,
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 logo: pulumi.Input[Optional[_builtins.str]] = None,
+                 orn: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] display_name: Display name of the app instance
+        :param pulumi.Input[_builtins.str] logo: Image URL for the app logo
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+        """
+        if display_name is not None:
+            pulumi.set(__self__, "display_name", display_name)
+        if logo is not None:
+            pulumi.set(__self__, "logo", logo)
+        if orn is not None:
+            pulumi.set(__self__, "orn", orn)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name of the app instance
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def logo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Image URL for the app logo
+        """
+        return pulumi.get(self, "logo")
+
+    @logo.setter
+    def logo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "logo", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "orn", value)
+
+
 class CustomizedSigninPageContentSecurityPolicySettingArgsDict(TypedDict):
     mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3099,6 +8027,269 @@ class CustomizedSigninPageWidgetCustomizationsArgs:
     @username_label.setter
     def username_label(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "username_label", value)
+
+
+class DelegationLinkFromArgsDict(TypedDict):
+    type: pulumi.Input[_builtins.str]
+    """
+    The type of token source.
+    """
+    app_instance_orn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+    """
+    client_orn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the OAuth 2.0 client whose tokens are accepted.
+    """
+    token_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The type of token accepted by the delegation link.
+    """
+
+@pulumi.input_type
+class DelegationLinkFromArgs:
+    def __init__(__self__, *,
+                 type: pulumi.Input[_builtins.str],
+                 app_instance_orn: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_orn: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] type: The type of token source.
+        :param pulumi.Input[_builtins.str] app_instance_orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+        :param pulumi.Input[_builtins.str] client_orn: The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the OAuth 2.0 client whose tokens are accepted.
+        :param pulumi.Input[_builtins.str] token_type: The type of token accepted by the delegation link.
+        """
+        pulumi.set(__self__, "type", type)
+        if app_instance_orn is not None:
+            pulumi.set(__self__, "app_instance_orn", app_instance_orn)
+        if client_orn is not None:
+            pulumi.set(__self__, "client_orn", client_orn)
+        if token_type is not None:
+            pulumi.set(__self__, "token_type", token_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The type of token source.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="appInstanceOrn")
+    def app_instance_orn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+        """
+        return pulumi.get(self, "app_instance_orn")
+
+    @app_instance_orn.setter
+    def app_instance_orn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "app_instance_orn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientOrn")
+    def client_orn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the OAuth 2.0 client whose tokens are accepted.
+        """
+        return pulumi.get(self, "client_orn")
+
+    @client_orn.setter
+    def client_orn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_orn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenType")
+    def token_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of token accepted by the delegation link.
+        """
+        return pulumi.get(self, "token_type")
+
+    @token_type.setter
+    def token_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token_type", value)
+
+
+class DelegationLinkToArgsDict(TypedDict):
+    resource_orn: pulumi.Input[_builtins.str]
+    """
+    The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target resource
+    """
+
+@pulumi.input_type
+class DelegationLinkToArgs:
+    def __init__(__self__, *,
+                 resource_orn: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] resource_orn: The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target resource
+        """
+        pulumi.set(__self__, "resource_orn", resource_orn)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceOrn")
+    def resource_orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target resource
+        """
+        return pulumi.get(self, "resource_orn")
+
+    @resource_orn.setter
+    def resource_orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_orn", value)
+
+
+class DevicePostureCheckRemediationSettingsArgsDict(TypedDict):
+    link: NotRequired[pulumi.Input[Optional['DevicePostureCheckRemediationSettingsLinkArgsDict']]]
+    """
+    Link
+    """
+    message: NotRequired[pulumi.Input[Optional['DevicePostureCheckRemediationSettingsMessageArgsDict']]]
+    """
+    Message
+    """
+
+@pulumi.input_type
+class DevicePostureCheckRemediationSettingsArgs:
+    def __init__(__self__, *,
+                 link: pulumi.Input[Optional['DevicePostureCheckRemediationSettingsLinkArgs']] = None,
+                 message: pulumi.Input[Optional['DevicePostureCheckRemediationSettingsMessageArgs']] = None):
+        """
+        :param pulumi.Input['DevicePostureCheckRemediationSettingsLinkArgs'] link: Link
+        :param pulumi.Input['DevicePostureCheckRemediationSettingsMessageArgs'] message: Message
+        """
+        if link is not None:
+            pulumi.set(__self__, "link", link)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> pulumi.Input[Optional['DevicePostureCheckRemediationSettingsLinkArgs']]:
+        """
+        Link
+        """
+        return pulumi.get(self, "link")
+
+    @link.setter
+    def link(self, value: pulumi.Input[Optional['DevicePostureCheckRemediationSettingsLinkArgs']]):
+        pulumi.set(self, "link", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> pulumi.Input[Optional['DevicePostureCheckRemediationSettingsMessageArgs']]:
+        """
+        Message
+        """
+        return pulumi.get(self, "message")
+
+    @message.setter
+    def message(self, value: pulumi.Input[Optional['DevicePostureCheckRemediationSettingsMessageArgs']]):
+        pulumi.set(self, "message", value)
+
+
+class DevicePostureCheckRemediationSettingsLinkArgsDict(TypedDict):
+    custom_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Custom URL for the link
+    """
+    default_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Default URL for the link.
+    """
+
+@pulumi.input_type
+class DevicePostureCheckRemediationSettingsLinkArgs:
+    def __init__(__self__, *,
+                 custom_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_url: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] custom_url: Custom URL for the link
+        :param pulumi.Input[_builtins.str] default_url: Default URL for the link.
+        """
+        if custom_url is not None:
+            pulumi.set(__self__, "custom_url", custom_url)
+        if default_url is not None:
+            pulumi.set(__self__, "default_url", default_url)
+
+    @_builtins.property
+    @pulumi.getter(name="customUrl")
+    def custom_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom URL for the link
+        """
+        return pulumi.get(self, "custom_url")
+
+    @custom_url.setter
+    def custom_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "custom_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultUrl")
+    def default_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Default URL for the link.
+        """
+        return pulumi.get(self, "default_url")
+
+    @default_url.setter
+    def default_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_url", value)
+
+
+class DevicePostureCheckRemediationSettingsMessageArgsDict(TypedDict):
+    custom_text: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Custom text for the message
+    """
+    default_i18n_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Default i18n key for the message.
+    """
+
+@pulumi.input_type
+class DevicePostureCheckRemediationSettingsMessageArgs:
+    def __init__(__self__, *,
+                 custom_text: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_i18n_key: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] custom_text: Custom text for the message
+        :param pulumi.Input[_builtins.str] default_i18n_key: Default i18n key for the message.
+        """
+        if custom_text is not None:
+            pulumi.set(__self__, "custom_text", custom_text)
+        if default_i18n_key is not None:
+            pulumi.set(__self__, "default_i18n_key", default_i18n_key)
+
+    @_builtins.property
+    @pulumi.getter(name="customText")
+    def custom_text(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom text for the message
+        """
+        return pulumi.get(self, "custom_text")
+
+    @custom_text.setter
+    def custom_text(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "custom_text", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultI18nKey")
+    def default_i18n_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Default i18n key for the message.
+        """
+        return pulumi.get(self, "default_i18n_key")
+
+    @default_i18n_key.setter
+    def default_i18n_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_i18n_key", value)
 
 
 class DomainDnsRecordArgsDict(TypedDict):
@@ -4963,65 +10154,945 @@ class LogStreamSettingsArgs:
         pulumi.set(self, "token", value)
 
 
-class PolicyRuleProfileEnrollmentProfileAttributeArgsDict(TypedDict):
-    label: pulumi.Input[_builtins.str]
+class McpServerMetadataArgsDict(TypedDict):
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    A display-friendly label for this property
+    Description of the MCP server.
     """
-    name: pulumi.Input[_builtins.str]
+    display_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of a User Profile property
+    Human-readable display name for the MCP server.
     """
-    required: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    scopes_supporteds: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Indicates if this property is required for enrollment
+    OAuth scopes supported by the MCP server.
     """
 
 @pulumi.input_type
-class PolicyRuleProfileEnrollmentProfileAttributeArgs:
+class McpServerMetadataArgs:
     def __init__(__self__, *,
-                 label: pulumi.Input[_builtins.str],
-                 name: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes_supporteds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] description: Description of the MCP server.
+        :param pulumi.Input[_builtins.str] display_name: Human-readable display name for the MCP server.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes_supporteds: OAuth scopes supported by the MCP server.
+        """
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if display_name is not None:
+            pulumi.set(__self__, "display_name", display_name)
+        if scopes_supporteds is not None:
+            pulumi.set(__self__, "scopes_supporteds", scopes_supporteds)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Description of the MCP server.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Human-readable display name for the MCP server.
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="scopesSupporteds")
+    def scopes_supporteds(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        OAuth scopes supported by the MCP server.
+        """
+        return pulumi.get(self, "scopes_supporteds")
+
+    @scopes_supporteds.setter
+    def scopes_supporteds(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "scopes_supporteds", value)
+
+
+class McpServerOauthClientArgsDict(TypedDict):
+    client_id: pulumi.Input[_builtins.str]
+    """
+    The OAuth client ID that Okta uses when issuing downstream tokens for this MCP server.
+    """
+    connection_count: pulumi.Input[_builtins.int]
+    """
+    Number of resource connections defined on the MCP server's client identity.
+    """
+    grant_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    OAuth 2.0 grant types for the client identity.
+    """
+    orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client identity.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Status of the MCP server's client identity.
+    """
+    token_endpoint_auth_method: pulumi.Input[_builtins.str]
+    """
+    The client authentication method that the MCP server uses at the Okta token endpoint.
+    """
+
+@pulumi.input_type
+class McpServerOauthClientArgs:
+    def __init__(__self__, *,
+                 client_id: pulumi.Input[_builtins.str],
+                 connection_count: pulumi.Input[_builtins.int],
+                 grant_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 orn: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_method: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] client_id: The OAuth client ID that Okta uses when issuing downstream tokens for this MCP server.
+        :param pulumi.Input[_builtins.int] connection_count: Number of resource connections defined on the MCP server's client identity.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types: OAuth 2.0 grant types for the client identity.
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client identity.
+        :param pulumi.Input[_builtins.str] status: Status of the MCP server's client identity.
+        :param pulumi.Input[_builtins.str] token_endpoint_auth_method: The client authentication method that the MCP server uses at the Okta token endpoint.
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "connection_count", connection_count)
+        pulumi.set(__self__, "grant_types", grant_types)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "token_endpoint_auth_method", token_endpoint_auth_method)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The OAuth client ID that Okta uses when issuing downstream tokens for this MCP server.
+        """
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionCount")
+    def connection_count(self) -> pulumi.Input[_builtins.int]:
+        """
+        Number of resource connections defined on the MCP server's client identity.
+        """
+        return pulumi.get(self, "connection_count")
+
+    @connection_count.setter
+    def connection_count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "connection_count", value)
+
+    @_builtins.property
+    @pulumi.getter(name="grantTypes")
+    def grant_types(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        OAuth 2.0 grant types for the client identity.
+        """
+        return pulumi.get(self, "grant_types")
+
+    @grant_types.setter
+    def grant_types(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "grant_types", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client identity.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Status of the MCP server's client identity.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethod")
+    def token_endpoint_auth_method(self) -> pulumi.Input[_builtins.str]:
+        """
+        The client authentication method that the MCP server uses at the Okta token endpoint.
+        """
+        return pulumi.get(self, "token_endpoint_auth_method")
+
+    @token_endpoint_auth_method.setter
+    def token_endpoint_auth_method(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint_auth_method", value)
+
+
+class McpServerOrgConfigPropertyValueArgsDict(TypedDict):
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Name of the org-configured property, as defined by the OIN catalog entry.
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Value for the org-configured property.
+    """
+
+@pulumi.input_type
+class McpServerOrgConfigPropertyValueArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Name of the org-configured property, as defined by the OIN catalog entry.
+        :param pulumi.Input[_builtins.str] value: Value for the org-configured property.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the org-configured property, as defined by the OIN catalog entry.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Value for the org-configured property.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class McpServersAuthorizationServerAuthorizationServerArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    issuer: pulumi.Input[_builtins.str]
+    metadata: pulumi.Input['McpServersAuthorizationServerAuthorizationServerMetadataArgsDict']
+    orn: pulumi.Input[_builtins.str]
+    status: pulumi.Input[_builtins.str]
+    subject_mapping_expression: pulumi.Input[_builtins.str]
+    type: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class McpServersAuthorizationServerAuthorizationServerArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 issuer: pulumi.Input[_builtins.str],
+                 metadata: pulumi.Input['McpServersAuthorizationServerAuthorizationServerMetadataArgs'],
+                 orn: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 subject_mapping_expression: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "issuer", issuer)
+        pulumi.set(__self__, "metadata", metadata)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "subject_mapping_expression", subject_mapping_expression)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def issuer(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "issuer")
+
+    @issuer.setter
+    def issuer(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "issuer", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> pulumi.Input['McpServersAuthorizationServerAuthorizationServerMetadataArgs']:
+        return pulumi.get(self, "metadata")
+
+    @metadata.setter
+    def metadata(self, value: pulumi.Input['McpServersAuthorizationServerAuthorizationServerMetadataArgs']):
+        pulumi.set(self, "metadata", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subjectMappingExpression")
+    def subject_mapping_expression(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "subject_mapping_expression")
+
+    @subject_mapping_expression.setter
+    def subject_mapping_expression(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "subject_mapping_expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class McpServersAuthorizationServerAuthorizationServerMetadataArgsDict(TypedDict):
+    authorization_endpoint: pulumi.Input[_builtins.str]
+    grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    registration_endpoint: pulumi.Input[_builtins.str]
+    token_endpoint: pulumi.Input[_builtins.str]
+    token_endpoint_auth_method: pulumi.Input[_builtins.str]
+    token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+
+@pulumi.input_type
+class McpServersAuthorizationServerAuthorizationServerMetadataArgs:
+    def __init__(__self__, *,
+                 authorization_endpoint: pulumi.Input[_builtins.str],
+                 grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 registration_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_method: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(__self__, "authorization_endpoint", authorization_endpoint)
+        pulumi.set(__self__, "grant_types_supporteds", grant_types_supporteds)
+        pulumi.set(__self__, "identity_chaining_requested_token_types_supporteds", identity_chaining_requested_token_types_supporteds)
+        pulumi.set(__self__, "protocol_supporteds", protocol_supporteds)
+        pulumi.set(__self__, "registration_endpoint", registration_endpoint)
+        pulumi.set(__self__, "token_endpoint", token_endpoint)
+        pulumi.set(__self__, "token_endpoint_auth_method", token_endpoint_auth_method)
+        pulumi.set(__self__, "token_endpoint_auth_methods_supporteds", token_endpoint_auth_methods_supporteds)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationEndpoint")
+    def authorization_endpoint(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "authorization_endpoint")
+
+    @authorization_endpoint.setter
+    def authorization_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "authorization_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="grantTypesSupporteds")
+    def grant_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "grant_types_supporteds")
+
+    @grant_types_supporteds.setter
+    def grant_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "grant_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="identityChainingRequestedTokenTypesSupporteds")
+    def identity_chaining_requested_token_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "identity_chaining_requested_token_types_supporteds")
+
+    @identity_chaining_requested_token_types_supporteds.setter
+    def identity_chaining_requested_token_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "identity_chaining_requested_token_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="protocolSupporteds")
+    def protocol_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "protocol_supporteds")
+
+    @protocol_supporteds.setter
+    def protocol_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "protocol_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registrationEndpoint")
+    def registration_endpoint(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "registration_endpoint")
+
+    @registration_endpoint.setter
+    def registration_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "registration_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpoint")
+    def token_endpoint(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "token_endpoint")
+
+    @token_endpoint.setter
+    def token_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethod")
+    def token_endpoint_auth_method(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "token_endpoint_auth_method")
+
+    @token_endpoint_auth_method.setter
+    def token_endpoint_auth_method(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint_auth_method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethodsSupporteds")
+    def token_endpoint_auth_methods_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "token_endpoint_auth_methods_supporteds")
+
+    @token_endpoint_auth_methods_supporteds.setter
+    def token_endpoint_auth_methods_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "token_endpoint_auth_methods_supporteds", value)
+
+
+class McpServersAuthorizationServerProtocolConfigurationsArgsDict(TypedDict):
+    identity_assertion: NotRequired[pulumi.Input[Optional['McpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgsDict']]]
+    """
+    Configuration of the `IDENTITY_ASSERTION` protocol (cross-app access) for this authorization server on this MCP server
+    """
+    sts: NotRequired[pulumi.Input[Optional['McpServersAuthorizationServerProtocolConfigurationsStsArgsDict']]]
+    """
+    Configuration of the `STS` protocol for this authorization server on this MCP server
+    """
+
+@pulumi.input_type
+class McpServersAuthorizationServerProtocolConfigurationsArgs:
+    def __init__(__self__, *,
+                 identity_assertion: pulumi.Input[Optional['McpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgs']] = None,
+                 sts: pulumi.Input[Optional['McpServersAuthorizationServerProtocolConfigurationsStsArgs']] = None):
+        """
+        :param pulumi.Input['McpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgs'] identity_assertion: Configuration of the `IDENTITY_ASSERTION` protocol (cross-app access) for this authorization server on this MCP server
+        :param pulumi.Input['McpServersAuthorizationServerProtocolConfigurationsStsArgs'] sts: Configuration of the `STS` protocol for this authorization server on this MCP server
+        """
+        if identity_assertion is not None:
+            pulumi.set(__self__, "identity_assertion", identity_assertion)
+        if sts is not None:
+            pulumi.set(__self__, "sts", sts)
+
+    @_builtins.property
+    @pulumi.getter(name="identityAssertion")
+    def identity_assertion(self) -> pulumi.Input[Optional['McpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgs']]:
+        """
+        Configuration of the `IDENTITY_ASSERTION` protocol (cross-app access) for this authorization server on this MCP server
+        """
+        return pulumi.get(self, "identity_assertion")
+
+    @identity_assertion.setter
+    def identity_assertion(self, value: pulumi.Input[Optional['McpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgs']]):
+        pulumi.set(self, "identity_assertion", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def sts(self) -> pulumi.Input[Optional['McpServersAuthorizationServerProtocolConfigurationsStsArgs']]:
+        """
+        Configuration of the `STS` protocol for this authorization server on this MCP server
+        """
+        return pulumi.get(self, "sts")
+
+    @sts.setter
+    def sts(self, value: pulumi.Input[Optional['McpServersAuthorizationServerProtocolConfigurationsStsArgs']]):
+        pulumi.set(self, "sts", value)
+
+
+class McpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgsDict(TypedDict):
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether `IDENTITY_ASSERTION` is enabled for this authorization server on this MCP server
+    """
+    tenant_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Identifier of the tenant at the authorization server for this MCP server (for example, a Slack workspace ID).
+    """
+
+@pulumi.input_type
+class McpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 tenant_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enabled: Whether `IDENTITY_ASSERTION` is enabled for this authorization server on this MCP server
+        :param pulumi.Input[_builtins.str] tenant_id: Identifier of the tenant at the authorization server for this MCP server (for example, a Slack workspace ID).
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if tenant_id is not None:
+            pulumi.set(__self__, "tenant_id", tenant_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether `IDENTITY_ASSERTION` is enabled for this authorization server on this MCP server
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tenantId")
+    def tenant_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Identifier of the tenant at the authorization server for this MCP server (for example, a Slack workspace ID).
+        """
+        return pulumi.get(self, "tenant_id")
+
+    @tenant_id.setter
+    def tenant_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "tenant_id", value)
+
+
+class McpServersAuthorizationServerProtocolConfigurationsStsArgsDict(TypedDict):
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether `STS` is enabled for this authorization server on this MCP server
+    """
+
+@pulumi.input_type
+class McpServersAuthorizationServerProtocolConfigurationsStsArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enabled: Whether `STS` is enabled for this authorization server on this MCP server
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether `STS` is enabled for this authorization server on this MCP server
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+
+class PolicyRuleProfileEnrollmentActionsArgsDict(TypedDict):
+    profile_enrollment: NotRequired[pulumi.Input[Optional['PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgsDict']]]
+    """
+    The rule's profile enrollment settings
+    """
+
+@pulumi.input_type
+class PolicyRuleProfileEnrollmentActionsArgs:
+    def __init__(__self__, *,
+                 profile_enrollment: pulumi.Input[Optional['PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgs']] = None):
+        """
+        :param pulumi.Input['PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgs'] profile_enrollment: The rule's profile enrollment settings
+        """
+        if profile_enrollment is not None:
+            pulumi.set(__self__, "profile_enrollment", profile_enrollment)
+
+    @_builtins.property
+    @pulumi.getter(name="profileEnrollment")
+    def profile_enrollment(self) -> pulumi.Input[Optional['PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgs']]:
+        """
+        The rule's profile enrollment settings
+        """
+        return pulumi.get(self, "profile_enrollment")
+
+    @profile_enrollment.setter
+    def profile_enrollment(self, value: pulumi.Input[Optional['PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgs']]):
+        pulumi.set(self, "profile_enrollment", value)
+
+
+class PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgsDict(TypedDict):
+    access: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Indicates if the user profile is granted access  > **Note:** You can't set the `access` property to `DENY` after you create the policy
+    """
+    activation_requirements: NotRequired[pulumi.Input[Optional['PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgsDict']]]
+    """
+    Activation requirements for new users. Contains a single Boolean property that indicates whether `email_verification` should occur (`true`) or not (`false`, default)
+    """
+    allowed_identifiers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    A list of profile attributes the user can use to identify themselves, for example `["login"]`.
+    """
+    enroll_authenticator_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Additional authenticator fields that can be used on the first page of user registration.
+    """
+    pre_registration_inline_hooks: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgsDict']]]]]
+    """
+    At most one pre-registration inline hook to invoke during registration.
+    """
+    profile_attributes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgsDict']]]]]
+    """
+    A list of attributes to prompt the user for during registration or progressive profiling.
+    """
+    progressive_profiling_action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Progressive profile enrollment helps evaluate the user profile policy at every user login.
+    """
+    target_group_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    (Optional, max 1 entry) The `id` of a group that new users are added to.
+    """
+    ui_schema_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Value created by the backend.
+    """
+    unknown_user_action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Which action should be taken if this user is new
+    """
+
+@pulumi.input_type
+class PolicyRuleProfileEnrollmentActionsProfileEnrollmentArgs:
+    def __init__(__self__, *,
+                 access: pulumi.Input[Optional[_builtins.str]] = None,
+                 activation_requirements: pulumi.Input[Optional['PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgs']] = None,
+                 allowed_identifiers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enroll_authenticator_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 pre_registration_inline_hooks: pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgs']]]] = None,
+                 profile_attributes: pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs']]]] = None,
+                 progressive_profiling_action: pulumi.Input[Optional[_builtins.str]] = None,
+                 target_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 ui_schema_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 unknown_user_action: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] access: Indicates if the user profile is granted access  > **Note:** You can't set the `access` property to `DENY` after you create the policy
+        :param pulumi.Input['PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgs'] activation_requirements: Activation requirements for new users. Contains a single Boolean property that indicates whether `email_verification` should occur (`true`) or not (`false`, default)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_identifiers: A list of profile attributes the user can use to identify themselves, for example `["login"]`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enroll_authenticator_types: Additional authenticator fields that can be used on the first page of user registration.
+        :param pulumi.Input[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgs']]] pre_registration_inline_hooks: At most one pre-registration inline hook to invoke during registration.
+        :param pulumi.Input[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs']]] profile_attributes: A list of attributes to prompt the user for during registration or progressive profiling.
+        :param pulumi.Input[_builtins.str] progressive_profiling_action: Progressive profile enrollment helps evaluate the user profile policy at every user login.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] target_group_ids: (Optional, max 1 entry) The `id` of a group that new users are added to.
+        :param pulumi.Input[_builtins.str] ui_schema_id: Value created by the backend.
+        :param pulumi.Input[_builtins.str] unknown_user_action: Which action should be taken if this user is new
+        """
+        if access is not None:
+            pulumi.set(__self__, "access", access)
+        if activation_requirements is not None:
+            pulumi.set(__self__, "activation_requirements", activation_requirements)
+        if allowed_identifiers is not None:
+            pulumi.set(__self__, "allowed_identifiers", allowed_identifiers)
+        if enroll_authenticator_types is not None:
+            pulumi.set(__self__, "enroll_authenticator_types", enroll_authenticator_types)
+        if pre_registration_inline_hooks is not None:
+            pulumi.set(__self__, "pre_registration_inline_hooks", pre_registration_inline_hooks)
+        if profile_attributes is not None:
+            pulumi.set(__self__, "profile_attributes", profile_attributes)
+        if progressive_profiling_action is not None:
+            pulumi.set(__self__, "progressive_profiling_action", progressive_profiling_action)
+        if target_group_ids is not None:
+            pulumi.set(__self__, "target_group_ids", target_group_ids)
+        if ui_schema_id is not None:
+            pulumi.set(__self__, "ui_schema_id", ui_schema_id)
+        if unknown_user_action is not None:
+            pulumi.set(__self__, "unknown_user_action", unknown_user_action)
+
+    @_builtins.property
+    @pulumi.getter
+    def access(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Indicates if the user profile is granted access  > **Note:** You can't set the `access` property to `DENY` after you create the policy
+        """
+        return pulumi.get(self, "access")
+
+    @access.setter
+    def access(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "access", value)
+
+    @_builtins.property
+    @pulumi.getter(name="activationRequirements")
+    def activation_requirements(self) -> pulumi.Input[Optional['PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgs']]:
+        """
+        Activation requirements for new users. Contains a single Boolean property that indicates whether `email_verification` should occur (`true`) or not (`false`, default)
+        """
+        return pulumi.get(self, "activation_requirements")
+
+    @activation_requirements.setter
+    def activation_requirements(self, value: pulumi.Input[Optional['PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgs']]):
+        pulumi.set(self, "activation_requirements", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedIdentifiers")
+    def allowed_identifiers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        A list of profile attributes the user can use to identify themselves, for example `["login"]`.
+        """
+        return pulumi.get(self, "allowed_identifiers")
+
+    @allowed_identifiers.setter
+    def allowed_identifiers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_identifiers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enrollAuthenticatorTypes")
+    def enroll_authenticator_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Additional authenticator fields that can be used on the first page of user registration.
+        """
+        return pulumi.get(self, "enroll_authenticator_types")
+
+    @enroll_authenticator_types.setter
+    def enroll_authenticator_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "enroll_authenticator_types", value)
+
+    @_builtins.property
+    @pulumi.getter(name="preRegistrationInlineHooks")
+    def pre_registration_inline_hooks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgs']]]]:
+        """
+        At most one pre-registration inline hook to invoke during registration.
+        """
+        return pulumi.get(self, "pre_registration_inline_hooks")
+
+    @pre_registration_inline_hooks.setter
+    def pre_registration_inline_hooks(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgs']]]]):
+        pulumi.set(self, "pre_registration_inline_hooks", value)
+
+    @_builtins.property
+    @pulumi.getter(name="profileAttributes")
+    def profile_attributes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs']]]]:
+        """
+        A list of attributes to prompt the user for during registration or progressive profiling.
+        """
+        return pulumi.get(self, "profile_attributes")
+
+    @profile_attributes.setter
+    def profile_attributes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs']]]]):
+        pulumi.set(self, "profile_attributes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="progressiveProfilingAction")
+    def progressive_profiling_action(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Progressive profile enrollment helps evaluate the user profile policy at every user login.
+        """
+        return pulumi.get(self, "progressive_profiling_action")
+
+    @progressive_profiling_action.setter
+    def progressive_profiling_action(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "progressive_profiling_action", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetGroupIds")
+    def target_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Optional, max 1 entry) The `id` of a group that new users are added to.
+        """
+        return pulumi.get(self, "target_group_ids")
+
+    @target_group_ids.setter
+    def target_group_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "target_group_ids", value)
+
+    @_builtins.property
+    @pulumi.getter(name="uiSchemaId")
+    def ui_schema_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Value created by the backend.
+        """
+        return pulumi.get(self, "ui_schema_id")
+
+    @ui_schema_id.setter
+    def ui_schema_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ui_schema_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="unknownUserAction")
+    def unknown_user_action(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Which action should be taken if this user is new
+        """
+        return pulumi.get(self, "unknown_user_action")
+
+    @unknown_user_action.setter
+    def unknown_user_action(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "unknown_user_action", value)
+
+
+class PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgsDict(TypedDict):
+    email_verification: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether email verification must happen before access is granted.
+    """
+
+@pulumi.input_type
+class PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirementsArgs:
+    def __init__(__self__, *,
+                 email_verification: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] email_verification: Indicates whether email verification must happen before access is granted.
+        """
+        if email_verification is not None:
+            pulumi.set(__self__, "email_verification", email_verification)
+
+    @_builtins.property
+    @pulumi.getter(name="emailVerification")
+    def email_verification(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether email verification must happen before access is granted.
+        """
+        return pulumi.get(self, "email_verification")
+
+    @email_verification.setter
+    def email_verification(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "email_verification", value)
+
+
+class PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgsDict(TypedDict):
+    inline_hook_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The `id` of the pre-registration inline hook.
+    """
+    scopes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Specifies the use cases when the configured pre-registration inline hook is invoked. Valid values are: `SELF_SERVICE_REGISTRATION`, `PROGRESSIVE_PROFILING`.
+    """
+
+@pulumi.input_type
+class PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHookArgs:
+    def __init__(__self__, *,
+                 inline_hook_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] inline_hook_id: The `id` of the pre-registration inline hook.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: Specifies the use cases when the configured pre-registration inline hook is invoked. Valid values are: `SELF_SERVICE_REGISTRATION`, `PROGRESSIVE_PROFILING`.
+        """
+        if inline_hook_id is not None:
+            pulumi.set(__self__, "inline_hook_id", inline_hook_id)
+        if scopes is not None:
+            pulumi.set(__self__, "scopes", scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="inlineHookId")
+    def inline_hook_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The `id` of the pre-registration inline hook.
+        """
+        return pulumi.get(self, "inline_hook_id")
+
+    @inline_hook_id.setter
+    def inline_hook_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "inline_hook_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Specifies the use cases when the configured pre-registration inline hook is invoked. Valid values are: `SELF_SERVICE_REGISTRATION`, `PROGRESSIVE_PROFILING`.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "scopes", value)
+
+
+class PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgsDict(TypedDict):
+    label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A display-friendly label for this property
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of a user profile property.
+    """
+    required: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    (Optional, default `FALSE`) Indicates if this property is required for enrollment
+    """
+
+@pulumi.input_type
+class PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttributeArgs:
+    def __init__(__self__, *,
+                 label: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
                  required: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] label: A display-friendly label for this property
-        :param pulumi.Input[_builtins.str] name: The name of a User Profile property
-        :param pulumi.Input[_builtins.bool] required: Indicates if this property is required for enrollment
+        :param pulumi.Input[_builtins.str] name: The name of a user profile property.
+        :param pulumi.Input[_builtins.bool] required: (Optional, default `FALSE`) Indicates if this property is required for enrollment
         """
-        pulumi.set(__self__, "label", label)
-        pulumi.set(__self__, "name", name)
+        if label is not None:
+            pulumi.set(__self__, "label", label)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
         if required is not None:
             pulumi.set(__self__, "required", required)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> pulumi.Input[_builtins.str]:
+    def label(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A display-friendly label for this property
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: pulumi.Input[_builtins.str]):
+    def label(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of a User Profile property
+        The name of a user profile property.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
     def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates if this property is required for enrollment
+        (Optional, default `FALSE`) Indicates if this property is required for enrollment
         """
         return pulumi.get(self, "required")
 
@@ -7446,6 +13517,2241 @@ class UserSchemaPropertyOneOfArgs:
         pulumi.set(self, "title", value)
 
 
+class GetA2aServersAuthorizationServerAuthorizationServerArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the authorization server was created.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier for the authorization server.
+    """
+    issuer: pulumi.Input[_builtins.str]
+    """
+    OAuth 2.0 issuer of the authorization server.
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the authorization server was last updated.
+    """
+    orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Current status of the authorization server in its lifecycle.
+    """
+    subject_mapping_expression: pulumi.Input[_builtins.str]
+    """
+    Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    How the authorization server's metadata is sourced.
+    """
+    metadata: NotRequired[pulumi.Input[Optional['GetA2aServersAuthorizationServerAuthorizationServerMetadataArgsDict']]]
+    """
+    Metadata about the authorization server. See below.
+    """
+
+@pulumi.input_type
+class GetA2aServersAuthorizationServerAuthorizationServerArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 issuer: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 orn: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 subject_mapping_expression: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 metadata: pulumi.Input[Optional['GetA2aServersAuthorizationServerAuthorizationServerMetadataArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] created: Timestamp when the authorization server was created.
+        :param pulumi.Input[_builtins.str] id: Unique identifier for the authorization server.
+        :param pulumi.Input[_builtins.str] issuer: OAuth 2.0 issuer of the authorization server.
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the authorization server was last updated.
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+        :param pulumi.Input[_builtins.str] status: Current status of the authorization server in its lifecycle.
+        :param pulumi.Input[_builtins.str] subject_mapping_expression: Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+        :param pulumi.Input[_builtins.str] type: How the authorization server's metadata is sourced.
+        :param pulumi.Input['GetA2aServersAuthorizationServerAuthorizationServerMetadataArgs'] metadata: Metadata about the authorization server. See below.
+        """
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "issuer", issuer)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "subject_mapping_expression", subject_mapping_expression)
+        pulumi.set(__self__, "type", type)
+        if metadata is not None:
+            pulumi.set(__self__, "metadata", metadata)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the authorization server was created.
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier for the authorization server.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def issuer(self) -> pulumi.Input[_builtins.str]:
+        """
+        OAuth 2.0 issuer of the authorization server.
+        """
+        return pulumi.get(self, "issuer")
+
+    @issuer.setter
+    def issuer(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "issuer", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the authorization server was last updated.
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Current status of the authorization server in its lifecycle.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subjectMappingExpression")
+    def subject_mapping_expression(self) -> pulumi.Input[_builtins.str]:
+        """
+        Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+        """
+        return pulumi.get(self, "subject_mapping_expression")
+
+    @subject_mapping_expression.setter
+    def subject_mapping_expression(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "subject_mapping_expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        How the authorization server's metadata is sourced.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> pulumi.Input[Optional['GetA2aServersAuthorizationServerAuthorizationServerMetadataArgs']]:
+        """
+        Metadata about the authorization server. See below.
+        """
+        return pulumi.get(self, "metadata")
+
+    @metadata.setter
+    def metadata(self, value: pulumi.Input[Optional['GetA2aServersAuthorizationServerAuthorizationServerMetadataArgs']]):
+        pulumi.set(self, "metadata", value)
+
+
+class GetA2aServersAuthorizationServerAuthorizationServerMetadataArgsDict(TypedDict):
+    authorization_endpoint: pulumi.Input[_builtins.str]
+    """
+    URL of the authorization endpoint.
+    """
+    grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    OAuth 2.0 grant types supported by the authorization server.
+    """
+    identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Token types supported for identity chaining requested tokens.
+    """
+    protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+    """
+    registration_endpoint: pulumi.Input[_builtins.str]
+    """
+    URL of the OAuth 2.0 dynamic client registration endpoint.
+    """
+    token_endpoint: pulumi.Input[_builtins.str]
+    """
+    URL of the token endpoint.
+    """
+    token_endpoint_auth_method: pulumi.Input[_builtins.str]
+    """
+    The client authentication method used when presenting tokens to the authorization server's token endpoint.
+    """
+    token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Client authentication methods supported by the token endpoint.
+    """
+
+@pulumi.input_type
+class GetA2aServersAuthorizationServerAuthorizationServerMetadataArgs:
+    def __init__(__self__, *,
+                 authorization_endpoint: pulumi.Input[_builtins.str],
+                 grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 registration_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_method: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[_builtins.str] authorization_endpoint: URL of the authorization endpoint.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types_supporteds: OAuth 2.0 grant types supported by the authorization server.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] identity_chaining_requested_token_types_supporteds: Token types supported for identity chaining requested tokens.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] protocol_supporteds: The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+        :param pulumi.Input[_builtins.str] registration_endpoint: URL of the OAuth 2.0 dynamic client registration endpoint.
+        :param pulumi.Input[_builtins.str] token_endpoint: URL of the token endpoint.
+        :param pulumi.Input[_builtins.str] token_endpoint_auth_method: The client authentication method used when presenting tokens to the authorization server's token endpoint.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] token_endpoint_auth_methods_supporteds: Client authentication methods supported by the token endpoint.
+        """
+        pulumi.set(__self__, "authorization_endpoint", authorization_endpoint)
+        pulumi.set(__self__, "grant_types_supporteds", grant_types_supporteds)
+        pulumi.set(__self__, "identity_chaining_requested_token_types_supporteds", identity_chaining_requested_token_types_supporteds)
+        pulumi.set(__self__, "protocol_supporteds", protocol_supporteds)
+        pulumi.set(__self__, "registration_endpoint", registration_endpoint)
+        pulumi.set(__self__, "token_endpoint", token_endpoint)
+        pulumi.set(__self__, "token_endpoint_auth_method", token_endpoint_auth_method)
+        pulumi.set(__self__, "token_endpoint_auth_methods_supporteds", token_endpoint_auth_methods_supporteds)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationEndpoint")
+    def authorization_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        URL of the authorization endpoint.
+        """
+        return pulumi.get(self, "authorization_endpoint")
+
+    @authorization_endpoint.setter
+    def authorization_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "authorization_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="grantTypesSupporteds")
+    def grant_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        OAuth 2.0 grant types supported by the authorization server.
+        """
+        return pulumi.get(self, "grant_types_supporteds")
+
+    @grant_types_supporteds.setter
+    def grant_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "grant_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="identityChainingRequestedTokenTypesSupporteds")
+    def identity_chaining_requested_token_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Token types supported for identity chaining requested tokens.
+        """
+        return pulumi.get(self, "identity_chaining_requested_token_types_supporteds")
+
+    @identity_chaining_requested_token_types_supporteds.setter
+    def identity_chaining_requested_token_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "identity_chaining_requested_token_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="protocolSupporteds")
+    def protocol_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+        """
+        return pulumi.get(self, "protocol_supporteds")
+
+    @protocol_supporteds.setter
+    def protocol_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "protocol_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registrationEndpoint")
+    def registration_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        URL of the OAuth 2.0 dynamic client registration endpoint.
+        """
+        return pulumi.get(self, "registration_endpoint")
+
+    @registration_endpoint.setter
+    def registration_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "registration_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpoint")
+    def token_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        URL of the token endpoint.
+        """
+        return pulumi.get(self, "token_endpoint")
+
+    @token_endpoint.setter
+    def token_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethod")
+    def token_endpoint_auth_method(self) -> pulumi.Input[_builtins.str]:
+        """
+        The client authentication method used when presenting tokens to the authorization server's token endpoint.
+        """
+        return pulumi.get(self, "token_endpoint_auth_method")
+
+    @token_endpoint_auth_method.setter
+    def token_endpoint_auth_method(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint_auth_method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethodsSupporteds")
+    def token_endpoint_auth_methods_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Client authentication methods supported by the token endpoint.
+        """
+        return pulumi.get(self, "token_endpoint_auth_methods_supporteds")
+
+    @token_endpoint_auth_methods_supporteds.setter
+    def token_endpoint_auth_methods_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "token_endpoint_auth_methods_supporteds", value)
+
+
+class GetA2aServersAuthorizationServersItemArgsDict(TypedDict):
+    authorization_server: pulumi.Input['GetA2aServersAuthorizationServersItemAuthorizationServerArgsDict']
+    """
+    The linked authorization server.
+    """
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the authorization server was linked to the A2A server.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Position of the link in the list. A link has no ID of its own; use `authorization_server.id` to identify it.
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the link was last updated.
+    """
+
+@pulumi.input_type
+class GetA2aServersAuthorizationServersItemArgs:
+    def __init__(__self__, *,
+                 authorization_server: pulumi.Input['GetA2aServersAuthorizationServersItemAuthorizationServerArgs'],
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input['GetA2aServersAuthorizationServersItemAuthorizationServerArgs'] authorization_server: The linked authorization server.
+        :param pulumi.Input[_builtins.str] created: Timestamp when the authorization server was linked to the A2A server.
+        :param pulumi.Input[_builtins.str] id: Position of the link in the list. A link has no ID of its own; use `authorization_server.id` to identify it.
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the link was last updated.
+        """
+        pulumi.set(__self__, "authorization_server", authorization_server)
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationServer")
+    def authorization_server(self) -> pulumi.Input['GetA2aServersAuthorizationServersItemAuthorizationServerArgs']:
+        """
+        The linked authorization server.
+        """
+        return pulumi.get(self, "authorization_server")
+
+    @authorization_server.setter
+    def authorization_server(self, value: pulumi.Input['GetA2aServersAuthorizationServersItemAuthorizationServerArgs']):
+        pulumi.set(self, "authorization_server", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the authorization server was linked to the A2A server.
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Position of the link in the list. A link has no ID of its own; use `authorization_server.id` to identify it.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the link was last updated.
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+
+class GetA2aServersAuthorizationServersItemAuthorizationServerArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the authorization server was created.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier for the authorization server.
+    """
+    issuer: pulumi.Input[_builtins.str]
+    """
+    OAuth 2.0 issuer of the authorization server.
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the authorization server was last updated.
+    """
+    metadata: pulumi.Input['GetA2aServersAuthorizationServersItemAuthorizationServerMetadataArgsDict']
+    """
+    Metadata about the authorization server. .
+    """
+    orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Current status of the authorization server in its lifecycle.
+    """
+    subject_mapping_expression: pulumi.Input[_builtins.str]
+    """
+    Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    How the authorization server's metadata is sourced.
+    """
+
+@pulumi.input_type
+class GetA2aServersAuthorizationServersItemAuthorizationServerArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 issuer: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 metadata: pulumi.Input['GetA2aServersAuthorizationServersItemAuthorizationServerMetadataArgs'],
+                 orn: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 subject_mapping_expression: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] created: Timestamp when the authorization server was created.
+        :param pulumi.Input[_builtins.str] id: Unique identifier for the authorization server.
+        :param pulumi.Input[_builtins.str] issuer: OAuth 2.0 issuer of the authorization server.
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the authorization server was last updated.
+        :param pulumi.Input['GetA2aServersAuthorizationServersItemAuthorizationServerMetadataArgs'] metadata: Metadata about the authorization server. .
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+        :param pulumi.Input[_builtins.str] status: Current status of the authorization server in its lifecycle.
+        :param pulumi.Input[_builtins.str] subject_mapping_expression: Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+        :param pulumi.Input[_builtins.str] type: How the authorization server's metadata is sourced.
+        """
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "issuer", issuer)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "metadata", metadata)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "subject_mapping_expression", subject_mapping_expression)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the authorization server was created.
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier for the authorization server.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def issuer(self) -> pulumi.Input[_builtins.str]:
+        """
+        OAuth 2.0 issuer of the authorization server.
+        """
+        return pulumi.get(self, "issuer")
+
+    @issuer.setter
+    def issuer(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "issuer", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the authorization server was last updated.
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> pulumi.Input['GetA2aServersAuthorizationServersItemAuthorizationServerMetadataArgs']:
+        """
+        Metadata about the authorization server. .
+        """
+        return pulumi.get(self, "metadata")
+
+    @metadata.setter
+    def metadata(self, value: pulumi.Input['GetA2aServersAuthorizationServersItemAuthorizationServerMetadataArgs']):
+        pulumi.set(self, "metadata", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Current status of the authorization server in its lifecycle.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subjectMappingExpression")
+    def subject_mapping_expression(self) -> pulumi.Input[_builtins.str]:
+        """
+        Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+        """
+        return pulumi.get(self, "subject_mapping_expression")
+
+    @subject_mapping_expression.setter
+    def subject_mapping_expression(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "subject_mapping_expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        How the authorization server's metadata is sourced.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class GetA2aServersAuthorizationServersItemAuthorizationServerMetadataArgsDict(TypedDict):
+    authorization_endpoint: pulumi.Input[_builtins.str]
+    """
+    URL of the authorization endpoint.
+    """
+    grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    OAuth 2.0 grant types supported by the authorization server.
+    """
+    identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Token types supported for identity chaining requested tokens.
+    """
+    protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+    """
+    registration_endpoint: pulumi.Input[_builtins.str]
+    """
+    URL of the OAuth 2.0 dynamic client registration endpoint.
+    """
+    token_endpoint: pulumi.Input[_builtins.str]
+    """
+    URL of the token endpoint.
+    """
+    token_endpoint_auth_method: pulumi.Input[_builtins.str]
+    """
+    The client authentication method used when presenting tokens to the authorization server's token endpoint.
+    """
+    token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Client authentication methods supported by the token endpoint.
+    """
+
+@pulumi.input_type
+class GetA2aServersAuthorizationServersItemAuthorizationServerMetadataArgs:
+    def __init__(__self__, *,
+                 authorization_endpoint: pulumi.Input[_builtins.str],
+                 grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 registration_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_method: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[_builtins.str] authorization_endpoint: URL of the authorization endpoint.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types_supporteds: OAuth 2.0 grant types supported by the authorization server.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] identity_chaining_requested_token_types_supporteds: Token types supported for identity chaining requested tokens.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] protocol_supporteds: The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+        :param pulumi.Input[_builtins.str] registration_endpoint: URL of the OAuth 2.0 dynamic client registration endpoint.
+        :param pulumi.Input[_builtins.str] token_endpoint: URL of the token endpoint.
+        :param pulumi.Input[_builtins.str] token_endpoint_auth_method: The client authentication method used when presenting tokens to the authorization server's token endpoint.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] token_endpoint_auth_methods_supporteds: Client authentication methods supported by the token endpoint.
+        """
+        pulumi.set(__self__, "authorization_endpoint", authorization_endpoint)
+        pulumi.set(__self__, "grant_types_supporteds", grant_types_supporteds)
+        pulumi.set(__self__, "identity_chaining_requested_token_types_supporteds", identity_chaining_requested_token_types_supporteds)
+        pulumi.set(__self__, "protocol_supporteds", protocol_supporteds)
+        pulumi.set(__self__, "registration_endpoint", registration_endpoint)
+        pulumi.set(__self__, "token_endpoint", token_endpoint)
+        pulumi.set(__self__, "token_endpoint_auth_method", token_endpoint_auth_method)
+        pulumi.set(__self__, "token_endpoint_auth_methods_supporteds", token_endpoint_auth_methods_supporteds)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationEndpoint")
+    def authorization_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        URL of the authorization endpoint.
+        """
+        return pulumi.get(self, "authorization_endpoint")
+
+    @authorization_endpoint.setter
+    def authorization_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "authorization_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="grantTypesSupporteds")
+    def grant_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        OAuth 2.0 grant types supported by the authorization server.
+        """
+        return pulumi.get(self, "grant_types_supporteds")
+
+    @grant_types_supporteds.setter
+    def grant_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "grant_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="identityChainingRequestedTokenTypesSupporteds")
+    def identity_chaining_requested_token_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Token types supported for identity chaining requested tokens.
+        """
+        return pulumi.get(self, "identity_chaining_requested_token_types_supporteds")
+
+    @identity_chaining_requested_token_types_supporteds.setter
+    def identity_chaining_requested_token_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "identity_chaining_requested_token_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="protocolSupporteds")
+    def protocol_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+        """
+        return pulumi.get(self, "protocol_supporteds")
+
+    @protocol_supporteds.setter
+    def protocol_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "protocol_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registrationEndpoint")
+    def registration_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        URL of the OAuth 2.0 dynamic client registration endpoint.
+        """
+        return pulumi.get(self, "registration_endpoint")
+
+    @registration_endpoint.setter
+    def registration_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "registration_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpoint")
+    def token_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        URL of the token endpoint.
+        """
+        return pulumi.get(self, "token_endpoint")
+
+    @token_endpoint.setter
+    def token_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethod")
+    def token_endpoint_auth_method(self) -> pulumi.Input[_builtins.str]:
+        """
+        The client authentication method used when presenting tokens to the authorization server's token endpoint.
+        """
+        return pulumi.get(self, "token_endpoint_auth_method")
+
+    @token_endpoint_auth_method.setter
+    def token_endpoint_auth_method(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint_auth_method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethodsSupporteds")
+    def token_endpoint_auth_methods_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Client authentication methods supported by the token endpoint.
+        """
+        return pulumi.get(self, "token_endpoint_auth_methods_supporteds")
+
+    @token_endpoint_auth_methods_supporteds.setter
+    def token_endpoint_auth_methods_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "token_endpoint_auth_methods_supporteds", value)
+
+
+class GetA2aServersItemArgsDict(TypedDict):
+    a2a_server_id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier of the A2A server.
+    """
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the A2A server was created.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier of the A2A server; the same value as `a2a_server_id`.
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the A2A server was last updated.
+    """
+    orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the A2A server, used to reference it in connections (`Connection` with `resource_type = "A2A_SERVER"`).
+    """
+    resource_url: pulumi.Input[_builtins.str]
+    """
+    The resource URL of the A2A server.
+    """
+
+@pulumi.input_type
+class GetA2aServersItemArgs:
+    def __init__(__self__, *,
+                 a2a_server_id: pulumi.Input[_builtins.str],
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 orn: pulumi.Input[_builtins.str],
+                 resource_url: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] a2a_server_id: Unique identifier of the A2A server.
+        :param pulumi.Input[_builtins.str] created: Timestamp when the A2A server was created.
+        :param pulumi.Input[_builtins.str] id: Unique identifier of the A2A server; the same value as `a2a_server_id`.
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the A2A server was last updated.
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the A2A server, used to reference it in connections (`Connection` with `resource_type = "A2A_SERVER"`).
+        :param pulumi.Input[_builtins.str] resource_url: The resource URL of the A2A server.
+        """
+        pulumi.set(__self__, "a2a_server_id", a2a_server_id)
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "resource_url", resource_url)
+
+    @_builtins.property
+    @pulumi.getter(name="a2aServerId")
+    def a2a_server_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier of the A2A server.
+        """
+        return pulumi.get(self, "a2a_server_id")
+
+    @a2a_server_id.setter
+    def a2a_server_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "a2a_server_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the A2A server was created.
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier of the A2A server; the same value as `a2a_server_id`.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the A2A server was last updated.
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the A2A server, used to reference it in connections (`Connection` with `resource_type = "A2A_SERVER"`).
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceUrl")
+    def resource_url(self) -> pulumi.Input[_builtins.str]:
+        """
+        The resource URL of the A2A server.
+        """
+        return pulumi.get(self, "resource_url")
+
+    @resource_url.setter
+    def resource_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_url", value)
+
+
+class GetAgentGatewayProfileArgsDict(TypedDict):
+    description: pulumi.Input[_builtins.str]
+    """
+    (String) Description of the agent gateway
+    """
+    display_name: pulumi.Input[_builtins.str]
+    """
+    (String) Human-readable display name for the agent gateway
+    """
+
+@pulumi.input_type
+class GetAgentGatewayProfileArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[_builtins.str],
+                 display_name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] description: (String) Description of the agent gateway
+        :param pulumi.Input[_builtins.str] display_name: (String) Human-readable display name for the agent gateway
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "display_name", display_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Description of the agent gateway
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Human-readable display name for the agent gateway
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "display_name", value)
+
+
+class GetAgentGatewaysAuthorizationServerAuthorizationServerArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the authorization server was created
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier for the authorization server
+    """
+    issuer: pulumi.Input[_builtins.str]
+    """
+    (String) OAuth 2.0 issuer URL for the authorization server
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    (String) Timestamp when the authorization server was last updated (RFC3339 format)
+    """
+    orn: pulumi.Input[_builtins.str]
+    """
+    (String) The [ORN](https://developer.okta.com/docs/concepts/orn/) identifier
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    (String) Current status of the authorization server
+    """
+    subject_mapping_expression: pulumi.Input[_builtins.str]
+    """
+    Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    How the authorization server's metadata is sourced
+    """
+    metadata: NotRequired[pulumi.Input[Optional['GetAgentGatewaysAuthorizationServerAuthorizationServerMetadataArgsDict']]]
+    """
+    (Block) OAuth 2.0 metadata about the authorization server
+    """
+
+@pulumi.input_type
+class GetAgentGatewaysAuthorizationServerAuthorizationServerArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 issuer: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 orn: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 subject_mapping_expression: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 metadata: pulumi.Input[Optional['GetAgentGatewaysAuthorizationServerAuthorizationServerMetadataArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] created: Timestamp when the authorization server was created
+        :param pulumi.Input[_builtins.str] id: Unique identifier for the authorization server
+        :param pulumi.Input[_builtins.str] issuer: (String) OAuth 2.0 issuer URL for the authorization server
+        :param pulumi.Input[_builtins.str] last_updated: (String) Timestamp when the authorization server was last updated (RFC3339 format)
+        :param pulumi.Input[_builtins.str] orn: (String) The [ORN](https://developer.okta.com/docs/concepts/orn/) identifier
+        :param pulumi.Input[_builtins.str] status: (String) Current status of the authorization server
+        :param pulumi.Input[_builtins.str] subject_mapping_expression: Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+        :param pulumi.Input[_builtins.str] type: How the authorization server's metadata is sourced
+        :param pulumi.Input['GetAgentGatewaysAuthorizationServerAuthorizationServerMetadataArgs'] metadata: (Block) OAuth 2.0 metadata about the authorization server
+        """
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "issuer", issuer)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "subject_mapping_expression", subject_mapping_expression)
+        pulumi.set(__self__, "type", type)
+        if metadata is not None:
+            pulumi.set(__self__, "metadata", metadata)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the authorization server was created
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier for the authorization server
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def issuer(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) OAuth 2.0 issuer URL for the authorization server
+        """
+        return pulumi.get(self, "issuer")
+
+    @issuer.setter
+    def issuer(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "issuer", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Timestamp when the authorization server was last updated (RFC3339 format)
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The [ORN](https://developer.okta.com/docs/concepts/orn/) identifier
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Current status of the authorization server
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subjectMappingExpression")
+    def subject_mapping_expression(self) -> pulumi.Input[_builtins.str]:
+        """
+        Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+        """
+        return pulumi.get(self, "subject_mapping_expression")
+
+    @subject_mapping_expression.setter
+    def subject_mapping_expression(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "subject_mapping_expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        How the authorization server's metadata is sourced
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> pulumi.Input[Optional['GetAgentGatewaysAuthorizationServerAuthorizationServerMetadataArgs']]:
+        """
+        (Block) OAuth 2.0 metadata about the authorization server
+        """
+        return pulumi.get(self, "metadata")
+
+    @metadata.setter
+    def metadata(self, value: pulumi.Input[Optional['GetAgentGatewaysAuthorizationServerAuthorizationServerMetadataArgs']]):
+        pulumi.set(self, "metadata", value)
+
+
+class GetAgentGatewaysAuthorizationServerAuthorizationServerMetadataArgsDict(TypedDict):
+    authorization_endpoint: pulumi.Input[_builtins.str]
+    """
+    (String) URL of the authorization endpoint
+    """
+    grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    (List of String) Supported OAuth 2.0 grant types
+    """
+    identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Token types supported for identity chaining requested tokens.
+    """
+    protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The mechanism(s) this authorization server supports for obtaining tokens for resource servers — some combination of `STS` and `IDENTITY_ASSERTION`.
+    """
+    registration_endpoint: pulumi.Input[_builtins.str]
+    """
+    URL of the OAuth 2.0 Dynamic Client Registration endpoint.
+    """
+    token_endpoint: pulumi.Input[_builtins.str]
+    """
+    (String) URL of the token endpoint
+    """
+    token_endpoint_auth_method: pulumi.Input[_builtins.str]
+    """
+    (String) Client authentication method for the token endpoint
+    """
+    token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Client authentication methods supported by the token endpoint.
+    """
+
+@pulumi.input_type
+class GetAgentGatewaysAuthorizationServerAuthorizationServerMetadataArgs:
+    def __init__(__self__, *,
+                 authorization_endpoint: pulumi.Input[_builtins.str],
+                 grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 registration_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_method: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[_builtins.str] authorization_endpoint: (String) URL of the authorization endpoint
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types_supporteds: (List of String) Supported OAuth 2.0 grant types
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] identity_chaining_requested_token_types_supporteds: Token types supported for identity chaining requested tokens.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] protocol_supporteds: The mechanism(s) this authorization server supports for obtaining tokens for resource servers — some combination of `STS` and `IDENTITY_ASSERTION`.
+        :param pulumi.Input[_builtins.str] registration_endpoint: URL of the OAuth 2.0 Dynamic Client Registration endpoint.
+        :param pulumi.Input[_builtins.str] token_endpoint: (String) URL of the token endpoint
+        :param pulumi.Input[_builtins.str] token_endpoint_auth_method: (String) Client authentication method for the token endpoint
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] token_endpoint_auth_methods_supporteds: Client authentication methods supported by the token endpoint.
+        """
+        pulumi.set(__self__, "authorization_endpoint", authorization_endpoint)
+        pulumi.set(__self__, "grant_types_supporteds", grant_types_supporteds)
+        pulumi.set(__self__, "identity_chaining_requested_token_types_supporteds", identity_chaining_requested_token_types_supporteds)
+        pulumi.set(__self__, "protocol_supporteds", protocol_supporteds)
+        pulumi.set(__self__, "registration_endpoint", registration_endpoint)
+        pulumi.set(__self__, "token_endpoint", token_endpoint)
+        pulumi.set(__self__, "token_endpoint_auth_method", token_endpoint_auth_method)
+        pulumi.set(__self__, "token_endpoint_auth_methods_supporteds", token_endpoint_auth_methods_supporteds)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationEndpoint")
+    def authorization_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) URL of the authorization endpoint
+        """
+        return pulumi.get(self, "authorization_endpoint")
+
+    @authorization_endpoint.setter
+    def authorization_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "authorization_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="grantTypesSupporteds")
+    def grant_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        (List of String) Supported OAuth 2.0 grant types
+        """
+        return pulumi.get(self, "grant_types_supporteds")
+
+    @grant_types_supporteds.setter
+    def grant_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "grant_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="identityChainingRequestedTokenTypesSupporteds")
+    def identity_chaining_requested_token_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Token types supported for identity chaining requested tokens.
+        """
+        return pulumi.get(self, "identity_chaining_requested_token_types_supporteds")
+
+    @identity_chaining_requested_token_types_supporteds.setter
+    def identity_chaining_requested_token_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "identity_chaining_requested_token_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="protocolSupporteds")
+    def protocol_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The mechanism(s) this authorization server supports for obtaining tokens for resource servers — some combination of `STS` and `IDENTITY_ASSERTION`.
+        """
+        return pulumi.get(self, "protocol_supporteds")
+
+    @protocol_supporteds.setter
+    def protocol_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "protocol_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registrationEndpoint")
+    def registration_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        URL of the OAuth 2.0 Dynamic Client Registration endpoint.
+        """
+        return pulumi.get(self, "registration_endpoint")
+
+    @registration_endpoint.setter
+    def registration_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "registration_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpoint")
+    def token_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) URL of the token endpoint
+        """
+        return pulumi.get(self, "token_endpoint")
+
+    @token_endpoint.setter
+    def token_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethod")
+    def token_endpoint_auth_method(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Client authentication method for the token endpoint
+        """
+        return pulumi.get(self, "token_endpoint_auth_method")
+
+    @token_endpoint_auth_method.setter
+    def token_endpoint_auth_method(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint_auth_method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethodsSupporteds")
+    def token_endpoint_auth_methods_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Client authentication methods supported by the token endpoint.
+        """
+        return pulumi.get(self, "token_endpoint_auth_methods_supporteds")
+
+    @token_endpoint_auth_methods_supporteds.setter
+    def token_endpoint_auth_methods_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "token_endpoint_auth_methods_supporteds", value)
+
+
+class GetAgentGatewaysAuthorizationServersItemArgsDict(TypedDict):
+    authorization_server: pulumi.Input['GetAgentGatewaysAuthorizationServersItemAuthorizationServerArgsDict']
+    """
+    The linked authorization server.
+    """
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the authorization server was linked to the agent gateway.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Position of the link in the list. A link has no ID of its own; use `authorization_server.id` to identify it.
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the link was last updated.
+    """
+
+@pulumi.input_type
+class GetAgentGatewaysAuthorizationServersItemArgs:
+    def __init__(__self__, *,
+                 authorization_server: pulumi.Input['GetAgentGatewaysAuthorizationServersItemAuthorizationServerArgs'],
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input['GetAgentGatewaysAuthorizationServersItemAuthorizationServerArgs'] authorization_server: The linked authorization server.
+        :param pulumi.Input[_builtins.str] created: Timestamp when the authorization server was linked to the agent gateway.
+        :param pulumi.Input[_builtins.str] id: Position of the link in the list. A link has no ID of its own; use `authorization_server.id` to identify it.
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the link was last updated.
+        """
+        pulumi.set(__self__, "authorization_server", authorization_server)
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationServer")
+    def authorization_server(self) -> pulumi.Input['GetAgentGatewaysAuthorizationServersItemAuthorizationServerArgs']:
+        """
+        The linked authorization server.
+        """
+        return pulumi.get(self, "authorization_server")
+
+    @authorization_server.setter
+    def authorization_server(self, value: pulumi.Input['GetAgentGatewaysAuthorizationServersItemAuthorizationServerArgs']):
+        pulumi.set(self, "authorization_server", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the authorization server was linked to the agent gateway.
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Position of the link in the list. A link has no ID of its own; use `authorization_server.id` to identify it.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the link was last updated.
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+
+class GetAgentGatewaysAuthorizationServersItemAuthorizationServerArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the authorization server was created.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier for the authorization server.
+    """
+    issuer: pulumi.Input[_builtins.str]
+    """
+    OAuth 2.0 issuer of the authorization server.
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the authorization server was last updated.
+    """
+    metadata: pulumi.Input['GetAgentGatewaysAuthorizationServersItemAuthorizationServerMetadataArgsDict']
+    """
+    Metadata about the authorization server. .
+    """
+    orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Current status of the authorization server in its lifecycle.
+    """
+    subject_mapping_expression: pulumi.Input[_builtins.str]
+    """
+    Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    How the authorization server's metadata is sourced.
+    """
+
+@pulumi.input_type
+class GetAgentGatewaysAuthorizationServersItemAuthorizationServerArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 issuer: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 metadata: pulumi.Input['GetAgentGatewaysAuthorizationServersItemAuthorizationServerMetadataArgs'],
+                 orn: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 subject_mapping_expression: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] created: Timestamp when the authorization server was created.
+        :param pulumi.Input[_builtins.str] id: Unique identifier for the authorization server.
+        :param pulumi.Input[_builtins.str] issuer: OAuth 2.0 issuer of the authorization server.
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the authorization server was last updated.
+        :param pulumi.Input['GetAgentGatewaysAuthorizationServersItemAuthorizationServerMetadataArgs'] metadata: Metadata about the authorization server. .
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+        :param pulumi.Input[_builtins.str] status: Current status of the authorization server in its lifecycle.
+        :param pulumi.Input[_builtins.str] subject_mapping_expression: Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+        :param pulumi.Input[_builtins.str] type: How the authorization server's metadata is sourced.
+        """
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "issuer", issuer)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "metadata", metadata)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "subject_mapping_expression", subject_mapping_expression)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the authorization server was created.
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier for the authorization server.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def issuer(self) -> pulumi.Input[_builtins.str]:
+        """
+        OAuth 2.0 issuer of the authorization server.
+        """
+        return pulumi.get(self, "issuer")
+
+    @issuer.setter
+    def issuer(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "issuer", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the authorization server was last updated.
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> pulumi.Input['GetAgentGatewaysAuthorizationServersItemAuthorizationServerMetadataArgs']:
+        """
+        Metadata about the authorization server. .
+        """
+        return pulumi.get(self, "metadata")
+
+    @metadata.setter
+    def metadata(self, value: pulumi.Input['GetAgentGatewaysAuthorizationServersItemAuthorizationServerMetadataArgs']):
+        pulumi.set(self, "metadata", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Current status of the authorization server in its lifecycle.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subjectMappingExpression")
+    def subject_mapping_expression(self) -> pulumi.Input[_builtins.str]:
+        """
+        Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+        """
+        return pulumi.get(self, "subject_mapping_expression")
+
+    @subject_mapping_expression.setter
+    def subject_mapping_expression(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "subject_mapping_expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        How the authorization server's metadata is sourced.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class GetAgentGatewaysAuthorizationServersItemAuthorizationServerMetadataArgsDict(TypedDict):
+    authorization_endpoint: pulumi.Input[_builtins.str]
+    """
+    URL of the authorization endpoint.
+    """
+    grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    OAuth 2.0 grant types supported by the authorization server.
+    """
+    identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Token types supported for identity chaining requested tokens.
+    """
+    protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+    """
+    registration_endpoint: pulumi.Input[_builtins.str]
+    """
+    URL of the OAuth 2.0 dynamic client registration endpoint.
+    """
+    token_endpoint: pulumi.Input[_builtins.str]
+    """
+    URL of the token endpoint.
+    """
+    token_endpoint_auth_method: pulumi.Input[_builtins.str]
+    """
+    The client authentication method used when presenting tokens to the authorization server's token endpoint.
+    """
+    token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Client authentication methods supported by the token endpoint.
+    """
+
+@pulumi.input_type
+class GetAgentGatewaysAuthorizationServersItemAuthorizationServerMetadataArgs:
+    def __init__(__self__, *,
+                 authorization_endpoint: pulumi.Input[_builtins.str],
+                 grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 registration_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_method: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[_builtins.str] authorization_endpoint: URL of the authorization endpoint.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types_supporteds: OAuth 2.0 grant types supported by the authorization server.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] identity_chaining_requested_token_types_supporteds: Token types supported for identity chaining requested tokens.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] protocol_supporteds: The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+        :param pulumi.Input[_builtins.str] registration_endpoint: URL of the OAuth 2.0 dynamic client registration endpoint.
+        :param pulumi.Input[_builtins.str] token_endpoint: URL of the token endpoint.
+        :param pulumi.Input[_builtins.str] token_endpoint_auth_method: The client authentication method used when presenting tokens to the authorization server's token endpoint.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] token_endpoint_auth_methods_supporteds: Client authentication methods supported by the token endpoint.
+        """
+        pulumi.set(__self__, "authorization_endpoint", authorization_endpoint)
+        pulumi.set(__self__, "grant_types_supporteds", grant_types_supporteds)
+        pulumi.set(__self__, "identity_chaining_requested_token_types_supporteds", identity_chaining_requested_token_types_supporteds)
+        pulumi.set(__self__, "protocol_supporteds", protocol_supporteds)
+        pulumi.set(__self__, "registration_endpoint", registration_endpoint)
+        pulumi.set(__self__, "token_endpoint", token_endpoint)
+        pulumi.set(__self__, "token_endpoint_auth_method", token_endpoint_auth_method)
+        pulumi.set(__self__, "token_endpoint_auth_methods_supporteds", token_endpoint_auth_methods_supporteds)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationEndpoint")
+    def authorization_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        URL of the authorization endpoint.
+        """
+        return pulumi.get(self, "authorization_endpoint")
+
+    @authorization_endpoint.setter
+    def authorization_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "authorization_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="grantTypesSupporteds")
+    def grant_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        OAuth 2.0 grant types supported by the authorization server.
+        """
+        return pulumi.get(self, "grant_types_supporteds")
+
+    @grant_types_supporteds.setter
+    def grant_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "grant_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="identityChainingRequestedTokenTypesSupporteds")
+    def identity_chaining_requested_token_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Token types supported for identity chaining requested tokens.
+        """
+        return pulumi.get(self, "identity_chaining_requested_token_types_supporteds")
+
+    @identity_chaining_requested_token_types_supporteds.setter
+    def identity_chaining_requested_token_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "identity_chaining_requested_token_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="protocolSupporteds")
+    def protocol_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+        """
+        return pulumi.get(self, "protocol_supporteds")
+
+    @protocol_supporteds.setter
+    def protocol_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "protocol_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registrationEndpoint")
+    def registration_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        URL of the OAuth 2.0 dynamic client registration endpoint.
+        """
+        return pulumi.get(self, "registration_endpoint")
+
+    @registration_endpoint.setter
+    def registration_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "registration_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpoint")
+    def token_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        URL of the token endpoint.
+        """
+        return pulumi.get(self, "token_endpoint")
+
+    @token_endpoint.setter
+    def token_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethod")
+    def token_endpoint_auth_method(self) -> pulumi.Input[_builtins.str]:
+        """
+        The client authentication method used when presenting tokens to the authorization server's token endpoint.
+        """
+        return pulumi.get(self, "token_endpoint_auth_method")
+
+    @token_endpoint_auth_method.setter
+    def token_endpoint_auth_method(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint_auth_method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethodsSupporteds")
+    def token_endpoint_auth_methods_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Client authentication methods supported by the token endpoint.
+        """
+        return pulumi.get(self, "token_endpoint_auth_methods_supporteds")
+
+    @token_endpoint_auth_methods_supporteds.setter
+    def token_endpoint_auth_methods_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "token_endpoint_auth_methods_supporteds", value)
+
+
+class GetAgentGatewaysItemArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the agent gateway was created.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier of the agent gateway.
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the agent gateway was last updated.
+    """
+    orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the agent gateway.
+    """
+    profile: pulumi.Input['GetAgentGatewaysItemProfileArgsDict']
+    """
+    Admin-editable profile of the agent gateway.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Current lifecycle status of the agent gateway: `ACTIVE` or `INACTIVE`.
+    """
+
+@pulumi.input_type
+class GetAgentGatewaysItemArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 orn: pulumi.Input[_builtins.str],
+                 profile: pulumi.Input['GetAgentGatewaysItemProfileArgs'],
+                 status: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] created: Timestamp when the agent gateway was created.
+        :param pulumi.Input[_builtins.str] id: Unique identifier of the agent gateway.
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the agent gateway was last updated.
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the agent gateway.
+        :param pulumi.Input['GetAgentGatewaysItemProfileArgs'] profile: Admin-editable profile of the agent gateway.
+        :param pulumi.Input[_builtins.str] status: Current lifecycle status of the agent gateway: `ACTIVE` or `INACTIVE`.
+        """
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "profile", profile)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the agent gateway was created.
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier of the agent gateway.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the agent gateway was last updated.
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the agent gateway.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def profile(self) -> pulumi.Input['GetAgentGatewaysItemProfileArgs']:
+        """
+        Admin-editable profile of the agent gateway.
+        """
+        return pulumi.get(self, "profile")
+
+    @profile.setter
+    def profile(self, value: pulumi.Input['GetAgentGatewaysItemProfileArgs']):
+        pulumi.set(self, "profile", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Current lifecycle status of the agent gateway: `ACTIVE` or `INACTIVE`.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+
+class GetAgentGatewaysItemProfileArgsDict(TypedDict):
+    description: pulumi.Input[_builtins.str]
+    """
+    Description of the agent gateway.
+    """
+    display_name: pulumi.Input[_builtins.str]
+    """
+    Display name of the agent gateway.
+    """
+
+@pulumi.input_type
+class GetAgentGatewaysItemProfileArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[_builtins.str],
+                 display_name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] description: Description of the agent gateway.
+        :param pulumi.Input[_builtins.str] display_name: Display name of the agent gateway.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "display_name", display_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        Description of the agent gateway.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Display name of the agent gateway.
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "display_name", value)
+
+
+class GetAgentGatewaysToolProfileArgsDict(TypedDict):
+    alias: pulumi.Input[_builtins.str]
+    """
+    (String) Admin-defined alias that overrides the tool's default name
+    """
+    description: pulumi.Input[_builtins.str]
+    """
+    (String) Description of the tool from the upstream MCP server
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    (String) Name of the tool as reported by the upstream MCP server
+    """
+
+@pulumi.input_type
+class GetAgentGatewaysToolProfileArgs:
+    def __init__(__self__, *,
+                 alias: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] alias: (String) Admin-defined alias that overrides the tool's default name
+        :param pulumi.Input[_builtins.str] description: (String) Description of the tool from the upstream MCP server
+        :param pulumi.Input[_builtins.str] name: (String) Name of the tool as reported by the upstream MCP server
+        """
+        pulumi.set(__self__, "alias", alias)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def alias(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Admin-defined alias that overrides the tool's default name
+        """
+        return pulumi.get(self, "alias")
+
+    @alias.setter
+    def alias(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "alias", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Description of the tool from the upstream MCP server
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Name of the tool as reported by the upstream MCP server
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+
+class GetAgentGatewaysToolsItemArgsDict(TypedDict):
+    connection_orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the connection the tool is reached through.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier of the tool.
+    """
+    profile: pulumi.Input['GetAgentGatewaysToolsItemProfileArgsDict']
+    """
+    Profile of the tool as selected on the agent gateway.
+    """
+    source_orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the MCP server the tool comes from.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Validity status of the tool relative to the upstream MCP server.
+    """
+
+@pulumi.input_type
+class GetAgentGatewaysToolsItemArgs:
+    def __init__(__self__, *,
+                 connection_orn: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 profile: pulumi.Input['GetAgentGatewaysToolsItemProfileArgs'],
+                 source_orn: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] connection_orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the connection the tool is reached through.
+        :param pulumi.Input[_builtins.str] id: Unique identifier of the tool.
+        :param pulumi.Input['GetAgentGatewaysToolsItemProfileArgs'] profile: Profile of the tool as selected on the agent gateway.
+        :param pulumi.Input[_builtins.str] source_orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the MCP server the tool comes from.
+        :param pulumi.Input[_builtins.str] status: Validity status of the tool relative to the upstream MCP server.
+        """
+        pulumi.set(__self__, "connection_orn", connection_orn)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "profile", profile)
+        pulumi.set(__self__, "source_orn", source_orn)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionOrn")
+    def connection_orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the connection the tool is reached through.
+        """
+        return pulumi.get(self, "connection_orn")
+
+    @connection_orn.setter
+    def connection_orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "connection_orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier of the tool.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def profile(self) -> pulumi.Input['GetAgentGatewaysToolsItemProfileArgs']:
+        """
+        Profile of the tool as selected on the agent gateway.
+        """
+        return pulumi.get(self, "profile")
+
+    @profile.setter
+    def profile(self, value: pulumi.Input['GetAgentGatewaysToolsItemProfileArgs']):
+        pulumi.set(self, "profile", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceOrn")
+    def source_orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the MCP server the tool comes from.
+        """
+        return pulumi.get(self, "source_orn")
+
+    @source_orn.setter
+    def source_orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "source_orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Validity status of the tool relative to the upstream MCP server.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+
+class GetAgentGatewaysToolsItemProfileArgsDict(TypedDict):
+    alias: pulumi.Input[_builtins.str]
+    """
+    Alias the tool is exposed under on the agent gateway.
+    """
+    description: pulumi.Input[_builtins.str]
+    """
+    Description of the tool.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    Name of the tool on the upstream MCP server.
+    """
+
+@pulumi.input_type
+class GetAgentGatewaysToolsItemProfileArgs:
+    def __init__(__self__, *,
+                 alias: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] alias: Alias the tool is exposed under on the agent gateway.
+        :param pulumi.Input[_builtins.str] description: Description of the tool.
+        :param pulumi.Input[_builtins.str] name: Name of the tool on the upstream MCP server.
+        """
+        pulumi.set(__self__, "alias", alias)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def alias(self) -> pulumi.Input[_builtins.str]:
+        """
+        Alias the tool is exposed under on the agent gateway.
+        """
+        return pulumi.get(self, "alias")
+
+    @alias.setter
+    def alias(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "alias", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        Description of the tool.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the tool on the upstream MCP server.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+
+class GetAgentPoolItemArgsDict(TypedDict):
+    disrupted_agents: pulumi.Input[_builtins.int]
+    """
+    Number of agents in the pool that are in a disrupted state.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Agent pool ID.
+    """
+    inactive_agents: pulumi.Input[_builtins.int]
+    """
+    Number of agents in the pool that are in an inactive state.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    Agent pool name.
+    """
+    operational_status: pulumi.Input[_builtins.str]
+    """
+    Operational status of a given agent.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Agent types that are being monitored.
+    """
+
+@pulumi.input_type
+class GetAgentPoolItemArgs:
+    def __init__(__self__, *,
+                 disrupted_agents: pulumi.Input[_builtins.int],
+                 id: pulumi.Input[_builtins.str],
+                 inactive_agents: pulumi.Input[_builtins.int],
+                 name: pulumi.Input[_builtins.str],
+                 operational_status: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.int] disrupted_agents: Number of agents in the pool that are in a disrupted state.
+        :param pulumi.Input[_builtins.str] id: Agent pool ID.
+        :param pulumi.Input[_builtins.int] inactive_agents: Number of agents in the pool that are in an inactive state.
+        :param pulumi.Input[_builtins.str] name: Agent pool name.
+        :param pulumi.Input[_builtins.str] operational_status: Operational status of a given agent.
+        :param pulumi.Input[_builtins.str] type: Agent types that are being monitored.
+        """
+        pulumi.set(__self__, "disrupted_agents", disrupted_agents)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "inactive_agents", inactive_agents)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "operational_status", operational_status)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="disruptedAgents")
+    def disrupted_agents(self) -> pulumi.Input[_builtins.int]:
+        """
+        Number of agents in the pool that are in a disrupted state.
+        """
+        return pulumi.get(self, "disrupted_agents")
+
+    @disrupted_agents.setter
+    def disrupted_agents(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "disrupted_agents", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Agent pool ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="inactiveAgents")
+    def inactive_agents(self) -> pulumi.Input[_builtins.int]:
+        """
+        Number of agents in the pool that are in an inactive state.
+        """
+        return pulumi.get(self, "inactive_agents")
+
+    @inactive_agents.setter
+    def inactive_agents(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "inactive_agents", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Agent pool name.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="operationalStatus")
+    def operational_status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Operational status of a given agent.
+        """
+        return pulumi.get(self, "operational_status")
+
+    @operational_status.setter
+    def operational_status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "operational_status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Agent types that are being monitored.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
 class GetAgentPoolUpdateAgentArgsDict(TypedDict):
     id: pulumi.Input[_builtins.str]
     """
@@ -7768,6 +16074,3671 @@ class GetAgentPoolUpdateScheduleArgs:
         pulumi.set(self, "timezone", value)
 
 
+class GetAgentPoolsUpdatesSettingItemArgsDict(TypedDict):
+    agent_type: pulumi.Input[_builtins.str]
+    """
+    Agent types that are being monitored.
+    """
+    continue_on_error: pulumi.Input[_builtins.bool]
+    """
+    Continues the update even if some agents fail to update.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Identifier of the settings item.
+    """
+    latest_version: pulumi.Input[_builtins.str]
+    """
+    Latest version of the agent.
+    """
+    minimal_supported_version: pulumi.Input[_builtins.str]
+    """
+    Minimal version of the agent.
+    """
+    pool_name: pulumi.Input[_builtins.str]
+    """
+    Pool name.
+    """
+    release_channel: pulumi.Input[_builtins.str]
+    """
+    Release channel for auto-update.
+    """
+
+@pulumi.input_type
+class GetAgentPoolsUpdatesSettingItemArgs:
+    def __init__(__self__, *,
+                 agent_type: pulumi.Input[_builtins.str],
+                 continue_on_error: pulumi.Input[_builtins.bool],
+                 id: pulumi.Input[_builtins.str],
+                 latest_version: pulumi.Input[_builtins.str],
+                 minimal_supported_version: pulumi.Input[_builtins.str],
+                 pool_name: pulumi.Input[_builtins.str],
+                 release_channel: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] agent_type: Agent types that are being monitored.
+        :param pulumi.Input[_builtins.bool] continue_on_error: Continues the update even if some agents fail to update.
+        :param pulumi.Input[_builtins.str] id: Identifier of the settings item.
+        :param pulumi.Input[_builtins.str] latest_version: Latest version of the agent.
+        :param pulumi.Input[_builtins.str] minimal_supported_version: Minimal version of the agent.
+        :param pulumi.Input[_builtins.str] pool_name: Pool name.
+        :param pulumi.Input[_builtins.str] release_channel: Release channel for auto-update.
+        """
+        pulumi.set(__self__, "agent_type", agent_type)
+        pulumi.set(__self__, "continue_on_error", continue_on_error)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "latest_version", latest_version)
+        pulumi.set(__self__, "minimal_supported_version", minimal_supported_version)
+        pulumi.set(__self__, "pool_name", pool_name)
+        pulumi.set(__self__, "release_channel", release_channel)
+
+    @_builtins.property
+    @pulumi.getter(name="agentType")
+    def agent_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Agent types that are being monitored.
+        """
+        return pulumi.get(self, "agent_type")
+
+    @agent_type.setter
+    def agent_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "agent_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="continueOnError")
+    def continue_on_error(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Continues the update even if some agents fail to update.
+        """
+        return pulumi.get(self, "continue_on_error")
+
+    @continue_on_error.setter
+    def continue_on_error(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "continue_on_error", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Identifier of the settings item.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="latestVersion")
+    def latest_version(self) -> pulumi.Input[_builtins.str]:
+        """
+        Latest version of the agent.
+        """
+        return pulumi.get(self, "latest_version")
+
+    @latest_version.setter
+    def latest_version(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "latest_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minimalSupportedVersion")
+    def minimal_supported_version(self) -> pulumi.Input[_builtins.str]:
+        """
+        Minimal version of the agent.
+        """
+        return pulumi.get(self, "minimal_supported_version")
+
+    @minimal_supported_version.setter
+    def minimal_supported_version(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "minimal_supported_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="poolName")
+    def pool_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Pool name.
+        """
+        return pulumi.get(self, "pool_name")
+
+    @pool_name.setter
+    def pool_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "pool_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="releaseChannel")
+    def release_channel(self) -> pulumi.Input[_builtins.str]:
+        """
+        Release channel for auto-update.
+        """
+        return pulumi.get(self, "release_channel")
+
+    @release_channel.setter
+    def release_channel(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "release_channel", value)
+
+
+class GetAiAgentOauthClientArgsDict(TypedDict):
+    client_id: pulumi.Input[_builtins.str]
+    """
+    (String) The OAuth client ID for the agent
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    (String) Type of OAuth client
+    """
+
+@pulumi.input_type
+class GetAiAgentOauthClientArgs:
+    def __init__(__self__, *,
+                 client_id: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] client_id: (String) The OAuth client ID for the agent
+        :param pulumi.Input[_builtins.str] type: (String) Type of OAuth client
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The OAuth client ID for the agent
+        """
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Type of OAuth client
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class GetAiAgentProfileArgsDict(TypedDict):
+    description: pulumi.Input[_builtins.str]
+    """
+    (String) Description of the AI agent
+    """
+    external_id: pulumi.Input[_builtins.str]
+    """
+    (String) External identifier from the source platform
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    (String) Unique name of the AI agent
+    """
+    platform: pulumi.Input[_builtins.str]
+    """
+    (String) The hosting platform of the AI agent (e.g., OpenAI, Anthropic)
+    """
+
+@pulumi.input_type
+class GetAiAgentProfileArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[_builtins.str],
+                 external_id: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 platform: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] description: (String) Description of the AI agent
+        :param pulumi.Input[_builtins.str] external_id: (String) External identifier from the source platform
+        :param pulumi.Input[_builtins.str] name: (String) Unique name of the AI agent
+        :param pulumi.Input[_builtins.str] platform: (String) The hosting platform of the AI agent (e.g., OpenAI, Anthropic)
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "external_id", external_id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "platform", platform)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Description of the AI agent
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalId")
+    def external_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) External identifier from the source platform
+        """
+        return pulumi.get(self, "external_id")
+
+    @external_id.setter
+    def external_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "external_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Unique name of the AI agent
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def platform(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The hosting platform of the AI agent (e.g., OpenAI, Anthropic)
+        """
+        return pulumi.get(self, "platform")
+
+    @platform.setter
+    def platform(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "platform", value)
+
+
+class GetAiAgentProviderOwnersArgsDict(TypedDict):
+    group_orn: pulumi.Input[_builtins.str]
+    """
+    (String) The ORN of the owning group.
+    """
+    user_orns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    (List of String) The ORNs of the owning users.
+    """
+
+@pulumi.input_type
+class GetAiAgentProviderOwnersArgs:
+    def __init__(__self__, *,
+                 group_orn: pulumi.Input[_builtins.str],
+                 user_orns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[_builtins.str] group_orn: (String) The ORN of the owning group.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_orns: (List of String) The ORNs of the owning users.
+        """
+        pulumi.set(__self__, "group_orn", group_orn)
+        pulumi.set(__self__, "user_orns", user_orns)
+
+    @_builtins.property
+    @pulumi.getter(name="groupOrn")
+    def group_orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The ORN of the owning group.
+        """
+        return pulumi.get(self, "group_orn")
+
+    @group_orn.setter
+    def group_orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "group_orn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userOrns")
+    def user_orns(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        (List of String) The ORNs of the owning users.
+        """
+        return pulumi.get(self, "user_orns")
+
+    @user_orns.setter
+    def user_orns(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "user_orns", value)
+
+
+class GetAiAgentProviderScheduleArgsDict(TypedDict):
+    cron: pulumi.Input[_builtins.str]
+    """
+    (String) Cron expression for scheduled imports.
+    """
+    timezone: pulumi.Input[_builtins.str]
+    """
+    (String) The timezone the cron expression is evaluated in.
+    """
+
+@pulumi.input_type
+class GetAiAgentProviderScheduleArgs:
+    def __init__(__self__, *,
+                 cron: pulumi.Input[_builtins.str],
+                 timezone: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] cron: (String) Cron expression for scheduled imports.
+        :param pulumi.Input[_builtins.str] timezone: (String) The timezone the cron expression is evaluated in.
+        """
+        pulumi.set(__self__, "cron", cron)
+        pulumi.set(__self__, "timezone", timezone)
+
+    @_builtins.property
+    @pulumi.getter
+    def cron(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Cron expression for scheduled imports.
+        """
+        return pulumi.get(self, "cron")
+
+    @cron.setter
+    def cron(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "cron", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def timezone(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The timezone the cron expression is evaluated in.
+        """
+        return pulumi.get(self, "timezone")
+
+    @timezone.setter
+    def timezone(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "timezone", value)
+
+
+class GetAiAgentProvidersItemArgsDict(TypedDict):
+    configuration: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
+    """
+    Provider-specific configuration used to connect to the AI agent provider and import agents.
+    """
+    de_dup_expression: pulumi.Input[_builtins.str]
+    """
+    Expression to uniquely identify imported agents.
+    """
+    id: pulumi.Input[_builtins.str]
+    import_in_progress: pulumi.Input[_builtins.bool]
+    """
+    Whether an import job for this provider is currently queued or running.
+    """
+    integration_date: pulumi.Input[_builtins.str]
+    """
+    The date and time when the AI agent provider was integrated
+    """
+    last_import_date: pulumi.Input[_builtins.str]
+    """
+    The date and time when the last import from the AI agent provider occurred
+    """
+    next_scheduled_import_date: pulumi.Input[_builtins.str]
+    """
+    The date and time of the next scheduled import from the AI agent provider
+    """
+    owners: pulumi.Input['GetAiAgentProvidersItemOwnersArgsDict']
+    """
+    Owners
+    """
+    schedule: pulumi.Input['GetAiAgentProvidersItemScheduleArgsDict']
+    """
+    Schedule
+    """
+    source_id: pulumi.Input[_builtins.str]
+    """
+    The ID of the source
+    """
+    source_name: pulumi.Input[_builtins.str]
+    """
+    The name of the source
+    """
+    source_orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the source.
+    """
+    source_type: pulumi.Input[_builtins.str]
+    """
+    The type of the source
+    """
+    stage: pulumi.Input[_builtins.str]
+    """
+    Preview option to unify identity for imported agents.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    The status of the AI agent provider
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersItemArgs:
+    def __init__(__self__, *,
+                 configuration: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
+                 de_dup_expression: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 import_in_progress: pulumi.Input[_builtins.bool],
+                 integration_date: pulumi.Input[_builtins.str],
+                 last_import_date: pulumi.Input[_builtins.str],
+                 next_scheduled_import_date: pulumi.Input[_builtins.str],
+                 owners: pulumi.Input['GetAiAgentProvidersItemOwnersArgs'],
+                 schedule: pulumi.Input['GetAiAgentProvidersItemScheduleArgs'],
+                 source_id: pulumi.Input[_builtins.str],
+                 source_name: pulumi.Input[_builtins.str],
+                 source_orn: pulumi.Input[_builtins.str],
+                 source_type: pulumi.Input[_builtins.str],
+                 stage: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] configuration: Provider-specific configuration used to connect to the AI agent provider and import agents.
+        :param pulumi.Input[_builtins.str] de_dup_expression: Expression to uniquely identify imported agents.
+        :param pulumi.Input[_builtins.bool] import_in_progress: Whether an import job for this provider is currently queued or running.
+        :param pulumi.Input[_builtins.str] integration_date: The date and time when the AI agent provider was integrated
+        :param pulumi.Input[_builtins.str] last_import_date: The date and time when the last import from the AI agent provider occurred
+        :param pulumi.Input[_builtins.str] next_scheduled_import_date: The date and time of the next scheduled import from the AI agent provider
+        :param pulumi.Input['GetAiAgentProvidersItemOwnersArgs'] owners: Owners
+        :param pulumi.Input['GetAiAgentProvidersItemScheduleArgs'] schedule: Schedule
+        :param pulumi.Input[_builtins.str] source_id: The ID of the source
+        :param pulumi.Input[_builtins.str] source_name: The name of the source
+        :param pulumi.Input[_builtins.str] source_orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the source.
+        :param pulumi.Input[_builtins.str] source_type: The type of the source
+        :param pulumi.Input[_builtins.str] stage: Preview option to unify identity for imported agents.
+        :param pulumi.Input[_builtins.str] status: The status of the AI agent provider
+        """
+        pulumi.set(__self__, "configuration", configuration)
+        pulumi.set(__self__, "de_dup_expression", de_dup_expression)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "import_in_progress", import_in_progress)
+        pulumi.set(__self__, "integration_date", integration_date)
+        pulumi.set(__self__, "last_import_date", last_import_date)
+        pulumi.set(__self__, "next_scheduled_import_date", next_scheduled_import_date)
+        pulumi.set(__self__, "owners", owners)
+        pulumi.set(__self__, "schedule", schedule)
+        pulumi.set(__self__, "source_id", source_id)
+        pulumi.set(__self__, "source_name", source_name)
+        pulumi.set(__self__, "source_orn", source_orn)
+        pulumi.set(__self__, "source_type", source_type)
+        pulumi.set(__self__, "stage", stage)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def configuration(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+        """
+        Provider-specific configuration used to connect to the AI agent provider and import agents.
+        """
+        return pulumi.get(self, "configuration")
+
+    @configuration.setter
+    def configuration(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="deDupExpression")
+    def de_dup_expression(self) -> pulumi.Input[_builtins.str]:
+        """
+        Expression to uniquely identify imported agents.
+        """
+        return pulumi.get(self, "de_dup_expression")
+
+    @de_dup_expression.setter
+    def de_dup_expression(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "de_dup_expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="importInProgress")
+    def import_in_progress(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether an import job for this provider is currently queued or running.
+        """
+        return pulumi.get(self, "import_in_progress")
+
+    @import_in_progress.setter
+    def import_in_progress(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "import_in_progress", value)
+
+    @_builtins.property
+    @pulumi.getter(name="integrationDate")
+    def integration_date(self) -> pulumi.Input[_builtins.str]:
+        """
+        The date and time when the AI agent provider was integrated
+        """
+        return pulumi.get(self, "integration_date")
+
+    @integration_date.setter
+    def integration_date(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "integration_date", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastImportDate")
+    def last_import_date(self) -> pulumi.Input[_builtins.str]:
+        """
+        The date and time when the last import from the AI agent provider occurred
+        """
+        return pulumi.get(self, "last_import_date")
+
+    @last_import_date.setter
+    def last_import_date(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_import_date", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nextScheduledImportDate")
+    def next_scheduled_import_date(self) -> pulumi.Input[_builtins.str]:
+        """
+        The date and time of the next scheduled import from the AI agent provider
+        """
+        return pulumi.get(self, "next_scheduled_import_date")
+
+    @next_scheduled_import_date.setter
+    def next_scheduled_import_date(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "next_scheduled_import_date", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def owners(self) -> pulumi.Input['GetAiAgentProvidersItemOwnersArgs']:
+        """
+        Owners
+        """
+        return pulumi.get(self, "owners")
+
+    @owners.setter
+    def owners(self, value: pulumi.Input['GetAiAgentProvidersItemOwnersArgs']):
+        pulumi.set(self, "owners", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def schedule(self) -> pulumi.Input['GetAiAgentProvidersItemScheduleArgs']:
+        """
+        Schedule
+        """
+        return pulumi.get(self, "schedule")
+
+    @schedule.setter
+    def schedule(self, value: pulumi.Input['GetAiAgentProvidersItemScheduleArgs']):
+        pulumi.set(self, "schedule", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceId")
+    def source_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ID of the source
+        """
+        return pulumi.get(self, "source_id")
+
+    @source_id.setter
+    def source_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "source_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceName")
+    def source_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the source
+        """
+        return pulumi.get(self, "source_name")
+
+    @source_name.setter
+    def source_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "source_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceOrn")
+    def source_orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the source.
+        """
+        return pulumi.get(self, "source_orn")
+
+    @source_orn.setter
+    def source_orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "source_orn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceType")
+    def source_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The type of the source
+        """
+        return pulumi.get(self, "source_type")
+
+    @source_type.setter
+    def source_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "source_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def stage(self) -> pulumi.Input[_builtins.str]:
+        """
+        Preview option to unify identity for imported agents.
+        """
+        return pulumi.get(self, "stage")
+
+    @stage.setter
+    def stage(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "stage", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        The status of the AI agent provider
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+
+class GetAiAgentProvidersItemOwnersArgsDict(TypedDict):
+    group_orn: pulumi.Input[_builtins.str]
+    user_orns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+
+@pulumi.input_type
+class GetAiAgentProvidersItemOwnersArgs:
+    def __init__(__self__, *,
+                 group_orn: pulumi.Input[_builtins.str],
+                 user_orns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(__self__, "group_orn", group_orn)
+        pulumi.set(__self__, "user_orns", user_orns)
+
+    @_builtins.property
+    @pulumi.getter(name="groupOrn")
+    def group_orn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "group_orn")
+
+    @group_orn.setter
+    def group_orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "group_orn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userOrns")
+    def user_orns(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "user_orns")
+
+    @user_orns.setter
+    def user_orns(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "user_orns", value)
+
+
+class GetAiAgentProvidersItemScheduleArgsDict(TypedDict):
+    cron: pulumi.Input[_builtins.str]
+    timezone: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetAiAgentProvidersItemScheduleArgs:
+    def __init__(__self__, *,
+                 cron: pulumi.Input[_builtins.str],
+                 timezone: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "cron", cron)
+        pulumi.set(__self__, "timezone", timezone)
+
+    @_builtins.property
+    @pulumi.getter
+    def cron(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "cron")
+
+    @cron.setter
+    def cron(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "cron", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def timezone(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "timezone")
+
+    @timezone.setter
+    def timezone(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "timezone", value)
+
+
+class GetAiAgentProvidersProfileMappingItemArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    (String) Unique identifier for the mapping
+    """
+    per_platforms: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    (List of Strings) Optional per-platform sources for this attribute, useful for integrations covering several platforms whose source fields differ
+    """
+    source_expression: pulumi.Input[_builtins.str]
+    """
+    (String) OEL (Okta Expression Language) expression that maps the source attribute value to the target field
+    """
+    target_field: pulumi.Input[_builtins.str]
+    """
+    (String) Target AI agent profile attribute name
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersProfileMappingItemArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 per_platforms: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 source_expression: pulumi.Input[_builtins.str],
+                 target_field: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] id: (String) Unique identifier for the mapping
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] per_platforms: (List of Strings) Optional per-platform sources for this attribute, useful for integrations covering several platforms whose source fields differ
+        :param pulumi.Input[_builtins.str] source_expression: (String) OEL (Okta Expression Language) expression that maps the source attribute value to the target field
+        :param pulumi.Input[_builtins.str] target_field: (String) Target AI agent profile attribute name
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "per_platforms", per_platforms)
+        pulumi.set(__self__, "source_expression", source_expression)
+        pulumi.set(__self__, "target_field", target_field)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Unique identifier for the mapping
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="perPlatforms")
+    def per_platforms(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        (List of Strings) Optional per-platform sources for this attribute, useful for integrations covering several platforms whose source fields differ
+        """
+        return pulumi.get(self, "per_platforms")
+
+    @per_platforms.setter
+    def per_platforms(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "per_platforms", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceExpression")
+    def source_expression(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) OEL (Okta Expression Language) expression that maps the source attribute value to the target field
+        """
+        return pulumi.get(self, "source_expression")
+
+    @source_expression.setter
+    def source_expression(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "source_expression", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetField")
+    def target_field(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Target AI agent profile attribute name
+        """
+        return pulumi.get(self, "target_field")
+
+    @target_field.setter
+    def target_field(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "target_field", value)
+
+
+class GetAiAgentProvidersStagingExistingAgentArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    """
+    (String) Timestamp when the AI agent was created (RFC3339 format)
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    (String) Unique ID for the AI agent in Okta
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    (String) Timestamp when the AI agent was last updated (RFC3339 format)
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    (String) Current status of the AI agent (typically `STAGED` for newly created agents)
+    """
+    oauth_client: NotRequired[pulumi.Input[Optional['GetAiAgentProvidersStagingExistingAgentOauthClientArgsDict']]]
+    """
+    (Block) The workload principal's OAuth client identity
+    """
+    profile: NotRequired[pulumi.Input[Optional['GetAiAgentProvidersStagingExistingAgentProfileArgsDict']]]
+    """
+    (Block) AI agent profile information
+    """
+    sign_on_provider: NotRequired[pulumi.Input[Optional['GetAiAgentProvidersStagingExistingAgentSignOnProviderArgsDict']]]
+    """
+    (Block) The sign-on provider bound to the workload principal
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingExistingAgentArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 oauth_client: pulumi.Input[Optional['GetAiAgentProvidersStagingExistingAgentOauthClientArgs']] = None,
+                 profile: pulumi.Input[Optional['GetAiAgentProvidersStagingExistingAgentProfileArgs']] = None,
+                 sign_on_provider: pulumi.Input[Optional['GetAiAgentProvidersStagingExistingAgentSignOnProviderArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] created: (String) Timestamp when the AI agent was created (RFC3339 format)
+        :param pulumi.Input[_builtins.str] id: (String) Unique ID for the AI agent in Okta
+        :param pulumi.Input[_builtins.str] last_updated: (String) Timestamp when the AI agent was last updated (RFC3339 format)
+        :param pulumi.Input[_builtins.str] status: (String) Current status of the AI agent (typically `STAGED` for newly created agents)
+        :param pulumi.Input['GetAiAgentProvidersStagingExistingAgentOauthClientArgs'] oauth_client: (Block) The workload principal's OAuth client identity
+        :param pulumi.Input['GetAiAgentProvidersStagingExistingAgentProfileArgs'] profile: (Block) AI agent profile information
+        :param pulumi.Input['GetAiAgentProvidersStagingExistingAgentSignOnProviderArgs'] sign_on_provider: (Block) The sign-on provider bound to the workload principal
+        """
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "status", status)
+        if oauth_client is not None:
+            pulumi.set(__self__, "oauth_client", oauth_client)
+        if profile is not None:
+            pulumi.set(__self__, "profile", profile)
+        if sign_on_provider is not None:
+            pulumi.set(__self__, "sign_on_provider", sign_on_provider)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Timestamp when the AI agent was created (RFC3339 format)
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Unique ID for the AI agent in Okta
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Timestamp when the AI agent was last updated (RFC3339 format)
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Current status of the AI agent (typically `STAGED` for newly created agents)
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthClient")
+    def oauth_client(self) -> pulumi.Input[Optional['GetAiAgentProvidersStagingExistingAgentOauthClientArgs']]:
+        """
+        (Block) The workload principal's OAuth client identity
+        """
+        return pulumi.get(self, "oauth_client")
+
+    @oauth_client.setter
+    def oauth_client(self, value: pulumi.Input[Optional['GetAiAgentProvidersStagingExistingAgentOauthClientArgs']]):
+        pulumi.set(self, "oauth_client", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def profile(self) -> pulumi.Input[Optional['GetAiAgentProvidersStagingExistingAgentProfileArgs']]:
+        """
+        (Block) AI agent profile information
+        """
+        return pulumi.get(self, "profile")
+
+    @profile.setter
+    def profile(self, value: pulumi.Input[Optional['GetAiAgentProvidersStagingExistingAgentProfileArgs']]):
+        pulumi.set(self, "profile", value)
+
+    @_builtins.property
+    @pulumi.getter(name="signOnProvider")
+    def sign_on_provider(self) -> pulumi.Input[Optional['GetAiAgentProvidersStagingExistingAgentSignOnProviderArgs']]:
+        """
+        (Block) The sign-on provider bound to the workload principal
+        """
+        return pulumi.get(self, "sign_on_provider")
+
+    @sign_on_provider.setter
+    def sign_on_provider(self, value: pulumi.Input[Optional['GetAiAgentProvidersStagingExistingAgentSignOnProviderArgs']]):
+        pulumi.set(self, "sign_on_provider", value)
+
+
+class GetAiAgentProvidersStagingExistingAgentOauthClientArgsDict(TypedDict):
+    client_id: pulumi.Input[_builtins.str]
+    """
+    (String) The workload principal's OAuth client ID
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    (String) OAuth client type
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingExistingAgentOauthClientArgs:
+    def __init__(__self__, *,
+                 client_id: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] client_id: (String) The workload principal's OAuth client ID
+        :param pulumi.Input[_builtins.str] type: (String) OAuth client type
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The workload principal's OAuth client ID
+        """
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) OAuth client type
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class GetAiAgentProvidersStagingExistingAgentProfileArgsDict(TypedDict):
+    description: pulumi.Input[_builtins.str]
+    """
+    (String) Description of the AI agent
+    """
+    external_id: pulumi.Input[_builtins.str]
+    """
+    (String) Unique external ID for the AI agent
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    (String) Unique name of the AI agent
+    """
+    platform: pulumi.Input[_builtins.str]
+    """
+    (String) The hosting platform of the AI agent
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingExistingAgentProfileArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[_builtins.str],
+                 external_id: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 platform: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] description: (String) Description of the AI agent
+        :param pulumi.Input[_builtins.str] external_id: (String) Unique external ID for the AI agent
+        :param pulumi.Input[_builtins.str] name: (String) Unique name of the AI agent
+        :param pulumi.Input[_builtins.str] platform: (String) The hosting platform of the AI agent
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "external_id", external_id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "platform", platform)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Description of the AI agent
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalId")
+    def external_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Unique external ID for the AI agent
+        """
+        return pulumi.get(self, "external_id")
+
+    @external_id.setter
+    def external_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "external_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Unique name of the AI agent
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def platform(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The hosting platform of the AI agent
+        """
+        return pulumi.get(self, "platform")
+
+    @platform.setter
+    def platform(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "platform", value)
+
+
+class GetAiAgentProvidersStagingExistingAgentSignOnProviderArgsDict(TypedDict):
+    app_instance_id: pulumi.Input[_builtins.str]
+    """
+    (String) ID of the app instance bound to the workload principal
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingExistingAgentSignOnProviderArgs:
+    def __init__(__self__, *,
+                 app_instance_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] app_instance_id: (String) ID of the app instance bound to the workload principal
+        """
+        pulumi.set(__self__, "app_instance_id", app_instance_id)
+
+    @_builtins.property
+    @pulumi.getter(name="appInstanceId")
+    def app_instance_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) ID of the app instance bound to the workload principal
+        """
+        return pulumi.get(self, "app_instance_id")
+
+    @app_instance_id.setter
+    def app_instance_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "app_instance_id", value)
+
+
+class GetAiAgentProvidersStagingIncomingAgentArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    """
+    (String) Timestamp when the AI agent was created (RFC3339 format)
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    (String) Unique ID for the AI agent in Okta
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    (String) Timestamp when the AI agent was last updated (RFC3339 format)
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    (String) Current status of the AI agent (typically `STAGED` for newly created agents)
+    """
+    oauth_client: NotRequired[pulumi.Input[Optional['GetAiAgentProvidersStagingIncomingAgentOauthClientArgsDict']]]
+    """
+    (Block) The workload principal's OAuth client identity
+    """
+    profile: NotRequired[pulumi.Input[Optional['GetAiAgentProvidersStagingIncomingAgentProfileArgsDict']]]
+    """
+    (Block) AI agent profile information
+    """
+    sign_on_provider: NotRequired[pulumi.Input[Optional['GetAiAgentProvidersStagingIncomingAgentSignOnProviderArgsDict']]]
+    """
+    (Block) The sign-on provider bound to the workload principal
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingIncomingAgentArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 oauth_client: pulumi.Input[Optional['GetAiAgentProvidersStagingIncomingAgentOauthClientArgs']] = None,
+                 profile: pulumi.Input[Optional['GetAiAgentProvidersStagingIncomingAgentProfileArgs']] = None,
+                 sign_on_provider: pulumi.Input[Optional['GetAiAgentProvidersStagingIncomingAgentSignOnProviderArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] created: (String) Timestamp when the AI agent was created (RFC3339 format)
+        :param pulumi.Input[_builtins.str] id: (String) Unique ID for the AI agent in Okta
+        :param pulumi.Input[_builtins.str] last_updated: (String) Timestamp when the AI agent was last updated (RFC3339 format)
+        :param pulumi.Input[_builtins.str] status: (String) Current status of the AI agent (typically `STAGED` for newly created agents)
+        :param pulumi.Input['GetAiAgentProvidersStagingIncomingAgentOauthClientArgs'] oauth_client: (Block) The workload principal's OAuth client identity
+        :param pulumi.Input['GetAiAgentProvidersStagingIncomingAgentProfileArgs'] profile: (Block) AI agent profile information
+        :param pulumi.Input['GetAiAgentProvidersStagingIncomingAgentSignOnProviderArgs'] sign_on_provider: (Block) The sign-on provider bound to the workload principal
+        """
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "status", status)
+        if oauth_client is not None:
+            pulumi.set(__self__, "oauth_client", oauth_client)
+        if profile is not None:
+            pulumi.set(__self__, "profile", profile)
+        if sign_on_provider is not None:
+            pulumi.set(__self__, "sign_on_provider", sign_on_provider)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Timestamp when the AI agent was created (RFC3339 format)
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Unique ID for the AI agent in Okta
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Timestamp when the AI agent was last updated (RFC3339 format)
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Current status of the AI agent (typically `STAGED` for newly created agents)
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthClient")
+    def oauth_client(self) -> pulumi.Input[Optional['GetAiAgentProvidersStagingIncomingAgentOauthClientArgs']]:
+        """
+        (Block) The workload principal's OAuth client identity
+        """
+        return pulumi.get(self, "oauth_client")
+
+    @oauth_client.setter
+    def oauth_client(self, value: pulumi.Input[Optional['GetAiAgentProvidersStagingIncomingAgentOauthClientArgs']]):
+        pulumi.set(self, "oauth_client", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def profile(self) -> pulumi.Input[Optional['GetAiAgentProvidersStagingIncomingAgentProfileArgs']]:
+        """
+        (Block) AI agent profile information
+        """
+        return pulumi.get(self, "profile")
+
+    @profile.setter
+    def profile(self, value: pulumi.Input[Optional['GetAiAgentProvidersStagingIncomingAgentProfileArgs']]):
+        pulumi.set(self, "profile", value)
+
+    @_builtins.property
+    @pulumi.getter(name="signOnProvider")
+    def sign_on_provider(self) -> pulumi.Input[Optional['GetAiAgentProvidersStagingIncomingAgentSignOnProviderArgs']]:
+        """
+        (Block) The sign-on provider bound to the workload principal
+        """
+        return pulumi.get(self, "sign_on_provider")
+
+    @sign_on_provider.setter
+    def sign_on_provider(self, value: pulumi.Input[Optional['GetAiAgentProvidersStagingIncomingAgentSignOnProviderArgs']]):
+        pulumi.set(self, "sign_on_provider", value)
+
+
+class GetAiAgentProvidersStagingIncomingAgentOauthClientArgsDict(TypedDict):
+    client_id: pulumi.Input[_builtins.str]
+    """
+    (String) The workload principal's OAuth client ID
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    (String) OAuth client type
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingIncomingAgentOauthClientArgs:
+    def __init__(__self__, *,
+                 client_id: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] client_id: (String) The workload principal's OAuth client ID
+        :param pulumi.Input[_builtins.str] type: (String) OAuth client type
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The workload principal's OAuth client ID
+        """
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) OAuth client type
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class GetAiAgentProvidersStagingIncomingAgentProfileArgsDict(TypedDict):
+    description: pulumi.Input[_builtins.str]
+    """
+    (String) Description of the AI agent
+    """
+    external_id: pulumi.Input[_builtins.str]
+    """
+    (String) Unique external ID for the AI agent
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    (String) Unique name of the AI agent
+    """
+    platform: pulumi.Input[_builtins.str]
+    """
+    (String) The hosting platform of the AI agent
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingIncomingAgentProfileArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[_builtins.str],
+                 external_id: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 platform: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] description: (String) Description of the AI agent
+        :param pulumi.Input[_builtins.str] external_id: (String) Unique external ID for the AI agent
+        :param pulumi.Input[_builtins.str] name: (String) Unique name of the AI agent
+        :param pulumi.Input[_builtins.str] platform: (String) The hosting platform of the AI agent
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "external_id", external_id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "platform", platform)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Description of the AI agent
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalId")
+    def external_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Unique external ID for the AI agent
+        """
+        return pulumi.get(self, "external_id")
+
+    @external_id.setter
+    def external_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "external_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Unique name of the AI agent
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def platform(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The hosting platform of the AI agent
+        """
+        return pulumi.get(self, "platform")
+
+    @platform.setter
+    def platform(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "platform", value)
+
+
+class GetAiAgentProvidersStagingIncomingAgentSignOnProviderArgsDict(TypedDict):
+    app_instance_id: pulumi.Input[_builtins.str]
+    """
+    (String) ID of the app instance bound to the workload principal
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingIncomingAgentSignOnProviderArgs:
+    def __init__(__self__, *,
+                 app_instance_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] app_instance_id: (String) ID of the app instance bound to the workload principal
+        """
+        pulumi.set(__self__, "app_instance_id", app_instance_id)
+
+    @_builtins.property
+    @pulumi.getter(name="appInstanceId")
+    def app_instance_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) ID of the app instance bound to the workload principal
+        """
+        return pulumi.get(self, "app_instance_id")
+
+    @app_instance_id.setter
+    def app_instance_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "app_instance_id", value)
+
+
+class GetAiAgentProvidersStagingStatItemArgsDict(TypedDict):
+    duplicate_count: pulumi.Input[_builtins.int]
+    """
+    (Number) The number of staging items of type `DUPLICATE`.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    (String) Identifier of the staging stat item.
+    """
+    ignored_count: pulumi.Input[_builtins.int]
+    """
+    (Number) The number of staging items of type `IGNORED`.
+    """
+    new_count: pulumi.Input[_builtins.int]
+    """
+    (Number) The number of staging items of type `NEW`.
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingStatItemArgs:
+    def __init__(__self__, *,
+                 duplicate_count: pulumi.Input[_builtins.int],
+                 id: pulumi.Input[_builtins.str],
+                 ignored_count: pulumi.Input[_builtins.int],
+                 new_count: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] duplicate_count: (Number) The number of staging items of type `DUPLICATE`.
+        :param pulumi.Input[_builtins.str] id: (String) Identifier of the staging stat item.
+        :param pulumi.Input[_builtins.int] ignored_count: (Number) The number of staging items of type `IGNORED`.
+        :param pulumi.Input[_builtins.int] new_count: (Number) The number of staging items of type `NEW`.
+        """
+        pulumi.set(__self__, "duplicate_count", duplicate_count)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "ignored_count", ignored_count)
+        pulumi.set(__self__, "new_count", new_count)
+
+    @_builtins.property
+    @pulumi.getter(name="duplicateCount")
+    def duplicate_count(self) -> pulumi.Input[_builtins.int]:
+        """
+        (Number) The number of staging items of type `DUPLICATE`.
+        """
+        return pulumi.get(self, "duplicate_count")
+
+    @duplicate_count.setter
+    def duplicate_count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "duplicate_count", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Identifier of the staging stat item.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ignoredCount")
+    def ignored_count(self) -> pulumi.Input[_builtins.int]:
+        """
+        (Number) The number of staging items of type `IGNORED`.
+        """
+        return pulumi.get(self, "ignored_count")
+
+    @ignored_count.setter
+    def ignored_count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "ignored_count", value)
+
+    @_builtins.property
+    @pulumi.getter(name="newCount")
+    def new_count(self) -> pulumi.Input[_builtins.int]:
+        """
+        (Number) The number of staging items of type `NEW`.
+        """
+        return pulumi.get(self, "new_count")
+
+    @new_count.setter
+    def new_count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "new_count", value)
+
+
+class GetAiAgentProvidersStagingsItemArgsDict(TypedDict):
+    existing_agent: pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentArgsDict']
+    """
+    The existing Okta AI agent the incoming agent matches, if any.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier of the staging item.
+    """
+    incoming_agent: pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentArgsDict']
+    """
+    The agent as imported from the provider.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Type of the staging item, for example `NEW` for an agent that does not exist in Okta yet.
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingsItemArgs:
+    def __init__(__self__, *,
+                 existing_agent: pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentArgs'],
+                 id: pulumi.Input[_builtins.str],
+                 incoming_agent: pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentArgs'],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentArgs'] existing_agent: The existing Okta AI agent the incoming agent matches, if any.
+        :param pulumi.Input[_builtins.str] id: Unique identifier of the staging item.
+        :param pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentArgs'] incoming_agent: The agent as imported from the provider.
+        :param pulumi.Input[_builtins.str] type: Type of the staging item, for example `NEW` for an agent that does not exist in Okta yet.
+        """
+        pulumi.set(__self__, "existing_agent", existing_agent)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "incoming_agent", incoming_agent)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="existingAgent")
+    def existing_agent(self) -> pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentArgs']:
+        """
+        The existing Okta AI agent the incoming agent matches, if any.
+        """
+        return pulumi.get(self, "existing_agent")
+
+    @existing_agent.setter
+    def existing_agent(self, value: pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentArgs']):
+        pulumi.set(self, "existing_agent", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier of the staging item.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="incomingAgent")
+    def incoming_agent(self) -> pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentArgs']:
+        """
+        The agent as imported from the provider.
+        """
+        return pulumi.get(self, "incoming_agent")
+
+    @incoming_agent.setter
+    def incoming_agent(self, value: pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentArgs']):
+        pulumi.set(self, "incoming_agent", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Type of the staging item, for example `NEW` for an agent that does not exist in Okta yet.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class GetAiAgentProvidersStagingsItemExistingAgentArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the AI agent was created.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier of the AI agent.
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the AI agent was last updated.
+    """
+    oauth_client: pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentOauthClientArgsDict']
+    """
+    The AI agent's OAuth client identity.
+    """
+    profile: pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentProfileArgsDict']
+    """
+    Profile of the AI agent.
+    """
+    sign_on_provider: pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentSignOnProviderArgsDict']
+    """
+    The sign-on provider bound to the AI agent.
+    """
+    source: pulumi.Input[_builtins.str]
+    """
+    How the AI agent was added to Okta.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Status of the AI agent.
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingsItemExistingAgentArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 oauth_client: pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentOauthClientArgs'],
+                 profile: pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentProfileArgs'],
+                 sign_on_provider: pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentSignOnProviderArgs'],
+                 source: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] created: Timestamp when the AI agent was created.
+        :param pulumi.Input[_builtins.str] id: Unique identifier of the AI agent.
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the AI agent was last updated.
+        :param pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentOauthClientArgs'] oauth_client: The AI agent's OAuth client identity.
+        :param pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentProfileArgs'] profile: Profile of the AI agent.
+        :param pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentSignOnProviderArgs'] sign_on_provider: The sign-on provider bound to the AI agent.
+        :param pulumi.Input[_builtins.str] source: How the AI agent was added to Okta.
+        :param pulumi.Input[_builtins.str] status: Status of the AI agent.
+        """
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "oauth_client", oauth_client)
+        pulumi.set(__self__, "profile", profile)
+        pulumi.set(__self__, "sign_on_provider", sign_on_provider)
+        pulumi.set(__self__, "source", source)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the AI agent was created.
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier of the AI agent.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the AI agent was last updated.
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthClient")
+    def oauth_client(self) -> pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentOauthClientArgs']:
+        """
+        The AI agent's OAuth client identity.
+        """
+        return pulumi.get(self, "oauth_client")
+
+    @oauth_client.setter
+    def oauth_client(self, value: pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentOauthClientArgs']):
+        pulumi.set(self, "oauth_client", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def profile(self) -> pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentProfileArgs']:
+        """
+        Profile of the AI agent.
+        """
+        return pulumi.get(self, "profile")
+
+    @profile.setter
+    def profile(self, value: pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentProfileArgs']):
+        pulumi.set(self, "profile", value)
+
+    @_builtins.property
+    @pulumi.getter(name="signOnProvider")
+    def sign_on_provider(self) -> pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentSignOnProviderArgs']:
+        """
+        The sign-on provider bound to the AI agent.
+        """
+        return pulumi.get(self, "sign_on_provider")
+
+    @sign_on_provider.setter
+    def sign_on_provider(self, value: pulumi.Input['GetAiAgentProvidersStagingsItemExistingAgentSignOnProviderArgs']):
+        pulumi.set(self, "sign_on_provider", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> pulumi.Input[_builtins.str]:
+        """
+        How the AI agent was added to Okta.
+        """
+        return pulumi.get(self, "source")
+
+    @source.setter
+    def source(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "source", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Status of the AI agent.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+
+class GetAiAgentProvidersStagingsItemExistingAgentOauthClientArgsDict(TypedDict):
+    client_id: pulumi.Input[_builtins.str]
+    """
+    Client ID of the OAuth client.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Type of the OAuth client.
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingsItemExistingAgentOauthClientArgs:
+    def __init__(__self__, *,
+                 client_id: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] client_id: Client ID of the OAuth client.
+        :param pulumi.Input[_builtins.str] type: Type of the OAuth client.
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Client ID of the OAuth client.
+        """
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Type of the OAuth client.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class GetAiAgentProvidersStagingsItemExistingAgentProfileArgsDict(TypedDict):
+    description: pulumi.Input[_builtins.str]
+    """
+    Description of the AI agent.
+    """
+    external_id: pulumi.Input[_builtins.str]
+    """
+    Identifier of the AI agent in its source system.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    Name of the AI agent.
+    """
+    platform: pulumi.Input[_builtins.str]
+    """
+    Platform the AI agent runs on.
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingsItemExistingAgentProfileArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[_builtins.str],
+                 external_id: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 platform: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] description: Description of the AI agent.
+        :param pulumi.Input[_builtins.str] external_id: Identifier of the AI agent in its source system.
+        :param pulumi.Input[_builtins.str] name: Name of the AI agent.
+        :param pulumi.Input[_builtins.str] platform: Platform the AI agent runs on.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "external_id", external_id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "platform", platform)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        Description of the AI agent.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalId")
+    def external_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Identifier of the AI agent in its source system.
+        """
+        return pulumi.get(self, "external_id")
+
+    @external_id.setter
+    def external_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "external_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the AI agent.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def platform(self) -> pulumi.Input[_builtins.str]:
+        """
+        Platform the AI agent runs on.
+        """
+        return pulumi.get(self, "platform")
+
+    @platform.setter
+    def platform(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "platform", value)
+
+
+class GetAiAgentProvidersStagingsItemExistingAgentSignOnProviderArgsDict(TypedDict):
+    app_instance_id: pulumi.Input[_builtins.str]
+    """
+    ID of the app instance the AI agent signs on with.
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingsItemExistingAgentSignOnProviderArgs:
+    def __init__(__self__, *,
+                 app_instance_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] app_instance_id: ID of the app instance the AI agent signs on with.
+        """
+        pulumi.set(__self__, "app_instance_id", app_instance_id)
+
+    @_builtins.property
+    @pulumi.getter(name="appInstanceId")
+    def app_instance_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        ID of the app instance the AI agent signs on with.
+        """
+        return pulumi.get(self, "app_instance_id")
+
+    @app_instance_id.setter
+    def app_instance_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "app_instance_id", value)
+
+
+class GetAiAgentProvidersStagingsItemIncomingAgentArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the AI agent was created.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier of the AI agent.
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the AI agent was last updated.
+    """
+    oauth_client: pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentOauthClientArgsDict']
+    """
+    The AI agent's OAuth client identity.
+    """
+    profile: pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentProfileArgsDict']
+    """
+    Profile of the AI agent.
+    """
+    sign_on_provider: pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentSignOnProviderArgsDict']
+    """
+    The sign-on provider bound to the AI agent.
+    """
+    source: pulumi.Input[_builtins.str]
+    """
+    How the AI agent was added to Okta.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Status of the AI agent.
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingsItemIncomingAgentArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 oauth_client: pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentOauthClientArgs'],
+                 profile: pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentProfileArgs'],
+                 sign_on_provider: pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentSignOnProviderArgs'],
+                 source: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] created: Timestamp when the AI agent was created.
+        :param pulumi.Input[_builtins.str] id: Unique identifier of the AI agent.
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the AI agent was last updated.
+        :param pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentOauthClientArgs'] oauth_client: The AI agent's OAuth client identity.
+        :param pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentProfileArgs'] profile: Profile of the AI agent.
+        :param pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentSignOnProviderArgs'] sign_on_provider: The sign-on provider bound to the AI agent.
+        :param pulumi.Input[_builtins.str] source: How the AI agent was added to Okta.
+        :param pulumi.Input[_builtins.str] status: Status of the AI agent.
+        """
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "oauth_client", oauth_client)
+        pulumi.set(__self__, "profile", profile)
+        pulumi.set(__self__, "sign_on_provider", sign_on_provider)
+        pulumi.set(__self__, "source", source)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the AI agent was created.
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier of the AI agent.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the AI agent was last updated.
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthClient")
+    def oauth_client(self) -> pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentOauthClientArgs']:
+        """
+        The AI agent's OAuth client identity.
+        """
+        return pulumi.get(self, "oauth_client")
+
+    @oauth_client.setter
+    def oauth_client(self, value: pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentOauthClientArgs']):
+        pulumi.set(self, "oauth_client", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def profile(self) -> pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentProfileArgs']:
+        """
+        Profile of the AI agent.
+        """
+        return pulumi.get(self, "profile")
+
+    @profile.setter
+    def profile(self, value: pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentProfileArgs']):
+        pulumi.set(self, "profile", value)
+
+    @_builtins.property
+    @pulumi.getter(name="signOnProvider")
+    def sign_on_provider(self) -> pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentSignOnProviderArgs']:
+        """
+        The sign-on provider bound to the AI agent.
+        """
+        return pulumi.get(self, "sign_on_provider")
+
+    @sign_on_provider.setter
+    def sign_on_provider(self, value: pulumi.Input['GetAiAgentProvidersStagingsItemIncomingAgentSignOnProviderArgs']):
+        pulumi.set(self, "sign_on_provider", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> pulumi.Input[_builtins.str]:
+        """
+        How the AI agent was added to Okta.
+        """
+        return pulumi.get(self, "source")
+
+    @source.setter
+    def source(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "source", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Status of the AI agent.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+
+class GetAiAgentProvidersStagingsItemIncomingAgentOauthClientArgsDict(TypedDict):
+    client_id: pulumi.Input[_builtins.str]
+    """
+    Client ID of the OAuth client.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Type of the OAuth client.
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingsItemIncomingAgentOauthClientArgs:
+    def __init__(__self__, *,
+                 client_id: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] client_id: Client ID of the OAuth client.
+        :param pulumi.Input[_builtins.str] type: Type of the OAuth client.
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Client ID of the OAuth client.
+        """
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Type of the OAuth client.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class GetAiAgentProvidersStagingsItemIncomingAgentProfileArgsDict(TypedDict):
+    description: pulumi.Input[_builtins.str]
+    """
+    Description of the AI agent.
+    """
+    external_id: pulumi.Input[_builtins.str]
+    """
+    Identifier of the AI agent in its source system.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    Name of the AI agent.
+    """
+    platform: pulumi.Input[_builtins.str]
+    """
+    Platform the AI agent runs on.
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingsItemIncomingAgentProfileArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[_builtins.str],
+                 external_id: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 platform: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] description: Description of the AI agent.
+        :param pulumi.Input[_builtins.str] external_id: Identifier of the AI agent in its source system.
+        :param pulumi.Input[_builtins.str] name: Name of the AI agent.
+        :param pulumi.Input[_builtins.str] platform: Platform the AI agent runs on.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "external_id", external_id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "platform", platform)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        Description of the AI agent.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalId")
+    def external_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Identifier of the AI agent in its source system.
+        """
+        return pulumi.get(self, "external_id")
+
+    @external_id.setter
+    def external_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "external_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the AI agent.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def platform(self) -> pulumi.Input[_builtins.str]:
+        """
+        Platform the AI agent runs on.
+        """
+        return pulumi.get(self, "platform")
+
+    @platform.setter
+    def platform(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "platform", value)
+
+
+class GetAiAgentProvidersStagingsItemIncomingAgentSignOnProviderArgsDict(TypedDict):
+    app_instance_id: pulumi.Input[_builtins.str]
+    """
+    ID of the app instance the AI agent signs on with.
+    """
+
+@pulumi.input_type
+class GetAiAgentProvidersStagingsItemIncomingAgentSignOnProviderArgs:
+    def __init__(__self__, *,
+                 app_instance_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] app_instance_id: ID of the app instance the AI agent signs on with.
+        """
+        pulumi.set(__self__, "app_instance_id", app_instance_id)
+
+    @_builtins.property
+    @pulumi.getter(name="appInstanceId")
+    def app_instance_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        ID of the app instance the AI agent signs on with.
+        """
+        return pulumi.get(self, "app_instance_id")
+
+    @app_instance_id.setter
+    def app_instance_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "app_instance_id", value)
+
+
+class GetAiAgentSignOnProviderArgsDict(TypedDict):
+    app_instance_id: pulumi.Input[_builtins.str]
+    """
+    (String) ID of the application instance providing authentication
+    """
+
+@pulumi.input_type
+class GetAiAgentSignOnProviderArgs:
+    def __init__(__self__, *,
+                 app_instance_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] app_instance_id: (String) ID of the application instance providing authentication
+        """
+        pulumi.set(__self__, "app_instance_id", app_instance_id)
+
+    @_builtins.property
+    @pulumi.getter(name="appInstanceId")
+    def app_instance_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) ID of the application instance providing authentication
+        """
+        return pulumi.get(self, "app_instance_id")
+
+    @app_instance_id.setter
+    def app_instance_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "app_instance_id", value)
+
+
+class GetAiAgentsCredentialsJwksItemArgsDict(TypedDict):
+    alg: pulumi.Input[_builtins.str]
+    """
+    Algorithm used with the key, for example `RS256` or `ES256`.
+    """
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp of when the AI agent JSON Web Key was created.
+    """
+    crv: pulumi.Input[_builtins.str]
+    """
+    Curve of an EC key, for example `P-256`. Not set for RSA keys.
+    """
+    e: pulumi.Input[_builtins.str]
+    """
+    Public exponent of an RSA key (Base64URL). Not set for EC keys.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier of the key.
+    """
+    kid: pulumi.Input[_builtins.str]
+    """
+    The unique identifier of the JSON Web Key in the AI agent's JSON Web Key Set (JWKS).
+    """
+    kty: pulumi.Input[_builtins.str]
+    """
+    Key type: `RSA` or `EC`.
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp of when the AI agent JSON Web Key was last updated.
+    """
+    n: pulumi.Input[_builtins.str]
+    """
+    Modulus of an RSA key (Base64URL). Not set for EC keys.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Status of the key: `ACTIVE` or `INACTIVE`.
+    """
+    use: pulumi.Input[_builtins.str]
+    """
+    Acceptable use of the key: `sig`.
+    """
+    x: pulumi.Input[_builtins.str]
+    """
+    Public x coordinate of an EC key (Base64URL). Not set for RSA keys.
+    """
+    y: pulumi.Input[_builtins.str]
+    """
+    Public y coordinate of an EC key (Base64URL). Not set for RSA keys.
+    """
+
+@pulumi.input_type
+class GetAiAgentsCredentialsJwksItemArgs:
+    def __init__(__self__, *,
+                 alg: pulumi.Input[_builtins.str],
+                 created: pulumi.Input[_builtins.str],
+                 crv: pulumi.Input[_builtins.str],
+                 e: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 kid: pulumi.Input[_builtins.str],
+                 kty: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 n: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 use: pulumi.Input[_builtins.str],
+                 x: pulumi.Input[_builtins.str],
+                 y: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] alg: Algorithm used with the key, for example `RS256` or `ES256`.
+        :param pulumi.Input[_builtins.str] created: Timestamp of when the AI agent JSON Web Key was created.
+        :param pulumi.Input[_builtins.str] crv: Curve of an EC key, for example `P-256`. Not set for RSA keys.
+        :param pulumi.Input[_builtins.str] e: Public exponent of an RSA key (Base64URL). Not set for EC keys.
+        :param pulumi.Input[_builtins.str] id: Unique identifier of the key.
+        :param pulumi.Input[_builtins.str] kid: The unique identifier of the JSON Web Key in the AI agent's JSON Web Key Set (JWKS).
+        :param pulumi.Input[_builtins.str] kty: Key type: `RSA` or `EC`.
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp of when the AI agent JSON Web Key was last updated.
+        :param pulumi.Input[_builtins.str] n: Modulus of an RSA key (Base64URL). Not set for EC keys.
+        :param pulumi.Input[_builtins.str] status: Status of the key: `ACTIVE` or `INACTIVE`.
+        :param pulumi.Input[_builtins.str] use: Acceptable use of the key: `sig`.
+        :param pulumi.Input[_builtins.str] x: Public x coordinate of an EC key (Base64URL). Not set for RSA keys.
+        :param pulumi.Input[_builtins.str] y: Public y coordinate of an EC key (Base64URL). Not set for RSA keys.
+        """
+        pulumi.set(__self__, "alg", alg)
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "crv", crv)
+        pulumi.set(__self__, "e", e)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "kid", kid)
+        pulumi.set(__self__, "kty", kty)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "n", n)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "use", use)
+        pulumi.set(__self__, "x", x)
+        pulumi.set(__self__, "y", y)
+
+    @_builtins.property
+    @pulumi.getter
+    def alg(self) -> pulumi.Input[_builtins.str]:
+        """
+        Algorithm used with the key, for example `RS256` or `ES256`.
+        """
+        return pulumi.get(self, "alg")
+
+    @alg.setter
+    def alg(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "alg", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp of when the AI agent JSON Web Key was created.
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def crv(self) -> pulumi.Input[_builtins.str]:
+        """
+        Curve of an EC key, for example `P-256`. Not set for RSA keys.
+        """
+        return pulumi.get(self, "crv")
+
+    @crv.setter
+    def crv(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "crv", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def e(self) -> pulumi.Input[_builtins.str]:
+        """
+        Public exponent of an RSA key (Base64URL). Not set for EC keys.
+        """
+        return pulumi.get(self, "e")
+
+    @e.setter
+    def e(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "e", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier of the key.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kid(self) -> pulumi.Input[_builtins.str]:
+        """
+        The unique identifier of the JSON Web Key in the AI agent's JSON Web Key Set (JWKS).
+        """
+        return pulumi.get(self, "kid")
+
+    @kid.setter
+    def kid(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "kid", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kty(self) -> pulumi.Input[_builtins.str]:
+        """
+        Key type: `RSA` or `EC`.
+        """
+        return pulumi.get(self, "kty")
+
+    @kty.setter
+    def kty(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "kty", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp of when the AI agent JSON Web Key was last updated.
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def n(self) -> pulumi.Input[_builtins.str]:
+        """
+        Modulus of an RSA key (Base64URL). Not set for EC keys.
+        """
+        return pulumi.get(self, "n")
+
+    @n.setter
+    def n(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "n", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Status of the key: `ACTIVE` or `INACTIVE`.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def use(self) -> pulumi.Input[_builtins.str]:
+        """
+        Acceptable use of the key: `sig`.
+        """
+        return pulumi.get(self, "use")
+
+    @use.setter
+    def use(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "use", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def x(self) -> pulumi.Input[_builtins.str]:
+        """
+        Public x coordinate of an EC key (Base64URL). Not set for RSA keys.
+        """
+        return pulumi.get(self, "x")
+
+    @x.setter
+    def x(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "x", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def y(self) -> pulumi.Input[_builtins.str]:
+        """
+        Public y coordinate of an EC key (Base64URL). Not set for RSA keys.
+        """
+        return pulumi.get(self, "y")
+
+    @y.setter
+    def y(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "y", value)
+
+
+class GetAiAgentsCredentialsJwksUriItemArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    jwks_uri: pulumi.Input[_builtins.str]
+    """
+    The stored JWKS URI.
+    """
+
+@pulumi.input_type
+class GetAiAgentsCredentialsJwksUriItemArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 jwks_uri: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] jwks_uri: The stored JWKS URI.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "jwks_uri", jwks_uri)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="jwksUri")
+    def jwks_uri(self) -> pulumi.Input[_builtins.str]:
+        """
+        The stored JWKS URI.
+        """
+        return pulumi.get(self, "jwks_uri")
+
+    @jwks_uri.setter
+    def jwks_uri(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "jwks_uri", value)
+
+
+class GetAiAgentsCredentialsPublicKeyModeItemArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    mode: pulumi.Input[_builtins.str]
+    """
+    The active key source mode.
+    """
+
+@pulumi.input_type
+class GetAiAgentsCredentialsPublicKeyModeItemArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 mode: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] mode: The active key source mode.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> pulumi.Input[_builtins.str]:
+        """
+        The active key source mode.
+        """
+        return pulumi.get(self, "mode")
+
+    @mode.setter
+    def mode(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "mode", value)
+
+
+class GetAiAgentsItemArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the AI agent was created
+    """
+    id: pulumi.Input[_builtins.str]
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the AI agent was updated
+    """
+    oauth_client: pulumi.Input['GetAiAgentsItemOauthClientArgsDict']
+    """
+    The workload principal's OAuth client identity.
+    """
+    profile: pulumi.Input['GetAiAgentsItemProfileArgsDict']
+    """
+    AI agent profile
+    """
+    sign_on_provider: pulumi.Input['GetAiAgentsItemSignOnProviderArgsDict']
+    """
+    The sign-on provider bound to the workload principal.
+    """
+    source: pulumi.Input[_builtins.str]
+    """
+    How the AI agent was added to Okta.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    When an AI agent is created, it's in the `STAGED` status.
+    """
+
+@pulumi.input_type
+class GetAiAgentsItemArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 oauth_client: pulumi.Input['GetAiAgentsItemOauthClientArgs'],
+                 profile: pulumi.Input['GetAiAgentsItemProfileArgs'],
+                 sign_on_provider: pulumi.Input['GetAiAgentsItemSignOnProviderArgs'],
+                 source: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] created: Timestamp when the AI agent was created
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the AI agent was updated
+        :param pulumi.Input['GetAiAgentsItemOauthClientArgs'] oauth_client: The workload principal's OAuth client identity.
+        :param pulumi.Input['GetAiAgentsItemProfileArgs'] profile: AI agent profile
+        :param pulumi.Input['GetAiAgentsItemSignOnProviderArgs'] sign_on_provider: The sign-on provider bound to the workload principal.
+        :param pulumi.Input[_builtins.str] source: How the AI agent was added to Okta.
+        :param pulumi.Input[_builtins.str] status: When an AI agent is created, it's in the `STAGED` status.
+        """
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "oauth_client", oauth_client)
+        pulumi.set(__self__, "profile", profile)
+        pulumi.set(__self__, "sign_on_provider", sign_on_provider)
+        pulumi.set(__self__, "source", source)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the AI agent was created
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the AI agent was updated
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthClient")
+    def oauth_client(self) -> pulumi.Input['GetAiAgentsItemOauthClientArgs']:
+        """
+        The workload principal's OAuth client identity.
+        """
+        return pulumi.get(self, "oauth_client")
+
+    @oauth_client.setter
+    def oauth_client(self, value: pulumi.Input['GetAiAgentsItemOauthClientArgs']):
+        pulumi.set(self, "oauth_client", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def profile(self) -> pulumi.Input['GetAiAgentsItemProfileArgs']:
+        """
+        AI agent profile
+        """
+        return pulumi.get(self, "profile")
+
+    @profile.setter
+    def profile(self, value: pulumi.Input['GetAiAgentsItemProfileArgs']):
+        pulumi.set(self, "profile", value)
+
+    @_builtins.property
+    @pulumi.getter(name="signOnProvider")
+    def sign_on_provider(self) -> pulumi.Input['GetAiAgentsItemSignOnProviderArgs']:
+        """
+        The sign-on provider bound to the workload principal.
+        """
+        return pulumi.get(self, "sign_on_provider")
+
+    @sign_on_provider.setter
+    def sign_on_provider(self, value: pulumi.Input['GetAiAgentsItemSignOnProviderArgs']):
+        pulumi.set(self, "sign_on_provider", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> pulumi.Input[_builtins.str]:
+        """
+        How the AI agent was added to Okta.
+        """
+        return pulumi.get(self, "source")
+
+    @source.setter
+    def source(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "source", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        When an AI agent is created, it's in the `STAGED` status.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+
+class GetAiAgentsItemOauthClientArgsDict(TypedDict):
+    client_id: pulumi.Input[_builtins.str]
+    type: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetAiAgentsItemOauthClientArgs:
+    def __init__(__self__, *,
+                 client_id: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class GetAiAgentsItemProfileArgsDict(TypedDict):
+    description: pulumi.Input[_builtins.str]
+    external_id: pulumi.Input[_builtins.str]
+    name: pulumi.Input[_builtins.str]
+    platform: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetAiAgentsItemProfileArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[_builtins.str],
+                 external_id: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 platform: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "external_id", external_id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "platform", platform)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalId")
+    def external_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "external_id")
+
+    @external_id.setter
+    def external_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "external_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def platform(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "platform")
+
+    @platform.setter
+    def platform(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "platform", value)
+
+
+class GetAiAgentsItemSignOnProviderArgsDict(TypedDict):
+    app_instance_id: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetAiAgentsItemSignOnProviderArgs:
+    def __init__(__self__, *,
+                 app_instance_id: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "app_instance_id", app_instance_id)
+
+    @_builtins.property
+    @pulumi.getter(name="appInstanceId")
+    def app_instance_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "app_instance_id")
+
+    @app_instance_id.setter
+    def app_instance_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "app_instance_id", value)
+
+
+class GetAiAgentsSchemaDefaultItemArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the schema was created.
+    """
+    description: pulumi.Input[_builtins.str]
+    """
+    Description for the schema.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Identifier of the schema. Always `ai_agents_schema_default`.
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the schema was last updated.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    Name of the schema.
+    """
+    properties: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
+    """
+    AI agent schema properties, as returned by the API. Each value is a string; nested objects are rendered with Go's default formatting, not JSON.
+    """
+    schema: pulumi.Input[_builtins.str]
+    """
+    JSON schema version identifier.
+    """
+    title: pulumi.Input[_builtins.str]
+    """
+    Display name for the schema.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Type of the root schema.
+    """
+
+@pulumi.input_type
+class GetAiAgentsSchemaDefaultItemArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 properties: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
+                 schema: pulumi.Input[_builtins.str],
+                 title: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] created: Timestamp when the schema was created.
+        :param pulumi.Input[_builtins.str] description: Description for the schema.
+        :param pulumi.Input[_builtins.str] id: Identifier of the schema. Always `ai_agents_schema_default`.
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the schema was last updated.
+        :param pulumi.Input[_builtins.str] name: Name of the schema.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] properties: AI agent schema properties, as returned by the API. Each value is a string; nested objects are rendered with Go's default formatting, not JSON.
+        :param pulumi.Input[_builtins.str] schema: JSON schema version identifier.
+        :param pulumi.Input[_builtins.str] title: Display name for the schema.
+        :param pulumi.Input[_builtins.str] type: Type of the root schema.
+        """
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "properties", properties)
+        pulumi.set(__self__, "schema", schema)
+        pulumi.set(__self__, "title", title)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the schema was created.
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        Description for the schema.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Identifier of the schema. Always `ai_agents_schema_default`.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the schema was last updated.
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the schema.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def properties(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+        """
+        AI agent schema properties, as returned by the API. Each value is a string; nested objects are rendered with Go's default formatting, not JSON.
+        """
+        return pulumi.get(self, "properties")
+
+    @properties.setter
+    def properties(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "properties", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def schema(self) -> pulumi.Input[_builtins.str]:
+        """
+        JSON schema version identifier.
+        """
+        return pulumi.get(self, "schema")
+
+    @schema.setter
+    def schema(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "schema", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def title(self) -> pulumi.Input[_builtins.str]:
+        """
+        Display name for the schema.
+        """
+        return pulumi.get(self, "title")
+
+    @title.setter
+    def title(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "title", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Type of the root schema.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class GetApiServerMetadataArgsDict(TypedDict):
+    description: pulumi.Input[_builtins.str]
+    """
+    Description of the API server
+    """
+    display_name: pulumi.Input[_builtins.str]
+    """
+    Human-readable display name for the API server
+    """
+    scopes_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The OAuth 2.0 scopes that the API server supports. Provide these when you manually register an API server.
+    """
+    app: NotRequired[pulumi.Input[Optional['GetApiServerMetadataAppArgsDict']]]
+    """
+    The app instance that represents the API resource server in the Cross App Access (XAA) flow.
+    """
+
+@pulumi.input_type
+class GetApiServerMetadataArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[_builtins.str],
+                 display_name: pulumi.Input[_builtins.str],
+                 scopes_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 app: pulumi.Input[Optional['GetApiServerMetadataAppArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] description: Description of the API server
+        :param pulumi.Input[_builtins.str] display_name: Human-readable display name for the API server
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes_supporteds: The OAuth 2.0 scopes that the API server supports. Provide these when you manually register an API server.
+        :param pulumi.Input['GetApiServerMetadataAppArgs'] app: The app instance that represents the API resource server in the Cross App Access (XAA) flow.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "scopes_supporteds", scopes_supporteds)
+        if app is not None:
+            pulumi.set(__self__, "app", app)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        Description of the API server
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Human-readable display name for the API server
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="scopesSupporteds")
+    def scopes_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The OAuth 2.0 scopes that the API server supports. Provide these when you manually register an API server.
+        """
+        return pulumi.get(self, "scopes_supporteds")
+
+    @scopes_supporteds.setter
+    def scopes_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def app(self) -> pulumi.Input[Optional['GetApiServerMetadataAppArgs']]:
+        """
+        The app instance that represents the API resource server in the Cross App Access (XAA) flow.
+        """
+        return pulumi.get(self, "app")
+
+    @app.setter
+    def app(self, value: pulumi.Input[Optional['GetApiServerMetadataAppArgs']]):
+        pulumi.set(self, "app", value)
+
+
+class GetApiServerMetadataAppArgsDict(TypedDict):
+    orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+    """
+
+@pulumi.input_type
+class GetApiServerMetadataAppArgs:
+    def __init__(__self__, *,
+                 orn: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+        """
+        pulumi.set(__self__, "orn", orn)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+
+class GetApiServersAuthorizationServersItemArgsDict(TypedDict):
+    authorization_server: pulumi.Input['GetApiServersAuthorizationServersItemAuthorizationServerArgsDict']
+    """
+    An authorization server.
+    """
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the authorization server was linked to the resource server
+    """
+    id: pulumi.Input[_builtins.str]
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the link was last updated
+    """
+    tenant_id: pulumi.Input[_builtins.str]
+    """
+    Identifier of the tenant at the authorization server for the app instance, emitted as the `aud_tenant` claim in the ID-JAG token.
+    """
+
+@pulumi.input_type
+class GetApiServersAuthorizationServersItemArgs:
+    def __init__(__self__, *,
+                 authorization_server: pulumi.Input['GetApiServersAuthorizationServersItemAuthorizationServerArgs'],
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 tenant_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input['GetApiServersAuthorizationServersItemAuthorizationServerArgs'] authorization_server: An authorization server.
+        :param pulumi.Input[_builtins.str] created: Timestamp when the authorization server was linked to the resource server
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the link was last updated
+        :param pulumi.Input[_builtins.str] tenant_id: Identifier of the tenant at the authorization server for the app instance, emitted as the `aud_tenant` claim in the ID-JAG token.
+        """
+        pulumi.set(__self__, "authorization_server", authorization_server)
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "tenant_id", tenant_id)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationServer")
+    def authorization_server(self) -> pulumi.Input['GetApiServersAuthorizationServersItemAuthorizationServerArgs']:
+        """
+        An authorization server.
+        """
+        return pulumi.get(self, "authorization_server")
+
+    @authorization_server.setter
+    def authorization_server(self, value: pulumi.Input['GetApiServersAuthorizationServersItemAuthorizationServerArgs']):
+        pulumi.set(self, "authorization_server", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the authorization server was linked to the resource server
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the link was last updated
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tenantId")
+    def tenant_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Identifier of the tenant at the authorization server for the app instance, emitted as the `aud_tenant` claim in the ID-JAG token.
+        """
+        return pulumi.get(self, "tenant_id")
+
+    @tenant_id.setter
+    def tenant_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "tenant_id", value)
+
+
+class GetApiServersAuthorizationServersItemAuthorizationServerArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    id: pulumi.Input[_builtins.str]
+    issuer: pulumi.Input[_builtins.str]
+    last_updated: pulumi.Input[_builtins.str]
+    metadata: pulumi.Input['GetApiServersAuthorizationServersItemAuthorizationServerMetadataArgsDict']
+    orn: pulumi.Input[_builtins.str]
+    status: pulumi.Input[_builtins.str]
+    subject_mapping_expression: pulumi.Input[_builtins.str]
+    type: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetApiServersAuthorizationServersItemAuthorizationServerArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 issuer: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 metadata: pulumi.Input['GetApiServersAuthorizationServersItemAuthorizationServerMetadataArgs'],
+                 orn: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 subject_mapping_expression: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "issuer", issuer)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "metadata", metadata)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "subject_mapping_expression", subject_mapping_expression)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def issuer(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "issuer")
+
+    @issuer.setter
+    def issuer(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "issuer", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> pulumi.Input['GetApiServersAuthorizationServersItemAuthorizationServerMetadataArgs']:
+        return pulumi.get(self, "metadata")
+
+    @metadata.setter
+    def metadata(self, value: pulumi.Input['GetApiServersAuthorizationServersItemAuthorizationServerMetadataArgs']):
+        pulumi.set(self, "metadata", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subjectMappingExpression")
+    def subject_mapping_expression(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "subject_mapping_expression")
+
+    @subject_mapping_expression.setter
+    def subject_mapping_expression(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "subject_mapping_expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class GetApiServersAuthorizationServersItemAuthorizationServerMetadataArgsDict(TypedDict):
+    authorization_endpoint: pulumi.Input[_builtins.str]
+    grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    registration_endpoint: pulumi.Input[_builtins.str]
+    token_endpoint: pulumi.Input[_builtins.str]
+    token_endpoint_auth_method: pulumi.Input[_builtins.str]
+    token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+
+@pulumi.input_type
+class GetApiServersAuthorizationServersItemAuthorizationServerMetadataArgs:
+    def __init__(__self__, *,
+                 authorization_endpoint: pulumi.Input[_builtins.str],
+                 grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 registration_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_method: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(__self__, "authorization_endpoint", authorization_endpoint)
+        pulumi.set(__self__, "grant_types_supporteds", grant_types_supporteds)
+        pulumi.set(__self__, "identity_chaining_requested_token_types_supporteds", identity_chaining_requested_token_types_supporteds)
+        pulumi.set(__self__, "protocol_supporteds", protocol_supporteds)
+        pulumi.set(__self__, "registration_endpoint", registration_endpoint)
+        pulumi.set(__self__, "token_endpoint", token_endpoint)
+        pulumi.set(__self__, "token_endpoint_auth_method", token_endpoint_auth_method)
+        pulumi.set(__self__, "token_endpoint_auth_methods_supporteds", token_endpoint_auth_methods_supporteds)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationEndpoint")
+    def authorization_endpoint(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "authorization_endpoint")
+
+    @authorization_endpoint.setter
+    def authorization_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "authorization_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="grantTypesSupporteds")
+    def grant_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "grant_types_supporteds")
+
+    @grant_types_supporteds.setter
+    def grant_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "grant_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="identityChainingRequestedTokenTypesSupporteds")
+    def identity_chaining_requested_token_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "identity_chaining_requested_token_types_supporteds")
+
+    @identity_chaining_requested_token_types_supporteds.setter
+    def identity_chaining_requested_token_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "identity_chaining_requested_token_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="protocolSupporteds")
+    def protocol_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "protocol_supporteds")
+
+    @protocol_supporteds.setter
+    def protocol_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "protocol_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registrationEndpoint")
+    def registration_endpoint(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "registration_endpoint")
+
+    @registration_endpoint.setter
+    def registration_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "registration_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpoint")
+    def token_endpoint(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "token_endpoint")
+
+    @token_endpoint.setter
+    def token_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethod")
+    def token_endpoint_auth_method(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "token_endpoint_auth_method")
+
+    @token_endpoint_auth_method.setter
+    def token_endpoint_auth_method(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint_auth_method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethodsSupporteds")
+    def token_endpoint_auth_methods_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "token_endpoint_auth_methods_supporteds")
+
+    @token_endpoint_auth_methods_supporteds.setter
+    def token_endpoint_auth_methods_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "token_endpoint_auth_methods_supporteds", value)
+
+
+class GetApiServersItemArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the API server was created
+    """
+    id: pulumi.Input[_builtins.str]
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the API server was last updated
+    """
+    metadata: pulumi.Input['GetApiServersItemMetadataArgsDict']
+    """
+    Metadata about the API server
+    """
+    orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the API server.
+    """
+    resource_url: pulumi.Input[_builtins.str]
+    """
+    The URL of the API server.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Current status of the API server in its lifecycle
+    """
+
+@pulumi.input_type
+class GetApiServersItemArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 metadata: pulumi.Input['GetApiServersItemMetadataArgs'],
+                 orn: pulumi.Input[_builtins.str],
+                 resource_url: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] created: Timestamp when the API server was created
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the API server was last updated
+        :param pulumi.Input['GetApiServersItemMetadataArgs'] metadata: Metadata about the API server
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the API server.
+        :param pulumi.Input[_builtins.str] resource_url: The URL of the API server.
+        :param pulumi.Input[_builtins.str] status: Current status of the API server in its lifecycle
+        """
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "metadata", metadata)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "resource_url", resource_url)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the API server was created
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the API server was last updated
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> pulumi.Input['GetApiServersItemMetadataArgs']:
+        """
+        Metadata about the API server
+        """
+        return pulumi.get(self, "metadata")
+
+    @metadata.setter
+    def metadata(self, value: pulumi.Input['GetApiServersItemMetadataArgs']):
+        pulumi.set(self, "metadata", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the API server.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceUrl")
+    def resource_url(self) -> pulumi.Input[_builtins.str]:
+        """
+        The URL of the API server.
+        """
+        return pulumi.get(self, "resource_url")
+
+    @resource_url.setter
+    def resource_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_url", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Current status of the API server in its lifecycle
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+
+class GetApiServersItemMetadataArgsDict(TypedDict):
+    app: pulumi.Input['GetApiServersItemMetadataAppArgsDict']
+    description: pulumi.Input[_builtins.str]
+    display_name: pulumi.Input[_builtins.str]
+    scopes_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+
+@pulumi.input_type
+class GetApiServersItemMetadataArgs:
+    def __init__(__self__, *,
+                 app: pulumi.Input['GetApiServersItemMetadataAppArgs'],
+                 description: pulumi.Input[_builtins.str],
+                 display_name: pulumi.Input[_builtins.str],
+                 scopes_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(__self__, "app", app)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "scopes_supporteds", scopes_supporteds)
+
+    @_builtins.property
+    @pulumi.getter
+    def app(self) -> pulumi.Input['GetApiServersItemMetadataAppArgs']:
+        return pulumi.get(self, "app")
+
+    @app.setter
+    def app(self, value: pulumi.Input['GetApiServersItemMetadataAppArgs']):
+        pulumi.set(self, "app", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="scopesSupporteds")
+    def scopes_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "scopes_supporteds")
+
+    @scopes_supporteds.setter
+    def scopes_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes_supporteds", value)
+
+
+class GetApiServersItemMetadataAppArgsDict(TypedDict):
+    orn: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetApiServersItemMetadataAppArgs:
+    def __init__(__self__, *,
+                 orn: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "orn", orn)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+
 class GetApiServiceIntegrationGrantedScopeArgsDict(TypedDict):
     scope: pulumi.Input[_builtins.str]
     """
@@ -7860,6 +19831,356 @@ class GetApiTokenNetworkArgs:
     @includes.setter
     def includes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "includes", value)
+
+
+class GetApiTokensItemArgsDict(TypedDict):
+    client_name: pulumi.Input[_builtins.str]
+    """
+    The name of the client the API token was created for.
+    """
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the API token was created.
+    """
+    expires_at: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the API token expires.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier of the API token.
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the API token was last updated.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    The name of the API token.
+    """
+    network: pulumi.Input['GetApiTokensItemNetworkArgsDict']
+    """
+    The network condition of the API token.
+    """
+    token_window: pulumi.Input[_builtins.str]
+    """
+    How long the token stays valid without being used, as an [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations), e.g. `P30D`.
+    """
+    user_id: pulumi.Input[_builtins.str]
+    """
+    The ID of the user who created the API token.
+    """
+
+@pulumi.input_type
+class GetApiTokensItemArgs:
+    def __init__(__self__, *,
+                 client_name: pulumi.Input[_builtins.str],
+                 created: pulumi.Input[_builtins.str],
+                 expires_at: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 network: pulumi.Input['GetApiTokensItemNetworkArgs'],
+                 token_window: pulumi.Input[_builtins.str],
+                 user_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] client_name: The name of the client the API token was created for.
+        :param pulumi.Input[_builtins.str] created: Timestamp when the API token was created.
+        :param pulumi.Input[_builtins.str] expires_at: Timestamp when the API token expires.
+        :param pulumi.Input[_builtins.str] id: Unique identifier of the API token.
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the API token was last updated.
+        :param pulumi.Input[_builtins.str] name: The name of the API token.
+        :param pulumi.Input['GetApiTokensItemNetworkArgs'] network: The network condition of the API token.
+        :param pulumi.Input[_builtins.str] token_window: How long the token stays valid without being used, as an [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations), e.g. `P30D`.
+        :param pulumi.Input[_builtins.str] user_id: The ID of the user who created the API token.
+        """
+        pulumi.set(__self__, "client_name", client_name)
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "expires_at", expires_at)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "network", network)
+        pulumi.set(__self__, "token_window", token_window)
+        pulumi.set(__self__, "user_id", user_id)
+
+    @_builtins.property
+    @pulumi.getter(name="clientName")
+    def client_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the client the API token was created for.
+        """
+        return pulumi.get(self, "client_name")
+
+    @client_name.setter
+    def client_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the API token was created.
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter(name="expiresAt")
+    def expires_at(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the API token expires.
+        """
+        return pulumi.get(self, "expires_at")
+
+    @expires_at.setter
+    def expires_at(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "expires_at", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier of the API token.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the API token was last updated.
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the API token.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def network(self) -> pulumi.Input['GetApiTokensItemNetworkArgs']:
+        """
+        The network condition of the API token.
+        """
+        return pulumi.get(self, "network")
+
+    @network.setter
+    def network(self, value: pulumi.Input['GetApiTokensItemNetworkArgs']):
+        pulumi.set(self, "network", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWindow")
+    def token_window(self) -> pulumi.Input[_builtins.str]:
+        """
+        How long the token stays valid without being used, as an [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations), e.g. `P30D`.
+        """
+        return pulumi.get(self, "token_window")
+
+    @token_window.setter
+    def token_window(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_window", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userId")
+    def user_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ID of the user who created the API token.
+        """
+        return pulumi.get(self, "user_id")
+
+    @user_id.setter
+    def user_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "user_id", value)
+
+
+class GetApiTokensItemNetworkArgsDict(TypedDict):
+    connection: pulumi.Input[_builtins.str]
+    """
+    The connection type of the network condition. Possible values: `ANYWHERE`, `ZONE`.
+    """
+    excludes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    IDs of the network zones the token cannot be used from.
+    """
+    includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    IDs of the network zones the token can be used from.
+    """
+
+@pulumi.input_type
+class GetApiTokensItemNetworkArgs:
+    def __init__(__self__, *,
+                 connection: pulumi.Input[_builtins.str],
+                 excludes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[_builtins.str] connection: The connection type of the network condition. Possible values: `ANYWHERE`, `ZONE`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excludes: IDs of the network zones the token cannot be used from.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] includes: IDs of the network zones the token can be used from.
+        """
+        pulumi.set(__self__, "connection", connection)
+        pulumi.set(__self__, "excludes", excludes)
+        pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def connection(self) -> pulumi.Input[_builtins.str]:
+        """
+        The connection type of the network condition. Possible values: `ANYWHERE`, `ZONE`.
+        """
+        return pulumi.get(self, "connection")
+
+    @connection.setter
+    def connection(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "connection", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def excludes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        IDs of the network zones the token cannot be used from.
+        """
+        return pulumi.get(self, "excludes")
+
+    @excludes.setter
+    def excludes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "excludes", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        IDs of the network zones the token can be used from.
+        """
+        return pulumi.get(self, "includes")
+
+    @includes.setter
+    def includes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "includes", value)
+
+
+class GetAppsInterclientAllowedAppItemArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetAppsInterclientAllowedAppItemArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+
+class GetAppsInterclientTargetAppItemArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetAppsInterclientTargetAppItemArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+
+class GetAuthenticatorAaguidAuthenticatorCharacteristicsArgsDict(TypedDict):
+    fips_compliant: pulumi.Input[_builtins.bool]
+    """
+    Indicates whether the authenticator meets Federal Information Processing Standards (FIPS) compliance requirements
+    """
+    hardware_protected: pulumi.Input[_builtins.bool]
+    """
+    Indicates whether the authenticator stores the private key on a hardware component
+    """
+    platform_attached: pulumi.Input[_builtins.bool]
+    """
+    Indicates whether the custom AAGUID is built into the authenticator (`true`) or if it's a separate, external authenticator
+    """
+
+@pulumi.input_type
+class GetAuthenticatorAaguidAuthenticatorCharacteristicsArgs:
+    def __init__(__self__, *,
+                 fips_compliant: pulumi.Input[_builtins.bool],
+                 hardware_protected: pulumi.Input[_builtins.bool],
+                 platform_attached: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] fips_compliant: Indicates whether the authenticator meets Federal Information Processing Standards (FIPS) compliance requirements
+        :param pulumi.Input[_builtins.bool] hardware_protected: Indicates whether the authenticator stores the private key on a hardware component
+        :param pulumi.Input[_builtins.bool] platform_attached: Indicates whether the custom AAGUID is built into the authenticator (`true`) or if it's a separate, external authenticator
+        """
+        pulumi.set(__self__, "fips_compliant", fips_compliant)
+        pulumi.set(__self__, "hardware_protected", hardware_protected)
+        pulumi.set(__self__, "platform_attached", platform_attached)
+
+    @_builtins.property
+    @pulumi.getter(name="fipsCompliant")
+    def fips_compliant(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Indicates whether the authenticator meets Federal Information Processing Standards (FIPS) compliance requirements
+        """
+        return pulumi.get(self, "fips_compliant")
+
+    @fips_compliant.setter
+    def fips_compliant(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "fips_compliant", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hardwareProtected")
+    def hardware_protected(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Indicates whether the authenticator stores the private key on a hardware component
+        """
+        return pulumi.get(self, "hardware_protected")
+
+    @hardware_protected.setter
+    def hardware_protected(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "hardware_protected", value)
+
+    @_builtins.property
+    @pulumi.getter(name="platformAttached")
+    def platform_attached(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Indicates whether the custom AAGUID is built into the authenticator (`true`) or if it's a separate, external authenticator
+        """
+        return pulumi.get(self, "platform_attached")
+
+    @platform_attached.setter
+    def platform_attached(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "platform_attached", value)
 
 
 class GetAuthenticatorMethodWebauthnAaguidGroupArgsDict(TypedDict):
@@ -8004,6 +20325,244 @@ class GetAuthenticatorMethodWebauthnRpIdDomainArgs:
         pulumi.set(self, "validation_status", value)
 
 
+class GetAuthenticatorTacProviderTacArgsDict(TypedDict):
+    type: pulumi.Input[_builtins.str]
+    """
+    Provider type
+    """
+    configuration: NotRequired[pulumi.Input[Optional['GetAuthenticatorTacProviderTacConfigurationArgsDict']]]
+    """
+    Define the configuration settings of the TAC
+    """
+
+@pulumi.input_type
+class GetAuthenticatorTacProviderTacArgs:
+    def __init__(__self__, *,
+                 type: pulumi.Input[_builtins.str],
+                 configuration: pulumi.Input[Optional['GetAuthenticatorTacProviderTacConfigurationArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] type: Provider type
+        :param pulumi.Input['GetAuthenticatorTacProviderTacConfigurationArgs'] configuration: Define the configuration settings of the TAC
+        """
+        pulumi.set(__self__, "type", type)
+        if configuration is not None:
+            pulumi.set(__self__, "configuration", configuration)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Provider type
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def configuration(self) -> pulumi.Input[Optional['GetAuthenticatorTacProviderTacConfigurationArgs']]:
+        """
+        Define the configuration settings of the TAC
+        """
+        return pulumi.get(self, "configuration")
+
+    @configuration.setter
+    def configuration(self, value: pulumi.Input[Optional['GetAuthenticatorTacProviderTacConfigurationArgs']]):
+        pulumi.set(self, "configuration", value)
+
+
+class GetAuthenticatorTacProviderTacConfigurationArgsDict(TypedDict):
+    default_ttl: pulumi.Input[_builtins.int]
+    """
+    The default TTL in minutes when you create a TAC.
+    """
+    length: pulumi.Input[_builtins.int]
+    """
+    Defines the number of characters in a TAC.
+    """
+    max_ttl: pulumi.Input[_builtins.int]
+    """
+    Maximum TTL of the TAC in minutes.
+    """
+    min_ttl: pulumi.Input[_builtins.int]
+    """
+    Minimum time-to-live (TTL) of the TAC in minutes.
+    """
+    multi_use_allowed: pulumi.Input[_builtins.bool]
+    """
+    Indicates whether a TAC can be used multiple times.
+    """
+    complexity: NotRequired[pulumi.Input[Optional['GetAuthenticatorTacProviderTacConfigurationComplexityArgsDict']]]
+    """
+    Define the complexity of the TAC
+    """
+
+@pulumi.input_type
+class GetAuthenticatorTacProviderTacConfigurationArgs:
+    def __init__(__self__, *,
+                 default_ttl: pulumi.Input[_builtins.int],
+                 length: pulumi.Input[_builtins.int],
+                 max_ttl: pulumi.Input[_builtins.int],
+                 min_ttl: pulumi.Input[_builtins.int],
+                 multi_use_allowed: pulumi.Input[_builtins.bool],
+                 complexity: pulumi.Input[Optional['GetAuthenticatorTacProviderTacConfigurationComplexityArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.int] default_ttl: The default TTL in minutes when you create a TAC.
+        :param pulumi.Input[_builtins.int] length: Defines the number of characters in a TAC.
+        :param pulumi.Input[_builtins.int] max_ttl: Maximum TTL of the TAC in minutes.
+        :param pulumi.Input[_builtins.int] min_ttl: Minimum time-to-live (TTL) of the TAC in minutes.
+        :param pulumi.Input[_builtins.bool] multi_use_allowed: Indicates whether a TAC can be used multiple times.
+        :param pulumi.Input['GetAuthenticatorTacProviderTacConfigurationComplexityArgs'] complexity: Define the complexity of the TAC
+        """
+        pulumi.set(__self__, "default_ttl", default_ttl)
+        pulumi.set(__self__, "length", length)
+        pulumi.set(__self__, "max_ttl", max_ttl)
+        pulumi.set(__self__, "min_ttl", min_ttl)
+        pulumi.set(__self__, "multi_use_allowed", multi_use_allowed)
+        if complexity is not None:
+            pulumi.set(__self__, "complexity", complexity)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultTtl")
+    def default_ttl(self) -> pulumi.Input[_builtins.int]:
+        """
+        The default TTL in minutes when you create a TAC.
+        """
+        return pulumi.get(self, "default_ttl")
+
+    @default_ttl.setter
+    def default_ttl(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "default_ttl", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def length(self) -> pulumi.Input[_builtins.int]:
+        """
+        Defines the number of characters in a TAC.
+        """
+        return pulumi.get(self, "length")
+
+    @length.setter
+    def length(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "length", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxTtl")
+    def max_ttl(self) -> pulumi.Input[_builtins.int]:
+        """
+        Maximum TTL of the TAC in minutes.
+        """
+        return pulumi.get(self, "max_ttl")
+
+    @max_ttl.setter
+    def max_ttl(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "max_ttl", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minTtl")
+    def min_ttl(self) -> pulumi.Input[_builtins.int]:
+        """
+        Minimum time-to-live (TTL) of the TAC in minutes.
+        """
+        return pulumi.get(self, "min_ttl")
+
+    @min_ttl.setter
+    def min_ttl(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "min_ttl", value)
+
+    @_builtins.property
+    @pulumi.getter(name="multiUseAllowed")
+    def multi_use_allowed(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Indicates whether a TAC can be used multiple times.
+        """
+        return pulumi.get(self, "multi_use_allowed")
+
+    @multi_use_allowed.setter
+    def multi_use_allowed(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "multi_use_allowed", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def complexity(self) -> pulumi.Input[Optional['GetAuthenticatorTacProviderTacConfigurationComplexityArgs']]:
+        """
+        Define the complexity of the TAC
+        """
+        return pulumi.get(self, "complexity")
+
+    @complexity.setter
+    def complexity(self, value: pulumi.Input[Optional['GetAuthenticatorTacProviderTacConfigurationComplexityArgs']]):
+        pulumi.set(self, "complexity", value)
+
+
+class GetAuthenticatorTacProviderTacConfigurationComplexityArgsDict(TypedDict):
+    letters: pulumi.Input[_builtins.bool]
+    """
+    Use letters in the TAC
+    """
+    numbers: pulumi.Input[_builtins.bool]
+    """
+    Use numbers in the TAC.
+    """
+    special_characters: pulumi.Input[_builtins.bool]
+    """
+    Use special characters in the TAC
+    """
+
+@pulumi.input_type
+class GetAuthenticatorTacProviderTacConfigurationComplexityArgs:
+    def __init__(__self__, *,
+                 letters: pulumi.Input[_builtins.bool],
+                 numbers: pulumi.Input[_builtins.bool],
+                 special_characters: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] letters: Use letters in the TAC
+        :param pulumi.Input[_builtins.bool] numbers: Use numbers in the TAC.
+        :param pulumi.Input[_builtins.bool] special_characters: Use special characters in the TAC
+        """
+        pulumi.set(__self__, "letters", letters)
+        pulumi.set(__self__, "numbers", numbers)
+        pulumi.set(__self__, "special_characters", special_characters)
+
+    @_builtins.property
+    @pulumi.getter
+    def letters(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Use letters in the TAC
+        """
+        return pulumi.get(self, "letters")
+
+    @letters.setter
+    def letters(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "letters", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def numbers(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Use numbers in the TAC.
+        """
+        return pulumi.get(self, "numbers")
+
+    @numbers.setter
+    def numbers(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "numbers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="specialCharacters")
+    def special_characters(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Use special characters in the TAC
+        """
+        return pulumi.get(self, "special_characters")
+
+    @special_characters.setter
+    def special_characters(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "special_characters", value)
+
+
 class GetAuthenticatorWebauthnCustomAaguidsCustomAaguidArgsDict(TypedDict):
     aaguid: pulumi.Input[_builtins.str]
     """
@@ -8135,6 +20694,730 @@ class GetAuthenticatorWebauthnCustomAaguidsCustomAaguidAuthenticatorCharacterist
     @platform_attached.setter
     def platform_attached(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "platform_attached", value)
+
+
+class GetAuthorizationServerCredentialKeysItemArgsDict(TypedDict):
+    alg: pulumi.Input[_builtins.str]
+    """
+    The algorithm used with the key. Valid value: `RS256`.
+    """
+    e: pulumi.Input[_builtins.str]
+    """
+    RSA public exponent of the key.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Identifier of the key; the same value as `kid`.
+    """
+    kid: pulumi.Input[_builtins.str]
+    """
+    Unique identifier of the key.
+    """
+    kty: pulumi.Input[_builtins.str]
+    """
+    Cryptographic algorithm family of the key pair. Valid value: `RSA`.
+    """
+    n: pulumi.Input[_builtins.str]
+    """
+    RSA modulus of the key.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Status of the key: `ACTIVE` (used to sign tokens), `NEXT` (used after the next key rotation) or `EXPIRED` (the previous signing key). `NEXT` and `EXPIRED` keys are listed only when they exist.
+    """
+    use: pulumi.Input[_builtins.str]
+    """
+    Acceptable use of the key. Valid value: `sig`.
+    """
+
+@pulumi.input_type
+class GetAuthorizationServerCredentialKeysItemArgs:
+    def __init__(__self__, *,
+                 alg: pulumi.Input[_builtins.str],
+                 e: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 kid: pulumi.Input[_builtins.str],
+                 kty: pulumi.Input[_builtins.str],
+                 n: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 use: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] alg: The algorithm used with the key. Valid value: `RS256`.
+        :param pulumi.Input[_builtins.str] e: RSA public exponent of the key.
+        :param pulumi.Input[_builtins.str] id: Identifier of the key; the same value as `kid`.
+        :param pulumi.Input[_builtins.str] kid: Unique identifier of the key.
+        :param pulumi.Input[_builtins.str] kty: Cryptographic algorithm family of the key pair. Valid value: `RSA`.
+        :param pulumi.Input[_builtins.str] n: RSA modulus of the key.
+        :param pulumi.Input[_builtins.str] status: Status of the key: `ACTIVE` (used to sign tokens), `NEXT` (used after the next key rotation) or `EXPIRED` (the previous signing key). `NEXT` and `EXPIRED` keys are listed only when they exist.
+        :param pulumi.Input[_builtins.str] use: Acceptable use of the key. Valid value: `sig`.
+        """
+        pulumi.set(__self__, "alg", alg)
+        pulumi.set(__self__, "e", e)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "kid", kid)
+        pulumi.set(__self__, "kty", kty)
+        pulumi.set(__self__, "n", n)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "use", use)
+
+    @_builtins.property
+    @pulumi.getter
+    def alg(self) -> pulumi.Input[_builtins.str]:
+        """
+        The algorithm used with the key. Valid value: `RS256`.
+        """
+        return pulumi.get(self, "alg")
+
+    @alg.setter
+    def alg(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "alg", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def e(self) -> pulumi.Input[_builtins.str]:
+        """
+        RSA public exponent of the key.
+        """
+        return pulumi.get(self, "e")
+
+    @e.setter
+    def e(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "e", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Identifier of the key; the same value as `kid`.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kid(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier of the key.
+        """
+        return pulumi.get(self, "kid")
+
+    @kid.setter
+    def kid(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "kid", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kty(self) -> pulumi.Input[_builtins.str]:
+        """
+        Cryptographic algorithm family of the key pair. Valid value: `RSA`.
+        """
+        return pulumi.get(self, "kty")
+
+    @kty.setter
+    def kty(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "kty", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def n(self) -> pulumi.Input[_builtins.str]:
+        """
+        RSA modulus of the key.
+        """
+        return pulumi.get(self, "n")
+
+    @n.setter
+    def n(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "n", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Status of the key: `ACTIVE` (used to sign tokens), `NEXT` (used after the next key rotation) or `EXPIRED` (the previous signing key). `NEXT` and `EXPIRED` keys are listed only when they exist.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def use(self) -> pulumi.Input[_builtins.str]:
+        """
+        Acceptable use of the key. Valid value: `sig`.
+        """
+        return pulumi.get(self, "use")
+
+    @use.setter
+    def use(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "use", value)
+
+
+class GetAuthorizationServerPolicyRulesItemArgsDict(TypedDict):
+    actions: pulumi.Input['GetAuthorizationServerPolicyRulesItemActionsArgsDict']
+    """
+    What the rule grants when it matches.
+    """
+    conditions: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsArgsDict']
+    """
+    When the rule matches.
+    """
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the rule was created.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier of the rule.
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the rule was last modified.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    Name of the rule.
+    """
+    priority: pulumi.Input[_builtins.int]
+    """
+    Priority of the rule.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Status of the rule: `ACTIVE` or `INACTIVE`.
+    """
+    system: pulumi.Input[_builtins.bool]
+    """
+    `true` for system rules.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Rule type, e.g. `RESOURCE_ACCESS`.
+    """
+
+@pulumi.input_type
+class GetAuthorizationServerPolicyRulesItemArgs:
+    def __init__(__self__, *,
+                 actions: pulumi.Input['GetAuthorizationServerPolicyRulesItemActionsArgs'],
+                 conditions: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsArgs'],
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 priority: pulumi.Input[_builtins.int],
+                 status: pulumi.Input[_builtins.str],
+                 system: pulumi.Input[_builtins.bool],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input['GetAuthorizationServerPolicyRulesItemActionsArgs'] actions: What the rule grants when it matches.
+        :param pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsArgs'] conditions: When the rule matches.
+        :param pulumi.Input[_builtins.str] created: Timestamp when the rule was created.
+        :param pulumi.Input[_builtins.str] id: Unique identifier of the rule.
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the rule was last modified.
+        :param pulumi.Input[_builtins.str] name: Name of the rule.
+        :param pulumi.Input[_builtins.int] priority: Priority of the rule.
+        :param pulumi.Input[_builtins.str] status: Status of the rule: `ACTIVE` or `INACTIVE`.
+        :param pulumi.Input[_builtins.bool] system: `true` for system rules.
+        :param pulumi.Input[_builtins.str] type: Rule type, e.g. `RESOURCE_ACCESS`.
+        """
+        pulumi.set(__self__, "actions", actions)
+        pulumi.set(__self__, "conditions", conditions)
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "priority", priority)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "system", system)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def actions(self) -> pulumi.Input['GetAuthorizationServerPolicyRulesItemActionsArgs']:
+        """
+        What the rule grants when it matches.
+        """
+        return pulumi.get(self, "actions")
+
+    @actions.setter
+    def actions(self, value: pulumi.Input['GetAuthorizationServerPolicyRulesItemActionsArgs']):
+        pulumi.set(self, "actions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def conditions(self) -> pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsArgs']:
+        """
+        When the rule matches.
+        """
+        return pulumi.get(self, "conditions")
+
+    @conditions.setter
+    def conditions(self, value: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsArgs']):
+        pulumi.set(self, "conditions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the rule was created.
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier of the rule.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the rule was last modified.
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the rule.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def priority(self) -> pulumi.Input[_builtins.int]:
+        """
+        Priority of the rule.
+        """
+        return pulumi.get(self, "priority")
+
+    @priority.setter
+    def priority(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "priority", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Status of the rule: `ACTIVE` or `INACTIVE`.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def system(self) -> pulumi.Input[_builtins.bool]:
+        """
+        `true` for system rules.
+        """
+        return pulumi.get(self, "system")
+
+    @system.setter
+    def system(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "system", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Rule type, e.g. `RESOURCE_ACCESS`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class GetAuthorizationServerPolicyRulesItemActionsArgsDict(TypedDict):
+    token: pulumi.Input['GetAuthorizationServerPolicyRulesItemActionsTokenArgsDict']
+    """
+    Token settings.
+    """
+
+@pulumi.input_type
+class GetAuthorizationServerPolicyRulesItemActionsArgs:
+    def __init__(__self__, *,
+                 token: pulumi.Input['GetAuthorizationServerPolicyRulesItemActionsTokenArgs']):
+        """
+        :param pulumi.Input['GetAuthorizationServerPolicyRulesItemActionsTokenArgs'] token: Token settings.
+        """
+        pulumi.set(__self__, "token", token)
+
+    @_builtins.property
+    @pulumi.getter
+    def token(self) -> pulumi.Input['GetAuthorizationServerPolicyRulesItemActionsTokenArgs']:
+        """
+        Token settings.
+        """
+        return pulumi.get(self, "token")
+
+    @token.setter
+    def token(self, value: pulumi.Input['GetAuthorizationServerPolicyRulesItemActionsTokenArgs']):
+        pulumi.set(self, "token", value)
+
+
+class GetAuthorizationServerPolicyRulesItemActionsTokenArgsDict(TypedDict):
+    access_token_lifetime_minutes: pulumi.Input[_builtins.int]
+    """
+    Lifetime of the access token, in minutes.
+    """
+    inline_hook: pulumi.Input['GetAuthorizationServerPolicyRulesItemActionsTokenInlineHookArgsDict']
+    """
+    The token inline hook the rule calls. Contains `id` (String).
+    """
+    refresh_token_lifetime_minutes: pulumi.Input[_builtins.int]
+    """
+    Lifetime of the refresh token, in minutes.
+    """
+    refresh_token_window_minutes: pulumi.Input[_builtins.int]
+    """
+    How long the refresh token stays valid without being used, in minutes.
+    """
+
+@pulumi.input_type
+class GetAuthorizationServerPolicyRulesItemActionsTokenArgs:
+    def __init__(__self__, *,
+                 access_token_lifetime_minutes: pulumi.Input[_builtins.int],
+                 inline_hook: pulumi.Input['GetAuthorizationServerPolicyRulesItemActionsTokenInlineHookArgs'],
+                 refresh_token_lifetime_minutes: pulumi.Input[_builtins.int],
+                 refresh_token_window_minutes: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] access_token_lifetime_minutes: Lifetime of the access token, in minutes.
+        :param pulumi.Input['GetAuthorizationServerPolicyRulesItemActionsTokenInlineHookArgs'] inline_hook: The token inline hook the rule calls. Contains `id` (String).
+        :param pulumi.Input[_builtins.int] refresh_token_lifetime_minutes: Lifetime of the refresh token, in minutes.
+        :param pulumi.Input[_builtins.int] refresh_token_window_minutes: How long the refresh token stays valid without being used, in minutes.
+        """
+        pulumi.set(__self__, "access_token_lifetime_minutes", access_token_lifetime_minutes)
+        pulumi.set(__self__, "inline_hook", inline_hook)
+        pulumi.set(__self__, "refresh_token_lifetime_minutes", refresh_token_lifetime_minutes)
+        pulumi.set(__self__, "refresh_token_window_minutes", refresh_token_window_minutes)
+
+    @_builtins.property
+    @pulumi.getter(name="accessTokenLifetimeMinutes")
+    def access_token_lifetime_minutes(self) -> pulumi.Input[_builtins.int]:
+        """
+        Lifetime of the access token, in minutes.
+        """
+        return pulumi.get(self, "access_token_lifetime_minutes")
+
+    @access_token_lifetime_minutes.setter
+    def access_token_lifetime_minutes(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "access_token_lifetime_minutes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="inlineHook")
+    def inline_hook(self) -> pulumi.Input['GetAuthorizationServerPolicyRulesItemActionsTokenInlineHookArgs']:
+        """
+        The token inline hook the rule calls. Contains `id` (String).
+        """
+        return pulumi.get(self, "inline_hook")
+
+    @inline_hook.setter
+    def inline_hook(self, value: pulumi.Input['GetAuthorizationServerPolicyRulesItemActionsTokenInlineHookArgs']):
+        pulumi.set(self, "inline_hook", value)
+
+    @_builtins.property
+    @pulumi.getter(name="refreshTokenLifetimeMinutes")
+    def refresh_token_lifetime_minutes(self) -> pulumi.Input[_builtins.int]:
+        """
+        Lifetime of the refresh token, in minutes.
+        """
+        return pulumi.get(self, "refresh_token_lifetime_minutes")
+
+    @refresh_token_lifetime_minutes.setter
+    def refresh_token_lifetime_minutes(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "refresh_token_lifetime_minutes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="refreshTokenWindowMinutes")
+    def refresh_token_window_minutes(self) -> pulumi.Input[_builtins.int]:
+        """
+        How long the refresh token stays valid without being used, in minutes.
+        """
+        return pulumi.get(self, "refresh_token_window_minutes")
+
+    @refresh_token_window_minutes.setter
+    def refresh_token_window_minutes(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "refresh_token_window_minutes", value)
+
+
+class GetAuthorizationServerPolicyRulesItemActionsTokenInlineHookArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Identifier of this list read (always `okta_authorization_server_policy_rules_list`).
+    """
+
+@pulumi.input_type
+class GetAuthorizationServerPolicyRulesItemActionsTokenInlineHookArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] id: Identifier of this list read (always `okta_authorization_server_policy_rules_list`).
+        """
+        pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Identifier of this list read (always `okta_authorization_server_policy_rules_list`).
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+
+class GetAuthorizationServerPolicyRulesItemConditionsArgsDict(TypedDict):
+    grant_types: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsGrantTypesArgsDict']
+    """
+    Grant types the rule applies to. Contains `include` (List of String).
+    """
+    people: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsPeopleArgsDict']
+    """
+    Users and groups the rule applies to. Contains `groups` and `users`, each with `include` (List of String of IDs).
+    """
+    scopes: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsScopesArgsDict']
+    """
+    Scopes the rule applies to. Contains `include` (List of String).
+    """
+    xaa_supported_identity_provider: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsXaaSupportedIdentityProviderArgsDict']
+    """
+    Identity providers supported for cross-app access. Contains `idp_ids` (List of String) and `provider` (String).
+    """
+
+@pulumi.input_type
+class GetAuthorizationServerPolicyRulesItemConditionsArgs:
+    def __init__(__self__, *,
+                 grant_types: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsGrantTypesArgs'],
+                 people: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsPeopleArgs'],
+                 scopes: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsScopesArgs'],
+                 xaa_supported_identity_provider: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsXaaSupportedIdentityProviderArgs']):
+        """
+        :param pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsGrantTypesArgs'] grant_types: Grant types the rule applies to. Contains `include` (List of String).
+        :param pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsPeopleArgs'] people: Users and groups the rule applies to. Contains `groups` and `users`, each with `include` (List of String of IDs).
+        :param pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsScopesArgs'] scopes: Scopes the rule applies to. Contains `include` (List of String).
+        :param pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsXaaSupportedIdentityProviderArgs'] xaa_supported_identity_provider: Identity providers supported for cross-app access. Contains `idp_ids` (List of String) and `provider` (String).
+        """
+        pulumi.set(__self__, "grant_types", grant_types)
+        pulumi.set(__self__, "people", people)
+        pulumi.set(__self__, "scopes", scopes)
+        pulumi.set(__self__, "xaa_supported_identity_provider", xaa_supported_identity_provider)
+
+    @_builtins.property
+    @pulumi.getter(name="grantTypes")
+    def grant_types(self) -> pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsGrantTypesArgs']:
+        """
+        Grant types the rule applies to. Contains `include` (List of String).
+        """
+        return pulumi.get(self, "grant_types")
+
+    @grant_types.setter
+    def grant_types(self, value: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsGrantTypesArgs']):
+        pulumi.set(self, "grant_types", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def people(self) -> pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsPeopleArgs']:
+        """
+        Users and groups the rule applies to. Contains `groups` and `users`, each with `include` (List of String of IDs).
+        """
+        return pulumi.get(self, "people")
+
+    @people.setter
+    def people(self, value: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsPeopleArgs']):
+        pulumi.set(self, "people", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsScopesArgs']:
+        """
+        Scopes the rule applies to. Contains `include` (List of String).
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsScopesArgs']):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="xaaSupportedIdentityProvider")
+    def xaa_supported_identity_provider(self) -> pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsXaaSupportedIdentityProviderArgs']:
+        """
+        Identity providers supported for cross-app access. Contains `idp_ids` (List of String) and `provider` (String).
+        """
+        return pulumi.get(self, "xaa_supported_identity_provider")
+
+    @xaa_supported_identity_provider.setter
+    def xaa_supported_identity_provider(self, value: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsXaaSupportedIdentityProviderArgs']):
+        pulumi.set(self, "xaa_supported_identity_provider", value)
+
+
+class GetAuthorizationServerPolicyRulesItemConditionsGrantTypesArgsDict(TypedDict):
+    includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+
+@pulumi.input_type
+class GetAuthorizationServerPolicyRulesItemConditionsGrantTypesArgs:
+    def __init__(__self__, *,
+                 includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "includes")
+
+    @includes.setter
+    def includes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "includes", value)
+
+
+class GetAuthorizationServerPolicyRulesItemConditionsPeopleArgsDict(TypedDict):
+    groups: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsPeopleGroupsArgsDict']
+    users: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsPeopleUsersArgsDict']
+
+@pulumi.input_type
+class GetAuthorizationServerPolicyRulesItemConditionsPeopleArgs:
+    def __init__(__self__, *,
+                 groups: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsPeopleGroupsArgs'],
+                 users: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsPeopleUsersArgs']):
+        pulumi.set(__self__, "groups", groups)
+        pulumi.set(__self__, "users", users)
+
+    @_builtins.property
+    @pulumi.getter
+    def groups(self) -> pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsPeopleGroupsArgs']:
+        return pulumi.get(self, "groups")
+
+    @groups.setter
+    def groups(self, value: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsPeopleGroupsArgs']):
+        pulumi.set(self, "groups", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def users(self) -> pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsPeopleUsersArgs']:
+        return pulumi.get(self, "users")
+
+    @users.setter
+    def users(self, value: pulumi.Input['GetAuthorizationServerPolicyRulesItemConditionsPeopleUsersArgs']):
+        pulumi.set(self, "users", value)
+
+
+class GetAuthorizationServerPolicyRulesItemConditionsPeopleGroupsArgsDict(TypedDict):
+    includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+
+@pulumi.input_type
+class GetAuthorizationServerPolicyRulesItemConditionsPeopleGroupsArgs:
+    def __init__(__self__, *,
+                 includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "includes")
+
+    @includes.setter
+    def includes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "includes", value)
+
+
+class GetAuthorizationServerPolicyRulesItemConditionsPeopleUsersArgsDict(TypedDict):
+    includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+
+@pulumi.input_type
+class GetAuthorizationServerPolicyRulesItemConditionsPeopleUsersArgs:
+    def __init__(__self__, *,
+                 includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "includes")
+
+    @includes.setter
+    def includes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "includes", value)
+
+
+class GetAuthorizationServerPolicyRulesItemConditionsScopesArgsDict(TypedDict):
+    includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+
+@pulumi.input_type
+class GetAuthorizationServerPolicyRulesItemConditionsScopesArgs:
+    def __init__(__self__, *,
+                 includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "includes")
+
+    @includes.setter
+    def includes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "includes", value)
+
+
+class GetAuthorizationServerPolicyRulesItemConditionsXaaSupportedIdentityProviderArgsDict(TypedDict):
+    idp_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    provider: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetAuthorizationServerPolicyRulesItemConditionsXaaSupportedIdentityProviderArgs:
+    def __init__(__self__, *,
+                 idp_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 provider: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "idp_ids", idp_ids)
+        pulumi.set(__self__, "provider", provider)
+
+    @_builtins.property
+    @pulumi.getter(name="idpIds")
+    def idp_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "idp_ids")
+
+    @idp_ids.setter
+    def idp_ids(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "idp_ids", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "provider")
+
+    @provider.setter
+    def provider(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "provider", value)
 
 
 class GetAuthorizationServersPoliciesRuleActionsArgsDict(TypedDict):
@@ -8508,6 +21791,456 @@ class GetAuthorizationServersPoliciesRuleConditionsScopesArgs:
     @includes.setter
     def includes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "includes", value)
+
+
+class GetBehaviorAnomalousDeviceSettingsArgsDict(TypedDict):
+    max_events_used_for_evaluation: pulumi.Input[_builtins.int]
+    """
+    MaxEventsUsedForEvaluation
+    """
+    min_events_needed_for_evaluation: pulumi.Input[_builtins.int]
+    """
+    MinEventsNeededForEvaluation
+    """
+
+@pulumi.input_type
+class GetBehaviorAnomalousDeviceSettingsArgs:
+    def __init__(__self__, *,
+                 max_events_used_for_evaluation: pulumi.Input[_builtins.int],
+                 min_events_needed_for_evaluation: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] max_events_used_for_evaluation: MaxEventsUsedForEvaluation
+        :param pulumi.Input[_builtins.int] min_events_needed_for_evaluation: MinEventsNeededForEvaluation
+        """
+        pulumi.set(__self__, "max_events_used_for_evaluation", max_events_used_for_evaluation)
+        pulumi.set(__self__, "min_events_needed_for_evaluation", min_events_needed_for_evaluation)
+
+    @_builtins.property
+    @pulumi.getter(name="maxEventsUsedForEvaluation")
+    def max_events_used_for_evaluation(self) -> pulumi.Input[_builtins.int]:
+        """
+        MaxEventsUsedForEvaluation
+        """
+        return pulumi.get(self, "max_events_used_for_evaluation")
+
+    @max_events_used_for_evaluation.setter
+    def max_events_used_for_evaluation(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "max_events_used_for_evaluation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minEventsNeededForEvaluation")
+    def min_events_needed_for_evaluation(self) -> pulumi.Input[_builtins.int]:
+        """
+        MinEventsNeededForEvaluation
+        """
+        return pulumi.get(self, "min_events_needed_for_evaluation")
+
+    @min_events_needed_for_evaluation.setter
+    def min_events_needed_for_evaluation(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "min_events_needed_for_evaluation", value)
+
+
+class GetBehaviorAnomalousIpSettingsArgsDict(TypedDict):
+    max_events_used_for_evaluation: pulumi.Input[_builtins.int]
+    """
+    MaxEventsUsedForEvaluation
+    """
+    min_events_needed_for_evaluation: pulumi.Input[_builtins.int]
+    """
+    MinEventsNeededForEvaluation
+    """
+
+@pulumi.input_type
+class GetBehaviorAnomalousIpSettingsArgs:
+    def __init__(__self__, *,
+                 max_events_used_for_evaluation: pulumi.Input[_builtins.int],
+                 min_events_needed_for_evaluation: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] max_events_used_for_evaluation: MaxEventsUsedForEvaluation
+        :param pulumi.Input[_builtins.int] min_events_needed_for_evaluation: MinEventsNeededForEvaluation
+        """
+        pulumi.set(__self__, "max_events_used_for_evaluation", max_events_used_for_evaluation)
+        pulumi.set(__self__, "min_events_needed_for_evaluation", min_events_needed_for_evaluation)
+
+    @_builtins.property
+    @pulumi.getter(name="maxEventsUsedForEvaluation")
+    def max_events_used_for_evaluation(self) -> pulumi.Input[_builtins.int]:
+        """
+        MaxEventsUsedForEvaluation
+        """
+        return pulumi.get(self, "max_events_used_for_evaluation")
+
+    @max_events_used_for_evaluation.setter
+    def max_events_used_for_evaluation(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "max_events_used_for_evaluation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minEventsNeededForEvaluation")
+    def min_events_needed_for_evaluation(self) -> pulumi.Input[_builtins.int]:
+        """
+        MinEventsNeededForEvaluation
+        """
+        return pulumi.get(self, "min_events_needed_for_evaluation")
+
+    @min_events_needed_for_evaluation.setter
+    def min_events_needed_for_evaluation(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "min_events_needed_for_evaluation", value)
+
+
+class GetBehaviorAnomalousLocationSettingsArgsDict(TypedDict):
+    granularity: pulumi.Input[_builtins.str]
+    """
+    Granularity
+    """
+    max_events_used_for_evaluation: pulumi.Input[_builtins.int]
+    """
+    MaxEventsUsedForEvaluation
+    """
+    min_events_needed_for_evaluation: pulumi.Input[_builtins.int]
+    """
+    MinEventsNeededForEvaluation
+    """
+    radius_kilometers: pulumi.Input[_builtins.int]
+    """
+    Required when `granularity` is `LAT_LONG`.
+    """
+
+@pulumi.input_type
+class GetBehaviorAnomalousLocationSettingsArgs:
+    def __init__(__self__, *,
+                 granularity: pulumi.Input[_builtins.str],
+                 max_events_used_for_evaluation: pulumi.Input[_builtins.int],
+                 min_events_needed_for_evaluation: pulumi.Input[_builtins.int],
+                 radius_kilometers: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.str] granularity: Granularity
+        :param pulumi.Input[_builtins.int] max_events_used_for_evaluation: MaxEventsUsedForEvaluation
+        :param pulumi.Input[_builtins.int] min_events_needed_for_evaluation: MinEventsNeededForEvaluation
+        :param pulumi.Input[_builtins.int] radius_kilometers: Required when `granularity` is `LAT_LONG`.
+        """
+        pulumi.set(__self__, "granularity", granularity)
+        pulumi.set(__self__, "max_events_used_for_evaluation", max_events_used_for_evaluation)
+        pulumi.set(__self__, "min_events_needed_for_evaluation", min_events_needed_for_evaluation)
+        pulumi.set(__self__, "radius_kilometers", radius_kilometers)
+
+    @_builtins.property
+    @pulumi.getter
+    def granularity(self) -> pulumi.Input[_builtins.str]:
+        """
+        Granularity
+        """
+        return pulumi.get(self, "granularity")
+
+    @granularity.setter
+    def granularity(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "granularity", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxEventsUsedForEvaluation")
+    def max_events_used_for_evaluation(self) -> pulumi.Input[_builtins.int]:
+        """
+        MaxEventsUsedForEvaluation
+        """
+        return pulumi.get(self, "max_events_used_for_evaluation")
+
+    @max_events_used_for_evaluation.setter
+    def max_events_used_for_evaluation(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "max_events_used_for_evaluation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minEventsNeededForEvaluation")
+    def min_events_needed_for_evaluation(self) -> pulumi.Input[_builtins.int]:
+        """
+        MinEventsNeededForEvaluation
+        """
+        return pulumi.get(self, "min_events_needed_for_evaluation")
+
+    @min_events_needed_for_evaluation.setter
+    def min_events_needed_for_evaluation(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "min_events_needed_for_evaluation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="radiusKilometers")
+    def radius_kilometers(self) -> pulumi.Input[_builtins.int]:
+        """
+        Required when `granularity` is `LAT_LONG`.
+        """
+        return pulumi.get(self, "radius_kilometers")
+
+    @radius_kilometers.setter
+    def radius_kilometers(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "radius_kilometers", value)
+
+
+class GetBehaviorNewAsnSettingsArgsDict(TypedDict):
+    max_events_used_for_evaluation: pulumi.Input[_builtins.int]
+    """
+    Maximum number of authentication events used to establish the user's behavior history.
+    """
+    min_events_needed_for_evaluation: pulumi.Input[_builtins.int]
+    """
+    Minimum number of authentication events needed before the behavior is evaluated.
+    """
+
+@pulumi.input_type
+class GetBehaviorNewAsnSettingsArgs:
+    def __init__(__self__, *,
+                 max_events_used_for_evaluation: pulumi.Input[_builtins.int],
+                 min_events_needed_for_evaluation: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] max_events_used_for_evaluation: Maximum number of authentication events used to establish the user's behavior history.
+        :param pulumi.Input[_builtins.int] min_events_needed_for_evaluation: Minimum number of authentication events needed before the behavior is evaluated.
+        """
+        pulumi.set(__self__, "max_events_used_for_evaluation", max_events_used_for_evaluation)
+        pulumi.set(__self__, "min_events_needed_for_evaluation", min_events_needed_for_evaluation)
+
+    @_builtins.property
+    @pulumi.getter(name="maxEventsUsedForEvaluation")
+    def max_events_used_for_evaluation(self) -> pulumi.Input[_builtins.int]:
+        """
+        Maximum number of authentication events used to establish the user's behavior history.
+        """
+        return pulumi.get(self, "max_events_used_for_evaluation")
+
+    @max_events_used_for_evaluation.setter
+    def max_events_used_for_evaluation(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "max_events_used_for_evaluation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minEventsNeededForEvaluation")
+    def min_events_needed_for_evaluation(self) -> pulumi.Input[_builtins.int]:
+        """
+        Minimum number of authentication events needed before the behavior is evaluated.
+        """
+        return pulumi.get(self, "min_events_needed_for_evaluation")
+
+    @min_events_needed_for_evaluation.setter
+    def min_events_needed_for_evaluation(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "min_events_needed_for_evaluation", value)
+
+
+class GetBehaviorVelocitySettingsArgsDict(TypedDict):
+    velocity_kph: pulumi.Input[_builtins.int]
+    """
+    VelocityKph
+    """
+
+@pulumi.input_type
+class GetBehaviorVelocitySettingsArgs:
+    def __init__(__self__, *,
+                 velocity_kph: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] velocity_kph: VelocityKph
+        """
+        pulumi.set(__self__, "velocity_kph", velocity_kph)
+
+    @_builtins.property
+    @pulumi.getter(name="velocityKph")
+    def velocity_kph(self) -> pulumi.Input[_builtins.int]:
+        """
+        VelocityKph
+        """
+        return pulumi.get(self, "velocity_kph")
+
+    @velocity_kph.setter
+    def velocity_kph(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "velocity_kph", value)
+
+
+class GetBotProtectionConfigurationItemArgsDict(TypedDict):
+    enforcement_type: pulumi.Input[_builtins.str]
+    """
+    The type of enforcement to trigger when a bot is detected
+    """
+    id: pulumi.Input[_builtins.str]
+    level: pulumi.Input[_builtins.str]
+    """
+    The sensitivity level of bot detection
+    """
+    mode: pulumi.Input[_builtins.str]
+    """
+    The enforcement mode for bot protection
+    """
+    supported_flows: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    An array of authentication flows that have bot protection enabled
+    """
+
+@pulumi.input_type
+class GetBotProtectionConfigurationItemArgs:
+    def __init__(__self__, *,
+                 enforcement_type: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 level: pulumi.Input[_builtins.str],
+                 mode: pulumi.Input[_builtins.str],
+                 supported_flows: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[_builtins.str] enforcement_type: The type of enforcement to trigger when a bot is detected
+        :param pulumi.Input[_builtins.str] level: The sensitivity level of bot detection
+        :param pulumi.Input[_builtins.str] mode: The enforcement mode for bot protection
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] supported_flows: An array of authentication flows that have bot protection enabled
+        """
+        pulumi.set(__self__, "enforcement_type", enforcement_type)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "level", level)
+        pulumi.set(__self__, "mode", mode)
+        pulumi.set(__self__, "supported_flows", supported_flows)
+
+    @_builtins.property
+    @pulumi.getter(name="enforcementType")
+    def enforcement_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The type of enforcement to trigger when a bot is detected
+        """
+        return pulumi.get(self, "enforcement_type")
+
+    @enforcement_type.setter
+    def enforcement_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "enforcement_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[_builtins.str]:
+        """
+        The sensitivity level of bot detection
+        """
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> pulumi.Input[_builtins.str]:
+        """
+        The enforcement mode for bot protection
+        """
+        return pulumi.get(self, "mode")
+
+    @mode.setter
+    def mode(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="supportedFlows")
+    def supported_flows(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        An array of authentication flows that have bot protection enabled
+        """
+        return pulumi.get(self, "supported_flows")
+
+    @supported_flows.setter
+    def supported_flows(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "supported_flows", value)
+
+
+class GetBrandsPagesSignOutCustomizedItemArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    type: pulumi.Input[_builtins.str]
+    """
+    Type
+    """
+    url: pulumi.Input[_builtins.str]
+    """
+    Url
+    """
+
+@pulumi.input_type
+class GetBrandsPagesSignOutCustomizedItemArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 url: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] type: Type
+        :param pulumi.Input[_builtins.str] url: Url
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Type
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[_builtins.str]:
+        """
+        Url
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "url", value)
+
+
+class GetBreachedCredentialProtectionConfigurationItemArgsDict(TypedDict):
+    detection_method: pulumi.Input[_builtins.str]
+    """
+    The breach detection method used for breached credential protection
+    """
+    id: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetBreachedCredentialProtectionConfigurationItemArgs:
+    def __init__(__self__, *,
+                 detection_method: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] detection_method: The breach detection method used for breached credential protection
+        """
+        pulumi.set(__self__, "detection_method", detection_method)
+        pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter(name="detectionMethod")
+    def detection_method(self) -> pulumi.Input[_builtins.str]:
+        """
+        The breach detection method used for breached credential protection
+        """
+        return pulumi.get(self, "detection_method")
+
+    @detection_method.setter
+    def detection_method(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "detection_method", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
 
 
 class GetCampaignNotificationSettingsArgsDict(TypedDict):
@@ -9692,6 +23425,91 @@ class GetCampaignScheduleSettingsRecurrenceArgs:
         pulumi.set(self, "repeat_on_type", value)
 
 
+class GetCaptchasItemArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier of the CAPTCHA instance.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    The name of the CAPTCHA instance.
+    """
+    site_key: pulumi.Input[_builtins.str]
+    """
+    The site key issued from the CAPTCHA provider to render a CAPTCHA on a page.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    The type of CAPTCHA provider. Possible values: `HCAPTCHA`, `RECAPTCHA_V2`.
+    """
+
+@pulumi.input_type
+class GetCaptchasItemArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 site_key: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] id: Unique identifier of the CAPTCHA instance.
+        :param pulumi.Input[_builtins.str] name: The name of the CAPTCHA instance.
+        :param pulumi.Input[_builtins.str] site_key: The site key issued from the CAPTCHA provider to render a CAPTCHA on a page.
+        :param pulumi.Input[_builtins.str] type: The type of CAPTCHA provider. Possible values: `HCAPTCHA`, `RECAPTCHA_V2`.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "site_key", site_key)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier of the CAPTCHA instance.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the CAPTCHA instance.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="siteKey")
+    def site_key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The site key issued from the CAPTCHA provider to render a CAPTCHA on a page.
+        """
+        return pulumi.get(self, "site_key")
+
+    @site_key.setter
+    def site_key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "site_key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The type of CAPTCHA provider. Possible values: `HCAPTCHA`, `RECAPTCHA_V2`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
 class GetCatalogEntryDefaultCountsArgsDict(TypedDict):
     resource_counts: NotRequired[pulumi.Input[Optional['GetCatalogEntryDefaultCountsResourceCountsArgsDict']]]
     """
@@ -9987,6 +23805,1934 @@ class GetCatalogEntryUserAccessRequestFieldsDataChoiceArgs:
     @choice.setter
     def choice(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "choice", value)
+
+
+class GetClientAuthSettingAuthorizationServerConfigurationArgsDict(TypedDict):
+    authorize_endpoint: pulumi.Input[_builtins.str]
+    """
+    The custom `/authorize` endpoint URL for the authorization server.
+    """
+    token_endpoint: pulumi.Input[_builtins.str]
+    """
+    The custom `/token` endpoint URL for the authorization server.
+    """
+
+@pulumi.input_type
+class GetClientAuthSettingAuthorizationServerConfigurationArgs:
+    def __init__(__self__, *,
+                 authorize_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] authorize_endpoint: The custom `/authorize` endpoint URL for the authorization server.
+        :param pulumi.Input[_builtins.str] token_endpoint: The custom `/token` endpoint URL for the authorization server.
+        """
+        pulumi.set(__self__, "authorize_endpoint", authorize_endpoint)
+        pulumi.set(__self__, "token_endpoint", token_endpoint)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizeEndpoint")
+    def authorize_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        The custom `/authorize` endpoint URL for the authorization server.
+        """
+        return pulumi.get(self, "authorize_endpoint")
+
+    @authorize_endpoint.setter
+    def authorize_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "authorize_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpoint")
+    def token_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        The custom `/token` endpoint URL for the authorization server.
+        """
+        return pulumi.get(self, "token_endpoint")
+
+    @token_endpoint.setter
+    def token_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint", value)
+
+
+class GetClientAuthSettingOauthClientConfigurationArgsDict(TypedDict):
+    grant_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The OAuth 2.0 grant types used for this connection. Currently constrained to a single value.
+    """
+    registration_method: pulumi.Input[_builtins.str]
+    """
+    How the OAuth client credentials for this connection are registered.
+    """
+    scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    OAuth scopes to request when obtaining tokens.
+    """
+    additional_request_parameters: NotRequired[pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgsDict']]]
+    """
+    Custom parameters appended to OAuth requests made by Okta on behalf of this connection.
+    """
+    client_credentials: NotRequired[pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationClientCredentialsArgsDict']]]
+    """
+    OAuth client credentials (the credential value is never returned)
+    """
+
+@pulumi.input_type
+class GetClientAuthSettingOauthClientConfigurationArgs:
+    def __init__(__self__, *,
+                 grant_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 registration_method: pulumi.Input[_builtins.str],
+                 scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 additional_request_parameters: pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgs']] = None,
+                 client_credentials: pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationClientCredentialsArgs']] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types: The OAuth 2.0 grant types used for this connection. Currently constrained to a single value.
+        :param pulumi.Input[_builtins.str] registration_method: How the OAuth client credentials for this connection are registered.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: OAuth scopes to request when obtaining tokens.
+        :param pulumi.Input['GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgs'] additional_request_parameters: Custom parameters appended to OAuth requests made by Okta on behalf of this connection.
+        :param pulumi.Input['GetClientAuthSettingOauthClientConfigurationClientCredentialsArgs'] client_credentials: OAuth client credentials (the credential value is never returned)
+        """
+        pulumi.set(__self__, "grant_types", grant_types)
+        pulumi.set(__self__, "registration_method", registration_method)
+        pulumi.set(__self__, "scopes", scopes)
+        if additional_request_parameters is not None:
+            pulumi.set(__self__, "additional_request_parameters", additional_request_parameters)
+        if client_credentials is not None:
+            pulumi.set(__self__, "client_credentials", client_credentials)
+
+    @_builtins.property
+    @pulumi.getter(name="grantTypes")
+    def grant_types(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The OAuth 2.0 grant types used for this connection. Currently constrained to a single value.
+        """
+        return pulumi.get(self, "grant_types")
+
+    @grant_types.setter
+    def grant_types(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "grant_types", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registrationMethod")
+    def registration_method(self) -> pulumi.Input[_builtins.str]:
+        """
+        How the OAuth client credentials for this connection are registered.
+        """
+        return pulumi.get(self, "registration_method")
+
+    @registration_method.setter
+    def registration_method(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "registration_method", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        OAuth scopes to request when obtaining tokens.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalRequestParameters")
+    def additional_request_parameters(self) -> pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgs']]:
+        """
+        Custom parameters appended to OAuth requests made by Okta on behalf of this connection.
+        """
+        return pulumi.get(self, "additional_request_parameters")
+
+    @additional_request_parameters.setter
+    def additional_request_parameters(self, value: pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgs']]):
+        pulumi.set(self, "additional_request_parameters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientCredentials")
+    def client_credentials(self) -> pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationClientCredentialsArgs']]:
+        """
+        OAuth client credentials (the credential value is never returned)
+        """
+        return pulumi.get(self, "client_credentials")
+
+    @client_credentials.setter
+    def client_credentials(self, value: pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationClientCredentialsArgs']]):
+        pulumi.set(self, "client_credentials", value)
+
+
+class GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgsDict(TypedDict):
+    authorize: NotRequired[pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgsDict']]]
+    """
+    Additional parameters for the `/authorize` endpoint, keyed by grant type.
+    """
+    token: NotRequired[pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgsDict']]]
+    """
+    Additional parameters for the `/token` endpoint, keyed by grant type.
+    """
+
+@pulumi.input_type
+class GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgs:
+    def __init__(__self__, *,
+                 authorize: pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs']] = None,
+                 token: pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgs']] = None):
+        """
+        :param pulumi.Input['GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs'] authorize: Additional parameters for the `/authorize` endpoint, keyed by grant type.
+        :param pulumi.Input['GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgs'] token: Additional parameters for the `/token` endpoint, keyed by grant type.
+        """
+        if authorize is not None:
+            pulumi.set(__self__, "authorize", authorize)
+        if token is not None:
+            pulumi.set(__self__, "token", token)
+
+    @_builtins.property
+    @pulumi.getter
+    def authorize(self) -> pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs']]:
+        """
+        Additional parameters for the `/authorize` endpoint, keyed by grant type.
+        """
+        return pulumi.get(self, "authorize")
+
+    @authorize.setter
+    def authorize(self, value: pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs']]):
+        pulumi.set(self, "authorize", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def token(self) -> pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgs']]:
+        """
+        Additional parameters for the `/token` endpoint, keyed by grant type.
+        """
+        return pulumi.get(self, "token")
+
+    @token.setter
+    def token(self, value: pulumi.Input[Optional['GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgs']]):
+        pulumi.set(self, "token", value)
+
+
+class GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgsDict(TypedDict):
+    authorization_code: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
+    """
+    Additional parameters sent with `grant_type=authorization_code` requests to the `/authorize` endpoint.
+    """
+
+@pulumi.input_type
+class GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs:
+    def __init__(__self__, *,
+                 authorization_code: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] authorization_code: Additional parameters sent with `grant_type=authorization_code` requests to the `/authorize` endpoint.
+        """
+        pulumi.set(__self__, "authorization_code", authorization_code)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationCode")
+    def authorization_code(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+        """
+        Additional parameters sent with `grant_type=authorization_code` requests to the `/authorize` endpoint.
+        """
+        return pulumi.get(self, "authorization_code")
+
+    @authorization_code.setter
+    def authorization_code(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "authorization_code", value)
+
+
+class GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgsDict(TypedDict):
+    authorization_code: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
+    """
+    Additional parameters sent with `grant_type=authorization_code` requests to the `/token` endpoint.
+    """
+    client_credentials: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
+    """
+    Additional parameters sent with `grant_type=client_credentials` requests to the `/token` endpoint.
+    """
+    refresh_token: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
+    """
+    Additional parameters sent with `grant_type=refresh_token` requests to the `/token` endpoint.
+    """
+    urn_ietf_params_oauth_grant_type_jwt_bearer: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
+    """
+    Additional parameters sent with JWT Bearer assertion grant requests to the `/token` endpoint.
+    """
+
+@pulumi.input_type
+class GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgs:
+    def __init__(__self__, *,
+                 authorization_code: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
+                 client_credentials: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
+                 refresh_token: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
+                 urn_ietf_params_oauth_grant_type_jwt_bearer: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] authorization_code: Additional parameters sent with `grant_type=authorization_code` requests to the `/token` endpoint.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] client_credentials: Additional parameters sent with `grant_type=client_credentials` requests to the `/token` endpoint.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] refresh_token: Additional parameters sent with `grant_type=refresh_token` requests to the `/token` endpoint.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] urn_ietf_params_oauth_grant_type_jwt_bearer: Additional parameters sent with JWT Bearer assertion grant requests to the `/token` endpoint.
+        """
+        pulumi.set(__self__, "authorization_code", authorization_code)
+        pulumi.set(__self__, "client_credentials", client_credentials)
+        pulumi.set(__self__, "refresh_token", refresh_token)
+        pulumi.set(__self__, "urn_ietf_params_oauth_grant_type_jwt_bearer", urn_ietf_params_oauth_grant_type_jwt_bearer)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationCode")
+    def authorization_code(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+        """
+        Additional parameters sent with `grant_type=authorization_code` requests to the `/token` endpoint.
+        """
+        return pulumi.get(self, "authorization_code")
+
+    @authorization_code.setter
+    def authorization_code(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "authorization_code", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientCredentials")
+    def client_credentials(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+        """
+        Additional parameters sent with `grant_type=client_credentials` requests to the `/token` endpoint.
+        """
+        return pulumi.get(self, "client_credentials")
+
+    @client_credentials.setter
+    def client_credentials(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "client_credentials", value)
+
+    @_builtins.property
+    @pulumi.getter(name="refreshToken")
+    def refresh_token(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+        """
+        Additional parameters sent with `grant_type=refresh_token` requests to the `/token` endpoint.
+        """
+        return pulumi.get(self, "refresh_token")
+
+    @refresh_token.setter
+    def refresh_token(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "refresh_token", value)
+
+    @_builtins.property
+    @pulumi.getter(name="urnIetfParamsOauthGrantTypeJwtBearer")
+    def urn_ietf_params_oauth_grant_type_jwt_bearer(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+        """
+        Additional parameters sent with JWT Bearer assertion grant requests to the `/token` endpoint.
+        """
+        return pulumi.get(self, "urn_ietf_params_oauth_grant_type_jwt_bearer")
+
+    @urn_ietf_params_oauth_grant_type_jwt_bearer.setter
+    def urn_ietf_params_oauth_grant_type_jwt_bearer(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "urn_ietf_params_oauth_grant_type_jwt_bearer", value)
+
+
+class GetClientAuthSettingOauthClientConfigurationClientCredentialsArgsDict(TypedDict):
+    client_id: pulumi.Input[_builtins.str]
+    """
+    OAuth client ID
+    """
+    credential_type: pulumi.Input[_builtins.str]
+    """
+    The type of client credential
+    """
+
+@pulumi.input_type
+class GetClientAuthSettingOauthClientConfigurationClientCredentialsArgs:
+    def __init__(__self__, *,
+                 client_id: pulumi.Input[_builtins.str],
+                 credential_type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] client_id: OAuth client ID
+        :param pulumi.Input[_builtins.str] credential_type: The type of client credential
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "credential_type", credential_type)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        OAuth client ID
+        """
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="credentialType")
+    def credential_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The type of client credential
+        """
+        return pulumi.get(self, "credential_type")
+
+    @credential_type.setter
+    def credential_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "credential_type", value)
+
+
+class GetClientAuthSettingsItemArgsDict(TypedDict):
+    authorization_server_configuration: pulumi.Input['GetClientAuthSettingsItemAuthorizationServerConfigurationArgsDict']
+    """
+    Custom authorization server endpoint overrides for this connection.
+    """
+    authorization_server_orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of an authorization server associated with the resource. This field is required for resources that may be associated with multiple authorization servers, such as MCP servers.
+    """
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the client authentication settings were created
+    """
+    id: pulumi.Input[_builtins.str]
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the client authentication settings were last updated
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    A human-readable name for this client authentication settings connection.
+    """
+    oauth_client_configuration: pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationArgsDict']
+    """
+    OAuth protocol configuration for the connection.
+    """
+    protocol: pulumi.Input[_builtins.str]
+    """
+    The authentication protocol used for this connection.
+    """
+    purposes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The purpose of the client authentication settings.
+    """
+    resource_orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target entity. This entity both provides authorization server resolution information and represents the consumer of the resultant OAuth tokens. Only entities which support STS connections or agent import may be referenced.
+    """
+
+@pulumi.input_type
+class GetClientAuthSettingsItemArgs:
+    def __init__(__self__, *,
+                 authorization_server_configuration: pulumi.Input['GetClientAuthSettingsItemAuthorizationServerConfigurationArgs'],
+                 authorization_server_orn: pulumi.Input[_builtins.str],
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 oauth_client_configuration: pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationArgs'],
+                 protocol: pulumi.Input[_builtins.str],
+                 purposes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 resource_orn: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input['GetClientAuthSettingsItemAuthorizationServerConfigurationArgs'] authorization_server_configuration: Custom authorization server endpoint overrides for this connection.
+        :param pulumi.Input[_builtins.str] authorization_server_orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of an authorization server associated with the resource. This field is required for resources that may be associated with multiple authorization servers, such as MCP servers.
+        :param pulumi.Input[_builtins.str] created: Timestamp when the client authentication settings were created
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the client authentication settings were last updated
+        :param pulumi.Input[_builtins.str] name: A human-readable name for this client authentication settings connection.
+        :param pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationArgs'] oauth_client_configuration: OAuth protocol configuration for the connection.
+        :param pulumi.Input[_builtins.str] protocol: The authentication protocol used for this connection.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] purposes: The purpose of the client authentication settings.
+        :param pulumi.Input[_builtins.str] resource_orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target entity. This entity both provides authorization server resolution information and represents the consumer of the resultant OAuth tokens. Only entities which support STS connections or agent import may be referenced.
+        """
+        pulumi.set(__self__, "authorization_server_configuration", authorization_server_configuration)
+        pulumi.set(__self__, "authorization_server_orn", authorization_server_orn)
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "oauth_client_configuration", oauth_client_configuration)
+        pulumi.set(__self__, "protocol", protocol)
+        pulumi.set(__self__, "purposes", purposes)
+        pulumi.set(__self__, "resource_orn", resource_orn)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationServerConfiguration")
+    def authorization_server_configuration(self) -> pulumi.Input['GetClientAuthSettingsItemAuthorizationServerConfigurationArgs']:
+        """
+        Custom authorization server endpoint overrides for this connection.
+        """
+        return pulumi.get(self, "authorization_server_configuration")
+
+    @authorization_server_configuration.setter
+    def authorization_server_configuration(self, value: pulumi.Input['GetClientAuthSettingsItemAuthorizationServerConfigurationArgs']):
+        pulumi.set(self, "authorization_server_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationServerOrn")
+    def authorization_server_orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of an authorization server associated with the resource. This field is required for resources that may be associated with multiple authorization servers, such as MCP servers.
+        """
+        return pulumi.get(self, "authorization_server_orn")
+
+    @authorization_server_orn.setter
+    def authorization_server_orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "authorization_server_orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the client authentication settings were created
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the client authentication settings were last updated
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        A human-readable name for this client authentication settings connection.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthClientConfiguration")
+    def oauth_client_configuration(self) -> pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationArgs']:
+        """
+        OAuth protocol configuration for the connection.
+        """
+        return pulumi.get(self, "oauth_client_configuration")
+
+    @oauth_client_configuration.setter
+    def oauth_client_configuration(self, value: pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationArgs']):
+        pulumi.set(self, "oauth_client_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> pulumi.Input[_builtins.str]:
+        """
+        The authentication protocol used for this connection.
+        """
+        return pulumi.get(self, "protocol")
+
+    @protocol.setter
+    def protocol(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "protocol", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def purposes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The purpose of the client authentication settings.
+        """
+        return pulumi.get(self, "purposes")
+
+    @purposes.setter
+    def purposes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "purposes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceOrn")
+    def resource_orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target entity. This entity both provides authorization server resolution information and represents the consumer of the resultant OAuth tokens. Only entities which support STS connections or agent import may be referenced.
+        """
+        return pulumi.get(self, "resource_orn")
+
+    @resource_orn.setter
+    def resource_orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_orn", value)
+
+
+class GetClientAuthSettingsItemAuthorizationServerConfigurationArgsDict(TypedDict):
+    authorize_endpoint: pulumi.Input[_builtins.str]
+    token_endpoint: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetClientAuthSettingsItemAuthorizationServerConfigurationArgs:
+    def __init__(__self__, *,
+                 authorize_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "authorize_endpoint", authorize_endpoint)
+        pulumi.set(__self__, "token_endpoint", token_endpoint)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizeEndpoint")
+    def authorize_endpoint(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "authorize_endpoint")
+
+    @authorize_endpoint.setter
+    def authorize_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "authorize_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpoint")
+    def token_endpoint(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "token_endpoint")
+
+    @token_endpoint.setter
+    def token_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint", value)
+
+
+class GetClientAuthSettingsItemOauthClientConfigurationArgsDict(TypedDict):
+    additional_request_parameters: pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersArgsDict']
+    client_credentials: pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationClientCredentialsArgsDict']
+    grant_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    registration_method: pulumi.Input[_builtins.str]
+    scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+
+@pulumi.input_type
+class GetClientAuthSettingsItemOauthClientConfigurationArgs:
+    def __init__(__self__, *,
+                 additional_request_parameters: pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersArgs'],
+                 client_credentials: pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationClientCredentialsArgs'],
+                 grant_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 registration_method: pulumi.Input[_builtins.str],
+                 scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(__self__, "additional_request_parameters", additional_request_parameters)
+        pulumi.set(__self__, "client_credentials", client_credentials)
+        pulumi.set(__self__, "grant_types", grant_types)
+        pulumi.set(__self__, "registration_method", registration_method)
+        pulumi.set(__self__, "scopes", scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalRequestParameters")
+    def additional_request_parameters(self) -> pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersArgs']:
+        return pulumi.get(self, "additional_request_parameters")
+
+    @additional_request_parameters.setter
+    def additional_request_parameters(self, value: pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersArgs']):
+        pulumi.set(self, "additional_request_parameters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientCredentials")
+    def client_credentials(self) -> pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationClientCredentialsArgs']:
+        return pulumi.get(self, "client_credentials")
+
+    @client_credentials.setter
+    def client_credentials(self, value: pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationClientCredentialsArgs']):
+        pulumi.set(self, "client_credentials", value)
+
+    @_builtins.property
+    @pulumi.getter(name="grantTypes")
+    def grant_types(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "grant_types")
+
+    @grant_types.setter
+    def grant_types(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "grant_types", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registrationMethod")
+    def registration_method(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "registration_method")
+
+    @registration_method.setter
+    def registration_method(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "registration_method", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes", value)
+
+
+class GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersArgsDict(TypedDict):
+    authorize: pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersAuthorizeArgsDict']
+    token: pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersTokenArgsDict']
+
+@pulumi.input_type
+class GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersArgs:
+    def __init__(__self__, *,
+                 authorize: pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs'],
+                 token: pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersTokenArgs']):
+        pulumi.set(__self__, "authorize", authorize)
+        pulumi.set(__self__, "token", token)
+
+    @_builtins.property
+    @pulumi.getter
+    def authorize(self) -> pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs']:
+        return pulumi.get(self, "authorize")
+
+    @authorize.setter
+    def authorize(self, value: pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs']):
+        pulumi.set(self, "authorize", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def token(self) -> pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersTokenArgs']:
+        return pulumi.get(self, "token")
+
+    @token.setter
+    def token(self, value: pulumi.Input['GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersTokenArgs']):
+        pulumi.set(self, "token", value)
+
+
+class GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersAuthorizeArgsDict(TypedDict):
+    authorization_code: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
+
+@pulumi.input_type
+class GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs:
+    def __init__(__self__, *,
+                 authorization_code: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(__self__, "authorization_code", authorization_code)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationCode")
+    def authorization_code(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "authorization_code")
+
+    @authorization_code.setter
+    def authorization_code(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "authorization_code", value)
+
+
+class GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersTokenArgsDict(TypedDict):
+    authorization_code: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
+    client_credentials: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
+    refresh_token: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
+    urn_ietf_params_oauth_grant_type_jwt_bearer: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
+
+@pulumi.input_type
+class GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersTokenArgs:
+    def __init__(__self__, *,
+                 authorization_code: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
+                 client_credentials: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
+                 refresh_token: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
+                 urn_ietf_params_oauth_grant_type_jwt_bearer: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(__self__, "authorization_code", authorization_code)
+        pulumi.set(__self__, "client_credentials", client_credentials)
+        pulumi.set(__self__, "refresh_token", refresh_token)
+        pulumi.set(__self__, "urn_ietf_params_oauth_grant_type_jwt_bearer", urn_ietf_params_oauth_grant_type_jwt_bearer)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationCode")
+    def authorization_code(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "authorization_code")
+
+    @authorization_code.setter
+    def authorization_code(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "authorization_code", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientCredentials")
+    def client_credentials(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "client_credentials")
+
+    @client_credentials.setter
+    def client_credentials(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "client_credentials", value)
+
+    @_builtins.property
+    @pulumi.getter(name="refreshToken")
+    def refresh_token(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "refresh_token")
+
+    @refresh_token.setter
+    def refresh_token(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "refresh_token", value)
+
+    @_builtins.property
+    @pulumi.getter(name="urnIetfParamsOauthGrantTypeJwtBearer")
+    def urn_ietf_params_oauth_grant_type_jwt_bearer(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "urn_ietf_params_oauth_grant_type_jwt_bearer")
+
+    @urn_ietf_params_oauth_grant_type_jwt_bearer.setter
+    def urn_ietf_params_oauth_grant_type_jwt_bearer(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "urn_ietf_params_oauth_grant_type_jwt_bearer", value)
+
+
+class GetClientAuthSettingsItemOauthClientConfigurationClientCredentialsArgsDict(TypedDict):
+    client_id: pulumi.Input[_builtins.str]
+    credential_type: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetClientAuthSettingsItemOauthClientConfigurationClientCredentialsArgs:
+    def __init__(__self__, *,
+                 client_id: pulumi.Input[_builtins.str],
+                 credential_type: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "credential_type", credential_type)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="credentialType")
+    def credential_type(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "credential_type")
+
+    @credential_type.setter
+    def credential_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "credential_type", value)
+
+
+class GetCollectionCountsArgsDict(TypedDict):
+    principal_assignment_count: pulumi.Input[_builtins.int]
+    """
+    Number of principals the collection is assigned to.
+    """
+    resource_count: pulumi.Input[_builtins.int]
+    """
+    The total number of resources in the collection, across all resource types (apps, groups, and push groups).
+    """
+
+@pulumi.input_type
+class GetCollectionCountsArgs:
+    def __init__(__self__, *,
+                 principal_assignment_count: pulumi.Input[_builtins.int],
+                 resource_count: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] principal_assignment_count: Number of principals the collection is assigned to.
+        :param pulumi.Input[_builtins.int] resource_count: The total number of resources in the collection, across all resource types (apps, groups, and push groups).
+        """
+        pulumi.set(__self__, "principal_assignment_count", principal_assignment_count)
+        pulumi.set(__self__, "resource_count", resource_count)
+
+    @_builtins.property
+    @pulumi.getter(name="principalAssignmentCount")
+    def principal_assignment_count(self) -> pulumi.Input[_builtins.int]:
+        """
+        Number of principals the collection is assigned to.
+        """
+        return pulumi.get(self, "principal_assignment_count")
+
+    @principal_assignment_count.setter
+    def principal_assignment_count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "principal_assignment_count", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceCount")
+    def resource_count(self) -> pulumi.Input[_builtins.int]:
+        """
+        The total number of resources in the collection, across all resource types (apps, groups, and push groups).
+        """
+        return pulumi.get(self, "resource_count")
+
+    @resource_count.setter
+    def resource_count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "resource_count", value)
+
+
+class GetCollectionsAssignmentItemArgsDict(TypedDict):
+    actor: pulumi.Input[_builtins.str]
+    """
+    The flow that triggered the grant request, for example `API` or `ACCESS_REQUEST`.
+    """
+    assignment_type: pulumi.Input[_builtins.str]
+    """
+    Collection assignment type or source, for example `INDIVIDUAL`.
+    """
+    expiration_time: pulumi.Input[_builtins.str]
+    """
+    The RFC 3339 date and time at which the principal's access expires. Unset for indefinite access.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    The item's position in the list (`"0"`, `"1"`, …). This is not the assignment ID.
+    """
+    time_zone: pulumi.Input[_builtins.str]
+    """
+    The IANA time zone for `expiration_time`.
+    """
+
+@pulumi.input_type
+class GetCollectionsAssignmentItemArgs:
+    def __init__(__self__, *,
+                 actor: pulumi.Input[_builtins.str],
+                 assignment_type: pulumi.Input[_builtins.str],
+                 expiration_time: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 time_zone: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] actor: The flow that triggered the grant request, for example `API` or `ACCESS_REQUEST`.
+        :param pulumi.Input[_builtins.str] assignment_type: Collection assignment type or source, for example `INDIVIDUAL`.
+        :param pulumi.Input[_builtins.str] expiration_time: The RFC 3339 date and time at which the principal's access expires. Unset for indefinite access.
+        :param pulumi.Input[_builtins.str] id: The item's position in the list (`"0"`, `"1"`, …). This is not the assignment ID.
+        :param pulumi.Input[_builtins.str] time_zone: The IANA time zone for `expiration_time`.
+        """
+        pulumi.set(__self__, "actor", actor)
+        pulumi.set(__self__, "assignment_type", assignment_type)
+        pulumi.set(__self__, "expiration_time", expiration_time)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "time_zone", time_zone)
+
+    @_builtins.property
+    @pulumi.getter
+    def actor(self) -> pulumi.Input[_builtins.str]:
+        """
+        The flow that triggered the grant request, for example `API` or `ACCESS_REQUEST`.
+        """
+        return pulumi.get(self, "actor")
+
+    @actor.setter
+    def actor(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "actor", value)
+
+    @_builtins.property
+    @pulumi.getter(name="assignmentType")
+    def assignment_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Collection assignment type or source, for example `INDIVIDUAL`.
+        """
+        return pulumi.get(self, "assignment_type")
+
+    @assignment_type.setter
+    def assignment_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "assignment_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="expirationTime")
+    def expiration_time(self) -> pulumi.Input[_builtins.str]:
+        """
+        The RFC 3339 date and time at which the principal's access expires. Unset for indefinite access.
+        """
+        return pulumi.get(self, "expiration_time")
+
+    @expiration_time.setter
+    def expiration_time(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "expiration_time", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The item's position in the list (`"0"`, `"1"`, …). This is not the assignment ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="timeZone")
+    def time_zone(self) -> pulumi.Input[_builtins.str]:
+        """
+        The IANA time zone for `expiration_time`.
+        """
+        return pulumi.get(self, "time_zone")
+
+    @time_zone.setter
+    def time_zone(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "time_zone", value)
+
+
+class GetCollectionsResourceResourceConfigurationArgsDict(TypedDict):
+    entitlement_management_enabled: pulumi.Input[_builtins.bool]
+    """
+    Whether Entitlement Management is enabled for this resource.
+    """
+    has_push_mapping: pulumi.Input[_builtins.bool]
+    """
+    Whether this group resource has push group mappings to applications.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    The type of resource, for example `APPLICATION`.
+    """
+    counts: NotRequired[pulumi.Input[Optional['GetCollectionsResourceResourceConfigurationCountsArgsDict']]]
+    """
+    Counts of related items for this resource .
+    """
+
+@pulumi.input_type
+class GetCollectionsResourceResourceConfigurationArgs:
+    def __init__(__self__, *,
+                 entitlement_management_enabled: pulumi.Input[_builtins.bool],
+                 has_push_mapping: pulumi.Input[_builtins.bool],
+                 type: pulumi.Input[_builtins.str],
+                 counts: pulumi.Input[Optional['GetCollectionsResourceResourceConfigurationCountsArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.bool] entitlement_management_enabled: Whether Entitlement Management is enabled for this resource.
+        :param pulumi.Input[_builtins.bool] has_push_mapping: Whether this group resource has push group mappings to applications.
+        :param pulumi.Input[_builtins.str] type: The type of resource, for example `APPLICATION`.
+        :param pulumi.Input['GetCollectionsResourceResourceConfigurationCountsArgs'] counts: Counts of related items for this resource .
+        """
+        pulumi.set(__self__, "entitlement_management_enabled", entitlement_management_enabled)
+        pulumi.set(__self__, "has_push_mapping", has_push_mapping)
+        pulumi.set(__self__, "type", type)
+        if counts is not None:
+            pulumi.set(__self__, "counts", counts)
+
+    @_builtins.property
+    @pulumi.getter(name="entitlementManagementEnabled")
+    def entitlement_management_enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether Entitlement Management is enabled for this resource.
+        """
+        return pulumi.get(self, "entitlement_management_enabled")
+
+    @entitlement_management_enabled.setter
+    def entitlement_management_enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "entitlement_management_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hasPushMapping")
+    def has_push_mapping(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether this group resource has push group mappings to applications.
+        """
+        return pulumi.get(self, "has_push_mapping")
+
+    @has_push_mapping.setter
+    def has_push_mapping(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "has_push_mapping", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The type of resource, for example `APPLICATION`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def counts(self) -> pulumi.Input[Optional['GetCollectionsResourceResourceConfigurationCountsArgs']]:
+        """
+        Counts of related items for this resource .
+        """
+        return pulumi.get(self, "counts")
+
+    @counts.setter
+    def counts(self, value: pulumi.Input[Optional['GetCollectionsResourceResourceConfigurationCountsArgs']]):
+        pulumi.set(self, "counts", value)
+
+
+class GetCollectionsResourceResourceConfigurationCountsArgsDict(TypedDict):
+    entitlements: pulumi.Input[_builtins.int]
+    """
+    The number of entitlements included for this app resource in the collection.
+    """
+    labels: pulumi.Input[_builtins.int]
+    """
+    The number of governance labels associated with this resource.
+    """
+    push_groups: pulumi.Input[_builtins.int]
+    """
+    The number of push groups associated with this app resource in the collection.
+    """
+    related_apps: pulumi.Input[_builtins.int]
+    """
+    The number of related apps for this resource.
+    """
+
+@pulumi.input_type
+class GetCollectionsResourceResourceConfigurationCountsArgs:
+    def __init__(__self__, *,
+                 entitlements: pulumi.Input[_builtins.int],
+                 labels: pulumi.Input[_builtins.int],
+                 push_groups: pulumi.Input[_builtins.int],
+                 related_apps: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] entitlements: The number of entitlements included for this app resource in the collection.
+        :param pulumi.Input[_builtins.int] labels: The number of governance labels associated with this resource.
+        :param pulumi.Input[_builtins.int] push_groups: The number of push groups associated with this app resource in the collection.
+        :param pulumi.Input[_builtins.int] related_apps: The number of related apps for this resource.
+        """
+        pulumi.set(__self__, "entitlements", entitlements)
+        pulumi.set(__self__, "labels", labels)
+        pulumi.set(__self__, "push_groups", push_groups)
+        pulumi.set(__self__, "related_apps", related_apps)
+
+    @_builtins.property
+    @pulumi.getter
+    def entitlements(self) -> pulumi.Input[_builtins.int]:
+        """
+        The number of entitlements included for this app resource in the collection.
+        """
+        return pulumi.get(self, "entitlements")
+
+    @entitlements.setter
+    def entitlements(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "entitlements", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def labels(self) -> pulumi.Input[_builtins.int]:
+        """
+        The number of governance labels associated with this resource.
+        """
+        return pulumi.get(self, "labels")
+
+    @labels.setter
+    def labels(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "labels", value)
+
+    @_builtins.property
+    @pulumi.getter(name="pushGroups")
+    def push_groups(self) -> pulumi.Input[_builtins.int]:
+        """
+        The number of push groups associated with this app resource in the collection.
+        """
+        return pulumi.get(self, "push_groups")
+
+    @push_groups.setter
+    def push_groups(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "push_groups", value)
+
+    @_builtins.property
+    @pulumi.getter(name="relatedApps")
+    def related_apps(self) -> pulumi.Input[_builtins.int]:
+        """
+        The number of related apps for this resource.
+        """
+        return pulumi.get(self, "related_apps")
+
+    @related_apps.setter
+    def related_apps(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "related_apps", value)
+
+
+class GetCollectionsResourceResourceProfileArgsDict(TypedDict):
+    description: pulumi.Input[_builtins.str]
+    """
+    The description of the resource.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Okta resource instance ID.
+    """
+    label: pulumi.Input[_builtins.str]
+    """
+    The label of the Okta app.
+    """
+    logos: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Logo links, one JSON-encoded object per element.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    The name of the Okta resource.
+    """
+
+@pulumi.input_type
+class GetCollectionsResourceResourceProfileArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 label: pulumi.Input[_builtins.str],
+                 logos: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] description: The description of the resource.
+        :param pulumi.Input[_builtins.str] id: Okta resource instance ID.
+        :param pulumi.Input[_builtins.str] label: The label of the Okta app.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] logos: Logo links, one JSON-encoded object per element.
+        :param pulumi.Input[_builtins.str] name: The name of the Okta resource.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "label", label)
+        pulumi.set(__self__, "logos", logos)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        The description of the resource.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Okta resource instance ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def label(self) -> pulumi.Input[_builtins.str]:
+        """
+        The label of the Okta app.
+        """
+        return pulumi.get(self, "label")
+
+    @label.setter
+    def label(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "label", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def logos(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Logo links, one JSON-encoded object per element.
+        """
+        return pulumi.get(self, "logos")
+
+    @logos.setter
+    def logos(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "logos", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the Okta resource.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+
+class GetConnectionActorArgsDict(TypedDict):
+    display_name: pulumi.Input[_builtins.str]
+    """
+    (String) Display name of the app instance.
+    """
+    wlp_id: pulumi.Input[_builtins.str]
+    """
+    (String) ID of the workload principal, for example an AI agent or an MCP server.
+    """
+    wlp_type: pulumi.Input[_builtins.str]
+    """
+    (String) Type of the workload principal, for example `AI_AGENT`.
+    """
+
+@pulumi.input_type
+class GetConnectionActorArgs:
+    def __init__(__self__, *,
+                 display_name: pulumi.Input[_builtins.str],
+                 wlp_id: pulumi.Input[_builtins.str],
+                 wlp_type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] display_name: (String) Display name of the app instance.
+        :param pulumi.Input[_builtins.str] wlp_id: (String) ID of the workload principal, for example an AI agent or an MCP server.
+        :param pulumi.Input[_builtins.str] wlp_type: (String) Type of the workload principal, for example `AI_AGENT`.
+        """
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "wlp_id", wlp_id)
+        pulumi.set(__self__, "wlp_type", wlp_type)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Display name of the app instance.
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="wlpId")
+    def wlp_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) ID of the workload principal, for example an AI agent or an MCP server.
+        """
+        return pulumi.get(self, "wlp_id")
+
+    @wlp_id.setter
+    def wlp_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "wlp_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="wlpType")
+    def wlp_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Type of the workload principal, for example `AI_AGENT`.
+        """
+        return pulumi.get(self, "wlp_type")
+
+    @wlp_type.setter
+    def wlp_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "wlp_type", value)
+
+
+class GetConnectionAuthorizationServerArgsDict(TypedDict):
+    display_name: pulumi.Input[_builtins.str]
+    """
+    (String) Display name of the app instance.
+    """
+    issuer_url: pulumi.Input[_builtins.str]
+    """
+    (String) Issuer URL of the authorization server.
+    """
+    orn: pulumi.Input[_builtins.str]
+    """
+    (String) The ORN of the app instance.
+    """
+
+@pulumi.input_type
+class GetConnectionAuthorizationServerArgs:
+    def __init__(__self__, *,
+                 display_name: pulumi.Input[_builtins.str],
+                 issuer_url: pulumi.Input[_builtins.str],
+                 orn: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] display_name: (String) Display name of the app instance.
+        :param pulumi.Input[_builtins.str] issuer_url: (String) Issuer URL of the authorization server.
+        :param pulumi.Input[_builtins.str] orn: (String) The ORN of the app instance.
+        """
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "issuer_url", issuer_url)
+        pulumi.set(__self__, "orn", orn)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Display name of the app instance.
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="issuerUrl")
+    def issuer_url(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Issuer URL of the authorization server.
+        """
+        return pulumi.get(self, "issuer_url")
+
+    @issuer_url.setter
+    def issuer_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "issuer_url", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The ORN of the app instance.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+
+class GetConnectionProtocolArgsDict(TypedDict):
+    client_id_at_resource: pulumi.Input[_builtins.str]
+    """
+    (String) The OAuth client identifier that the actor is registered as at the external authorization server.
+    """
+    protocol_type: pulumi.Input[_builtins.str]
+    """
+    (String) How the actor obtains the credential: `IDENTITY_ASSERTION` or `STS`.
+    """
+    scope_condition: pulumi.Input[_builtins.str]
+    """
+    (String) How Okta evaluates requested scopes for the connection, for example `INCLUDE_ONLY` or `ALL_SCOPES`.
+    """
+    scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    (List of String) The OAuth scopes configured on the client auth settings that back this credential.
+    """
+    credential: NotRequired[pulumi.Input[Optional['GetConnectionProtocolCredentialArgsDict']]]
+    """
+    (Block) The credential that the STS uses to obtain a token for the resource. Set for the `STS` protocol type.
+    """
+
+@pulumi.input_type
+class GetConnectionProtocolArgs:
+    def __init__(__self__, *,
+                 client_id_at_resource: pulumi.Input[_builtins.str],
+                 protocol_type: pulumi.Input[_builtins.str],
+                 scope_condition: pulumi.Input[_builtins.str],
+                 scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 credential: pulumi.Input[Optional['GetConnectionProtocolCredentialArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] client_id_at_resource: (String) The OAuth client identifier that the actor is registered as at the external authorization server.
+        :param pulumi.Input[_builtins.str] protocol_type: (String) How the actor obtains the credential: `IDENTITY_ASSERTION` or `STS`.
+        :param pulumi.Input[_builtins.str] scope_condition: (String) How Okta evaluates requested scopes for the connection, for example `INCLUDE_ONLY` or `ALL_SCOPES`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: (List of String) The OAuth scopes configured on the client auth settings that back this credential.
+        :param pulumi.Input['GetConnectionProtocolCredentialArgs'] credential: (Block) The credential that the STS uses to obtain a token for the resource. Set for the `STS` protocol type.
+        """
+        pulumi.set(__self__, "client_id_at_resource", client_id_at_resource)
+        pulumi.set(__self__, "protocol_type", protocol_type)
+        pulumi.set(__self__, "scope_condition", scope_condition)
+        pulumi.set(__self__, "scopes", scopes)
+        if credential is not None:
+            pulumi.set(__self__, "credential", credential)
+
+    @_builtins.property
+    @pulumi.getter(name="clientIdAtResource")
+    def client_id_at_resource(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The OAuth client identifier that the actor is registered as at the external authorization server.
+        """
+        return pulumi.get(self, "client_id_at_resource")
+
+    @client_id_at_resource.setter
+    def client_id_at_resource(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id_at_resource", value)
+
+    @_builtins.property
+    @pulumi.getter(name="protocolType")
+    def protocol_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) How the actor obtains the credential: `IDENTITY_ASSERTION` or `STS`.
+        """
+        return pulumi.get(self, "protocol_type")
+
+    @protocol_type.setter
+    def protocol_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "protocol_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="scopeCondition")
+    def scope_condition(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) How Okta evaluates requested scopes for the connection, for example `INCLUDE_ONLY` or `ALL_SCOPES`.
+        """
+        return pulumi.get(self, "scope_condition")
+
+    @scope_condition.setter
+    def scope_condition(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "scope_condition", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        (List of String) The OAuth scopes configured on the client auth settings that back this credential.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def credential(self) -> pulumi.Input[Optional['GetConnectionProtocolCredentialArgs']]:
+        """
+        (Block) The credential that the STS uses to obtain a token for the resource. Set for the `STS` protocol type.
+        """
+        return pulumi.get(self, "credential")
+
+    @credential.setter
+    def credential(self, value: pulumi.Input[Optional['GetConnectionProtocolCredentialArgs']]):
+        pulumi.set(self, "credential", value)
+
+
+class GetConnectionProtocolCredentialArgsDict(TypedDict):
+    credential_type: pulumi.Input[_builtins.str]
+    """
+    (String) Type of the credential, for example `ACCESS_TOKEN`.
+    """
+    display_name: pulumi.Input[_builtins.str]
+    """
+    (String) Display name of the app instance.
+    """
+    orn: pulumi.Input[_builtins.str]
+    """
+    (String) The ORN of the app instance.
+    """
+    scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    (List of String) The OAuth scopes configured on the client auth settings that back this credential.
+    """
+
+@pulumi.input_type
+class GetConnectionProtocolCredentialArgs:
+    def __init__(__self__, *,
+                 credential_type: pulumi.Input[_builtins.str],
+                 display_name: pulumi.Input[_builtins.str],
+                 orn: pulumi.Input[_builtins.str],
+                 scopes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[_builtins.str] credential_type: (String) Type of the credential, for example `ACCESS_TOKEN`.
+        :param pulumi.Input[_builtins.str] display_name: (String) Display name of the app instance.
+        :param pulumi.Input[_builtins.str] orn: (String) The ORN of the app instance.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: (List of String) The OAuth scopes configured on the client auth settings that back this credential.
+        """
+        pulumi.set(__self__, "credential_type", credential_type)
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "scopes", scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="credentialType")
+    def credential_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Type of the credential, for example `ACCESS_TOKEN`.
+        """
+        return pulumi.get(self, "credential_type")
+
+    @credential_type.setter
+    def credential_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "credential_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Display name of the app instance.
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The ORN of the app instance.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        (List of String) The OAuth scopes configured on the client auth settings that back this credential.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes", value)
+
+
+class GetConnectionResourceArgsDict(TypedDict):
+    description: pulumi.Input[_builtins.str]
+    """
+    (String) Description of the resource. Set for vaulted secrets.
+    """
+    display_name: pulumi.Input[_builtins.str]
+    """
+    (String) Display name of the app instance.
+    """
+    location: pulumi.Input[_builtins.str]
+    """
+    (String) Location of the resource, for example the MCP server URL or the secret's path in Okta Privileged Access.
+    """
+    orn: pulumi.Input[_builtins.str]
+    """
+    (String) The ORN of the app instance.
+    """
+    resource_type: pulumi.Input[_builtins.str]
+    """
+    (String) Type of the target resource: `MCP_SERVER`, `API_SERVER`, `A2A_SERVER`, `SERVICE_ACCOUNT`, or `VAULT_SECRET`.
+    """
+    app_instance: NotRequired[pulumi.Input[Optional['GetConnectionResourceAppInstanceArgsDict']]]
+    """
+    (Block) The app instance that owns the resource.
+    """
+
+@pulumi.input_type
+class GetConnectionResourceArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[_builtins.str],
+                 display_name: pulumi.Input[_builtins.str],
+                 location: pulumi.Input[_builtins.str],
+                 orn: pulumi.Input[_builtins.str],
+                 resource_type: pulumi.Input[_builtins.str],
+                 app_instance: pulumi.Input[Optional['GetConnectionResourceAppInstanceArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] description: (String) Description of the resource. Set for vaulted secrets.
+        :param pulumi.Input[_builtins.str] display_name: (String) Display name of the app instance.
+        :param pulumi.Input[_builtins.str] location: (String) Location of the resource, for example the MCP server URL or the secret's path in Okta Privileged Access.
+        :param pulumi.Input[_builtins.str] orn: (String) The ORN of the app instance.
+        :param pulumi.Input[_builtins.str] resource_type: (String) Type of the target resource: `MCP_SERVER`, `API_SERVER`, `A2A_SERVER`, `SERVICE_ACCOUNT`, or `VAULT_SECRET`.
+        :param pulumi.Input['GetConnectionResourceAppInstanceArgs'] app_instance: (Block) The app instance that owns the resource.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "location", location)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "resource_type", resource_type)
+        if app_instance is not None:
+            pulumi.set(__self__, "app_instance", app_instance)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Description of the resource. Set for vaulted secrets.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Display name of the app instance.
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def location(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Location of the resource, for example the MCP server URL or the secret's path in Okta Privileged Access.
+        """
+        return pulumi.get(self, "location")
+
+    @location.setter
+    def location(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "location", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The ORN of the app instance.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Type of the target resource: `MCP_SERVER`, `API_SERVER`, `A2A_SERVER`, `SERVICE_ACCOUNT`, or `VAULT_SECRET`.
+        """
+        return pulumi.get(self, "resource_type")
+
+    @resource_type.setter
+    def resource_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="appInstance")
+    def app_instance(self) -> pulumi.Input[Optional['GetConnectionResourceAppInstanceArgs']]:
+        """
+        (Block) The app instance that owns the resource.
+        """
+        return pulumi.get(self, "app_instance")
+
+    @app_instance.setter
+    def app_instance(self, value: pulumi.Input[Optional['GetConnectionResourceAppInstanceArgs']]):
+        pulumi.set(self, "app_instance", value)
+
+
+class GetConnectionResourceAppInstanceArgsDict(TypedDict):
+    display_name: pulumi.Input[_builtins.str]
+    """
+    (String) Display name of the app instance.
+    """
+    logo: pulumi.Input[_builtins.str]
+    """
+    (String) Image URL for the app logo.
+    """
+    orn: pulumi.Input[_builtins.str]
+    """
+    (String) The ORN of the app instance.
+    """
+
+@pulumi.input_type
+class GetConnectionResourceAppInstanceArgs:
+    def __init__(__self__, *,
+                 display_name: pulumi.Input[_builtins.str],
+                 logo: pulumi.Input[_builtins.str],
+                 orn: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] display_name: (String) Display name of the app instance.
+        :param pulumi.Input[_builtins.str] logo: (String) Image URL for the app logo.
+        :param pulumi.Input[_builtins.str] orn: (String) The ORN of the app instance.
+        """
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "logo", logo)
+        pulumi.set(__self__, "orn", orn)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Display name of the app instance.
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def logo(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Image URL for the app logo.
+        """
+        return pulumi.get(self, "logo")
+
+    @logo.setter
+    def logo(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "logo", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) The ORN of the app instance.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+
+class GetConnectionsItemArgsDict(TypedDict):
+    actor: pulumi.Input['GetConnectionsItemActorArgsDict']
+    """
+    The workload principal that uses the connection to reach the resource
+    """
+    authorization_server: pulumi.Input['GetConnectionsItemAuthorizationServerArgsDict']
+    """
+    The authorization server where the actor redeems the identity assertion.
+    """
+    id: pulumi.Input[_builtins.str]
+    orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+    """
+    resource_identifier: pulumi.Input[_builtins.str]
+    """
+    The resource identifier (audience) used when requesting tokens for the resource.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Status of the resource connection.
+    """
+
+@pulumi.input_type
+class GetConnectionsItemArgs:
+    def __init__(__self__, *,
+                 actor: pulumi.Input['GetConnectionsItemActorArgs'],
+                 authorization_server: pulumi.Input['GetConnectionsItemAuthorizationServerArgs'],
+                 id: pulumi.Input[_builtins.str],
+                 orn: pulumi.Input[_builtins.str],
+                 resource_identifier: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input['GetConnectionsItemActorArgs'] actor: The workload principal that uses the connection to reach the resource
+        :param pulumi.Input['GetConnectionsItemAuthorizationServerArgs'] authorization_server: The authorization server where the actor redeems the identity assertion.
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+        :param pulumi.Input[_builtins.str] resource_identifier: The resource identifier (audience) used when requesting tokens for the resource.
+        :param pulumi.Input[_builtins.str] status: Status of the resource connection.
+        """
+        pulumi.set(__self__, "actor", actor)
+        pulumi.set(__self__, "authorization_server", authorization_server)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "resource_identifier", resource_identifier)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def actor(self) -> pulumi.Input['GetConnectionsItemActorArgs']:
+        """
+        The workload principal that uses the connection to reach the resource
+        """
+        return pulumi.get(self, "actor")
+
+    @actor.setter
+    def actor(self, value: pulumi.Input['GetConnectionsItemActorArgs']):
+        pulumi.set(self, "actor", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationServer")
+    def authorization_server(self) -> pulumi.Input['GetConnectionsItemAuthorizationServerArgs']:
+        """
+        The authorization server where the actor redeems the identity assertion.
+        """
+        return pulumi.get(self, "authorization_server")
+
+    @authorization_server.setter
+    def authorization_server(self, value: pulumi.Input['GetConnectionsItemAuthorizationServerArgs']):
+        pulumi.set(self, "authorization_server", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceIdentifier")
+    def resource_identifier(self) -> pulumi.Input[_builtins.str]:
+        """
+        The resource identifier (audience) used when requesting tokens for the resource.
+        """
+        return pulumi.get(self, "resource_identifier")
+
+    @resource_identifier.setter
+    def resource_identifier(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_identifier", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Status of the resource connection.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+
+class GetConnectionsItemActorArgsDict(TypedDict):
+    display_name: pulumi.Input[_builtins.str]
+    wlp_id: pulumi.Input[_builtins.str]
+    wlp_type: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetConnectionsItemActorArgs:
+    def __init__(__self__, *,
+                 display_name: pulumi.Input[_builtins.str],
+                 wlp_id: pulumi.Input[_builtins.str],
+                 wlp_type: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "wlp_id", wlp_id)
+        pulumi.set(__self__, "wlp_type", wlp_type)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="wlpId")
+    def wlp_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "wlp_id")
+
+    @wlp_id.setter
+    def wlp_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "wlp_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="wlpType")
+    def wlp_type(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "wlp_type")
+
+    @wlp_type.setter
+    def wlp_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "wlp_type", value)
+
+
+class GetConnectionsItemAuthorizationServerArgsDict(TypedDict):
+    display_name: pulumi.Input[_builtins.str]
+    issuer_url: pulumi.Input[_builtins.str]
+    orn: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetConnectionsItemAuthorizationServerArgs:
+    def __init__(__self__, *,
+                 display_name: pulumi.Input[_builtins.str],
+                 issuer_url: pulumi.Input[_builtins.str],
+                 orn: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "issuer_url", issuer_url)
+        pulumi.set(__self__, "orn", orn)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="issuerUrl")
+    def issuer_url(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "issuer_url")
+
+    @issuer_url.setter
+    def issuer_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "issuer_url", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
 
 
 class GetDefaultSigninPageContentSecurityPolicySettingArgsDict(TypedDict):
@@ -10300,308 +26046,1080 @@ class GetDefaultSigninPageWidgetCustomizationsArgs:
         pulumi.set(self, "widget_generation", value)
 
 
-class GetDeviceAssurancePolicyThirdPartySignalProviderArgsDict(TypedDict):
-    dtc: pulumi.Input['GetDeviceAssurancePolicyThirdPartySignalProviderDtcArgsDict']
+class GetDelegationLinkFromArgsDict(TypedDict):
+    app_instance_orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+    """
+    client_orn: pulumi.Input[_builtins.str]
+    """
+    The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the OAuth 2.0 client whose tokens are accepted.
+    """
+    token_type: pulumi.Input[_builtins.str]
+    """
+    The type of token accepted by the delegation link.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    The type of token source.
+    """
 
 @pulumi.input_type
-class GetDeviceAssurancePolicyThirdPartySignalProviderArgs:
+class GetDelegationLinkFromArgs:
     def __init__(__self__, *,
-                 dtc: pulumi.Input['GetDeviceAssurancePolicyThirdPartySignalProviderDtcArgs']):
-        pulumi.set(__self__, "dtc", dtc)
+                 app_instance_orn: pulumi.Input[_builtins.str],
+                 client_orn: pulumi.Input[_builtins.str],
+                 token_type: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] app_instance_orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+        :param pulumi.Input[_builtins.str] client_orn: The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the OAuth 2.0 client whose tokens are accepted.
+        :param pulumi.Input[_builtins.str] token_type: The type of token accepted by the delegation link.
+        :param pulumi.Input[_builtins.str] type: The type of token source.
+        """
+        pulumi.set(__self__, "app_instance_orn", app_instance_orn)
+        pulumi.set(__self__, "client_orn", client_orn)
+        pulumi.set(__self__, "token_type", token_type)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="appInstanceOrn")
+    def app_instance_orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+        """
+        return pulumi.get(self, "app_instance_orn")
+
+    @app_instance_orn.setter
+    def app_instance_orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "app_instance_orn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientOrn")
+    def client_orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the OAuth 2.0 client whose tokens are accepted.
+        """
+        return pulumi.get(self, "client_orn")
+
+    @client_orn.setter
+    def client_orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_orn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenType")
+    def token_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The type of token accepted by the delegation link.
+        """
+        return pulumi.get(self, "token_type")
+
+    @token_type.setter
+    def token_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def dtc(self) -> pulumi.Input['GetDeviceAssurancePolicyThirdPartySignalProviderDtcArgs']:
-        return pulumi.get(self, "dtc")
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The type of token source.
+        """
+        return pulumi.get(self, "type")
 
-    @dtc.setter
-    def dtc(self, value: pulumi.Input['GetDeviceAssurancePolicyThirdPartySignalProviderDtcArgs']):
-        pulumi.set(self, "dtc", value)
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
 
 
-class GetDeviceAssurancePolicyThirdPartySignalProviderDtcArgsDict(TypedDict):
-    allow_screen_lock: pulumi.Input[_builtins.bool]
-    browser_version: pulumi.Input['GetDeviceAssurancePolicyThirdPartySignalProviderDtcBrowserVersionArgsDict']
-    built_in_dns_client_enabled: pulumi.Input[_builtins.bool]
-    chrome_remote_desktop_app_blocked: pulumi.Input[_builtins.bool]
-    crowd_strike_agent_id: pulumi.Input[_builtins.str]
-    crowd_strike_customer_id: pulumi.Input[_builtins.str]
-    device_enrollment_domain: pulumi.Input[_builtins.str]
-    disk_encrypted: pulumi.Input[_builtins.bool]
-    key_trust_level: pulumi.Input[_builtins.str]
-    managed_device: pulumi.Input[_builtins.bool]
-    os_firewall: pulumi.Input[_builtins.bool]
-    os_version: pulumi.Input['GetDeviceAssurancePolicyThirdPartySignalProviderDtcOsVersionArgsDict']
-    password_protection_warning_trigger: pulumi.Input[_builtins.str]
-    realtime_url_check_mode: pulumi.Input[_builtins.bool]
-    safe_browsing_protection_level: pulumi.Input[_builtins.str]
-    screen_lock_secured: pulumi.Input[_builtins.bool]
-    site_isolation_enabled: pulumi.Input[_builtins.bool]
-    third_party_blocking_enabled: pulumi.Input[_builtins.bool]
-    windows_machine_domain: pulumi.Input[_builtins.str]
-    windows_user_domain: pulumi.Input[_builtins.str]
+class GetDelegationLinkToArgsDict(TypedDict):
+    authorization_server_orn: pulumi.Input[_builtins.str]
+    """
+    The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the custom authorization server that protects the target resource.
+    """
+    resource_orn: pulumi.Input[_builtins.str]
+    """
+    The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target resource
+    """
 
 @pulumi.input_type
-class GetDeviceAssurancePolicyThirdPartySignalProviderDtcArgs:
+class GetDelegationLinkToArgs:
     def __init__(__self__, *,
-                 allow_screen_lock: pulumi.Input[_builtins.bool],
-                 browser_version: pulumi.Input['GetDeviceAssurancePolicyThirdPartySignalProviderDtcBrowserVersionArgs'],
-                 built_in_dns_client_enabled: pulumi.Input[_builtins.bool],
-                 chrome_remote_desktop_app_blocked: pulumi.Input[_builtins.bool],
-                 crowd_strike_agent_id: pulumi.Input[_builtins.str],
-                 crowd_strike_customer_id: pulumi.Input[_builtins.str],
-                 device_enrollment_domain: pulumi.Input[_builtins.str],
-                 disk_encrypted: pulumi.Input[_builtins.bool],
-                 key_trust_level: pulumi.Input[_builtins.str],
-                 managed_device: pulumi.Input[_builtins.bool],
-                 os_firewall: pulumi.Input[_builtins.bool],
-                 os_version: pulumi.Input['GetDeviceAssurancePolicyThirdPartySignalProviderDtcOsVersionArgs'],
-                 password_protection_warning_trigger: pulumi.Input[_builtins.str],
-                 realtime_url_check_mode: pulumi.Input[_builtins.bool],
-                 safe_browsing_protection_level: pulumi.Input[_builtins.str],
-                 screen_lock_secured: pulumi.Input[_builtins.bool],
-                 site_isolation_enabled: pulumi.Input[_builtins.bool],
-                 third_party_blocking_enabled: pulumi.Input[_builtins.bool],
-                 windows_machine_domain: pulumi.Input[_builtins.str],
-                 windows_user_domain: pulumi.Input[_builtins.str]):
-        pulumi.set(__self__, "allow_screen_lock", allow_screen_lock)
-        pulumi.set(__self__, "browser_version", browser_version)
-        pulumi.set(__self__, "built_in_dns_client_enabled", built_in_dns_client_enabled)
-        pulumi.set(__self__, "chrome_remote_desktop_app_blocked", chrome_remote_desktop_app_blocked)
-        pulumi.set(__self__, "crowd_strike_agent_id", crowd_strike_agent_id)
-        pulumi.set(__self__, "crowd_strike_customer_id", crowd_strike_customer_id)
-        pulumi.set(__self__, "device_enrollment_domain", device_enrollment_domain)
-        pulumi.set(__self__, "disk_encrypted", disk_encrypted)
-        pulumi.set(__self__, "key_trust_level", key_trust_level)
-        pulumi.set(__self__, "managed_device", managed_device)
-        pulumi.set(__self__, "os_firewall", os_firewall)
-        pulumi.set(__self__, "os_version", os_version)
-        pulumi.set(__self__, "password_protection_warning_trigger", password_protection_warning_trigger)
-        pulumi.set(__self__, "realtime_url_check_mode", realtime_url_check_mode)
-        pulumi.set(__self__, "safe_browsing_protection_level", safe_browsing_protection_level)
-        pulumi.set(__self__, "screen_lock_secured", screen_lock_secured)
-        pulumi.set(__self__, "site_isolation_enabled", site_isolation_enabled)
-        pulumi.set(__self__, "third_party_blocking_enabled", third_party_blocking_enabled)
-        pulumi.set(__self__, "windows_machine_domain", windows_machine_domain)
-        pulumi.set(__self__, "windows_user_domain", windows_user_domain)
+                 authorization_server_orn: pulumi.Input[_builtins.str],
+                 resource_orn: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] authorization_server_orn: The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the custom authorization server that protects the target resource.
+        :param pulumi.Input[_builtins.str] resource_orn: The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target resource
+        """
+        pulumi.set(__self__, "authorization_server_orn", authorization_server_orn)
+        pulumi.set(__self__, "resource_orn", resource_orn)
 
     @_builtins.property
-    @pulumi.getter(name="allowScreenLock")
-    def allow_screen_lock(self) -> pulumi.Input[_builtins.bool]:
-        return pulumi.get(self, "allow_screen_lock")
+    @pulumi.getter(name="authorizationServerOrn")
+    def authorization_server_orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the custom authorization server that protects the target resource.
+        """
+        return pulumi.get(self, "authorization_server_orn")
 
-    @allow_screen_lock.setter
-    def allow_screen_lock(self, value: pulumi.Input[_builtins.bool]):
-        pulumi.set(self, "allow_screen_lock", value)
-
-    @_builtins.property
-    @pulumi.getter(name="browserVersion")
-    def browser_version(self) -> pulumi.Input['GetDeviceAssurancePolicyThirdPartySignalProviderDtcBrowserVersionArgs']:
-        return pulumi.get(self, "browser_version")
-
-    @browser_version.setter
-    def browser_version(self, value: pulumi.Input['GetDeviceAssurancePolicyThirdPartySignalProviderDtcBrowserVersionArgs']):
-        pulumi.set(self, "browser_version", value)
+    @authorization_server_orn.setter
+    def authorization_server_orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "authorization_server_orn", value)
 
     @_builtins.property
-    @pulumi.getter(name="builtInDnsClientEnabled")
-    def built_in_dns_client_enabled(self) -> pulumi.Input[_builtins.bool]:
-        return pulumi.get(self, "built_in_dns_client_enabled")
+    @pulumi.getter(name="resourceOrn")
+    def resource_orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target resource
+        """
+        return pulumi.get(self, "resource_orn")
 
-    @built_in_dns_client_enabled.setter
-    def built_in_dns_client_enabled(self, value: pulumi.Input[_builtins.bool]):
-        pulumi.set(self, "built_in_dns_client_enabled", value)
-
-    @_builtins.property
-    @pulumi.getter(name="chromeRemoteDesktopAppBlocked")
-    def chrome_remote_desktop_app_blocked(self) -> pulumi.Input[_builtins.bool]:
-        return pulumi.get(self, "chrome_remote_desktop_app_blocked")
-
-    @chrome_remote_desktop_app_blocked.setter
-    def chrome_remote_desktop_app_blocked(self, value: pulumi.Input[_builtins.bool]):
-        pulumi.set(self, "chrome_remote_desktop_app_blocked", value)
-
-    @_builtins.property
-    @pulumi.getter(name="crowdStrikeAgentId")
-    def crowd_strike_agent_id(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "crowd_strike_agent_id")
-
-    @crowd_strike_agent_id.setter
-    def crowd_strike_agent_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "crowd_strike_agent_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="crowdStrikeCustomerId")
-    def crowd_strike_customer_id(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "crowd_strike_customer_id")
-
-    @crowd_strike_customer_id.setter
-    def crowd_strike_customer_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "crowd_strike_customer_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="deviceEnrollmentDomain")
-    def device_enrollment_domain(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "device_enrollment_domain")
-
-    @device_enrollment_domain.setter
-    def device_enrollment_domain(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "device_enrollment_domain", value)
-
-    @_builtins.property
-    @pulumi.getter(name="diskEncrypted")
-    def disk_encrypted(self) -> pulumi.Input[_builtins.bool]:
-        return pulumi.get(self, "disk_encrypted")
-
-    @disk_encrypted.setter
-    def disk_encrypted(self, value: pulumi.Input[_builtins.bool]):
-        pulumi.set(self, "disk_encrypted", value)
-
-    @_builtins.property
-    @pulumi.getter(name="keyTrustLevel")
-    def key_trust_level(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "key_trust_level")
-
-    @key_trust_level.setter
-    def key_trust_level(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "key_trust_level", value)
-
-    @_builtins.property
-    @pulumi.getter(name="managedDevice")
-    def managed_device(self) -> pulumi.Input[_builtins.bool]:
-        return pulumi.get(self, "managed_device")
-
-    @managed_device.setter
-    def managed_device(self, value: pulumi.Input[_builtins.bool]):
-        pulumi.set(self, "managed_device", value)
-
-    @_builtins.property
-    @pulumi.getter(name="osFirewall")
-    def os_firewall(self) -> pulumi.Input[_builtins.bool]:
-        return pulumi.get(self, "os_firewall")
-
-    @os_firewall.setter
-    def os_firewall(self, value: pulumi.Input[_builtins.bool]):
-        pulumi.set(self, "os_firewall", value)
-
-    @_builtins.property
-    @pulumi.getter(name="osVersion")
-    def os_version(self) -> pulumi.Input['GetDeviceAssurancePolicyThirdPartySignalProviderDtcOsVersionArgs']:
-        return pulumi.get(self, "os_version")
-
-    @os_version.setter
-    def os_version(self, value: pulumi.Input['GetDeviceAssurancePolicyThirdPartySignalProviderDtcOsVersionArgs']):
-        pulumi.set(self, "os_version", value)
-
-    @_builtins.property
-    @pulumi.getter(name="passwordProtectionWarningTrigger")
-    def password_protection_warning_trigger(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "password_protection_warning_trigger")
-
-    @password_protection_warning_trigger.setter
-    def password_protection_warning_trigger(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "password_protection_warning_trigger", value)
-
-    @_builtins.property
-    @pulumi.getter(name="realtimeUrlCheckMode")
-    def realtime_url_check_mode(self) -> pulumi.Input[_builtins.bool]:
-        return pulumi.get(self, "realtime_url_check_mode")
-
-    @realtime_url_check_mode.setter
-    def realtime_url_check_mode(self, value: pulumi.Input[_builtins.bool]):
-        pulumi.set(self, "realtime_url_check_mode", value)
-
-    @_builtins.property
-    @pulumi.getter(name="safeBrowsingProtectionLevel")
-    def safe_browsing_protection_level(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "safe_browsing_protection_level")
-
-    @safe_browsing_protection_level.setter
-    def safe_browsing_protection_level(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "safe_browsing_protection_level", value)
-
-    @_builtins.property
-    @pulumi.getter(name="screenLockSecured")
-    def screen_lock_secured(self) -> pulumi.Input[_builtins.bool]:
-        return pulumi.get(self, "screen_lock_secured")
-
-    @screen_lock_secured.setter
-    def screen_lock_secured(self, value: pulumi.Input[_builtins.bool]):
-        pulumi.set(self, "screen_lock_secured", value)
-
-    @_builtins.property
-    @pulumi.getter(name="siteIsolationEnabled")
-    def site_isolation_enabled(self) -> pulumi.Input[_builtins.bool]:
-        return pulumi.get(self, "site_isolation_enabled")
-
-    @site_isolation_enabled.setter
-    def site_isolation_enabled(self, value: pulumi.Input[_builtins.bool]):
-        pulumi.set(self, "site_isolation_enabled", value)
-
-    @_builtins.property
-    @pulumi.getter(name="thirdPartyBlockingEnabled")
-    def third_party_blocking_enabled(self) -> pulumi.Input[_builtins.bool]:
-        return pulumi.get(self, "third_party_blocking_enabled")
-
-    @third_party_blocking_enabled.setter
-    def third_party_blocking_enabled(self, value: pulumi.Input[_builtins.bool]):
-        pulumi.set(self, "third_party_blocking_enabled", value)
-
-    @_builtins.property
-    @pulumi.getter(name="windowsMachineDomain")
-    def windows_machine_domain(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "windows_machine_domain")
-
-    @windows_machine_domain.setter
-    def windows_machine_domain(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "windows_machine_domain", value)
-
-    @_builtins.property
-    @pulumi.getter(name="windowsUserDomain")
-    def windows_user_domain(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "windows_user_domain")
-
-    @windows_user_domain.setter
-    def windows_user_domain(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "windows_user_domain", value)
+    @resource_orn.setter
+    def resource_orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_orn", value)
 
 
-class GetDeviceAssurancePolicyThirdPartySignalProviderDtcBrowserVersionArgsDict(TypedDict):
-    minimum: pulumi.Input[_builtins.str]
+class GetDelegationLinksItemArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    to: pulumi.Input['GetDelegationLinksItemToArgsDict']
+    """
+    The target resource for the delegation link
+    """
 
 @pulumi.input_type
-class GetDeviceAssurancePolicyThirdPartySignalProviderDtcBrowserVersionArgs:
+class GetDelegationLinksItemArgs:
     def __init__(__self__, *,
-                 minimum: pulumi.Input[_builtins.str]):
-        pulumi.set(__self__, "minimum", minimum)
+                 id: pulumi.Input[_builtins.str],
+                 to: pulumi.Input['GetDelegationLinksItemToArgs']):
+        """
+        :param pulumi.Input['GetDelegationLinksItemToArgs'] to: The target resource for the delegation link
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "to", to)
 
     @_builtins.property
     @pulumi.getter
-    def minimum(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "minimum")
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
 
-    @minimum.setter
-    def minimum(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "minimum", value)
-
-
-class GetDeviceAssurancePolicyThirdPartySignalProviderDtcOsVersionArgsDict(TypedDict):
-    minimum: pulumi.Input[_builtins.str]
-
-@pulumi.input_type
-class GetDeviceAssurancePolicyThirdPartySignalProviderDtcOsVersionArgs:
-    def __init__(__self__, *,
-                 minimum: pulumi.Input[_builtins.str]):
-        pulumi.set(__self__, "minimum", minimum)
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def minimum(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "minimum")
+    def to(self) -> pulumi.Input['GetDelegationLinksItemToArgs']:
+        """
+        The target resource for the delegation link
+        """
+        return pulumi.get(self, "to")
 
-    @minimum.setter
-    def minimum(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "minimum", value)
+    @to.setter
+    def to(self, value: pulumi.Input['GetDelegationLinksItemToArgs']):
+        pulumi.set(self, "to", value)
+
+
+class GetDelegationLinksItemToArgsDict(TypedDict):
+    authorization_server_orn: pulumi.Input[_builtins.str]
+    resource_orn: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetDelegationLinksItemToArgs:
+    def __init__(__self__, *,
+                 authorization_server_orn: pulumi.Input[_builtins.str],
+                 resource_orn: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "authorization_server_orn", authorization_server_orn)
+        pulumi.set(__self__, "resource_orn", resource_orn)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationServerOrn")
+    def authorization_server_orn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "authorization_server_orn")
+
+    @authorization_server_orn.setter
+    def authorization_server_orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "authorization_server_orn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceOrn")
+    def resource_orn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "resource_orn")
+
+    @resource_orn.setter
+    def resource_orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_orn", value)
+
+
+class GetDevicePostureCheckRemediationSettingsArgsDict(TypedDict):
+    link: NotRequired[pulumi.Input[Optional['GetDevicePostureCheckRemediationSettingsLinkArgsDict']]]
+    """
+    Link
+    """
+    message: NotRequired[pulumi.Input[Optional['GetDevicePostureCheckRemediationSettingsMessageArgsDict']]]
+    """
+    Message
+    """
+
+@pulumi.input_type
+class GetDevicePostureCheckRemediationSettingsArgs:
+    def __init__(__self__, *,
+                 link: pulumi.Input[Optional['GetDevicePostureCheckRemediationSettingsLinkArgs']] = None,
+                 message: pulumi.Input[Optional['GetDevicePostureCheckRemediationSettingsMessageArgs']] = None):
+        """
+        :param pulumi.Input['GetDevicePostureCheckRemediationSettingsLinkArgs'] link: Link
+        :param pulumi.Input['GetDevicePostureCheckRemediationSettingsMessageArgs'] message: Message
+        """
+        if link is not None:
+            pulumi.set(__self__, "link", link)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> pulumi.Input[Optional['GetDevicePostureCheckRemediationSettingsLinkArgs']]:
+        """
+        Link
+        """
+        return pulumi.get(self, "link")
+
+    @link.setter
+    def link(self, value: pulumi.Input[Optional['GetDevicePostureCheckRemediationSettingsLinkArgs']]):
+        pulumi.set(self, "link", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> pulumi.Input[Optional['GetDevicePostureCheckRemediationSettingsMessageArgs']]:
+        """
+        Message
+        """
+        return pulumi.get(self, "message")
+
+    @message.setter
+    def message(self, value: pulumi.Input[Optional['GetDevicePostureCheckRemediationSettingsMessageArgs']]):
+        pulumi.set(self, "message", value)
+
+
+class GetDevicePostureCheckRemediationSettingsLinkArgsDict(TypedDict):
+    custom_url: pulumi.Input[_builtins.str]
+    """
+    Custom URL for the link
+    """
+    default_url: pulumi.Input[_builtins.str]
+    """
+    Default URL for the link.
+    """
+
+@pulumi.input_type
+class GetDevicePostureCheckRemediationSettingsLinkArgs:
+    def __init__(__self__, *,
+                 custom_url: pulumi.Input[_builtins.str],
+                 default_url: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] custom_url: Custom URL for the link
+        :param pulumi.Input[_builtins.str] default_url: Default URL for the link.
+        """
+        pulumi.set(__self__, "custom_url", custom_url)
+        pulumi.set(__self__, "default_url", default_url)
+
+    @_builtins.property
+    @pulumi.getter(name="customUrl")
+    def custom_url(self) -> pulumi.Input[_builtins.str]:
+        """
+        Custom URL for the link
+        """
+        return pulumi.get(self, "custom_url")
+
+    @custom_url.setter
+    def custom_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "custom_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultUrl")
+    def default_url(self) -> pulumi.Input[_builtins.str]:
+        """
+        Default URL for the link.
+        """
+        return pulumi.get(self, "default_url")
+
+    @default_url.setter
+    def default_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "default_url", value)
+
+
+class GetDevicePostureCheckRemediationSettingsMessageArgsDict(TypedDict):
+    custom_text: pulumi.Input[_builtins.str]
+    """
+    Custom text for the message
+    """
+    default_i18n_key: pulumi.Input[_builtins.str]
+    """
+    Default i18n key for the message.
+    """
+
+@pulumi.input_type
+class GetDevicePostureCheckRemediationSettingsMessageArgs:
+    def __init__(__self__, *,
+                 custom_text: pulumi.Input[_builtins.str],
+                 default_i18n_key: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] custom_text: Custom text for the message
+        :param pulumi.Input[_builtins.str] default_i18n_key: Default i18n key for the message.
+        """
+        pulumi.set(__self__, "custom_text", custom_text)
+        pulumi.set(__self__, "default_i18n_key", default_i18n_key)
+
+    @_builtins.property
+    @pulumi.getter(name="customText")
+    def custom_text(self) -> pulumi.Input[_builtins.str]:
+        """
+        Custom text for the message
+        """
+        return pulumi.get(self, "custom_text")
+
+    @custom_text.setter
+    def custom_text(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "custom_text", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultI18nKey")
+    def default_i18n_key(self) -> pulumi.Input[_builtins.str]:
+        """
+        Default i18n key for the message.
+        """
+        return pulumi.get(self, "default_i18n_key")
+
+    @default_i18n_key.setter
+    def default_i18n_key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "default_i18n_key", value)
+
+
+class GetDevicePostureChecksDefaultItemArgsDict(TypedDict):
+    created_by: pulumi.Input[_builtins.str]
+    """
+    Not set for default checks.
+    """
+    created_date: pulumi.Input[_builtins.str]
+    """
+    Not set for default checks.
+    """
+    description: pulumi.Input[_builtins.str]
+    """
+    Description of the device posture check.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    The check's `variable_name` (default checks have no ID).
+    """
+    last_update: pulumi.Input[_builtins.str]
+    """
+    Not set for default checks.
+    """
+    last_updated_by: pulumi.Input[_builtins.str]
+    """
+    Not set for default checks.
+    """
+    mapping_type: pulumi.Input[_builtins.str]
+    """
+    How the check is rendered in device assurance policies: `CHECKBOX` or `TEXTBOX`.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    Display name of the device posture check.
+    """
+    platform: pulumi.Input[_builtins.str]
+    """
+    Platform the check applies to: `ANDROID`, `CHROMEOS`, `IOS`, `MACOS` or `WINDOWS`.
+    """
+    query: pulumi.Input[_builtins.str]
+    """
+    OSQuery the check runs on the device.
+    """
+    remediation_settings: pulumi.Input['GetDevicePostureChecksDefaultItemRemediationSettingsArgsDict']
+    """
+    Remediation instructions shown to the end user when the check fails.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Type of the check: `BUILTIN` (provided by Okta) or `CUSTOM`.
+    """
+    variable_name: pulumi.Input[_builtins.str]
+    """
+    Unique name of the device posture check, used to reference it in device assurance policies.
+    """
+
+@pulumi.input_type
+class GetDevicePostureChecksDefaultItemArgs:
+    def __init__(__self__, *,
+                 created_by: pulumi.Input[_builtins.str],
+                 created_date: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_update: pulumi.Input[_builtins.str],
+                 last_updated_by: pulumi.Input[_builtins.str],
+                 mapping_type: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 platform: pulumi.Input[_builtins.str],
+                 query: pulumi.Input[_builtins.str],
+                 remediation_settings: pulumi.Input['GetDevicePostureChecksDefaultItemRemediationSettingsArgs'],
+                 type: pulumi.Input[_builtins.str],
+                 variable_name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] created_by: Not set for default checks.
+        :param pulumi.Input[_builtins.str] created_date: Not set for default checks.
+        :param pulumi.Input[_builtins.str] description: Description of the device posture check.
+        :param pulumi.Input[_builtins.str] id: The check's `variable_name` (default checks have no ID).
+        :param pulumi.Input[_builtins.str] last_update: Not set for default checks.
+        :param pulumi.Input[_builtins.str] last_updated_by: Not set for default checks.
+        :param pulumi.Input[_builtins.str] mapping_type: How the check is rendered in device assurance policies: `CHECKBOX` or `TEXTBOX`.
+        :param pulumi.Input[_builtins.str] name: Display name of the device posture check.
+        :param pulumi.Input[_builtins.str] platform: Platform the check applies to: `ANDROID`, `CHROMEOS`, `IOS`, `MACOS` or `WINDOWS`.
+        :param pulumi.Input[_builtins.str] query: OSQuery the check runs on the device.
+        :param pulumi.Input['GetDevicePostureChecksDefaultItemRemediationSettingsArgs'] remediation_settings: Remediation instructions shown to the end user when the check fails.
+        :param pulumi.Input[_builtins.str] type: Type of the check: `BUILTIN` (provided by Okta) or `CUSTOM`.
+        :param pulumi.Input[_builtins.str] variable_name: Unique name of the device posture check, used to reference it in device assurance policies.
+        """
+        pulumi.set(__self__, "created_by", created_by)
+        pulumi.set(__self__, "created_date", created_date)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_update", last_update)
+        pulumi.set(__self__, "last_updated_by", last_updated_by)
+        pulumi.set(__self__, "mapping_type", mapping_type)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "platform", platform)
+        pulumi.set(__self__, "query", query)
+        pulumi.set(__self__, "remediation_settings", remediation_settings)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "variable_name", variable_name)
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> pulumi.Input[_builtins.str]:
+        """
+        Not set for default checks.
+        """
+        return pulumi.get(self, "created_by")
+
+    @created_by.setter
+    def created_by(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created_by", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdDate")
+    def created_date(self) -> pulumi.Input[_builtins.str]:
+        """
+        Not set for default checks.
+        """
+        return pulumi.get(self, "created_date")
+
+    @created_date.setter
+    def created_date(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created_date", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        Description of the device posture check.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The check's `variable_name` (default checks have no ID).
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdate")
+    def last_update(self) -> pulumi.Input[_builtins.str]:
+        """
+        Not set for default checks.
+        """
+        return pulumi.get(self, "last_update")
+
+    @last_update.setter
+    def last_update(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_update", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdatedBy")
+    def last_updated_by(self) -> pulumi.Input[_builtins.str]:
+        """
+        Not set for default checks.
+        """
+        return pulumi.get(self, "last_updated_by")
+
+    @last_updated_by.setter
+    def last_updated_by(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated_by", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mappingType")
+    def mapping_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        How the check is rendered in device assurance policies: `CHECKBOX` or `TEXTBOX`.
+        """
+        return pulumi.get(self, "mapping_type")
+
+    @mapping_type.setter
+    def mapping_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "mapping_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Display name of the device posture check.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def platform(self) -> pulumi.Input[_builtins.str]:
+        """
+        Platform the check applies to: `ANDROID`, `CHROMEOS`, `IOS`, `MACOS` or `WINDOWS`.
+        """
+        return pulumi.get(self, "platform")
+
+    @platform.setter
+    def platform(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "platform", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> pulumi.Input[_builtins.str]:
+        """
+        OSQuery the check runs on the device.
+        """
+        return pulumi.get(self, "query")
+
+    @query.setter
+    def query(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "query", value)
+
+    @_builtins.property
+    @pulumi.getter(name="remediationSettings")
+    def remediation_settings(self) -> pulumi.Input['GetDevicePostureChecksDefaultItemRemediationSettingsArgs']:
+        """
+        Remediation instructions shown to the end user when the check fails.
+        """
+        return pulumi.get(self, "remediation_settings")
+
+    @remediation_settings.setter
+    def remediation_settings(self, value: pulumi.Input['GetDevicePostureChecksDefaultItemRemediationSettingsArgs']):
+        pulumi.set(self, "remediation_settings", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Type of the check: `BUILTIN` (provided by Okta) or `CUSTOM`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="variableName")
+    def variable_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique name of the device posture check, used to reference it in device assurance policies.
+        """
+        return pulumi.get(self, "variable_name")
+
+    @variable_name.setter
+    def variable_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "variable_name", value)
+
+
+class GetDevicePostureChecksDefaultItemRemediationSettingsArgsDict(TypedDict):
+    link: pulumi.Input['GetDevicePostureChecksDefaultItemRemediationSettingsLinkArgsDict']
+    """
+    Link to remediation instructions. Contains `custom_url` (String), the URL set for the check, and `default_url` (String), the Okta-provided URL.
+    """
+    message: pulumi.Input['GetDevicePostureChecksDefaultItemRemediationSettingsMessageArgsDict']
+    """
+    Message shown to the end user. Contains `custom_text` (String), the text set for the check, and `default_i18n_key` (String), the key of the Okta-provided text.
+    """
+
+@pulumi.input_type
+class GetDevicePostureChecksDefaultItemRemediationSettingsArgs:
+    def __init__(__self__, *,
+                 link: pulumi.Input['GetDevicePostureChecksDefaultItemRemediationSettingsLinkArgs'],
+                 message: pulumi.Input['GetDevicePostureChecksDefaultItemRemediationSettingsMessageArgs']):
+        """
+        :param pulumi.Input['GetDevicePostureChecksDefaultItemRemediationSettingsLinkArgs'] link: Link to remediation instructions. Contains `custom_url` (String), the URL set for the check, and `default_url` (String), the Okta-provided URL.
+        :param pulumi.Input['GetDevicePostureChecksDefaultItemRemediationSettingsMessageArgs'] message: Message shown to the end user. Contains `custom_text` (String), the text set for the check, and `default_i18n_key` (String), the key of the Okta-provided text.
+        """
+        pulumi.set(__self__, "link", link)
+        pulumi.set(__self__, "message", message)
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> pulumi.Input['GetDevicePostureChecksDefaultItemRemediationSettingsLinkArgs']:
+        """
+        Link to remediation instructions. Contains `custom_url` (String), the URL set for the check, and `default_url` (String), the Okta-provided URL.
+        """
+        return pulumi.get(self, "link")
+
+    @link.setter
+    def link(self, value: pulumi.Input['GetDevicePostureChecksDefaultItemRemediationSettingsLinkArgs']):
+        pulumi.set(self, "link", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> pulumi.Input['GetDevicePostureChecksDefaultItemRemediationSettingsMessageArgs']:
+        """
+        Message shown to the end user. Contains `custom_text` (String), the text set for the check, and `default_i18n_key` (String), the key of the Okta-provided text.
+        """
+        return pulumi.get(self, "message")
+
+    @message.setter
+    def message(self, value: pulumi.Input['GetDevicePostureChecksDefaultItemRemediationSettingsMessageArgs']):
+        pulumi.set(self, "message", value)
+
+
+class GetDevicePostureChecksDefaultItemRemediationSettingsLinkArgsDict(TypedDict):
+    custom_url: pulumi.Input[_builtins.str]
+    default_url: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetDevicePostureChecksDefaultItemRemediationSettingsLinkArgs:
+    def __init__(__self__, *,
+                 custom_url: pulumi.Input[_builtins.str],
+                 default_url: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "custom_url", custom_url)
+        pulumi.set(__self__, "default_url", default_url)
+
+    @_builtins.property
+    @pulumi.getter(name="customUrl")
+    def custom_url(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "custom_url")
+
+    @custom_url.setter
+    def custom_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "custom_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultUrl")
+    def default_url(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "default_url")
+
+    @default_url.setter
+    def default_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "default_url", value)
+
+
+class GetDevicePostureChecksDefaultItemRemediationSettingsMessageArgsDict(TypedDict):
+    custom_text: pulumi.Input[_builtins.str]
+    default_i18n_key: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetDevicePostureChecksDefaultItemRemediationSettingsMessageArgs:
+    def __init__(__self__, *,
+                 custom_text: pulumi.Input[_builtins.str],
+                 default_i18n_key: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "custom_text", custom_text)
+        pulumi.set(__self__, "default_i18n_key", default_i18n_key)
+
+    @_builtins.property
+    @pulumi.getter(name="customText")
+    def custom_text(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "custom_text")
+
+    @custom_text.setter
+    def custom_text(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "custom_text", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultI18nKey")
+    def default_i18n_key(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "default_i18n_key")
+
+    @default_i18n_key.setter
+    def default_i18n_key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "default_i18n_key", value)
+
+
+class GetDevicePostureChecksItemArgsDict(TypedDict):
+    created_by: pulumi.Input[_builtins.str]
+    """
+    ID of the user who created the device posture check.
+    """
+    created_date: pulumi.Input[_builtins.str]
+    """
+    Time the device posture check was created.
+    """
+    description: pulumi.Input[_builtins.str]
+    """
+    Description of the device posture check.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier of the device posture check.
+    """
+    last_update: pulumi.Input[_builtins.str]
+    """
+    Time the device posture check was last updated.
+    """
+    last_updated_by: pulumi.Input[_builtins.str]
+    """
+    ID of the user who last updated the device posture check.
+    """
+    mapping_type: pulumi.Input[_builtins.str]
+    """
+    How the check is rendered in device assurance policies: `CHECKBOX` or `TEXTBOX`.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    Display name of the device posture check.
+    """
+    platform: pulumi.Input[_builtins.str]
+    """
+    Platform the check applies to, e.g. `MACOS` or `WINDOWS`.
+    """
+    query: pulumi.Input[_builtins.str]
+    """
+    OSQuery the check runs on the device.
+    """
+    remediation_settings: pulumi.Input['GetDevicePostureChecksItemRemediationSettingsArgsDict']
+    """
+    Remediation instructions shown to the end user when the check fails.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Type of the check: `BUILTIN` (provided by Okta) or `CUSTOM`.
+    """
+    variable_name: pulumi.Input[_builtins.str]
+    """
+    Unique name of the device posture check, used to reference it in device assurance policies.
+    """
+
+@pulumi.input_type
+class GetDevicePostureChecksItemArgs:
+    def __init__(__self__, *,
+                 created_by: pulumi.Input[_builtins.str],
+                 created_date: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_update: pulumi.Input[_builtins.str],
+                 last_updated_by: pulumi.Input[_builtins.str],
+                 mapping_type: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 platform: pulumi.Input[_builtins.str],
+                 query: pulumi.Input[_builtins.str],
+                 remediation_settings: pulumi.Input['GetDevicePostureChecksItemRemediationSettingsArgs'],
+                 type: pulumi.Input[_builtins.str],
+                 variable_name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] created_by: ID of the user who created the device posture check.
+        :param pulumi.Input[_builtins.str] created_date: Time the device posture check was created.
+        :param pulumi.Input[_builtins.str] description: Description of the device posture check.
+        :param pulumi.Input[_builtins.str] id: Unique identifier of the device posture check.
+        :param pulumi.Input[_builtins.str] last_update: Time the device posture check was last updated.
+        :param pulumi.Input[_builtins.str] last_updated_by: ID of the user who last updated the device posture check.
+        :param pulumi.Input[_builtins.str] mapping_type: How the check is rendered in device assurance policies: `CHECKBOX` or `TEXTBOX`.
+        :param pulumi.Input[_builtins.str] name: Display name of the device posture check.
+        :param pulumi.Input[_builtins.str] platform: Platform the check applies to, e.g. `MACOS` or `WINDOWS`.
+        :param pulumi.Input[_builtins.str] query: OSQuery the check runs on the device.
+        :param pulumi.Input['GetDevicePostureChecksItemRemediationSettingsArgs'] remediation_settings: Remediation instructions shown to the end user when the check fails.
+        :param pulumi.Input[_builtins.str] type: Type of the check: `BUILTIN` (provided by Okta) or `CUSTOM`.
+        :param pulumi.Input[_builtins.str] variable_name: Unique name of the device posture check, used to reference it in device assurance policies.
+        """
+        pulumi.set(__self__, "created_by", created_by)
+        pulumi.set(__self__, "created_date", created_date)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_update", last_update)
+        pulumi.set(__self__, "last_updated_by", last_updated_by)
+        pulumi.set(__self__, "mapping_type", mapping_type)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "platform", platform)
+        pulumi.set(__self__, "query", query)
+        pulumi.set(__self__, "remediation_settings", remediation_settings)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "variable_name", variable_name)
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> pulumi.Input[_builtins.str]:
+        """
+        ID of the user who created the device posture check.
+        """
+        return pulumi.get(self, "created_by")
+
+    @created_by.setter
+    def created_by(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created_by", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdDate")
+    def created_date(self) -> pulumi.Input[_builtins.str]:
+        """
+        Time the device posture check was created.
+        """
+        return pulumi.get(self, "created_date")
+
+    @created_date.setter
+    def created_date(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created_date", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        Description of the device posture check.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier of the device posture check.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdate")
+    def last_update(self) -> pulumi.Input[_builtins.str]:
+        """
+        Time the device posture check was last updated.
+        """
+        return pulumi.get(self, "last_update")
+
+    @last_update.setter
+    def last_update(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_update", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdatedBy")
+    def last_updated_by(self) -> pulumi.Input[_builtins.str]:
+        """
+        ID of the user who last updated the device posture check.
+        """
+        return pulumi.get(self, "last_updated_by")
+
+    @last_updated_by.setter
+    def last_updated_by(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated_by", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mappingType")
+    def mapping_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        How the check is rendered in device assurance policies: `CHECKBOX` or `TEXTBOX`.
+        """
+        return pulumi.get(self, "mapping_type")
+
+    @mapping_type.setter
+    def mapping_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "mapping_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Display name of the device posture check.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def platform(self) -> pulumi.Input[_builtins.str]:
+        """
+        Platform the check applies to, e.g. `MACOS` or `WINDOWS`.
+        """
+        return pulumi.get(self, "platform")
+
+    @platform.setter
+    def platform(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "platform", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> pulumi.Input[_builtins.str]:
+        """
+        OSQuery the check runs on the device.
+        """
+        return pulumi.get(self, "query")
+
+    @query.setter
+    def query(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "query", value)
+
+    @_builtins.property
+    @pulumi.getter(name="remediationSettings")
+    def remediation_settings(self) -> pulumi.Input['GetDevicePostureChecksItemRemediationSettingsArgs']:
+        """
+        Remediation instructions shown to the end user when the check fails.
+        """
+        return pulumi.get(self, "remediation_settings")
+
+    @remediation_settings.setter
+    def remediation_settings(self, value: pulumi.Input['GetDevicePostureChecksItemRemediationSettingsArgs']):
+        pulumi.set(self, "remediation_settings", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Type of the check: `BUILTIN` (provided by Okta) or `CUSTOM`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="variableName")
+    def variable_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique name of the device posture check, used to reference it in device assurance policies.
+        """
+        return pulumi.get(self, "variable_name")
+
+    @variable_name.setter
+    def variable_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "variable_name", value)
+
+
+class GetDevicePostureChecksItemRemediationSettingsArgsDict(TypedDict):
+    link: pulumi.Input['GetDevicePostureChecksItemRemediationSettingsLinkArgsDict']
+    """
+    Link to remediation instructions. Contains `custom_url` (String), the URL set for the check, and `default_url` (String), the Okta-provided URL.
+    """
+    message: pulumi.Input['GetDevicePostureChecksItemRemediationSettingsMessageArgsDict']
+    """
+    Message shown to the end user. Contains `custom_text` (String), the text set for the check, and `default_i18n_key` (String), the key of the Okta-provided text.
+    """
+
+@pulumi.input_type
+class GetDevicePostureChecksItemRemediationSettingsArgs:
+    def __init__(__self__, *,
+                 link: pulumi.Input['GetDevicePostureChecksItemRemediationSettingsLinkArgs'],
+                 message: pulumi.Input['GetDevicePostureChecksItemRemediationSettingsMessageArgs']):
+        """
+        :param pulumi.Input['GetDevicePostureChecksItemRemediationSettingsLinkArgs'] link: Link to remediation instructions. Contains `custom_url` (String), the URL set for the check, and `default_url` (String), the Okta-provided URL.
+        :param pulumi.Input['GetDevicePostureChecksItemRemediationSettingsMessageArgs'] message: Message shown to the end user. Contains `custom_text` (String), the text set for the check, and `default_i18n_key` (String), the key of the Okta-provided text.
+        """
+        pulumi.set(__self__, "link", link)
+        pulumi.set(__self__, "message", message)
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> pulumi.Input['GetDevicePostureChecksItemRemediationSettingsLinkArgs']:
+        """
+        Link to remediation instructions. Contains `custom_url` (String), the URL set for the check, and `default_url` (String), the Okta-provided URL.
+        """
+        return pulumi.get(self, "link")
+
+    @link.setter
+    def link(self, value: pulumi.Input['GetDevicePostureChecksItemRemediationSettingsLinkArgs']):
+        pulumi.set(self, "link", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> pulumi.Input['GetDevicePostureChecksItemRemediationSettingsMessageArgs']:
+        """
+        Message shown to the end user. Contains `custom_text` (String), the text set for the check, and `default_i18n_key` (String), the key of the Okta-provided text.
+        """
+        return pulumi.get(self, "message")
+
+    @message.setter
+    def message(self, value: pulumi.Input['GetDevicePostureChecksItemRemediationSettingsMessageArgs']):
+        pulumi.set(self, "message", value)
+
+
+class GetDevicePostureChecksItemRemediationSettingsLinkArgsDict(TypedDict):
+    custom_url: pulumi.Input[_builtins.str]
+    default_url: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetDevicePostureChecksItemRemediationSettingsLinkArgs:
+    def __init__(__self__, *,
+                 custom_url: pulumi.Input[_builtins.str],
+                 default_url: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "custom_url", custom_url)
+        pulumi.set(__self__, "default_url", default_url)
+
+    @_builtins.property
+    @pulumi.getter(name="customUrl")
+    def custom_url(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "custom_url")
+
+    @custom_url.setter
+    def custom_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "custom_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultUrl")
+    def default_url(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "default_url")
+
+    @default_url.setter
+    def default_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "default_url", value)
+
+
+class GetDevicePostureChecksItemRemediationSettingsMessageArgsDict(TypedDict):
+    custom_text: pulumi.Input[_builtins.str]
+    default_i18n_key: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetDevicePostureChecksItemRemediationSettingsMessageArgs:
+    def __init__(__self__, *,
+                 custom_text: pulumi.Input[_builtins.str],
+                 default_i18n_key: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "custom_text", custom_text)
+        pulumi.set(__self__, "default_i18n_key", default_i18n_key)
+
+    @_builtins.property
+    @pulumi.getter(name="customText")
+    def custom_text(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "custom_text")
+
+    @custom_text.setter
+    def custom_text(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "custom_text", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultI18nKey")
+    def default_i18n_key(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "default_i18n_key")
+
+    @default_i18n_key.setter
+    def default_i18n_key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "default_i18n_key", value)
 
 
 class GetDeviceProfileArgsDict(TypedDict):
@@ -12131,6 +28649,2246 @@ class GetLogStreamSettingsArgs:
         pulumi.set(self, "token", value)
 
 
+class GetMcpServerMetadataArgsDict(TypedDict):
+    description: pulumi.Input[_builtins.str]
+    """
+    Description of the MCP server.
+    """
+    display_name: pulumi.Input[_builtins.str]
+    """
+    Human-readable display name for the MCP server.
+    """
+    last_refreshed_at: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the metadata was last detected from the MCP server.
+    """
+    resource_name: pulumi.Input[_builtins.str]
+    """
+    Canonical resource name of the MCP server as reported by the server itself (auto-detected).
+    """
+    scopes_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    List of OAuth scopes supported by the MCP server.
+    """
+
+@pulumi.input_type
+class GetMcpServerMetadataArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[_builtins.str],
+                 display_name: pulumi.Input[_builtins.str],
+                 last_refreshed_at: pulumi.Input[_builtins.str],
+                 resource_name: pulumi.Input[_builtins.str],
+                 scopes_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[_builtins.str] description: Description of the MCP server.
+        :param pulumi.Input[_builtins.str] display_name: Human-readable display name for the MCP server.
+        :param pulumi.Input[_builtins.str] last_refreshed_at: Timestamp when the metadata was last detected from the MCP server.
+        :param pulumi.Input[_builtins.str] resource_name: Canonical resource name of the MCP server as reported by the server itself (auto-detected).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes_supporteds: List of OAuth scopes supported by the MCP server.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "last_refreshed_at", last_refreshed_at)
+        pulumi.set(__self__, "resource_name", resource_name)
+        pulumi.set(__self__, "scopes_supporteds", scopes_supporteds)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        Description of the MCP server.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Human-readable display name for the MCP server.
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastRefreshedAt")
+    def last_refreshed_at(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the metadata was last detected from the MCP server.
+        """
+        return pulumi.get(self, "last_refreshed_at")
+
+    @last_refreshed_at.setter
+    def last_refreshed_at(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_refreshed_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceName")
+    def resource_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Canonical resource name of the MCP server as reported by the server itself (auto-detected).
+        """
+        return pulumi.get(self, "resource_name")
+
+    @resource_name.setter
+    def resource_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="scopesSupporteds")
+    def scopes_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        List of OAuth scopes supported by the MCP server.
+        """
+        return pulumi.get(self, "scopes_supporteds")
+
+    @scopes_supporteds.setter
+    def scopes_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes_supporteds", value)
+
+
+class GetMcpServerOauthClientArgsDict(TypedDict):
+    client_id: pulumi.Input[_builtins.str]
+    """
+    The OAuth client ID that Okta uses when issuing downstream tokens for this MCP server.
+    """
+    connection_count: pulumi.Input[_builtins.int]
+    """
+    Number of resource connections defined on the MCP server's client identity.
+    """
+    grant_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    OAuth 2.0 grant types for the client identity.
+    """
+    orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client identity.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Status of the MCP server's client identity.
+    """
+    token_endpoint_auth_method: pulumi.Input[_builtins.str]
+    """
+    The client authentication method that the MCP server uses at the Okta token endpoint.
+    """
+
+@pulumi.input_type
+class GetMcpServerOauthClientArgs:
+    def __init__(__self__, *,
+                 client_id: pulumi.Input[_builtins.str],
+                 connection_count: pulumi.Input[_builtins.int],
+                 grant_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 orn: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_method: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] client_id: The OAuth client ID that Okta uses when issuing downstream tokens for this MCP server.
+        :param pulumi.Input[_builtins.int] connection_count: Number of resource connections defined on the MCP server's client identity.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types: OAuth 2.0 grant types for the client identity.
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client identity.
+        :param pulumi.Input[_builtins.str] status: Status of the MCP server's client identity.
+        :param pulumi.Input[_builtins.str] token_endpoint_auth_method: The client authentication method that the MCP server uses at the Okta token endpoint.
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "connection_count", connection_count)
+        pulumi.set(__self__, "grant_types", grant_types)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "token_endpoint_auth_method", token_endpoint_auth_method)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The OAuth client ID that Okta uses when issuing downstream tokens for this MCP server.
+        """
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionCount")
+    def connection_count(self) -> pulumi.Input[_builtins.int]:
+        """
+        Number of resource connections defined on the MCP server's client identity.
+        """
+        return pulumi.get(self, "connection_count")
+
+    @connection_count.setter
+    def connection_count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "connection_count", value)
+
+    @_builtins.property
+    @pulumi.getter(name="grantTypes")
+    def grant_types(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        OAuth 2.0 grant types for the client identity.
+        """
+        return pulumi.get(self, "grant_types")
+
+    @grant_types.setter
+    def grant_types(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "grant_types", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client identity.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Status of the MCP server's client identity.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethod")
+    def token_endpoint_auth_method(self) -> pulumi.Input[_builtins.str]:
+        """
+        The client authentication method that the MCP server uses at the Okta token endpoint.
+        """
+        return pulumi.get(self, "token_endpoint_auth_method")
+
+    @token_endpoint_auth_method.setter
+    def token_endpoint_auth_method(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint_auth_method", value)
+
+
+class GetMcpServersAuthorizationServerAuthorizationServerArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the authorization server was created.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier for the authorization server.
+    """
+    issuer: pulumi.Input[_builtins.str]
+    """
+    OAuth 2.0 issuer of the authorization server.
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the authorization server was last updated.
+    """
+    orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Current status of the authorization server in its lifecycle.
+    """
+    subject_mapping_expression: pulumi.Input[_builtins.str]
+    """
+    Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    How the authorization server's metadata is sourced.
+    """
+    metadata: NotRequired[pulumi.Input[Optional['GetMcpServersAuthorizationServerAuthorizationServerMetadataArgsDict']]]
+    """
+    Metadata about the authorization server. See the schema in the generated provider documentation for the full list of fields.
+    """
+
+@pulumi.input_type
+class GetMcpServersAuthorizationServerAuthorizationServerArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 issuer: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 orn: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 subject_mapping_expression: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 metadata: pulumi.Input[Optional['GetMcpServersAuthorizationServerAuthorizationServerMetadataArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] created: Timestamp when the authorization server was created.
+        :param pulumi.Input[_builtins.str] id: Unique identifier for the authorization server.
+        :param pulumi.Input[_builtins.str] issuer: OAuth 2.0 issuer of the authorization server.
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the authorization server was last updated.
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+        :param pulumi.Input[_builtins.str] status: Current status of the authorization server in its lifecycle.
+        :param pulumi.Input[_builtins.str] subject_mapping_expression: Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+        :param pulumi.Input[_builtins.str] type: How the authorization server's metadata is sourced.
+        :param pulumi.Input['GetMcpServersAuthorizationServerAuthorizationServerMetadataArgs'] metadata: Metadata about the authorization server. See the schema in the generated provider documentation for the full list of fields.
+        """
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "issuer", issuer)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "subject_mapping_expression", subject_mapping_expression)
+        pulumi.set(__self__, "type", type)
+        if metadata is not None:
+            pulumi.set(__self__, "metadata", metadata)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the authorization server was created.
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier for the authorization server.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def issuer(self) -> pulumi.Input[_builtins.str]:
+        """
+        OAuth 2.0 issuer of the authorization server.
+        """
+        return pulumi.get(self, "issuer")
+
+    @issuer.setter
+    def issuer(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "issuer", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the authorization server was last updated.
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Current status of the authorization server in its lifecycle.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subjectMappingExpression")
+    def subject_mapping_expression(self) -> pulumi.Input[_builtins.str]:
+        """
+        Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+        """
+        return pulumi.get(self, "subject_mapping_expression")
+
+    @subject_mapping_expression.setter
+    def subject_mapping_expression(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "subject_mapping_expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        How the authorization server's metadata is sourced.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> pulumi.Input[Optional['GetMcpServersAuthorizationServerAuthorizationServerMetadataArgs']]:
+        """
+        Metadata about the authorization server. See the schema in the generated provider documentation for the full list of fields.
+        """
+        return pulumi.get(self, "metadata")
+
+    @metadata.setter
+    def metadata(self, value: pulumi.Input[Optional['GetMcpServersAuthorizationServerAuthorizationServerMetadataArgs']]):
+        pulumi.set(self, "metadata", value)
+
+
+class GetMcpServersAuthorizationServerAuthorizationServerMetadataArgsDict(TypedDict):
+    authorization_endpoint: pulumi.Input[_builtins.str]
+    """
+    URL of the authorization endpoint
+    """
+    grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    OAuth 2.0 grant types supported by this authorization server.
+    """
+    identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Token types supported for identity chaining requested tokens.
+    """
+    protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The mechanism(s) this authorization server supports for obtaining tokens for resource servers — some combination of `STS` and `IDENTITY_ASSERTION`.
+    """
+    registration_endpoint: pulumi.Input[_builtins.str]
+    """
+    URL of the OAuth 2.0 Dynamic Client Registration endpoint.
+    """
+    token_endpoint: pulumi.Input[_builtins.str]
+    """
+    URL of the token endpoint
+    """
+    token_endpoint_auth_method: pulumi.Input[_builtins.str]
+    """
+    The client authentication method used when presenting tokens to the authorization server's token endpoint.
+    """
+    token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Client authentication methods supported by the token endpoint.
+    """
+
+@pulumi.input_type
+class GetMcpServersAuthorizationServerAuthorizationServerMetadataArgs:
+    def __init__(__self__, *,
+                 authorization_endpoint: pulumi.Input[_builtins.str],
+                 grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 registration_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_method: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[_builtins.str] authorization_endpoint: URL of the authorization endpoint
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_types_supporteds: OAuth 2.0 grant types supported by this authorization server.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] identity_chaining_requested_token_types_supporteds: Token types supported for identity chaining requested tokens.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] protocol_supporteds: The mechanism(s) this authorization server supports for obtaining tokens for resource servers — some combination of `STS` and `IDENTITY_ASSERTION`.
+        :param pulumi.Input[_builtins.str] registration_endpoint: URL of the OAuth 2.0 Dynamic Client Registration endpoint.
+        :param pulumi.Input[_builtins.str] token_endpoint: URL of the token endpoint
+        :param pulumi.Input[_builtins.str] token_endpoint_auth_method: The client authentication method used when presenting tokens to the authorization server's token endpoint.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] token_endpoint_auth_methods_supporteds: Client authentication methods supported by the token endpoint.
+        """
+        pulumi.set(__self__, "authorization_endpoint", authorization_endpoint)
+        pulumi.set(__self__, "grant_types_supporteds", grant_types_supporteds)
+        pulumi.set(__self__, "identity_chaining_requested_token_types_supporteds", identity_chaining_requested_token_types_supporteds)
+        pulumi.set(__self__, "protocol_supporteds", protocol_supporteds)
+        pulumi.set(__self__, "registration_endpoint", registration_endpoint)
+        pulumi.set(__self__, "token_endpoint", token_endpoint)
+        pulumi.set(__self__, "token_endpoint_auth_method", token_endpoint_auth_method)
+        pulumi.set(__self__, "token_endpoint_auth_methods_supporteds", token_endpoint_auth_methods_supporteds)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationEndpoint")
+    def authorization_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        URL of the authorization endpoint
+        """
+        return pulumi.get(self, "authorization_endpoint")
+
+    @authorization_endpoint.setter
+    def authorization_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "authorization_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="grantTypesSupporteds")
+    def grant_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        OAuth 2.0 grant types supported by this authorization server.
+        """
+        return pulumi.get(self, "grant_types_supporteds")
+
+    @grant_types_supporteds.setter
+    def grant_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "grant_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="identityChainingRequestedTokenTypesSupporteds")
+    def identity_chaining_requested_token_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Token types supported for identity chaining requested tokens.
+        """
+        return pulumi.get(self, "identity_chaining_requested_token_types_supporteds")
+
+    @identity_chaining_requested_token_types_supporteds.setter
+    def identity_chaining_requested_token_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "identity_chaining_requested_token_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="protocolSupporteds")
+    def protocol_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The mechanism(s) this authorization server supports for obtaining tokens for resource servers — some combination of `STS` and `IDENTITY_ASSERTION`.
+        """
+        return pulumi.get(self, "protocol_supporteds")
+
+    @protocol_supporteds.setter
+    def protocol_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "protocol_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registrationEndpoint")
+    def registration_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        URL of the OAuth 2.0 Dynamic Client Registration endpoint.
+        """
+        return pulumi.get(self, "registration_endpoint")
+
+    @registration_endpoint.setter
+    def registration_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "registration_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpoint")
+    def token_endpoint(self) -> pulumi.Input[_builtins.str]:
+        """
+        URL of the token endpoint
+        """
+        return pulumi.get(self, "token_endpoint")
+
+    @token_endpoint.setter
+    def token_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethod")
+    def token_endpoint_auth_method(self) -> pulumi.Input[_builtins.str]:
+        """
+        The client authentication method used when presenting tokens to the authorization server's token endpoint.
+        """
+        return pulumi.get(self, "token_endpoint_auth_method")
+
+    @token_endpoint_auth_method.setter
+    def token_endpoint_auth_method(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint_auth_method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethodsSupporteds")
+    def token_endpoint_auth_methods_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Client authentication methods supported by the token endpoint.
+        """
+        return pulumi.get(self, "token_endpoint_auth_methods_supporteds")
+
+    @token_endpoint_auth_methods_supporteds.setter
+    def token_endpoint_auth_methods_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "token_endpoint_auth_methods_supporteds", value)
+
+
+class GetMcpServersAuthorizationServerProtocolConfigurationsArgsDict(TypedDict):
+    identity_assertion: NotRequired[pulumi.Input[Optional['GetMcpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgsDict']]]
+    """
+    Configuration of the `IDENTITY_ASSERTION` protocol (cross-app access) for this authorization server on this MCP server
+    """
+    sts: NotRequired[pulumi.Input[Optional['GetMcpServersAuthorizationServerProtocolConfigurationsStsArgsDict']]]
+    """
+    Configuration of the `STS` protocol for this authorization server on this MCP server
+    """
+
+@pulumi.input_type
+class GetMcpServersAuthorizationServerProtocolConfigurationsArgs:
+    def __init__(__self__, *,
+                 identity_assertion: pulumi.Input[Optional['GetMcpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgs']] = None,
+                 sts: pulumi.Input[Optional['GetMcpServersAuthorizationServerProtocolConfigurationsStsArgs']] = None):
+        """
+        :param pulumi.Input['GetMcpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgs'] identity_assertion: Configuration of the `IDENTITY_ASSERTION` protocol (cross-app access) for this authorization server on this MCP server
+        :param pulumi.Input['GetMcpServersAuthorizationServerProtocolConfigurationsStsArgs'] sts: Configuration of the `STS` protocol for this authorization server on this MCP server
+        """
+        if identity_assertion is not None:
+            pulumi.set(__self__, "identity_assertion", identity_assertion)
+        if sts is not None:
+            pulumi.set(__self__, "sts", sts)
+
+    @_builtins.property
+    @pulumi.getter(name="identityAssertion")
+    def identity_assertion(self) -> pulumi.Input[Optional['GetMcpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgs']]:
+        """
+        Configuration of the `IDENTITY_ASSERTION` protocol (cross-app access) for this authorization server on this MCP server
+        """
+        return pulumi.get(self, "identity_assertion")
+
+    @identity_assertion.setter
+    def identity_assertion(self, value: pulumi.Input[Optional['GetMcpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgs']]):
+        pulumi.set(self, "identity_assertion", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def sts(self) -> pulumi.Input[Optional['GetMcpServersAuthorizationServerProtocolConfigurationsStsArgs']]:
+        """
+        Configuration of the `STS` protocol for this authorization server on this MCP server
+        """
+        return pulumi.get(self, "sts")
+
+    @sts.setter
+    def sts(self, value: pulumi.Input[Optional['GetMcpServersAuthorizationServerProtocolConfigurationsStsArgs']]):
+        pulumi.set(self, "sts", value)
+
+
+class GetMcpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgsDict(TypedDict):
+    enabled: pulumi.Input[_builtins.bool]
+    """
+    Whether `IDENTITY_ASSERTION` is enabled for this authorization server on this MCP server
+    """
+    tenant_id: pulumi.Input[_builtins.str]
+    """
+    Identifier of the tenant at the authorization server for this MCP server (for example, a Slack workspace ID).
+    """
+
+@pulumi.input_type
+class GetMcpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[_builtins.bool],
+                 tenant_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.bool] enabled: Whether `IDENTITY_ASSERTION` is enabled for this authorization server on this MCP server
+        :param pulumi.Input[_builtins.str] tenant_id: Identifier of the tenant at the authorization server for this MCP server (for example, a Slack workspace ID).
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "tenant_id", tenant_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether `IDENTITY_ASSERTION` is enabled for this authorization server on this MCP server
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tenantId")
+    def tenant_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Identifier of the tenant at the authorization server for this MCP server (for example, a Slack workspace ID).
+        """
+        return pulumi.get(self, "tenant_id")
+
+    @tenant_id.setter
+    def tenant_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "tenant_id", value)
+
+
+class GetMcpServersAuthorizationServerProtocolConfigurationsStsArgsDict(TypedDict):
+    enabled: pulumi.Input[_builtins.bool]
+    """
+    Whether `STS` is enabled for this authorization server on this MCP server
+    """
+
+@pulumi.input_type
+class GetMcpServersAuthorizationServerProtocolConfigurationsStsArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[_builtins.bool]):
+        """
+        :param pulumi.Input[_builtins.bool] enabled: Whether `STS` is enabled for this authorization server on this MCP server
+        """
+        pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether `STS` is enabled for this authorization server on this MCP server
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "enabled", value)
+
+
+class GetMcpServersAuthorizationServersItemArgsDict(TypedDict):
+    authorization_server: pulumi.Input['GetMcpServersAuthorizationServersItemAuthorizationServerArgsDict']
+    """
+    An authorization server.
+    """
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the authorization server was linked to the resource server
+    """
+    id: pulumi.Input[_builtins.str]
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the link was last updated
+    """
+    protocol_configurations: pulumi.Input['GetMcpServersAuthorizationServersItemProtocolConfigurationsArgsDict']
+    """
+    Admin-controlled configuration of each protocol for this authorization server on this MCP server.
+    """
+
+@pulumi.input_type
+class GetMcpServersAuthorizationServersItemArgs:
+    def __init__(__self__, *,
+                 authorization_server: pulumi.Input['GetMcpServersAuthorizationServersItemAuthorizationServerArgs'],
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 protocol_configurations: pulumi.Input['GetMcpServersAuthorizationServersItemProtocolConfigurationsArgs']):
+        """
+        :param pulumi.Input['GetMcpServersAuthorizationServersItemAuthorizationServerArgs'] authorization_server: An authorization server.
+        :param pulumi.Input[_builtins.str] created: Timestamp when the authorization server was linked to the resource server
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the link was last updated
+        :param pulumi.Input['GetMcpServersAuthorizationServersItemProtocolConfigurationsArgs'] protocol_configurations: Admin-controlled configuration of each protocol for this authorization server on this MCP server.
+        """
+        pulumi.set(__self__, "authorization_server", authorization_server)
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "protocol_configurations", protocol_configurations)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationServer")
+    def authorization_server(self) -> pulumi.Input['GetMcpServersAuthorizationServersItemAuthorizationServerArgs']:
+        """
+        An authorization server.
+        """
+        return pulumi.get(self, "authorization_server")
+
+    @authorization_server.setter
+    def authorization_server(self, value: pulumi.Input['GetMcpServersAuthorizationServersItemAuthorizationServerArgs']):
+        pulumi.set(self, "authorization_server", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the authorization server was linked to the resource server
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the link was last updated
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter(name="protocolConfigurations")
+    def protocol_configurations(self) -> pulumi.Input['GetMcpServersAuthorizationServersItemProtocolConfigurationsArgs']:
+        """
+        Admin-controlled configuration of each protocol for this authorization server on this MCP server.
+        """
+        return pulumi.get(self, "protocol_configurations")
+
+    @protocol_configurations.setter
+    def protocol_configurations(self, value: pulumi.Input['GetMcpServersAuthorizationServersItemProtocolConfigurationsArgs']):
+        pulumi.set(self, "protocol_configurations", value)
+
+
+class GetMcpServersAuthorizationServersItemAuthorizationServerArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    id: pulumi.Input[_builtins.str]
+    issuer: pulumi.Input[_builtins.str]
+    last_updated: pulumi.Input[_builtins.str]
+    metadata: pulumi.Input['GetMcpServersAuthorizationServersItemAuthorizationServerMetadataArgsDict']
+    orn: pulumi.Input[_builtins.str]
+    status: pulumi.Input[_builtins.str]
+    subject_mapping_expression: pulumi.Input[_builtins.str]
+    type: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetMcpServersAuthorizationServersItemAuthorizationServerArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 issuer: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 metadata: pulumi.Input['GetMcpServersAuthorizationServersItemAuthorizationServerMetadataArgs'],
+                 orn: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 subject_mapping_expression: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "issuer", issuer)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "metadata", metadata)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "subject_mapping_expression", subject_mapping_expression)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def issuer(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "issuer")
+
+    @issuer.setter
+    def issuer(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "issuer", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> pulumi.Input['GetMcpServersAuthorizationServersItemAuthorizationServerMetadataArgs']:
+        return pulumi.get(self, "metadata")
+
+    @metadata.setter
+    def metadata(self, value: pulumi.Input['GetMcpServersAuthorizationServersItemAuthorizationServerMetadataArgs']):
+        pulumi.set(self, "metadata", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subjectMappingExpression")
+    def subject_mapping_expression(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "subject_mapping_expression")
+
+    @subject_mapping_expression.setter
+    def subject_mapping_expression(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "subject_mapping_expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class GetMcpServersAuthorizationServersItemAuthorizationServerMetadataArgsDict(TypedDict):
+    authorization_endpoint: pulumi.Input[_builtins.str]
+    grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    registration_endpoint: pulumi.Input[_builtins.str]
+    token_endpoint: pulumi.Input[_builtins.str]
+    token_endpoint_auth_method: pulumi.Input[_builtins.str]
+    token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+
+@pulumi.input_type
+class GetMcpServersAuthorizationServersItemAuthorizationServerMetadataArgs:
+    def __init__(__self__, *,
+                 authorization_endpoint: pulumi.Input[_builtins.str],
+                 grant_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 identity_chaining_requested_token_types_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 protocol_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 registration_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_method: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_methods_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(__self__, "authorization_endpoint", authorization_endpoint)
+        pulumi.set(__self__, "grant_types_supporteds", grant_types_supporteds)
+        pulumi.set(__self__, "identity_chaining_requested_token_types_supporteds", identity_chaining_requested_token_types_supporteds)
+        pulumi.set(__self__, "protocol_supporteds", protocol_supporteds)
+        pulumi.set(__self__, "registration_endpoint", registration_endpoint)
+        pulumi.set(__self__, "token_endpoint", token_endpoint)
+        pulumi.set(__self__, "token_endpoint_auth_method", token_endpoint_auth_method)
+        pulumi.set(__self__, "token_endpoint_auth_methods_supporteds", token_endpoint_auth_methods_supporteds)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationEndpoint")
+    def authorization_endpoint(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "authorization_endpoint")
+
+    @authorization_endpoint.setter
+    def authorization_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "authorization_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="grantTypesSupporteds")
+    def grant_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "grant_types_supporteds")
+
+    @grant_types_supporteds.setter
+    def grant_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "grant_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="identityChainingRequestedTokenTypesSupporteds")
+    def identity_chaining_requested_token_types_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "identity_chaining_requested_token_types_supporteds")
+
+    @identity_chaining_requested_token_types_supporteds.setter
+    def identity_chaining_requested_token_types_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "identity_chaining_requested_token_types_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="protocolSupporteds")
+    def protocol_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "protocol_supporteds")
+
+    @protocol_supporteds.setter
+    def protocol_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "protocol_supporteds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registrationEndpoint")
+    def registration_endpoint(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "registration_endpoint")
+
+    @registration_endpoint.setter
+    def registration_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "registration_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpoint")
+    def token_endpoint(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "token_endpoint")
+
+    @token_endpoint.setter
+    def token_endpoint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethod")
+    def token_endpoint_auth_method(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "token_endpoint_auth_method")
+
+    @token_endpoint_auth_method.setter
+    def token_endpoint_auth_method(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint_auth_method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethodsSupporteds")
+    def token_endpoint_auth_methods_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "token_endpoint_auth_methods_supporteds")
+
+    @token_endpoint_auth_methods_supporteds.setter
+    def token_endpoint_auth_methods_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "token_endpoint_auth_methods_supporteds", value)
+
+
+class GetMcpServersAuthorizationServersItemProtocolConfigurationsArgsDict(TypedDict):
+    identity_assertion: pulumi.Input['GetMcpServersAuthorizationServersItemProtocolConfigurationsIdentityAssertionArgsDict']
+    sts: pulumi.Input['GetMcpServersAuthorizationServersItemProtocolConfigurationsStsArgsDict']
+
+@pulumi.input_type
+class GetMcpServersAuthorizationServersItemProtocolConfigurationsArgs:
+    def __init__(__self__, *,
+                 identity_assertion: pulumi.Input['GetMcpServersAuthorizationServersItemProtocolConfigurationsIdentityAssertionArgs'],
+                 sts: pulumi.Input['GetMcpServersAuthorizationServersItemProtocolConfigurationsStsArgs']):
+        pulumi.set(__self__, "identity_assertion", identity_assertion)
+        pulumi.set(__self__, "sts", sts)
+
+    @_builtins.property
+    @pulumi.getter(name="identityAssertion")
+    def identity_assertion(self) -> pulumi.Input['GetMcpServersAuthorizationServersItemProtocolConfigurationsIdentityAssertionArgs']:
+        return pulumi.get(self, "identity_assertion")
+
+    @identity_assertion.setter
+    def identity_assertion(self, value: pulumi.Input['GetMcpServersAuthorizationServersItemProtocolConfigurationsIdentityAssertionArgs']):
+        pulumi.set(self, "identity_assertion", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def sts(self) -> pulumi.Input['GetMcpServersAuthorizationServersItemProtocolConfigurationsStsArgs']:
+        return pulumi.get(self, "sts")
+
+    @sts.setter
+    def sts(self, value: pulumi.Input['GetMcpServersAuthorizationServersItemProtocolConfigurationsStsArgs']):
+        pulumi.set(self, "sts", value)
+
+
+class GetMcpServersAuthorizationServersItemProtocolConfigurationsIdentityAssertionArgsDict(TypedDict):
+    enabled: pulumi.Input[_builtins.bool]
+    tenant_id: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetMcpServersAuthorizationServersItemProtocolConfigurationsIdentityAssertionArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[_builtins.bool],
+                 tenant_id: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "tenant_id", tenant_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tenantId")
+    def tenant_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "tenant_id")
+
+    @tenant_id.setter
+    def tenant_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "tenant_id", value)
+
+
+class GetMcpServersAuthorizationServersItemProtocolConfigurationsStsArgsDict(TypedDict):
+    enabled: pulumi.Input[_builtins.bool]
+
+@pulumi.input_type
+class GetMcpServersAuthorizationServersItemProtocolConfigurationsStsArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[_builtins.bool]):
+        pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "enabled", value)
+
+
+class GetMcpServersItemArgsDict(TypedDict):
+    authorization_server_count: pulumi.Input[_builtins.int]
+    """
+    Number of authorization servers linked to this MCP server
+    """
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the MCP server was created
+    """
+    id: pulumi.Input[_builtins.str]
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the MCP server was last updated
+    """
+    metadata: pulumi.Input['GetMcpServersItemMetadataArgsDict']
+    """
+    Metadata about the MCP server.
+    """
+    oauth_client: pulumi.Input['GetMcpServersItemOauthClientArgsDict']
+    """
+    The MCP server's own OAuth client identity, used when the MCP server acts as a client to a downstream resource.
+    """
+    org_config_property_values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Values for the org-configured properties that the OIN catalog entry defines.
+    """
+    orn: pulumi.Input[_builtins.str]
+    """
+    The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the MCP server.
+    """
+    resource_server_global_id: pulumi.Input[_builtins.str]
+    """
+    ID of the resource server in the Okta Integration Network (OIN) catalog that the MCP server was registered from.
+    """
+    resource_url: pulumi.Input[_builtins.str]
+    """
+    The URL of the MCP server resource
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Current status of the MCP server in its lifecycle
+    """
+
+@pulumi.input_type
+class GetMcpServersItemArgs:
+    def __init__(__self__, *,
+                 authorization_server_count: pulumi.Input[_builtins.int],
+                 created: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 metadata: pulumi.Input['GetMcpServersItemMetadataArgs'],
+                 oauth_client: pulumi.Input['GetMcpServersItemOauthClientArgs'],
+                 org_config_property_values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 orn: pulumi.Input[_builtins.str],
+                 resource_server_global_id: pulumi.Input[_builtins.str],
+                 resource_url: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.int] authorization_server_count: Number of authorization servers linked to this MCP server
+        :param pulumi.Input[_builtins.str] created: Timestamp when the MCP server was created
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the MCP server was last updated
+        :param pulumi.Input['GetMcpServersItemMetadataArgs'] metadata: Metadata about the MCP server.
+        :param pulumi.Input['GetMcpServersItemOauthClientArgs'] oauth_client: The MCP server's own OAuth client identity, used when the MCP server acts as a client to a downstream resource.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] org_config_property_values: Values for the org-configured properties that the OIN catalog entry defines.
+        :param pulumi.Input[_builtins.str] orn: The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the MCP server.
+        :param pulumi.Input[_builtins.str] resource_server_global_id: ID of the resource server in the Okta Integration Network (OIN) catalog that the MCP server was registered from.
+        :param pulumi.Input[_builtins.str] resource_url: The URL of the MCP server resource
+        :param pulumi.Input[_builtins.str] status: Current status of the MCP server in its lifecycle
+        """
+        pulumi.set(__self__, "authorization_server_count", authorization_server_count)
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "metadata", metadata)
+        pulumi.set(__self__, "oauth_client", oauth_client)
+        pulumi.set(__self__, "org_config_property_values", org_config_property_values)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "resource_server_global_id", resource_server_global_id)
+        pulumi.set(__self__, "resource_url", resource_url)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationServerCount")
+    def authorization_server_count(self) -> pulumi.Input[_builtins.int]:
+        """
+        Number of authorization servers linked to this MCP server
+        """
+        return pulumi.get(self, "authorization_server_count")
+
+    @authorization_server_count.setter
+    def authorization_server_count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "authorization_server_count", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the MCP server was created
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the MCP server was last updated
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> pulumi.Input['GetMcpServersItemMetadataArgs']:
+        """
+        Metadata about the MCP server.
+        """
+        return pulumi.get(self, "metadata")
+
+    @metadata.setter
+    def metadata(self, value: pulumi.Input['GetMcpServersItemMetadataArgs']):
+        pulumi.set(self, "metadata", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthClient")
+    def oauth_client(self) -> pulumi.Input['GetMcpServersItemOauthClientArgs']:
+        """
+        The MCP server's own OAuth client identity, used when the MCP server acts as a client to a downstream resource.
+        """
+        return pulumi.get(self, "oauth_client")
+
+    @oauth_client.setter
+    def oauth_client(self, value: pulumi.Input['GetMcpServersItemOauthClientArgs']):
+        pulumi.set(self, "oauth_client", value)
+
+    @_builtins.property
+    @pulumi.getter(name="orgConfigPropertyValues")
+    def org_config_property_values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Values for the org-configured properties that the OIN catalog entry defines.
+        """
+        return pulumi.get(self, "org_config_property_values")
+
+    @org_config_property_values.setter
+    def org_config_property_values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "org_config_property_values", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the MCP server.
+        """
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceServerGlobalId")
+    def resource_server_global_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        ID of the resource server in the Okta Integration Network (OIN) catalog that the MCP server was registered from.
+        """
+        return pulumi.get(self, "resource_server_global_id")
+
+    @resource_server_global_id.setter
+    def resource_server_global_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_server_global_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceUrl")
+    def resource_url(self) -> pulumi.Input[_builtins.str]:
+        """
+        The URL of the MCP server resource
+        """
+        return pulumi.get(self, "resource_url")
+
+    @resource_url.setter
+    def resource_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_url", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Current status of the MCP server in its lifecycle
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+
+class GetMcpServersItemMetadataArgsDict(TypedDict):
+    description: pulumi.Input[_builtins.str]
+    display_name: pulumi.Input[_builtins.str]
+    last_refreshed_at: pulumi.Input[_builtins.str]
+    resource_name: pulumi.Input[_builtins.str]
+    scopes_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+
+@pulumi.input_type
+class GetMcpServersItemMetadataArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[_builtins.str],
+                 display_name: pulumi.Input[_builtins.str],
+                 last_refreshed_at: pulumi.Input[_builtins.str],
+                 resource_name: pulumi.Input[_builtins.str],
+                 scopes_supporteds: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "last_refreshed_at", last_refreshed_at)
+        pulumi.set(__self__, "resource_name", resource_name)
+        pulumi.set(__self__, "scopes_supporteds", scopes_supporteds)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastRefreshedAt")
+    def last_refreshed_at(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "last_refreshed_at")
+
+    @last_refreshed_at.setter
+    def last_refreshed_at(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_refreshed_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceName")
+    def resource_name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "resource_name")
+
+    @resource_name.setter
+    def resource_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="scopesSupporteds")
+    def scopes_supporteds(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "scopes_supporteds")
+
+    @scopes_supporteds.setter
+    def scopes_supporteds(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scopes_supporteds", value)
+
+
+class GetMcpServersItemOauthClientArgsDict(TypedDict):
+    client_id: pulumi.Input[_builtins.str]
+    connection_count: pulumi.Input[_builtins.int]
+    grant_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    orn: pulumi.Input[_builtins.str]
+    status: pulumi.Input[_builtins.str]
+    token_endpoint_auth_method: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetMcpServersItemOauthClientArgs:
+    def __init__(__self__, *,
+                 client_id: pulumi.Input[_builtins.str],
+                 connection_count: pulumi.Input[_builtins.int],
+                 grant_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 orn: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 token_endpoint_auth_method: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "connection_count", connection_count)
+        pulumi.set(__self__, "grant_types", grant_types)
+        pulumi.set(__self__, "orn", orn)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "token_endpoint_auth_method", token_endpoint_auth_method)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionCount")
+    def connection_count(self) -> pulumi.Input[_builtins.int]:
+        return pulumi.get(self, "connection_count")
+
+    @connection_count.setter
+    def connection_count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "connection_count", value)
+
+    @_builtins.property
+    @pulumi.getter(name="grantTypes")
+    def grant_types(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "grant_types")
+
+    @grant_types.setter
+    def grant_types(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "grant_types", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def orn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "orn")
+
+    @orn.setter
+    def orn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "orn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethod")
+    def token_endpoint_auth_method(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "token_endpoint_auth_method")
+
+    @token_endpoint_auth_method.setter
+    def token_endpoint_auth_method(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_endpoint_auth_method", value)
+
+
+class GetMcpServersMetadataDiscoveriesItemArgsDict(TypedDict):
+    credential: pulumi.Input['GetMcpServersMetadataDiscoveriesItemCredentialArgsDict']
+    """
+    The credential context that produced this discovery.
+    """
+    error_reason: pulumi.Input[_builtins.str]
+    """
+    Reason for the most recent discovery failure.
+    """
+    id: pulumi.Input[_builtins.str]
+    last_discovered_at: pulumi.Input[_builtins.str]
+    """
+    Timestamp when discovery last completed successfully.
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Current status of the discovery record.
+    """
+    tools_count: pulumi.Input[_builtins.int]
+    """
+    Number of tools found by the most recent successful discovery.
+    """
+
+@pulumi.input_type
+class GetMcpServersMetadataDiscoveriesItemArgs:
+    def __init__(__self__, *,
+                 credential: pulumi.Input['GetMcpServersMetadataDiscoveriesItemCredentialArgs'],
+                 error_reason: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_discovered_at: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 tools_count: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input['GetMcpServersMetadataDiscoveriesItemCredentialArgs'] credential: The credential context that produced this discovery.
+        :param pulumi.Input[_builtins.str] error_reason: Reason for the most recent discovery failure.
+        :param pulumi.Input[_builtins.str] last_discovered_at: Timestamp when discovery last completed successfully.
+        :param pulumi.Input[_builtins.str] status: Current status of the discovery record.
+        :param pulumi.Input[_builtins.int] tools_count: Number of tools found by the most recent successful discovery.
+        """
+        pulumi.set(__self__, "credential", credential)
+        pulumi.set(__self__, "error_reason", error_reason)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_discovered_at", last_discovered_at)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "tools_count", tools_count)
+
+    @_builtins.property
+    @pulumi.getter
+    def credential(self) -> pulumi.Input['GetMcpServersMetadataDiscoveriesItemCredentialArgs']:
+        """
+        The credential context that produced this discovery.
+        """
+        return pulumi.get(self, "credential")
+
+    @credential.setter
+    def credential(self, value: pulumi.Input['GetMcpServersMetadataDiscoveriesItemCredentialArgs']):
+        pulumi.set(self, "credential", value)
+
+    @_builtins.property
+    @pulumi.getter(name="errorReason")
+    def error_reason(self) -> pulumi.Input[_builtins.str]:
+        """
+        Reason for the most recent discovery failure.
+        """
+        return pulumi.get(self, "error_reason")
+
+    @error_reason.setter
+    def error_reason(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error_reason", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastDiscoveredAt")
+    def last_discovered_at(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when discovery last completed successfully.
+        """
+        return pulumi.get(self, "last_discovered_at")
+
+    @last_discovered_at.setter
+    def last_discovered_at(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_discovered_at", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Current status of the discovery record.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="toolsCount")
+    def tools_count(self) -> pulumi.Input[_builtins.int]:
+        """
+        Number of tools found by the most recent successful discovery.
+        """
+        return pulumi.get(self, "tools_count")
+
+    @tools_count.setter
+    def tools_count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "tools_count", value)
+
+
+class GetMcpServersMetadataDiscoveriesItemCredentialArgsDict(TypedDict):
+    auth_type: pulumi.Input[_builtins.str]
+    client_auth_settings_id: pulumi.Input[_builtins.str]
+    token_request_settings_id: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetMcpServersMetadataDiscoveriesItemCredentialArgs:
+    def __init__(__self__, *,
+                 auth_type: pulumi.Input[_builtins.str],
+                 client_auth_settings_id: pulumi.Input[_builtins.str],
+                 token_request_settings_id: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "auth_type", auth_type)
+        pulumi.set(__self__, "client_auth_settings_id", client_auth_settings_id)
+        pulumi.set(__self__, "token_request_settings_id", token_request_settings_id)
+
+    @_builtins.property
+    @pulumi.getter(name="authType")
+    def auth_type(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "auth_type")
+
+    @auth_type.setter
+    def auth_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "auth_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientAuthSettingsId")
+    def client_auth_settings_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "client_auth_settings_id")
+
+    @client_auth_settings_id.setter
+    def client_auth_settings_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_auth_settings_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenRequestSettingsId")
+    def token_request_settings_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "token_request_settings_id")
+
+    @token_request_settings_id.setter
+    def token_request_settings_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_request_settings_id", value)
+
+
+class GetMcpServersMetadataDiscoveryCredentialArgsDict(TypedDict):
+    auth_type: pulumi.Input[_builtins.str]
+    """
+    (String) Authentication type used for discovery
+    """
+    client_auth_settings_id: pulumi.Input[_builtins.str]
+    """
+    (String) ID of the resource server client auth settings
+    """
+    token_request_settings_id: pulumi.Input[_builtins.str]
+    """
+    ID of the `TokenRequestSettings` that supplied the credential.
+    """
+
+@pulumi.input_type
+class GetMcpServersMetadataDiscoveryCredentialArgs:
+    def __init__(__self__, *,
+                 auth_type: pulumi.Input[_builtins.str],
+                 client_auth_settings_id: pulumi.Input[_builtins.str],
+                 token_request_settings_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] auth_type: (String) Authentication type used for discovery
+        :param pulumi.Input[_builtins.str] client_auth_settings_id: (String) ID of the resource server client auth settings
+        :param pulumi.Input[_builtins.str] token_request_settings_id: ID of the `TokenRequestSettings` that supplied the credential.
+        """
+        pulumi.set(__self__, "auth_type", auth_type)
+        pulumi.set(__self__, "client_auth_settings_id", client_auth_settings_id)
+        pulumi.set(__self__, "token_request_settings_id", token_request_settings_id)
+
+    @_builtins.property
+    @pulumi.getter(name="authType")
+    def auth_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Authentication type used for discovery
+        """
+        return pulumi.get(self, "auth_type")
+
+    @auth_type.setter
+    def auth_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "auth_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientAuthSettingsId")
+    def client_auth_settings_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) ID of the resource server client auth settings
+        """
+        return pulumi.get(self, "client_auth_settings_id")
+
+    @client_auth_settings_id.setter
+    def client_auth_settings_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_auth_settings_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenRequestSettingsId")
+    def token_request_settings_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        ID of the `TokenRequestSettings` that supplied the credential.
+        """
+        return pulumi.get(self, "token_request_settings_id")
+
+    @token_request_settings_id.setter
+    def token_request_settings_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_request_settings_id", value)
+
+
+class GetMcpServersToolCredentialArgsDict(TypedDict):
+    auth_type: pulumi.Input[_builtins.str]
+    """
+    (String) Authentication type used for discovery
+    """
+    client_auth_settings_id: pulumi.Input[_builtins.str]
+    """
+    (String) ID of the resource server client auth settings
+    """
+    token_request_settings_id: pulumi.Input[_builtins.str]
+    """
+    ID of the `TokenRequestSettings` that supplied the credential.
+    """
+
+@pulumi.input_type
+class GetMcpServersToolCredentialArgs:
+    def __init__(__self__, *,
+                 auth_type: pulumi.Input[_builtins.str],
+                 client_auth_settings_id: pulumi.Input[_builtins.str],
+                 token_request_settings_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] auth_type: (String) Authentication type used for discovery
+        :param pulumi.Input[_builtins.str] client_auth_settings_id: (String) ID of the resource server client auth settings
+        :param pulumi.Input[_builtins.str] token_request_settings_id: ID of the `TokenRequestSettings` that supplied the credential.
+        """
+        pulumi.set(__self__, "auth_type", auth_type)
+        pulumi.set(__self__, "client_auth_settings_id", client_auth_settings_id)
+        pulumi.set(__self__, "token_request_settings_id", token_request_settings_id)
+
+    @_builtins.property
+    @pulumi.getter(name="authType")
+    def auth_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) Authentication type used for discovery
+        """
+        return pulumi.get(self, "auth_type")
+
+    @auth_type.setter
+    def auth_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "auth_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientAuthSettingsId")
+    def client_auth_settings_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        (String) ID of the resource server client auth settings
+        """
+        return pulumi.get(self, "client_auth_settings_id")
+
+    @client_auth_settings_id.setter
+    def client_auth_settings_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_auth_settings_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenRequestSettingsId")
+    def token_request_settings_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        ID of the `TokenRequestSettings` that supplied the credential.
+        """
+        return pulumi.get(self, "token_request_settings_id")
+
+    @token_request_settings_id.setter
+    def token_request_settings_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_request_settings_id", value)
+
+
+class GetMcpServersToolsItemArgsDict(TypedDict):
+    created: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the tool was first discovered.
+    """
+    credential: pulumi.Input['GetMcpServersToolsItemCredentialArgsDict']
+    """
+    The credential context that produced this discovery.
+    """
+    description: pulumi.Input[_builtins.str]
+    """
+    Human-readable description of what the tool does.
+    """
+    id: pulumi.Input[_builtins.str]
+    input_schema: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
+    """
+    JSON Schema describing the tool's input parameters.
+    """
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the tool was last updated by a discovery run.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    Name of the tool as reported by the MCP server.
+    """
+
+@pulumi.input_type
+class GetMcpServersToolsItemArgs:
+    def __init__(__self__, *,
+                 created: pulumi.Input[_builtins.str],
+                 credential: pulumi.Input['GetMcpServersToolsItemCredentialArgs'],
+                 description: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 input_schema: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
+                 last_updated: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] created: Timestamp when the tool was first discovered.
+        :param pulumi.Input['GetMcpServersToolsItemCredentialArgs'] credential: The credential context that produced this discovery.
+        :param pulumi.Input[_builtins.str] description: Human-readable description of what the tool does.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] input_schema: JSON Schema describing the tool's input parameters.
+        :param pulumi.Input[_builtins.str] last_updated: Timestamp when the tool was last updated by a discovery run.
+        :param pulumi.Input[_builtins.str] name: Name of the tool as reported by the MCP server.
+        """
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "credential", credential)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "input_schema", input_schema)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the tool was first discovered.
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def credential(self) -> pulumi.Input['GetMcpServersToolsItemCredentialArgs']:
+        """
+        The credential context that produced this discovery.
+        """
+        return pulumi.get(self, "credential")
+
+    @credential.setter
+    def credential(self, value: pulumi.Input['GetMcpServersToolsItemCredentialArgs']):
+        pulumi.set(self, "credential", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        Human-readable description of what the tool does.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="inputSchema")
+    def input_schema(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+        """
+        JSON Schema describing the tool's input parameters.
+        """
+        return pulumi.get(self, "input_schema")
+
+    @input_schema.setter
+    def input_schema(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "input_schema", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the tool was last updated by a discovery run.
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the tool as reported by the MCP server.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+
+class GetMcpServersToolsItemCredentialArgsDict(TypedDict):
+    auth_type: pulumi.Input[_builtins.str]
+    client_auth_settings_id: pulumi.Input[_builtins.str]
+    token_request_settings_id: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GetMcpServersToolsItemCredentialArgs:
+    def __init__(__self__, *,
+                 auth_type: pulumi.Input[_builtins.str],
+                 client_auth_settings_id: pulumi.Input[_builtins.str],
+                 token_request_settings_id: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "auth_type", auth_type)
+        pulumi.set(__self__, "client_auth_settings_id", client_auth_settings_id)
+        pulumi.set(__self__, "token_request_settings_id", token_request_settings_id)
+
+    @_builtins.property
+    @pulumi.getter(name="authType")
+    def auth_type(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "auth_type")
+
+    @auth_type.setter
+    def auth_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "auth_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientAuthSettingsId")
+    def client_auth_settings_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "client_auth_settings_id")
+
+    @client_auth_settings_id.setter
+    def client_auth_settings_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_auth_settings_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenRequestSettingsId")
+    def token_request_settings_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "token_request_settings_id")
+
+    @token_request_settings_id.setter
+    def token_request_settings_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token_request_settings_id", value)
+
+
+class GetOrgItemArgsDict(TypedDict):
+    address1: pulumi.Input[_builtins.str]
+    """
+    Primary address of the organization associated with the org
+    """
+    address2: pulumi.Input[_builtins.str]
+    """
+    Secondary address of the organization associated with the org
+    """
+    city: pulumi.Input[_builtins.str]
+    """
+    City of the organization associated with the org
+    """
+    company_name: pulumi.Input[_builtins.str]
+    """
+    Name of org
+    """
+    country: pulumi.Input[_builtins.str]
+    """
+    County of the organization associated with the org
+    """
+    created: pulumi.Input[_builtins.str]
+    """
+    When org was created
+    """
+    end_user_support_help_url: pulumi.Input[_builtins.str]
+    """
+    Support link of org
+    """
+    expires_at: pulumi.Input[_builtins.str]
+    """
+    Expiration of org
+    """
+    id: pulumi.Input[_builtins.str]
+    last_updated: pulumi.Input[_builtins.str]
+    """
+    When org was last updated
+    """
+    phone_number: pulumi.Input[_builtins.str]
+    """
+    Phone number of the organization associated with the org
+    """
+    postal_code: pulumi.Input[_builtins.str]
+    """
+    Postal code of the organization associated with the org
+    """
+    state: pulumi.Input[_builtins.str]
+    """
+    State of the organization associated with the org
+    """
+    status: pulumi.Input[_builtins.str]
+    """
+    Status of org
+    """
+    subdomain: pulumi.Input[_builtins.str]
+    """
+    Subdomain of org
+    """
+    support_phone_number: pulumi.Input[_builtins.str]
+    """
+    Support help phone of the organization associated with the org
+    """
+    website: pulumi.Input[_builtins.str]
+    """
+    Website of the organization associated with the org
+    """
+
+@pulumi.input_type
+class GetOrgItemArgs:
+    def __init__(__self__, *,
+                 address1: pulumi.Input[_builtins.str],
+                 address2: pulumi.Input[_builtins.str],
+                 city: pulumi.Input[_builtins.str],
+                 company_name: pulumi.Input[_builtins.str],
+                 country: pulumi.Input[_builtins.str],
+                 created: pulumi.Input[_builtins.str],
+                 end_user_support_help_url: pulumi.Input[_builtins.str],
+                 expires_at: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 last_updated: pulumi.Input[_builtins.str],
+                 phone_number: pulumi.Input[_builtins.str],
+                 postal_code: pulumi.Input[_builtins.str],
+                 state: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 subdomain: pulumi.Input[_builtins.str],
+                 support_phone_number: pulumi.Input[_builtins.str],
+                 website: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] address1: Primary address of the organization associated with the org
+        :param pulumi.Input[_builtins.str] address2: Secondary address of the organization associated with the org
+        :param pulumi.Input[_builtins.str] city: City of the organization associated with the org
+        :param pulumi.Input[_builtins.str] company_name: Name of org
+        :param pulumi.Input[_builtins.str] country: County of the organization associated with the org
+        :param pulumi.Input[_builtins.str] created: When org was created
+        :param pulumi.Input[_builtins.str] end_user_support_help_url: Support link of org
+        :param pulumi.Input[_builtins.str] expires_at: Expiration of org
+        :param pulumi.Input[_builtins.str] last_updated: When org was last updated
+        :param pulumi.Input[_builtins.str] phone_number: Phone number of the organization associated with the org
+        :param pulumi.Input[_builtins.str] postal_code: Postal code of the organization associated with the org
+        :param pulumi.Input[_builtins.str] state: State of the organization associated with the org
+        :param pulumi.Input[_builtins.str] status: Status of org
+        :param pulumi.Input[_builtins.str] subdomain: Subdomain of org
+        :param pulumi.Input[_builtins.str] support_phone_number: Support help phone of the organization associated with the org
+        :param pulumi.Input[_builtins.str] website: Website of the organization associated with the org
+        """
+        pulumi.set(__self__, "address1", address1)
+        pulumi.set(__self__, "address2", address2)
+        pulumi.set(__self__, "city", city)
+        pulumi.set(__self__, "company_name", company_name)
+        pulumi.set(__self__, "country", country)
+        pulumi.set(__self__, "created", created)
+        pulumi.set(__self__, "end_user_support_help_url", end_user_support_help_url)
+        pulumi.set(__self__, "expires_at", expires_at)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated", last_updated)
+        pulumi.set(__self__, "phone_number", phone_number)
+        pulumi.set(__self__, "postal_code", postal_code)
+        pulumi.set(__self__, "state", state)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "subdomain", subdomain)
+        pulumi.set(__self__, "support_phone_number", support_phone_number)
+        pulumi.set(__self__, "website", website)
+
+    @_builtins.property
+    @pulumi.getter
+    def address1(self) -> pulumi.Input[_builtins.str]:
+        """
+        Primary address of the organization associated with the org
+        """
+        return pulumi.get(self, "address1")
+
+    @address1.setter
+    def address1(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "address1", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def address2(self) -> pulumi.Input[_builtins.str]:
+        """
+        Secondary address of the organization associated with the org
+        """
+        return pulumi.get(self, "address2")
+
+    @address2.setter
+    def address2(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "address2", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def city(self) -> pulumi.Input[_builtins.str]:
+        """
+        City of the organization associated with the org
+        """
+        return pulumi.get(self, "city")
+
+    @city.setter
+    def city(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "city", value)
+
+    @_builtins.property
+    @pulumi.getter(name="companyName")
+    def company_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of org
+        """
+        return pulumi.get(self, "company_name")
+
+    @company_name.setter
+    def company_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "company_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def country(self) -> pulumi.Input[_builtins.str]:
+        """
+        County of the organization associated with the org
+        """
+        return pulumi.get(self, "country")
+
+    @country.setter
+    def country(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "country", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def created(self) -> pulumi.Input[_builtins.str]:
+        """
+        When org was created
+        """
+        return pulumi.get(self, "created")
+
+    @created.setter
+    def created(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "created", value)
+
+    @_builtins.property
+    @pulumi.getter(name="endUserSupportHelpUrl")
+    def end_user_support_help_url(self) -> pulumi.Input[_builtins.str]:
+        """
+        Support link of org
+        """
+        return pulumi.get(self, "end_user_support_help_url")
+
+    @end_user_support_help_url.setter
+    def end_user_support_help_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "end_user_support_help_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="expiresAt")
+    def expires_at(self) -> pulumi.Input[_builtins.str]:
+        """
+        Expiration of org
+        """
+        return pulumi.get(self, "expires_at")
+
+    @expires_at.setter
+    def expires_at(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "expires_at", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdated")
+    def last_updated(self) -> pulumi.Input[_builtins.str]:
+        """
+        When org was last updated
+        """
+        return pulumi.get(self, "last_updated")
+
+    @last_updated.setter
+    def last_updated(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated", value)
+
+    @_builtins.property
+    @pulumi.getter(name="phoneNumber")
+    def phone_number(self) -> pulumi.Input[_builtins.str]:
+        """
+        Phone number of the organization associated with the org
+        """
+        return pulumi.get(self, "phone_number")
+
+    @phone_number.setter
+    def phone_number(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "phone_number", value)
+
+    @_builtins.property
+    @pulumi.getter(name="postalCode")
+    def postal_code(self) -> pulumi.Input[_builtins.str]:
+        """
+        Postal code of the organization associated with the org
+        """
+        return pulumi.get(self, "postal_code")
+
+    @postal_code.setter
+    def postal_code(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "postal_code", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> pulumi.Input[_builtins.str]:
+        """
+        State of the organization associated with the org
+        """
+        return pulumi.get(self, "state")
+
+    @state.setter
+    def state(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "state", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Status of org
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def subdomain(self) -> pulumi.Input[_builtins.str]:
+        """
+        Subdomain of org
+        """
+        return pulumi.get(self, "subdomain")
+
+    @subdomain.setter
+    def subdomain(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "subdomain", value)
+
+    @_builtins.property
+    @pulumi.getter(name="supportPhoneNumber")
+    def support_phone_number(self) -> pulumi.Input[_builtins.str]:
+        """
+        Support help phone of the organization associated with the org
+        """
+        return pulumi.get(self, "support_phone_number")
+
+    @support_phone_number.setter
+    def support_phone_number(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "support_phone_number", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def website(self) -> pulumi.Input[_builtins.str]:
+        """
+        Website of the organization associated with the org
+        """
+        return pulumi.get(self, "website")
+
+    @website.setter
+    def website(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "website", value)
+
+
 class GetOrgMetadataDomainsArgsDict(TypedDict):
     alternate: pulumi.Input[_builtins.str]
     """
@@ -12884,6 +31642,91 @@ class GetPushProviderConfigurationFcmConfigurationServiceAccountJsonArgs:
     @project_id.setter
     def project_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "project_id", value)
+
+
+class GetPushProvidersItemArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique identifier of the push provider.
+    """
+    last_updated_date: pulumi.Input[_builtins.str]
+    """
+    Timestamp when the push provider was last modified.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    Display name of the push provider.
+    """
+    provider_type: pulumi.Input[_builtins.str]
+    """
+    Type of the push provider: `APNS` or `FCM`.
+    """
+
+@pulumi.input_type
+class GetPushProvidersItemArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 last_updated_date: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 provider_type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] id: Unique identifier of the push provider.
+        :param pulumi.Input[_builtins.str] last_updated_date: Timestamp when the push provider was last modified.
+        :param pulumi.Input[_builtins.str] name: Display name of the push provider.
+        :param pulumi.Input[_builtins.str] provider_type: Type of the push provider: `APNS` or `FCM`.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "last_updated_date", last_updated_date)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "provider_type", provider_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique identifier of the push provider.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdatedDate")
+    def last_updated_date(self) -> pulumi.Input[_builtins.str]:
+        """
+        Timestamp when the push provider was last modified.
+        """
+        return pulumi.get(self, "last_updated_date")
+
+    @last_updated_date.setter
+    def last_updated_date(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "last_updated_date", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Display name of the push provider.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="providerType")
+    def provider_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Type of the push provider: `APNS` or `FCM`.
+        """
+        return pulumi.get(self, "provider_type")
+
+    @provider_type.setter
+    def provider_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "provider_type", value)
 
 
 class GetRequestConditionAccessScopeSettingsArgsDict(TypedDict):

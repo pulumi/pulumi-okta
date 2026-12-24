@@ -202,6 +202,10 @@ export interface GetSamlResult {
      */
     readonly responseSigned: boolean;
     /**
+     * Determines the SAML app session lifetime with Okta, in seconds.
+     */
+    readonly samlAssertionLifetimeSeconds: number;
+    /**
      * SAML Signed Request enabled
      */
     readonly samlSignedRequestEnabled: boolean;

@@ -334,6 +334,20 @@ public class PolicyPasswordDefault extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.passwordMaxAgeDays);
     }
     /**
+     * Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+     * 
+     */
+    @Export(name="passwordMaxConsecutiveRepeatingCharacters", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> passwordMaxConsecutiveRepeatingCharacters;
+
+    /**
+     * @return Maximum number of consecutive repeating characters allowed in a password. Valid values: 1 through 72. Only available on Okta Identity Engine orgs with the feature enabled.
+     * 
+     */
+    public Output<Optional<Integer>> passwordMaxConsecutiveRepeatingCharacters() {
+        return Codegen.optional(this.passwordMaxConsecutiveRepeatingCharacters);
+    }
+    /**
      * Number of unsuccessful login attempts allowed before lockout: 0 = no limit. Default: `10`
      * 
      */
@@ -430,6 +444,20 @@ public class PolicyPasswordDefault extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<Integer>> passwordMinUppercase() {
         return Codegen.optional(this.passwordMinUppercase);
+    }
+    /**
+     * An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains(&#39;Word1&#39;) OR password.value.contains(&#39;Word2&#39;)`. Only available on Okta Identity Engine orgs with the feature enabled.
+     * 
+     */
+    @Export(name="passwordOelStatement", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> passwordOelStatement;
+
+    /**
+     * @return An Okta Expression Language expression that blocks a word from being used in a password, e.g. `password.value.contains(&#39;Word1&#39;) OR password.value.contains(&#39;Word2&#39;)`. Only available on Okta Identity Engine orgs with the feature enabled.
+     * 
+     */
+    public Output<Optional<String>> passwordOelStatement() {
+        return Codegen.optional(this.passwordOelStatement);
     }
     /**
      * If a user should be informed when their account is locked. Default: `false`

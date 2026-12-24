@@ -10,7 +10,24 @@ using Pulumi.Serialization;
 namespace Pulumi.Okta.Policy
 {
     /// <summary>
-    /// Manages a device assurance policy for macos.
+    /// This resource allows you to create and configure a macOS Device Assurance Policy.
+    /// 
+    /// &gt; **BREAKING CHANGE**: This resource has been migrated to use Okta SDK v7, which introduces schema changes. The resource name is unchanged. Migration guide below.
+    /// 
+    /// ## Breaking Changes
+    /// 
+    /// ### 1. Resource Name Unchanged
+    /// The resource type remains `okta.policy.DeviceAssuranceMacos`. No changes are required to your resource addressing (`resource "okta.policy.DeviceAssuranceMacos" "example" { ... }`).
+    /// 
+    /// ### 2. Schema Changes
+    /// The resource now uses an updated API schema with the following changes:
+    /// - `Platform` is now a **required** attribute and must be set to `"MACOS"` (previously computed automatically)
+    /// - `ScreenlockType` has been renamed to `ScreenLockType` and is now a nested block with an `Include` attribute (previously a list of strings)
+    /// - `DiskEncryptionType` is now a nested block with an `Include` attribute (previously a list of strings)
+    /// - `OsVersion` is now a nested block with a `Minimum` attribute and an optional `DynamicVersionRequirement` sub-block (previously a plain string)
+    /// - Third-party signal provider attributes previously flattened with a `tpsp_` prefix (for example `TpspDiskEncrypted`, `TpspOsFirewall`, `TpspBrowserVersion`) have been restructured into nested blocks under `third_party_signal_providers.dtc` (the Google Chrome Device Trust Connector provider), using names without the `tpsp_` prefix
+    /// - `CreatedDate` and `LastUpdate` are no longer exposed on the resource (still available on the corresponding data source)
+    /// - New optional attributes: `DisplayRemediationMode`, `GracePeriod` (`Type`, `Expiry`), and `third_party_signal_providers.device_posture_id_p` (`Compliant`, `Managed`)
     /// 
     /// ## Example Usage
     /// 
@@ -19,44 +36,55 @@ namespace Pulumi.Okta.Policy
     /// using System.Linq;
     /// using Pulumi;
     /// using Okta = Pulumi.Okta;
-    /// using Std = Pulumi.Std;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var example = new Okta.Policy.DeviceAssuranceMacos("example", new()
     ///     {
-    ///         Name = "example",
-    ///         OsVersion = "12.4.6",
-    ///         DiskEncryptionTypes = Std.Toset.Invoke(new()
-    ///         {
-    ///             Input = new[]
-    ///             {
-    ///                 "ALL_INTERNAL_VOLUMES",
-    ///             },
-    ///         }).Result,
+    ///         Name = "My macOS Policy",
+    ///         Platform = "MACOS",
     ///         SecureHardwarePresent = true,
-    ///         ScreenlockTypes = Std.Toset.Invoke(new()
+    ///     });
+    /// 
+    ///     var exampleWithProviders = new Okta.Policy.DeviceAssuranceMacos("example_with_providers", new()
+    ///     {
+    ///         Name = "My macOS Policy with Providers",
+    ///         Platform = "MACOS",
+    ///         DisplayRemediationMode = "HIDE",
+    ///         ThirdPartySignalProviders = new Okta.Policy.Inputs.DeviceAssuranceMacosThirdPartySignalProvidersArgs
     ///         {
-    ///             Input = new[]
+    ///             DevicePostureIdP = new Okta.Policy.Inputs.DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs
     ///             {
-    ///                 "BIOMETRIC",
-    ///                 "PASSCODE",
+    ///                 Compliant = true,
+    ///                 Managed = true,
     ///             },
-    ///         }).Result,
-    ///         ThirdPartySignalProviders = true,
-    ///         TpspBrowserVersion = "15393.27.0",
-    ///         TpspBuiltinDnsClientEnabled = true,
-    ///         TpspChromeRemoteDesktopAppBlocked = true,
-    ///         TpspDeviceEnrollmentDomain = "exampleDomain",
-    ///         TpspDiskEncrypted = true,
-    ///         TpspKeyTrustLevel = "CHROME_BROWSER_HW_KEY",
-    ///         TpspOsFirewall = true,
-    ///         TpspOsVersion = "10.0.19041",
-    ///         TpspPasswordProctectionWarningTrigger = "PASSWORD_PROTECTION_OFF",
-    ///         TpspRealtimeUrlCheckMode = true,
-    ///         TpspSafeBrowsingProtectionLevel = "ENHANCED_PROTECTION",
-    ///         TpspScreenLockSecured = true,
-    ///         TpspSiteIsolationEnabled = true,
+    ///             Dtc = new Okta.Policy.Inputs.DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs
+    ///             {
+    ///                 BuiltInDnsClientEnabled = true,
+    ///                 DiskEncrypted = true,
+    ///                 OsFirewall = true,
+    ///                 ScreenLockSecured = true,
+    ///                 SiteIsolationEnabled = true,
+    ///                 RealtimeUrlCheckMode = true,
+    ///                 SafeBrowsingProtectionLevel = "ENHANCED_PROTECTION",
+    ///                 PasswordProtectionWarningTrigger = "PASSWORD_PROTECTION_OFF",
+    ///                 DeviceEnrollmentDomain = "example.com",
+    ///                 KeyTrustLevel = "CHROME_BROWSER_HW_KEY",
+    ///                 OsVersion = new Okta.Policy.Inputs.DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs
+    ///                 {
+    ///                     Minimum = "13",
+    ///                 },
+    ///                 BrowserVersion = new Okta.Policy.Inputs.DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs
+    ///                 {
+    ///                     Minimum = "110",
+    ///                 },
+    ///             },
+    ///         },
+    ///         GracePeriod = new Okta.Policy.Inputs.DeviceAssuranceMacosGracePeriodArgs
+    ///         {
+    ///             Type = "BY_DURATION",
+    ///             Expiry = "P30D",
+    ///         },
     ///     });
     /// 
     /// });
@@ -65,56 +93,56 @@ namespace Pulumi.Okta.Policy
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import okta:policy/deviceAssuranceMacos:DeviceAssuranceMacos example &lt;device_assurance_id&gt;
+    /// $ pulumi import okta:policy/deviceAssuranceMacos:DeviceAssuranceMacos example &lt;policy-id&gt;
     /// ```
     /// </summary>
     [OktaResourceType("okta:policy/deviceAssuranceMacos:DeviceAssuranceMacos")]
     public partial class DeviceAssuranceMacos : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Created by
+        /// CreatedBy
         /// </summary>
         [Output("createdBy")]
         public Output<string> CreatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// Created date
+        /// List of disk encryption type, can be `FULL`, `USER`
         /// </summary>
-        [Output("createdDate")]
-        public Output<string> CreatedDate { get; private set; } = null!;
+        [Output("diskEncryptionType")]
+        public Output<Outputs.DeviceAssuranceMacosDiskEncryptionType?> DiskEncryptionType { get; private set; } = null!;
 
         /// <summary>
-        /// List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
+        /// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
         /// </summary>
-        [Output("diskEncryptionTypes")]
-        public Output<ImmutableArray<string>> DiskEncryptionTypes { get; private set; } = null!;
+        [Output("displayRemediationMode")]
+        public Output<string> DisplayRemediationMode { get; private set; } = null!;
 
         /// <summary>
-        /// Last update
+        /// Represents the Grace Period configuration for the device assurance policy
         /// </summary>
-        [Output("lastUpdate")]
-        public Output<string> LastUpdate { get; private set; } = null!;
+        [Output("gracePeriod")]
+        public Output<Outputs.DeviceAssuranceMacosGracePeriod?> GracePeriod { get; private set; } = null!;
 
         /// <summary>
-        /// Last updated by
+        /// LastUpdatedBy
         /// </summary>
         [Output("lastUpdatedBy")]
         public Output<string> LastUpdatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// Name of the device assurance policy.
+        /// Display name of the device assurance policy
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Minimum os version of the device in the device assurance policy.
+        /// Specifies the OS version requirement.
         /// </summary>
         [Output("osVersion")]
-        public Output<string?> OsVersion { get; private set; } = null!;
+        public Output<Outputs.DeviceAssuranceMacosOsVersion?> OsVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Policy device assurance platform
+        /// Discriminator field identifying the variant type. Must be set to `"MACOS"`.
         /// </summary>
         [Output("platform")]
         public Output<string> Platform { get; private set; } = null!;
@@ -122,98 +150,20 @@ namespace Pulumi.Okta.Policy
         /// <summary>
         /// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
         /// </summary>
-        [Output("screenlockTypes")]
-        public Output<ImmutableArray<string>> ScreenlockTypes { get; private set; } = null!;
+        [Output("screenLockType")]
+        public Output<Outputs.DeviceAssuranceMacosScreenLockType?> ScreenLockType { get; private set; } = null!;
 
         /// <summary>
-        /// Is the device secure with hardware in the device assurance policy.
+        /// Indicates if the device contains a secure hardware functionality
         /// </summary>
         [Output("secureHardwarePresent")]
         public Output<bool?> SecureHardwarePresent { get; private set; } = null!;
 
         /// <summary>
-        /// Check to include third party signal provider
+        /// Settings for third-party signal providers (based on the `MACOS` platform)
         /// </summary>
         [Output("thirdPartySignalProviders")]
-        public Output<bool?> ThirdPartySignalProviders { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider minimum browser version
-        /// </summary>
-        [Output("tpspBrowserVersion")]
-        public Output<string?> TpspBrowserVersion { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider builtin dns client enable
-        /// </summary>
-        [Output("tpspBuiltinDnsClientEnabled")]
-        public Output<bool?> TpspBuiltinDnsClientEnabled { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider chrome remote desktop app blocked
-        /// </summary>
-        [Output("tpspChromeRemoteDesktopAppBlocked")]
-        public Output<bool?> TpspChromeRemoteDesktopAppBlocked { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider device enrollment domain
-        /// </summary>
-        [Output("tpspDeviceEnrollmentDomain")]
-        public Output<string?> TpspDeviceEnrollmentDomain { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider disk encrypted
-        /// </summary>
-        [Output("tpspDiskEncrypted")]
-        public Output<bool?> TpspDiskEncrypted { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider key trust level
-        /// </summary>
-        [Output("tpspKeyTrustLevel")]
-        public Output<string?> TpspKeyTrustLevel { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider os firewall
-        /// </summary>
-        [Output("tpspOsFirewall")]
-        public Output<bool?> TpspOsFirewall { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider minimum os version
-        /// </summary>
-        [Output("tpspOsVersion")]
-        public Output<string?> TpspOsVersion { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider password protection warning trigger
-        /// </summary>
-        [Output("tpspPasswordProctectionWarningTrigger")]
-        public Output<string?> TpspPasswordProctectionWarningTrigger { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider realtime url check mode
-        /// </summary>
-        [Output("tpspRealtimeUrlCheckMode")]
-        public Output<bool?> TpspRealtimeUrlCheckMode { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider safe browsing protection level
-        /// </summary>
-        [Output("tpspSafeBrowsingProtectionLevel")]
-        public Output<string?> TpspSafeBrowsingProtectionLevel { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider screen lock secure
-        /// </summary>
-        [Output("tpspScreenLockSecured")]
-        public Output<bool?> TpspScreenLockSecured { get; private set; } = null!;
-
-        /// <summary>
-        /// Third party signal provider site isolation enabled
-        /// </summary>
-        [Output("tpspSiteIsolationEnabled")]
-        public Output<bool?> TpspSiteIsolationEnabled { get; private set; } = null!;
+        public Output<Outputs.DeviceAssuranceMacosThirdPartySignalProviders?> ThirdPartySignalProviders { get; private set; } = null!;
 
 
         /// <summary>
@@ -223,7 +173,7 @@ namespace Pulumi.Okta.Policy
         /// <param name="name">The unique name of the resource</param>
         /// <param name="args">The arguments used to populate this resource's properties</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
-        public DeviceAssuranceMacos(string name, DeviceAssuranceMacosArgs? args = null, CustomResourceOptions? options = null)
+        public DeviceAssuranceMacos(string name, DeviceAssuranceMacosArgs args, CustomResourceOptions? options = null)
             : base("okta:policy/deviceAssuranceMacos:DeviceAssuranceMacos", name, args ?? new DeviceAssuranceMacosArgs(), MakeResourceOptions(options, ""))
         {
         }
@@ -261,131 +211,59 @@ namespace Pulumi.Okta.Policy
 
     public sealed class DeviceAssuranceMacosArgs : global::Pulumi.ResourceArgs
     {
-        [Input("diskEncryptionTypes")]
-        private InputList<string>? _diskEncryptionTypes;
-
         /// <summary>
-        /// List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
+        /// List of disk encryption type, can be `FULL`, `USER`
         /// </summary>
-        public InputList<string> DiskEncryptionTypes
-        {
-            get => _diskEncryptionTypes ?? (_diskEncryptionTypes = new InputList<string>());
-            set => _diskEncryptionTypes = value;
-        }
+        [Input("diskEncryptionType")]
+        public Input<Inputs.DeviceAssuranceMacosDiskEncryptionTypeArgs>? DiskEncryptionType { get; set; }
 
         /// <summary>
-        /// Name of the device assurance policy.
+        /// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+        /// </summary>
+        [Input("displayRemediationMode")]
+        public Input<string>? DisplayRemediationMode { get; set; }
+
+        /// <summary>
+        /// Represents the Grace Period configuration for the device assurance policy
+        /// </summary>
+        [Input("gracePeriod")]
+        public Input<Inputs.DeviceAssuranceMacosGracePeriodArgs>? GracePeriod { get; set; }
+
+        /// <summary>
+        /// Display name of the device assurance policy
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Minimum os version of the device in the device assurance policy.
+        /// Specifies the OS version requirement.
         /// </summary>
         [Input("osVersion")]
-        public Input<string>? OsVersion { get; set; }
+        public Input<Inputs.DeviceAssuranceMacosOsVersionArgs>? OsVersion { get; set; }
 
-        [Input("screenlockTypes")]
-        private InputList<string>? _screenlockTypes;
+        /// <summary>
+        /// Discriminator field identifying the variant type. Must be set to `"MACOS"`.
+        /// </summary>
+        [Input("platform", required: true)]
+        public Input<string> Platform { get; set; } = null!;
 
         /// <summary>
         /// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
         /// </summary>
-        public InputList<string> ScreenlockTypes
-        {
-            get => _screenlockTypes ?? (_screenlockTypes = new InputList<string>());
-            set => _screenlockTypes = value;
-        }
+        [Input("screenLockType")]
+        public Input<Inputs.DeviceAssuranceMacosScreenLockTypeArgs>? ScreenLockType { get; set; }
 
         /// <summary>
-        /// Is the device secure with hardware in the device assurance policy.
+        /// Indicates if the device contains a secure hardware functionality
         /// </summary>
         [Input("secureHardwarePresent")]
         public Input<bool>? SecureHardwarePresent { get; set; }
 
         /// <summary>
-        /// Check to include third party signal provider
+        /// Settings for third-party signal providers (based on the `MACOS` platform)
         /// </summary>
         [Input("thirdPartySignalProviders")]
-        public Input<bool>? ThirdPartySignalProviders { get; set; }
-
-        /// <summary>
-        /// Third party signal provider minimum browser version
-        /// </summary>
-        [Input("tpspBrowserVersion")]
-        public Input<string>? TpspBrowserVersion { get; set; }
-
-        /// <summary>
-        /// Third party signal provider builtin dns client enable
-        /// </summary>
-        [Input("tpspBuiltinDnsClientEnabled")]
-        public Input<bool>? TpspBuiltinDnsClientEnabled { get; set; }
-
-        /// <summary>
-        /// Third party signal provider chrome remote desktop app blocked
-        /// </summary>
-        [Input("tpspChromeRemoteDesktopAppBlocked")]
-        public Input<bool>? TpspChromeRemoteDesktopAppBlocked { get; set; }
-
-        /// <summary>
-        /// Third party signal provider device enrollment domain
-        /// </summary>
-        [Input("tpspDeviceEnrollmentDomain")]
-        public Input<string>? TpspDeviceEnrollmentDomain { get; set; }
-
-        /// <summary>
-        /// Third party signal provider disk encrypted
-        /// </summary>
-        [Input("tpspDiskEncrypted")]
-        public Input<bool>? TpspDiskEncrypted { get; set; }
-
-        /// <summary>
-        /// Third party signal provider key trust level
-        /// </summary>
-        [Input("tpspKeyTrustLevel")]
-        public Input<string>? TpspKeyTrustLevel { get; set; }
-
-        /// <summary>
-        /// Third party signal provider os firewall
-        /// </summary>
-        [Input("tpspOsFirewall")]
-        public Input<bool>? TpspOsFirewall { get; set; }
-
-        /// <summary>
-        /// Third party signal provider minimum os version
-        /// </summary>
-        [Input("tpspOsVersion")]
-        public Input<string>? TpspOsVersion { get; set; }
-
-        /// <summary>
-        /// Third party signal provider password protection warning trigger
-        /// </summary>
-        [Input("tpspPasswordProctectionWarningTrigger")]
-        public Input<string>? TpspPasswordProctectionWarningTrigger { get; set; }
-
-        /// <summary>
-        /// Third party signal provider realtime url check mode
-        /// </summary>
-        [Input("tpspRealtimeUrlCheckMode")]
-        public Input<bool>? TpspRealtimeUrlCheckMode { get; set; }
-
-        /// <summary>
-        /// Third party signal provider safe browsing protection level
-        /// </summary>
-        [Input("tpspSafeBrowsingProtectionLevel")]
-        public Input<string>? TpspSafeBrowsingProtectionLevel { get; set; }
-
-        /// <summary>
-        /// Third party signal provider screen lock secure
-        /// </summary>
-        [Input("tpspScreenLockSecured")]
-        public Input<bool>? TpspScreenLockSecured { get; set; }
-
-        /// <summary>
-        /// Third party signal provider site isolation enabled
-        /// </summary>
-        [Input("tpspSiteIsolationEnabled")]
-        public Input<bool>? TpspSiteIsolationEnabled { get; set; }
+        public Input<Inputs.DeviceAssuranceMacosThirdPartySignalProvidersArgs>? ThirdPartySignalProviders { get; set; }
 
         public DeviceAssuranceMacosArgs()
         {
@@ -396,160 +274,70 @@ namespace Pulumi.Okta.Policy
     public sealed class DeviceAssuranceMacosState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Created by
+        /// CreatedBy
         /// </summary>
         [Input("createdBy")]
         public Input<string>? CreatedBy { get; set; }
 
         /// <summary>
-        /// Created date
+        /// List of disk encryption type, can be `FULL`, `USER`
         /// </summary>
-        [Input("createdDate")]
-        public Input<string>? CreatedDate { get; set; }
-
-        [Input("diskEncryptionTypes")]
-        private InputList<string>? _diskEncryptionTypes;
+        [Input("diskEncryptionType")]
+        public Input<Inputs.DeviceAssuranceMacosDiskEncryptionTypeGetArgs>? DiskEncryptionType { get; set; }
 
         /// <summary>
-        /// List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
+        /// Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
         /// </summary>
-        public InputList<string> DiskEncryptionTypes
-        {
-            get => _diskEncryptionTypes ?? (_diskEncryptionTypes = new InputList<string>());
-            set => _diskEncryptionTypes = value;
-        }
+        [Input("displayRemediationMode")]
+        public Input<string>? DisplayRemediationMode { get; set; }
 
         /// <summary>
-        /// Last update
+        /// Represents the Grace Period configuration for the device assurance policy
         /// </summary>
-        [Input("lastUpdate")]
-        public Input<string>? LastUpdate { get; set; }
+        [Input("gracePeriod")]
+        public Input<Inputs.DeviceAssuranceMacosGracePeriodGetArgs>? GracePeriod { get; set; }
 
         /// <summary>
-        /// Last updated by
+        /// LastUpdatedBy
         /// </summary>
         [Input("lastUpdatedBy")]
         public Input<string>? LastUpdatedBy { get; set; }
 
         /// <summary>
-        /// Name of the device assurance policy.
+        /// Display name of the device assurance policy
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Minimum os version of the device in the device assurance policy.
+        /// Specifies the OS version requirement.
         /// </summary>
         [Input("osVersion")]
-        public Input<string>? OsVersion { get; set; }
+        public Input<Inputs.DeviceAssuranceMacosOsVersionGetArgs>? OsVersion { get; set; }
 
         /// <summary>
-        /// Policy device assurance platform
+        /// Discriminator field identifying the variant type. Must be set to `"MACOS"`.
         /// </summary>
         [Input("platform")]
         public Input<string>? Platform { get; set; }
 
-        [Input("screenlockTypes")]
-        private InputList<string>? _screenlockTypes;
-
         /// <summary>
         /// List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
         /// </summary>
-        public InputList<string> ScreenlockTypes
-        {
-            get => _screenlockTypes ?? (_screenlockTypes = new InputList<string>());
-            set => _screenlockTypes = value;
-        }
+        [Input("screenLockType")]
+        public Input<Inputs.DeviceAssuranceMacosScreenLockTypeGetArgs>? ScreenLockType { get; set; }
 
         /// <summary>
-        /// Is the device secure with hardware in the device assurance policy.
+        /// Indicates if the device contains a secure hardware functionality
         /// </summary>
         [Input("secureHardwarePresent")]
         public Input<bool>? SecureHardwarePresent { get; set; }
 
         /// <summary>
-        /// Check to include third party signal provider
+        /// Settings for third-party signal providers (based on the `MACOS` platform)
         /// </summary>
         [Input("thirdPartySignalProviders")]
-        public Input<bool>? ThirdPartySignalProviders { get; set; }
-
-        /// <summary>
-        /// Third party signal provider minimum browser version
-        /// </summary>
-        [Input("tpspBrowserVersion")]
-        public Input<string>? TpspBrowserVersion { get; set; }
-
-        /// <summary>
-        /// Third party signal provider builtin dns client enable
-        /// </summary>
-        [Input("tpspBuiltinDnsClientEnabled")]
-        public Input<bool>? TpspBuiltinDnsClientEnabled { get; set; }
-
-        /// <summary>
-        /// Third party signal provider chrome remote desktop app blocked
-        /// </summary>
-        [Input("tpspChromeRemoteDesktopAppBlocked")]
-        public Input<bool>? TpspChromeRemoteDesktopAppBlocked { get; set; }
-
-        /// <summary>
-        /// Third party signal provider device enrollment domain
-        /// </summary>
-        [Input("tpspDeviceEnrollmentDomain")]
-        public Input<string>? TpspDeviceEnrollmentDomain { get; set; }
-
-        /// <summary>
-        /// Third party signal provider disk encrypted
-        /// </summary>
-        [Input("tpspDiskEncrypted")]
-        public Input<bool>? TpspDiskEncrypted { get; set; }
-
-        /// <summary>
-        /// Third party signal provider key trust level
-        /// </summary>
-        [Input("tpspKeyTrustLevel")]
-        public Input<string>? TpspKeyTrustLevel { get; set; }
-
-        /// <summary>
-        /// Third party signal provider os firewall
-        /// </summary>
-        [Input("tpspOsFirewall")]
-        public Input<bool>? TpspOsFirewall { get; set; }
-
-        /// <summary>
-        /// Third party signal provider minimum os version
-        /// </summary>
-        [Input("tpspOsVersion")]
-        public Input<string>? TpspOsVersion { get; set; }
-
-        /// <summary>
-        /// Third party signal provider password protection warning trigger
-        /// </summary>
-        [Input("tpspPasswordProctectionWarningTrigger")]
-        public Input<string>? TpspPasswordProctectionWarningTrigger { get; set; }
-
-        /// <summary>
-        /// Third party signal provider realtime url check mode
-        /// </summary>
-        [Input("tpspRealtimeUrlCheckMode")]
-        public Input<bool>? TpspRealtimeUrlCheckMode { get; set; }
-
-        /// <summary>
-        /// Third party signal provider safe browsing protection level
-        /// </summary>
-        [Input("tpspSafeBrowsingProtectionLevel")]
-        public Input<string>? TpspSafeBrowsingProtectionLevel { get; set; }
-
-        /// <summary>
-        /// Third party signal provider screen lock secure
-        /// </summary>
-        [Input("tpspScreenLockSecured")]
-        public Input<bool>? TpspScreenLockSecured { get; set; }
-
-        /// <summary>
-        /// Third party signal provider site isolation enabled
-        /// </summary>
-        [Input("tpspSiteIsolationEnabled")]
-        public Input<bool>? TpspSiteIsolationEnabled { get; set; }
+        public Input<Inputs.DeviceAssuranceMacosThirdPartySignalProvidersGetArgs>? ThirdPartySignalProviders { get; set; }
 
         public DeviceAssuranceMacosState()
         {

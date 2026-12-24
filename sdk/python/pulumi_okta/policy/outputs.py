@@ -16,6 +16,47 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
+    'DeviceAssuranceAndroidDiskEncryptionType',
+    'DeviceAssuranceAndroidGracePeriod',
+    'DeviceAssuranceAndroidOsVersion',
+    'DeviceAssuranceAndroidOsVersionDynamicVersionRequirement',
+    'DeviceAssuranceAndroidScreenLockType',
+    'DeviceAssuranceAndroidThirdPartySignalProviders',
+    'DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust',
+    'DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP',
+    'DeviceAssuranceChromeosGracePeriod',
+    'DeviceAssuranceChromeosThirdPartySignalProviders',
+    'DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP',
+    'DeviceAssuranceChromeosThirdPartySignalProvidersDtc',
+    'DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion',
+    'DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion',
+    'DeviceAssuranceIosGracePeriod',
+    'DeviceAssuranceIosOsVersion',
+    'DeviceAssuranceIosOsVersionDynamicVersionRequirement',
+    'DeviceAssuranceIosScreenLockType',
+    'DeviceAssuranceIosThirdPartySignalProviders',
+    'DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP',
+    'DeviceAssuranceMacosDiskEncryptionType',
+    'DeviceAssuranceMacosGracePeriod',
+    'DeviceAssuranceMacosOsVersion',
+    'DeviceAssuranceMacosOsVersionDynamicVersionRequirement',
+    'DeviceAssuranceMacosScreenLockType',
+    'DeviceAssuranceMacosThirdPartySignalProviders',
+    'DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP',
+    'DeviceAssuranceMacosThirdPartySignalProvidersDtc',
+    'DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion',
+    'DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion',
+    'DeviceAssuranceWindowsDiskEncryptionType',
+    'DeviceAssuranceWindowsGracePeriod',
+    'DeviceAssuranceWindowsOsVersion',
+    'DeviceAssuranceWindowsOsVersionConstraint',
+    'DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement',
+    'DeviceAssuranceWindowsScreenLockType',
+    'DeviceAssuranceWindowsThirdPartySignalProviders',
+    'DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP',
+    'DeviceAssuranceWindowsThirdPartySignalProvidersDtc',
+    'DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion',
+    'DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion',
     'RuleIdpDiscoveryAppExclude',
     'RuleIdpDiscoveryAppInclude',
     'RuleIdpDiscoveryIdpProvider',
@@ -27,9 +68,2180 @@ __all__ = [
     'RulePasswordPasswordResetRequirementMethodConstraint',
     'RuleSignonFactorSequence',
     'RuleSignonFactorSequenceSecondaryCriteria',
+    'GetDeviceAssuranceAndroidDiskEncryptionTypeResult',
+    'GetDeviceAssuranceAndroidGracePeriodResult',
+    'GetDeviceAssuranceAndroidOsVersionResult',
+    'GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementResult',
+    'GetDeviceAssuranceAndroidScreenLockTypeResult',
+    'GetDeviceAssuranceAndroidThirdPartySignalProvidersResult',
+    'GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustResult',
+    'GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPResult',
+    'GetDeviceAssuranceChromeosGracePeriodResult',
+    'GetDeviceAssuranceChromeosThirdPartySignalProvidersResult',
+    'GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPResult',
+    'GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcResult',
+    'GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionResult',
+    'GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionResult',
+    'GetDeviceAssuranceIosGracePeriodResult',
+    'GetDeviceAssuranceIosOsVersionResult',
+    'GetDeviceAssuranceIosOsVersionDynamicVersionRequirementResult',
+    'GetDeviceAssuranceIosScreenLockTypeResult',
+    'GetDeviceAssuranceIosThirdPartySignalProvidersResult',
+    'GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPResult',
+    'GetDeviceAssuranceMacosDiskEncryptionTypeResult',
+    'GetDeviceAssuranceMacosGracePeriodResult',
+    'GetDeviceAssuranceMacosOsVersionResult',
+    'GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementResult',
+    'GetDeviceAssuranceMacosScreenLockTypeResult',
+    'GetDeviceAssuranceMacosThirdPartySignalProvidersResult',
+    'GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPResult',
+    'GetDeviceAssuranceMacosThirdPartySignalProvidersDtcResult',
+    'GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionResult',
+    'GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionResult',
+    'GetDeviceAssuranceWindowsDiskEncryptionTypeResult',
+    'GetDeviceAssuranceWindowsGracePeriodResult',
+    'GetDeviceAssuranceWindowsOsVersionResult',
+    'GetDeviceAssuranceWindowsScreenLockTypeResult',
+    'GetDeviceAssuranceWindowsThirdPartySignalProvidersResult',
+    'GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPResult',
+    'GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcResult',
+    'GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionResult',
+    'GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionResult',
+    'GetDeviceAssurancesItemResult',
+    'GetDeviceAssurancesItemDiskEncryptionTypeResult',
+    'GetDeviceAssurancesItemGracePeriodResult',
+    'GetDeviceAssurancesItemOsVersionResult',
+    'GetDeviceAssurancesItemOsVersionConstraintResult',
+    'GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementResult',
+    'GetDeviceAssurancesItemOsVersionDynamicVersionRequirementResult',
+    'GetDeviceAssurancesItemScreenLockTypeResult',
+    'GetDeviceAssurancesItemThirdPartySignalProvidersResult',
+    'GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustResult',
+    'GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPResult',
+    'GetDeviceAssurancesItemThirdPartySignalProvidersDtcResult',
+    'GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionResult',
+    'GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionResult',
     'GetRulePasswordPasswordResetRequirementResult',
     'GetRulePasswordPasswordResetRequirementMethodConstraintResult',
 ]
+
+@pulumi.output_type
+class DeviceAssuranceAndroidDiskEncryptionType(dict):
+    def __init__(__self__, *,
+                 includes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] includes: Include
+        """
+        if includes is not None:
+            pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Include
+        """
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class DeviceAssuranceAndroidGracePeriod(dict):
+    def __init__(__self__, *,
+                 expiry: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str expiry: When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        :param _builtins.str type: Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        if expiry is not None:
+            pulumi.set(__self__, "expiry", expiry)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def expiry(self) -> Optional[_builtins.str]:
+        """
+        When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "expiry")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class DeviceAssuranceAndroidOsVersion(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dynamicVersionRequirement":
+            suggest = "dynamic_version_requirement"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceAndroidOsVersion. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceAndroidOsVersion.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceAndroidOsVersion.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 dynamic_version_requirement: Optional['outputs.DeviceAssuranceAndroidOsVersionDynamicVersionRequirement'] = None,
+                 minimum: Optional[_builtins.str] = None):
+        """
+        :param 'DeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs' dynamic_version_requirement: Contains the necessary properties for a dynamic OS version requirement
+        :param _builtins.str minimum: The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+        """
+        if dynamic_version_requirement is not None:
+            pulumi.set(__self__, "dynamic_version_requirement", dynamic_version_requirement)
+        if minimum is not None:
+            pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter(name="dynamicVersionRequirement")
+    def dynamic_version_requirement(self) -> Optional['outputs.DeviceAssuranceAndroidOsVersionDynamicVersionRequirement']:
+        """
+        Contains the necessary properties for a dynamic OS version requirement
+        """
+        return pulumi.get(self, "dynamic_version_requirement")
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> Optional[_builtins.str]:
+        """
+        The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class DeviceAssuranceAndroidOsVersionDynamicVersionRequirement(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "distanceFromLatestMajor":
+            suggest = "distance_from_latest_major"
+        elif key == "latestSecurityPatch":
+            suggest = "latest_security_patch"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceAndroidOsVersionDynamicVersionRequirement. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceAndroidOsVersionDynamicVersionRequirement.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceAndroidOsVersionDynamicVersionRequirement.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 distance_from_latest_major: Optional[_builtins.int] = None,
+                 latest_security_patch: Optional[_builtins.bool] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int distance_from_latest_major: Indicates the distance from the latest major version
+        :param _builtins.bool latest_security_patch: Indicates whether the device needs to be on the latest security patch
+        :param _builtins.str type: Indicates the type of the dynamic OS version requirement
+        """
+        if distance_from_latest_major is not None:
+            pulumi.set(__self__, "distance_from_latest_major", distance_from_latest_major)
+        if latest_security_patch is not None:
+            pulumi.set(__self__, "latest_security_patch", latest_security_patch)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="distanceFromLatestMajor")
+    def distance_from_latest_major(self) -> Optional[_builtins.int]:
+        """
+        Indicates the distance from the latest major version
+        """
+        return pulumi.get(self, "distance_from_latest_major")
+
+    @_builtins.property
+    @pulumi.getter(name="latestSecurityPatch")
+    def latest_security_patch(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device needs to be on the latest security patch
+        """
+        return pulumi.get(self, "latest_security_patch")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Indicates the type of the dynamic OS version requirement
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class DeviceAssuranceAndroidScreenLockType(dict):
+    def __init__(__self__, *,
+                 includes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] includes: Include
+        """
+        if includes is not None:
+            pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Include
+        """
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class DeviceAssuranceAndroidThirdPartySignalProviders(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "androidDeviceTrust":
+            suggest = "android_device_trust"
+        elif key == "devicePostureIdP":
+            suggest = "device_posture_id_p"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceAndroidThirdPartySignalProviders. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceAndroidThirdPartySignalProviders.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceAndroidThirdPartySignalProviders.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 android_device_trust: Optional['outputs.DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust'] = None,
+                 device_posture_id_p: Optional['outputs.DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP'] = None):
+        """
+        :param 'DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs' android_device_trust: Android Device Trust integration provider
+        :param 'DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs' device_posture_id_p: Device Posture IdP provider
+        """
+        if android_device_trust is not None:
+            pulumi.set(__self__, "android_device_trust", android_device_trust)
+        if device_posture_id_p is not None:
+            pulumi.set(__self__, "device_posture_id_p", device_posture_id_p)
+
+    @_builtins.property
+    @pulumi.getter(name="androidDeviceTrust")
+    def android_device_trust(self) -> Optional['outputs.DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust']:
+        """
+        Android Device Trust integration provider
+        """
+        return pulumi.get(self, "android_device_trust")
+
+    @_builtins.property
+    @pulumi.getter(name="devicePostureIdP")
+    def device_posture_id_p(self) -> Optional['outputs.DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP']:
+        """
+        Device Posture IdP provider
+        """
+        return pulumi.get(self, "device_posture_id_p")
+
+
+@pulumi.output_type
+class DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "deviceIntegrityLevel":
+            suggest = "device_integrity_level"
+        elif key == "networkProxyDisabled":
+            suggest = "network_proxy_disabled"
+        elif key == "playProtectVerdict":
+            suggest = "play_protect_verdict"
+        elif key == "requireMajorVersionUpdate":
+            suggest = "require_major_version_update"
+        elif key == "screenLockComplexity":
+            suggest = "screen_lock_complexity"
+        elif key == "usbDebuggingDisabled":
+            suggest = "usb_debugging_disabled"
+        elif key == "wifiSecured":
+            suggest = "wifi_secured"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 device_integrity_level: Optional[_builtins.str] = None,
+                 network_proxy_disabled: Optional[_builtins.bool] = None,
+                 play_protect_verdict: Optional[_builtins.str] = None,
+                 require_major_version_update: Optional[_builtins.bool] = None,
+                 screen_lock_complexity: Optional[_builtins.str] = None,
+                 usb_debugging_disabled: Optional[_builtins.bool] = None,
+                 wifi_secured: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str device_integrity_level: Indicates how well a device can enforce app integrity
+        :param _builtins.bool network_proxy_disabled: Indicates whether a device has a network proxy disabled
+        :param _builtins.str play_protect_verdict: Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+        :param _builtins.bool require_major_version_update: Indicates whether the device needs to be on the latest major version available to the device. **Note:** This option requires an `os_version`.
+        :param _builtins.str screen_lock_complexity: Indicates whether a device has a screen lock set, and the type or complexity of the screen lock. **Note:** This option requires a `screen_lock_type`.
+        :param _builtins.bool usb_debugging_disabled: Indicates whether Android Debug Bridge (adb) over USB is disabled
+        :param _builtins.bool wifi_secured: Indicates whether a device is on a password-protected Wi-Fi network
+        """
+        if device_integrity_level is not None:
+            pulumi.set(__self__, "device_integrity_level", device_integrity_level)
+        if network_proxy_disabled is not None:
+            pulumi.set(__self__, "network_proxy_disabled", network_proxy_disabled)
+        if play_protect_verdict is not None:
+            pulumi.set(__self__, "play_protect_verdict", play_protect_verdict)
+        if require_major_version_update is not None:
+            pulumi.set(__self__, "require_major_version_update", require_major_version_update)
+        if screen_lock_complexity is not None:
+            pulumi.set(__self__, "screen_lock_complexity", screen_lock_complexity)
+        if usb_debugging_disabled is not None:
+            pulumi.set(__self__, "usb_debugging_disabled", usb_debugging_disabled)
+        if wifi_secured is not None:
+            pulumi.set(__self__, "wifi_secured", wifi_secured)
+
+    @_builtins.property
+    @pulumi.getter(name="deviceIntegrityLevel")
+    def device_integrity_level(self) -> Optional[_builtins.str]:
+        """
+        Indicates how well a device can enforce app integrity
+        """
+        return pulumi.get(self, "device_integrity_level")
+
+    @_builtins.property
+    @pulumi.getter(name="networkProxyDisabled")
+    def network_proxy_disabled(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether a device has a network proxy disabled
+        """
+        return pulumi.get(self, "network_proxy_disabled")
+
+    @_builtins.property
+    @pulumi.getter(name="playProtectVerdict")
+    def play_protect_verdict(self) -> Optional[_builtins.str]:
+        """
+        Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+        """
+        return pulumi.get(self, "play_protect_verdict")
+
+    @_builtins.property
+    @pulumi.getter(name="requireMajorVersionUpdate")
+    def require_major_version_update(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device needs to be on the latest major version available to the device. **Note:** This option requires an `os_version`.
+        """
+        return pulumi.get(self, "require_major_version_update")
+
+    @_builtins.property
+    @pulumi.getter(name="screenLockComplexity")
+    def screen_lock_complexity(self) -> Optional[_builtins.str]:
+        """
+        Indicates whether a device has a screen lock set, and the type or complexity of the screen lock. **Note:** This option requires a `screen_lock_type`.
+        """
+        return pulumi.get(self, "screen_lock_complexity")
+
+    @_builtins.property
+    @pulumi.getter(name="usbDebuggingDisabled")
+    def usb_debugging_disabled(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether Android Debug Bridge (adb) over USB is disabled
+        """
+        return pulumi.get(self, "usb_debugging_disabled")
+
+    @_builtins.property
+    @pulumi.getter(name="wifiSecured")
+    def wifi_secured(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether a device is on a password-protected Wi-Fi network
+        """
+        return pulumi.get(self, "wifi_secured")
+
+
+@pulumi.output_type
+class DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP(dict):
+    def __init__(__self__, *,
+                 compliant: Optional[_builtins.bool] = None,
+                 managed: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool compliant: Indicates whether the device is compliant according to the custom IDP
+        :param _builtins.bool managed: Indicates whether the device is managed according to the custom IDP
+        """
+        if compliant is not None:
+            pulumi.set(__self__, "compliant", compliant)
+        if managed is not None:
+            pulumi.set(__self__, "managed", managed)
+
+    @_builtins.property
+    @pulumi.getter
+    def compliant(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device is compliant according to the custom IDP
+        """
+        return pulumi.get(self, "compliant")
+
+    @_builtins.property
+    @pulumi.getter
+    def managed(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device is managed according to the custom IDP
+        """
+        return pulumi.get(self, "managed")
+
+
+@pulumi.output_type
+class DeviceAssuranceChromeosGracePeriod(dict):
+    def __init__(__self__, *,
+                 expiry: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str expiry: When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        :param _builtins.str type: Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        if expiry is not None:
+            pulumi.set(__self__, "expiry", expiry)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def expiry(self) -> Optional[_builtins.str]:
+        """
+        When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "expiry")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class DeviceAssuranceChromeosThirdPartySignalProviders(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "devicePostureIdP":
+            suggest = "device_posture_id_p"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceChromeosThirdPartySignalProviders. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceChromeosThirdPartySignalProviders.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceChromeosThirdPartySignalProviders.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 device_posture_id_p: Optional['outputs.DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP'] = None,
+                 dtc: Optional['outputs.DeviceAssuranceChromeosThirdPartySignalProvidersDtc'] = None):
+        """
+        :param 'DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs' device_posture_id_p: Device Posture IdP provider
+        :param 'DeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs' dtc: Google Chrome Device Trust Connector provider
+        """
+        if device_posture_id_p is not None:
+            pulumi.set(__self__, "device_posture_id_p", device_posture_id_p)
+        if dtc is not None:
+            pulumi.set(__self__, "dtc", dtc)
+
+    @_builtins.property
+    @pulumi.getter(name="devicePostureIdP")
+    def device_posture_id_p(self) -> Optional['outputs.DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP']:
+        """
+        Device Posture IdP provider
+        """
+        return pulumi.get(self, "device_posture_id_p")
+
+    @_builtins.property
+    @pulumi.getter
+    def dtc(self) -> Optional['outputs.DeviceAssuranceChromeosThirdPartySignalProvidersDtc']:
+        """
+        Google Chrome Device Trust Connector provider
+        """
+        return pulumi.get(self, "dtc")
+
+
+@pulumi.output_type
+class DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP(dict):
+    def __init__(__self__, *,
+                 compliant: Optional[_builtins.bool] = None,
+                 managed: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool compliant: Indicates whether the device is compliant according to the custom IDP
+        :param _builtins.bool managed: Indicates whether the device is managed according to the custom IDP
+        """
+        if compliant is not None:
+            pulumi.set(__self__, "compliant", compliant)
+        if managed is not None:
+            pulumi.set(__self__, "managed", managed)
+
+    @_builtins.property
+    @pulumi.getter
+    def compliant(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device is compliant according to the custom IDP
+        """
+        return pulumi.get(self, "compliant")
+
+    @_builtins.property
+    @pulumi.getter
+    def managed(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device is managed according to the custom IDP
+        """
+        return pulumi.get(self, "managed")
+
+
+@pulumi.output_type
+class DeviceAssuranceChromeosThirdPartySignalProvidersDtc(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowScreenLock":
+            suggest = "allow_screen_lock"
+        elif key == "browserVersion":
+            suggest = "browser_version"
+        elif key == "builtInDnsClientEnabled":
+            suggest = "built_in_dns_client_enabled"
+        elif key == "chromeRemoteDesktopAppBlocked":
+            suggest = "chrome_remote_desktop_app_blocked"
+        elif key == "deviceEnrollmentDomain":
+            suggest = "device_enrollment_domain"
+        elif key == "diskEncrypted":
+            suggest = "disk_encrypted"
+        elif key == "keyTrustLevel":
+            suggest = "key_trust_level"
+        elif key == "managedDevice":
+            suggest = "managed_device"
+        elif key == "osFirewall":
+            suggest = "os_firewall"
+        elif key == "osVersion":
+            suggest = "os_version"
+        elif key == "passwordProtectionWarningTrigger":
+            suggest = "password_protection_warning_trigger"
+        elif key == "realtimeUrlCheckMode":
+            suggest = "realtime_url_check_mode"
+        elif key == "safeBrowsingProtectionLevel":
+            suggest = "safe_browsing_protection_level"
+        elif key == "screenLockSecured":
+            suggest = "screen_lock_secured"
+        elif key == "siteIsolationEnabled":
+            suggest = "site_isolation_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceChromeosThirdPartySignalProvidersDtc. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceChromeosThirdPartySignalProvidersDtc.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceChromeosThirdPartySignalProvidersDtc.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allow_screen_lock: Optional[_builtins.bool] = None,
+                 browser_version: Optional['outputs.DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion'] = None,
+                 built_in_dns_client_enabled: Optional[_builtins.bool] = None,
+                 chrome_remote_desktop_app_blocked: Optional[_builtins.bool] = None,
+                 device_enrollment_domain: Optional[_builtins.str] = None,
+                 disk_encrypted: Optional[_builtins.bool] = None,
+                 key_trust_level: Optional[_builtins.str] = None,
+                 managed_device: Optional[_builtins.bool] = None,
+                 os_firewall: Optional[_builtins.bool] = None,
+                 os_version: Optional['outputs.DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion'] = None,
+                 password_protection_warning_trigger: Optional[_builtins.str] = None,
+                 realtime_url_check_mode: Optional[_builtins.bool] = None,
+                 safe_browsing_protection_level: Optional[_builtins.str] = None,
+                 screen_lock_secured: Optional[_builtins.bool] = None,
+                 site_isolation_enabled: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool allow_screen_lock: Indicates whether the AllowScreenLock enterprise policy is enabled
+        :param 'DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs' browser_version: Current version of the Chrome Browser
+        :param _builtins.bool built_in_dns_client_enabled: Indicates if a software stack is used to communicate with the DNS server
+        :param _builtins.bool chrome_remote_desktop_app_blocked: Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+        :param _builtins.str device_enrollment_domain: Enrollment domain of the customer that is currently managing the device
+        :param _builtins.bool disk_encrypted: Indicates whether the main disk is encrypted
+        :param _builtins.str key_trust_level: Represents the attestation strength used by the Chrome Verified Access API
+        :param _builtins.bool managed_device: Indicates whether the device is enrolled in ChromeOS device management
+        :param _builtins.bool os_firewall: Indicates whether a firewall is enabled at the OS-level on the device
+        :param 'DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs' os_version: Current version of the operating system (maximum of four components in the versioning scheme)
+        :param _builtins.str password_protection_warning_trigger: Indicates whether the Password Protection Warning feature is enabled
+        :param _builtins.bool realtime_url_check_mode: Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+        :param _builtins.str safe_browsing_protection_level: Represents the current value of the Safe Browsing protection level
+        :param _builtins.bool screen_lock_secured: Indicates whether the device is password-protected
+        :param _builtins.bool site_isolation_enabled: Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+        """
+        if allow_screen_lock is not None:
+            pulumi.set(__self__, "allow_screen_lock", allow_screen_lock)
+        if browser_version is not None:
+            pulumi.set(__self__, "browser_version", browser_version)
+        if built_in_dns_client_enabled is not None:
+            pulumi.set(__self__, "built_in_dns_client_enabled", built_in_dns_client_enabled)
+        if chrome_remote_desktop_app_blocked is not None:
+            pulumi.set(__self__, "chrome_remote_desktop_app_blocked", chrome_remote_desktop_app_blocked)
+        if device_enrollment_domain is not None:
+            pulumi.set(__self__, "device_enrollment_domain", device_enrollment_domain)
+        if disk_encrypted is not None:
+            pulumi.set(__self__, "disk_encrypted", disk_encrypted)
+        if key_trust_level is not None:
+            pulumi.set(__self__, "key_trust_level", key_trust_level)
+        if managed_device is not None:
+            pulumi.set(__self__, "managed_device", managed_device)
+        if os_firewall is not None:
+            pulumi.set(__self__, "os_firewall", os_firewall)
+        if os_version is not None:
+            pulumi.set(__self__, "os_version", os_version)
+        if password_protection_warning_trigger is not None:
+            pulumi.set(__self__, "password_protection_warning_trigger", password_protection_warning_trigger)
+        if realtime_url_check_mode is not None:
+            pulumi.set(__self__, "realtime_url_check_mode", realtime_url_check_mode)
+        if safe_browsing_protection_level is not None:
+            pulumi.set(__self__, "safe_browsing_protection_level", safe_browsing_protection_level)
+        if screen_lock_secured is not None:
+            pulumi.set(__self__, "screen_lock_secured", screen_lock_secured)
+        if site_isolation_enabled is not None:
+            pulumi.set(__self__, "site_isolation_enabled", site_isolation_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="allowScreenLock")
+    def allow_screen_lock(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the AllowScreenLock enterprise policy is enabled
+        """
+        return pulumi.get(self, "allow_screen_lock")
+
+    @_builtins.property
+    @pulumi.getter(name="browserVersion")
+    def browser_version(self) -> Optional['outputs.DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion']:
+        """
+        Current version of the Chrome Browser
+        """
+        return pulumi.get(self, "browser_version")
+
+    @_builtins.property
+    @pulumi.getter(name="builtInDnsClientEnabled")
+    def built_in_dns_client_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Indicates if a software stack is used to communicate with the DNS server
+        """
+        return pulumi.get(self, "built_in_dns_client_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="chromeRemoteDesktopAppBlocked")
+    def chrome_remote_desktop_app_blocked(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+        """
+        return pulumi.get(self, "chrome_remote_desktop_app_blocked")
+
+    @_builtins.property
+    @pulumi.getter(name="deviceEnrollmentDomain")
+    def device_enrollment_domain(self) -> Optional[_builtins.str]:
+        """
+        Enrollment domain of the customer that is currently managing the device
+        """
+        return pulumi.get(self, "device_enrollment_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="diskEncrypted")
+    def disk_encrypted(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the main disk is encrypted
+        """
+        return pulumi.get(self, "disk_encrypted")
+
+    @_builtins.property
+    @pulumi.getter(name="keyTrustLevel")
+    def key_trust_level(self) -> Optional[_builtins.str]:
+        """
+        Represents the attestation strength used by the Chrome Verified Access API
+        """
+        return pulumi.get(self, "key_trust_level")
+
+    @_builtins.property
+    @pulumi.getter(name="managedDevice")
+    def managed_device(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device is enrolled in ChromeOS device management
+        """
+        return pulumi.get(self, "managed_device")
+
+    @_builtins.property
+    @pulumi.getter(name="osFirewall")
+    def os_firewall(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether a firewall is enabled at the OS-level on the device
+        """
+        return pulumi.get(self, "os_firewall")
+
+    @_builtins.property
+    @pulumi.getter(name="osVersion")
+    def os_version(self) -> Optional['outputs.DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion']:
+        """
+        Current version of the operating system (maximum of four components in the versioning scheme)
+        """
+        return pulumi.get(self, "os_version")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordProtectionWarningTrigger")
+    def password_protection_warning_trigger(self) -> Optional[_builtins.str]:
+        """
+        Indicates whether the Password Protection Warning feature is enabled
+        """
+        return pulumi.get(self, "password_protection_warning_trigger")
+
+    @_builtins.property
+    @pulumi.getter(name="realtimeUrlCheckMode")
+    def realtime_url_check_mode(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+        """
+        return pulumi.get(self, "realtime_url_check_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="safeBrowsingProtectionLevel")
+    def safe_browsing_protection_level(self) -> Optional[_builtins.str]:
+        """
+        Represents the current value of the Safe Browsing protection level
+        """
+        return pulumi.get(self, "safe_browsing_protection_level")
+
+    @_builtins.property
+    @pulumi.getter(name="screenLockSecured")
+    def screen_lock_secured(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device is password-protected
+        """
+        return pulumi.get(self, "screen_lock_secured")
+
+    @_builtins.property
+    @pulumi.getter(name="siteIsolationEnabled")
+    def site_isolation_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+        """
+        return pulumi.get(self, "site_isolation_enabled")
+
+
+@pulumi.output_type
+class DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion(dict):
+    def __init__(__self__, *,
+                 minimum: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str minimum: Minimum
+        """
+        if minimum is not None:
+            pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> Optional[_builtins.str]:
+        """
+        Minimum
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion(dict):
+    def __init__(__self__, *,
+                 minimum: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str minimum: Minimum
+        """
+        if minimum is not None:
+            pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> Optional[_builtins.str]:
+        """
+        Minimum
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class DeviceAssuranceIosGracePeriod(dict):
+    def __init__(__self__, *,
+                 expiry: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str expiry: When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        :param _builtins.str type: Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        if expiry is not None:
+            pulumi.set(__self__, "expiry", expiry)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def expiry(self) -> Optional[_builtins.str]:
+        """
+        When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "expiry")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class DeviceAssuranceIosOsVersion(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dynamicVersionRequirement":
+            suggest = "dynamic_version_requirement"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceIosOsVersion. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceIosOsVersion.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceIosOsVersion.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 dynamic_version_requirement: Optional['outputs.DeviceAssuranceIosOsVersionDynamicVersionRequirement'] = None,
+                 minimum: Optional[_builtins.str] = None):
+        """
+        :param 'DeviceAssuranceIosOsVersionDynamicVersionRequirementArgs' dynamic_version_requirement: Contains the necessary properties for a dynamic OS version requirement
+        :param _builtins.str minimum: The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+        """
+        if dynamic_version_requirement is not None:
+            pulumi.set(__self__, "dynamic_version_requirement", dynamic_version_requirement)
+        if minimum is not None:
+            pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter(name="dynamicVersionRequirement")
+    def dynamic_version_requirement(self) -> Optional['outputs.DeviceAssuranceIosOsVersionDynamicVersionRequirement']:
+        """
+        Contains the necessary properties for a dynamic OS version requirement
+        """
+        return pulumi.get(self, "dynamic_version_requirement")
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> Optional[_builtins.str]:
+        """
+        The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class DeviceAssuranceIosOsVersionDynamicVersionRequirement(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "distanceFromLatestMajor":
+            suggest = "distance_from_latest_major"
+        elif key == "latestSecurityPatch":
+            suggest = "latest_security_patch"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceIosOsVersionDynamicVersionRequirement. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceIosOsVersionDynamicVersionRequirement.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceIosOsVersionDynamicVersionRequirement.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 distance_from_latest_major: Optional[_builtins.int] = None,
+                 latest_security_patch: Optional[_builtins.bool] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int distance_from_latest_major: Indicates the distance from the latest major version
+        :param _builtins.bool latest_security_patch: Indicates whether the device needs to be on the latest security patch
+        :param _builtins.str type: Indicates the type of the dynamic OS version requirement
+        """
+        if distance_from_latest_major is not None:
+            pulumi.set(__self__, "distance_from_latest_major", distance_from_latest_major)
+        if latest_security_patch is not None:
+            pulumi.set(__self__, "latest_security_patch", latest_security_patch)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="distanceFromLatestMajor")
+    def distance_from_latest_major(self) -> Optional[_builtins.int]:
+        """
+        Indicates the distance from the latest major version
+        """
+        return pulumi.get(self, "distance_from_latest_major")
+
+    @_builtins.property
+    @pulumi.getter(name="latestSecurityPatch")
+    def latest_security_patch(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device needs to be on the latest security patch
+        """
+        return pulumi.get(self, "latest_security_patch")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Indicates the type of the dynamic OS version requirement
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class DeviceAssuranceIosScreenLockType(dict):
+    def __init__(__self__, *,
+                 includes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] includes: Include
+        """
+        if includes is not None:
+            pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Include
+        """
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class DeviceAssuranceIosThirdPartySignalProviders(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "devicePostureIdP":
+            suggest = "device_posture_id_p"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceIosThirdPartySignalProviders. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceIosThirdPartySignalProviders.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceIosThirdPartySignalProviders.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 device_posture_id_p: Optional['outputs.DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP'] = None):
+        """
+        :param 'DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs' device_posture_id_p: Device Posture IdP provider
+        """
+        if device_posture_id_p is not None:
+            pulumi.set(__self__, "device_posture_id_p", device_posture_id_p)
+
+    @_builtins.property
+    @pulumi.getter(name="devicePostureIdP")
+    def device_posture_id_p(self) -> Optional['outputs.DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP']:
+        """
+        Device Posture IdP provider
+        """
+        return pulumi.get(self, "device_posture_id_p")
+
+
+@pulumi.output_type
+class DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP(dict):
+    def __init__(__self__, *,
+                 compliant: Optional[_builtins.bool] = None,
+                 managed: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool compliant: Indicates whether the device is compliant according to the custom IDP
+        :param _builtins.bool managed: Indicates whether the device is managed according to the custom IDP
+        """
+        if compliant is not None:
+            pulumi.set(__self__, "compliant", compliant)
+        if managed is not None:
+            pulumi.set(__self__, "managed", managed)
+
+    @_builtins.property
+    @pulumi.getter
+    def compliant(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device is compliant according to the custom IDP
+        """
+        return pulumi.get(self, "compliant")
+
+    @_builtins.property
+    @pulumi.getter
+    def managed(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device is managed according to the custom IDP
+        """
+        return pulumi.get(self, "managed")
+
+
+@pulumi.output_type
+class DeviceAssuranceMacosDiskEncryptionType(dict):
+    def __init__(__self__, *,
+                 includes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] includes: Include
+        """
+        if includes is not None:
+            pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Include
+        """
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class DeviceAssuranceMacosGracePeriod(dict):
+    def __init__(__self__, *,
+                 expiry: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str expiry: When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        :param _builtins.str type: Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        if expiry is not None:
+            pulumi.set(__self__, "expiry", expiry)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def expiry(self) -> Optional[_builtins.str]:
+        """
+        When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "expiry")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class DeviceAssuranceMacosOsVersion(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dynamicVersionRequirement":
+            suggest = "dynamic_version_requirement"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceMacosOsVersion. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceMacosOsVersion.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceMacosOsVersion.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 dynamic_version_requirement: Optional['outputs.DeviceAssuranceMacosOsVersionDynamicVersionRequirement'] = None,
+                 minimum: Optional[_builtins.str] = None):
+        """
+        :param 'DeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs' dynamic_version_requirement: Contains the necessary properties for a dynamic OS version requirement
+        :param _builtins.str minimum: The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+        """
+        if dynamic_version_requirement is not None:
+            pulumi.set(__self__, "dynamic_version_requirement", dynamic_version_requirement)
+        if minimum is not None:
+            pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter(name="dynamicVersionRequirement")
+    def dynamic_version_requirement(self) -> Optional['outputs.DeviceAssuranceMacosOsVersionDynamicVersionRequirement']:
+        """
+        Contains the necessary properties for a dynamic OS version requirement
+        """
+        return pulumi.get(self, "dynamic_version_requirement")
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> Optional[_builtins.str]:
+        """
+        The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class DeviceAssuranceMacosOsVersionDynamicVersionRequirement(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "distanceFromLatestMajor":
+            suggest = "distance_from_latest_major"
+        elif key == "latestSecurityPatch":
+            suggest = "latest_security_patch"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceMacosOsVersionDynamicVersionRequirement. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceMacosOsVersionDynamicVersionRequirement.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceMacosOsVersionDynamicVersionRequirement.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 distance_from_latest_major: Optional[_builtins.int] = None,
+                 latest_security_patch: Optional[_builtins.bool] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int distance_from_latest_major: Indicates the distance from the latest major version
+        :param _builtins.bool latest_security_patch: Indicates whether the device needs to be on the latest security patch
+        :param _builtins.str type: Indicates the type of the dynamic OS version requirement
+        """
+        if distance_from_latest_major is not None:
+            pulumi.set(__self__, "distance_from_latest_major", distance_from_latest_major)
+        if latest_security_patch is not None:
+            pulumi.set(__self__, "latest_security_patch", latest_security_patch)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="distanceFromLatestMajor")
+    def distance_from_latest_major(self) -> Optional[_builtins.int]:
+        """
+        Indicates the distance from the latest major version
+        """
+        return pulumi.get(self, "distance_from_latest_major")
+
+    @_builtins.property
+    @pulumi.getter(name="latestSecurityPatch")
+    def latest_security_patch(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device needs to be on the latest security patch
+        """
+        return pulumi.get(self, "latest_security_patch")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Indicates the type of the dynamic OS version requirement
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class DeviceAssuranceMacosScreenLockType(dict):
+    def __init__(__self__, *,
+                 includes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] includes: Include
+        """
+        if includes is not None:
+            pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Include
+        """
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class DeviceAssuranceMacosThirdPartySignalProviders(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "devicePostureIdP":
+            suggest = "device_posture_id_p"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceMacosThirdPartySignalProviders. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceMacosThirdPartySignalProviders.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceMacosThirdPartySignalProviders.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 device_posture_id_p: Optional['outputs.DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP'] = None,
+                 dtc: Optional['outputs.DeviceAssuranceMacosThirdPartySignalProvidersDtc'] = None):
+        """
+        :param 'DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs' device_posture_id_p: Device Posture IdP provider
+        :param 'DeviceAssuranceMacosThirdPartySignalProvidersDtcArgs' dtc: Google Chrome Device Trust Connector provider
+        """
+        if device_posture_id_p is not None:
+            pulumi.set(__self__, "device_posture_id_p", device_posture_id_p)
+        if dtc is not None:
+            pulumi.set(__self__, "dtc", dtc)
+
+    @_builtins.property
+    @pulumi.getter(name="devicePostureIdP")
+    def device_posture_id_p(self) -> Optional['outputs.DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP']:
+        """
+        Device Posture IdP provider
+        """
+        return pulumi.get(self, "device_posture_id_p")
+
+    @_builtins.property
+    @pulumi.getter
+    def dtc(self) -> Optional['outputs.DeviceAssuranceMacosThirdPartySignalProvidersDtc']:
+        """
+        Google Chrome Device Trust Connector provider
+        """
+        return pulumi.get(self, "dtc")
+
+
+@pulumi.output_type
+class DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP(dict):
+    def __init__(__self__, *,
+                 compliant: Optional[_builtins.bool] = None,
+                 managed: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool compliant: Indicates whether the device is compliant according to the custom IDP
+        :param _builtins.bool managed: Indicates whether the device is managed according to the custom IDP
+        """
+        if compliant is not None:
+            pulumi.set(__self__, "compliant", compliant)
+        if managed is not None:
+            pulumi.set(__self__, "managed", managed)
+
+    @_builtins.property
+    @pulumi.getter
+    def compliant(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device is compliant according to the custom IDP
+        """
+        return pulumi.get(self, "compliant")
+
+    @_builtins.property
+    @pulumi.getter
+    def managed(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device is managed according to the custom IDP
+        """
+        return pulumi.get(self, "managed")
+
+
+@pulumi.output_type
+class DeviceAssuranceMacosThirdPartySignalProvidersDtc(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "browserVersion":
+            suggest = "browser_version"
+        elif key == "builtInDnsClientEnabled":
+            suggest = "built_in_dns_client_enabled"
+        elif key == "chromeRemoteDesktopAppBlocked":
+            suggest = "chrome_remote_desktop_app_blocked"
+        elif key == "deviceEnrollmentDomain":
+            suggest = "device_enrollment_domain"
+        elif key == "diskEncrypted":
+            suggest = "disk_encrypted"
+        elif key == "keyTrustLevel":
+            suggest = "key_trust_level"
+        elif key == "osFirewall":
+            suggest = "os_firewall"
+        elif key == "osVersion":
+            suggest = "os_version"
+        elif key == "passwordProtectionWarningTrigger":
+            suggest = "password_protection_warning_trigger"
+        elif key == "realtimeUrlCheckMode":
+            suggest = "realtime_url_check_mode"
+        elif key == "safeBrowsingProtectionLevel":
+            suggest = "safe_browsing_protection_level"
+        elif key == "screenLockSecured":
+            suggest = "screen_lock_secured"
+        elif key == "siteIsolationEnabled":
+            suggest = "site_isolation_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceMacosThirdPartySignalProvidersDtc. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceMacosThirdPartySignalProvidersDtc.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceMacosThirdPartySignalProvidersDtc.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 browser_version: Optional['outputs.DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion'] = None,
+                 built_in_dns_client_enabled: Optional[_builtins.bool] = None,
+                 chrome_remote_desktop_app_blocked: Optional[_builtins.bool] = None,
+                 device_enrollment_domain: Optional[_builtins.str] = None,
+                 disk_encrypted: Optional[_builtins.bool] = None,
+                 key_trust_level: Optional[_builtins.str] = None,
+                 os_firewall: Optional[_builtins.bool] = None,
+                 os_version: Optional['outputs.DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion'] = None,
+                 password_protection_warning_trigger: Optional[_builtins.str] = None,
+                 realtime_url_check_mode: Optional[_builtins.bool] = None,
+                 safe_browsing_protection_level: Optional[_builtins.str] = None,
+                 screen_lock_secured: Optional[_builtins.bool] = None,
+                 site_isolation_enabled: Optional[_builtins.bool] = None):
+        """
+        :param 'DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs' browser_version: Current version of the Chrome Browser
+        :param _builtins.bool built_in_dns_client_enabled: Indicates if a software stack is used to communicate with the DNS server
+        :param _builtins.bool chrome_remote_desktop_app_blocked: Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+        :param _builtins.str device_enrollment_domain: Enrollment domain of the customer that is currently managing the device
+        :param _builtins.bool disk_encrypted: Indicates whether the main disk is encrypted
+        :param _builtins.str key_trust_level: Represents the attestation strength used by the Chrome Verified Access API
+        :param _builtins.bool os_firewall: Indicates whether a firewall is enabled at the OS-level on the device
+        :param 'DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs' os_version: Current version of the operating system (maximum of three components in the versioning scheme)
+        :param _builtins.str password_protection_warning_trigger: Indicates whether the Password Protection Warning feature is enabled
+        :param _builtins.bool realtime_url_check_mode: Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+        :param _builtins.str safe_browsing_protection_level: Represents the current value of the Safe Browsing protection level
+        :param _builtins.bool screen_lock_secured: Indicates whether the device is password-protected
+        :param _builtins.bool site_isolation_enabled: Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+        """
+        if browser_version is not None:
+            pulumi.set(__self__, "browser_version", browser_version)
+        if built_in_dns_client_enabled is not None:
+            pulumi.set(__self__, "built_in_dns_client_enabled", built_in_dns_client_enabled)
+        if chrome_remote_desktop_app_blocked is not None:
+            pulumi.set(__self__, "chrome_remote_desktop_app_blocked", chrome_remote_desktop_app_blocked)
+        if device_enrollment_domain is not None:
+            pulumi.set(__self__, "device_enrollment_domain", device_enrollment_domain)
+        if disk_encrypted is not None:
+            pulumi.set(__self__, "disk_encrypted", disk_encrypted)
+        if key_trust_level is not None:
+            pulumi.set(__self__, "key_trust_level", key_trust_level)
+        if os_firewall is not None:
+            pulumi.set(__self__, "os_firewall", os_firewall)
+        if os_version is not None:
+            pulumi.set(__self__, "os_version", os_version)
+        if password_protection_warning_trigger is not None:
+            pulumi.set(__self__, "password_protection_warning_trigger", password_protection_warning_trigger)
+        if realtime_url_check_mode is not None:
+            pulumi.set(__self__, "realtime_url_check_mode", realtime_url_check_mode)
+        if safe_browsing_protection_level is not None:
+            pulumi.set(__self__, "safe_browsing_protection_level", safe_browsing_protection_level)
+        if screen_lock_secured is not None:
+            pulumi.set(__self__, "screen_lock_secured", screen_lock_secured)
+        if site_isolation_enabled is not None:
+            pulumi.set(__self__, "site_isolation_enabled", site_isolation_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="browserVersion")
+    def browser_version(self) -> Optional['outputs.DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion']:
+        """
+        Current version of the Chrome Browser
+        """
+        return pulumi.get(self, "browser_version")
+
+    @_builtins.property
+    @pulumi.getter(name="builtInDnsClientEnabled")
+    def built_in_dns_client_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Indicates if a software stack is used to communicate with the DNS server
+        """
+        return pulumi.get(self, "built_in_dns_client_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="chromeRemoteDesktopAppBlocked")
+    def chrome_remote_desktop_app_blocked(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+        """
+        return pulumi.get(self, "chrome_remote_desktop_app_blocked")
+
+    @_builtins.property
+    @pulumi.getter(name="deviceEnrollmentDomain")
+    def device_enrollment_domain(self) -> Optional[_builtins.str]:
+        """
+        Enrollment domain of the customer that is currently managing the device
+        """
+        return pulumi.get(self, "device_enrollment_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="diskEncrypted")
+    def disk_encrypted(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the main disk is encrypted
+        """
+        return pulumi.get(self, "disk_encrypted")
+
+    @_builtins.property
+    @pulumi.getter(name="keyTrustLevel")
+    def key_trust_level(self) -> Optional[_builtins.str]:
+        """
+        Represents the attestation strength used by the Chrome Verified Access API
+        """
+        return pulumi.get(self, "key_trust_level")
+
+    @_builtins.property
+    @pulumi.getter(name="osFirewall")
+    def os_firewall(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether a firewall is enabled at the OS-level on the device
+        """
+        return pulumi.get(self, "os_firewall")
+
+    @_builtins.property
+    @pulumi.getter(name="osVersion")
+    def os_version(self) -> Optional['outputs.DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion']:
+        """
+        Current version of the operating system (maximum of three components in the versioning scheme)
+        """
+        return pulumi.get(self, "os_version")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordProtectionWarningTrigger")
+    def password_protection_warning_trigger(self) -> Optional[_builtins.str]:
+        """
+        Indicates whether the Password Protection Warning feature is enabled
+        """
+        return pulumi.get(self, "password_protection_warning_trigger")
+
+    @_builtins.property
+    @pulumi.getter(name="realtimeUrlCheckMode")
+    def realtime_url_check_mode(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+        """
+        return pulumi.get(self, "realtime_url_check_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="safeBrowsingProtectionLevel")
+    def safe_browsing_protection_level(self) -> Optional[_builtins.str]:
+        """
+        Represents the current value of the Safe Browsing protection level
+        """
+        return pulumi.get(self, "safe_browsing_protection_level")
+
+    @_builtins.property
+    @pulumi.getter(name="screenLockSecured")
+    def screen_lock_secured(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device is password-protected
+        """
+        return pulumi.get(self, "screen_lock_secured")
+
+    @_builtins.property
+    @pulumi.getter(name="siteIsolationEnabled")
+    def site_isolation_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+        """
+        return pulumi.get(self, "site_isolation_enabled")
+
+
+@pulumi.output_type
+class DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion(dict):
+    def __init__(__self__, *,
+                 minimum: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str minimum: Minimum
+        """
+        if minimum is not None:
+            pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> Optional[_builtins.str]:
+        """
+        Minimum
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion(dict):
+    def __init__(__self__, *,
+                 minimum: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str minimum: Minimum
+        """
+        if minimum is not None:
+            pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> Optional[_builtins.str]:
+        """
+        Minimum
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class DeviceAssuranceWindowsDiskEncryptionType(dict):
+    def __init__(__self__, *,
+                 includes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] includes: Include
+        """
+        if includes is not None:
+            pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Include
+        """
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class DeviceAssuranceWindowsGracePeriod(dict):
+    def __init__(__self__, *,
+                 expiry: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str expiry: When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        :param _builtins.str type: Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        if expiry is not None:
+            pulumi.set(__self__, "expiry", expiry)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def expiry(self) -> Optional[_builtins.str]:
+        """
+        When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "expiry")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class DeviceAssuranceWindowsOsVersion(dict):
+    def __init__(__self__, *,
+                 minimum: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str minimum: Minimum
+        """
+        if minimum is not None:
+            pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> Optional[_builtins.str]:
+        """
+        Minimum
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class DeviceAssuranceWindowsOsVersionConstraint(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dynamicVersionRequirement":
+            suggest = "dynamic_version_requirement"
+        elif key == "majorVersionConstraint":
+            suggest = "major_version_constraint"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceWindowsOsVersionConstraint. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceWindowsOsVersionConstraint.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceWindowsOsVersionConstraint.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 dynamic_version_requirement: Optional['outputs.DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement'] = None,
+                 major_version_constraint: Optional[_builtins.str] = None,
+                 minimum: Optional[_builtins.str] = None):
+        """
+        :param 'DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirementArgs' dynamic_version_requirement: Contains the necessary properties for a dynamic OS version requirement
+        :param _builtins.str major_version_constraint: Indicates the major OS version
+        :param _builtins.str minimum: The device version must be equal to or newer than the specified version
+        """
+        if dynamic_version_requirement is not None:
+            pulumi.set(__self__, "dynamic_version_requirement", dynamic_version_requirement)
+        if major_version_constraint is not None:
+            pulumi.set(__self__, "major_version_constraint", major_version_constraint)
+        if minimum is not None:
+            pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter(name="dynamicVersionRequirement")
+    def dynamic_version_requirement(self) -> Optional['outputs.DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement']:
+        """
+        Contains the necessary properties for a dynamic OS version requirement
+        """
+        return pulumi.get(self, "dynamic_version_requirement")
+
+    @_builtins.property
+    @pulumi.getter(name="majorVersionConstraint")
+    def major_version_constraint(self) -> Optional[_builtins.str]:
+        """
+        Indicates the major OS version
+        """
+        return pulumi.get(self, "major_version_constraint")
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> Optional[_builtins.str]:
+        """
+        The device version must be equal to or newer than the specified version
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "distanceFromLatestMajor":
+            suggest = "distance_from_latest_major"
+        elif key == "latestSecurityPatch":
+            suggest = "latest_security_patch"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 distance_from_latest_major: Optional[_builtins.int] = None,
+                 latest_security_patch: Optional[_builtins.bool] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int distance_from_latest_major: Indicates the distance from the latest major version
+        :param _builtins.bool latest_security_patch: Indicates whether the device needs to be on the latest security patch
+        :param _builtins.str type: Indicates the type of the dynamic OS version requirement
+        """
+        if distance_from_latest_major is not None:
+            pulumi.set(__self__, "distance_from_latest_major", distance_from_latest_major)
+        if latest_security_patch is not None:
+            pulumi.set(__self__, "latest_security_patch", latest_security_patch)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="distanceFromLatestMajor")
+    def distance_from_latest_major(self) -> Optional[_builtins.int]:
+        """
+        Indicates the distance from the latest major version
+        """
+        return pulumi.get(self, "distance_from_latest_major")
+
+    @_builtins.property
+    @pulumi.getter(name="latestSecurityPatch")
+    def latest_security_patch(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device needs to be on the latest security patch
+        """
+        return pulumi.get(self, "latest_security_patch")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Indicates the type of the dynamic OS version requirement
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class DeviceAssuranceWindowsScreenLockType(dict):
+    def __init__(__self__, *,
+                 includes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] includes: Include
+        """
+        if includes is not None:
+            pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Include
+        """
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class DeviceAssuranceWindowsThirdPartySignalProviders(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "devicePostureIdP":
+            suggest = "device_posture_id_p"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceWindowsThirdPartySignalProviders. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceWindowsThirdPartySignalProviders.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceWindowsThirdPartySignalProviders.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 device_posture_id_p: Optional['outputs.DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP'] = None,
+                 dtc: Optional['outputs.DeviceAssuranceWindowsThirdPartySignalProvidersDtc'] = None):
+        """
+        :param 'DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs' device_posture_id_p: Device Posture IdP provider
+        :param 'DeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs' dtc: Google Chrome Device Trust Connector provider
+        """
+        if device_posture_id_p is not None:
+            pulumi.set(__self__, "device_posture_id_p", device_posture_id_p)
+        if dtc is not None:
+            pulumi.set(__self__, "dtc", dtc)
+
+    @_builtins.property
+    @pulumi.getter(name="devicePostureIdP")
+    def device_posture_id_p(self) -> Optional['outputs.DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP']:
+        """
+        Device Posture IdP provider
+        """
+        return pulumi.get(self, "device_posture_id_p")
+
+    @_builtins.property
+    @pulumi.getter
+    def dtc(self) -> Optional['outputs.DeviceAssuranceWindowsThirdPartySignalProvidersDtc']:
+        """
+        Google Chrome Device Trust Connector provider
+        """
+        return pulumi.get(self, "dtc")
+
+
+@pulumi.output_type
+class DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP(dict):
+    def __init__(__self__, *,
+                 compliant: Optional[_builtins.bool] = None,
+                 managed: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool compliant: Indicates whether the device is compliant according to the custom IDP
+        :param _builtins.bool managed: Indicates whether the device is managed according to the custom IDP
+        """
+        if compliant is not None:
+            pulumi.set(__self__, "compliant", compliant)
+        if managed is not None:
+            pulumi.set(__self__, "managed", managed)
+
+    @_builtins.property
+    @pulumi.getter
+    def compliant(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device is compliant according to the custom IDP
+        """
+        return pulumi.get(self, "compliant")
+
+    @_builtins.property
+    @pulumi.getter
+    def managed(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device is managed according to the custom IDP
+        """
+        return pulumi.get(self, "managed")
+
+
+@pulumi.output_type
+class DeviceAssuranceWindowsThirdPartySignalProvidersDtc(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "antivirusEnabled":
+            suggest = "antivirus_enabled"
+        elif key == "browserVersion":
+            suggest = "browser_version"
+        elif key == "builtInDnsClientEnabled":
+            suggest = "built_in_dns_client_enabled"
+        elif key == "chromeRemoteDesktopAppBlocked":
+            suggest = "chrome_remote_desktop_app_blocked"
+        elif key == "crowdStrikeAgentId":
+            suggest = "crowd_strike_agent_id"
+        elif key == "crowdStrikeCustomerId":
+            suggest = "crowd_strike_customer_id"
+        elif key == "deviceEnrollmentDomain":
+            suggest = "device_enrollment_domain"
+        elif key == "diskEncrypted":
+            suggest = "disk_encrypted"
+        elif key == "keyTrustLevel":
+            suggest = "key_trust_level"
+        elif key == "osFirewall":
+            suggest = "os_firewall"
+        elif key == "osVersion":
+            suggest = "os_version"
+        elif key == "passwordProtectionWarningTrigger":
+            suggest = "password_protection_warning_trigger"
+        elif key == "realtimeUrlCheckMode":
+            suggest = "realtime_url_check_mode"
+        elif key == "safeBrowsingProtectionLevel":
+            suggest = "safe_browsing_protection_level"
+        elif key == "screenLockSecured":
+            suggest = "screen_lock_secured"
+        elif key == "secureBootEnabled":
+            suggest = "secure_boot_enabled"
+        elif key == "siteIsolationEnabled":
+            suggest = "site_isolation_enabled"
+        elif key == "thirdPartyBlockingEnabled":
+            suggest = "third_party_blocking_enabled"
+        elif key == "windowsMachineDomain":
+            suggest = "windows_machine_domain"
+        elif key == "windowsUserDomain":
+            suggest = "windows_user_domain"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceAssuranceWindowsThirdPartySignalProvidersDtc. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceAssuranceWindowsThirdPartySignalProvidersDtc.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceAssuranceWindowsThirdPartySignalProvidersDtc.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 antivirus_enabled: Optional[_builtins.bool] = None,
+                 browser_version: Optional['outputs.DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion'] = None,
+                 built_in_dns_client_enabled: Optional[_builtins.bool] = None,
+                 chrome_remote_desktop_app_blocked: Optional[_builtins.bool] = None,
+                 crowd_strike_agent_id: Optional[_builtins.str] = None,
+                 crowd_strike_customer_id: Optional[_builtins.str] = None,
+                 device_enrollment_domain: Optional[_builtins.str] = None,
+                 disk_encrypted: Optional[_builtins.bool] = None,
+                 key_trust_level: Optional[_builtins.str] = None,
+                 os_firewall: Optional[_builtins.bool] = None,
+                 os_version: Optional['outputs.DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion'] = None,
+                 password_protection_warning_trigger: Optional[_builtins.str] = None,
+                 realtime_url_check_mode: Optional[_builtins.bool] = None,
+                 safe_browsing_protection_level: Optional[_builtins.str] = None,
+                 screen_lock_secured: Optional[_builtins.bool] = None,
+                 secure_boot_enabled: Optional[_builtins.bool] = None,
+                 site_isolation_enabled: Optional[_builtins.bool] = None,
+                 third_party_blocking_enabled: Optional[_builtins.bool] = None,
+                 windows_machine_domain: Optional[_builtins.str] = None,
+                 windows_user_domain: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool antivirus_enabled: Indicates whether antivirus software is enabled
+        :param 'DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs' browser_version: Current version of the Chrome Browser
+        :param _builtins.bool built_in_dns_client_enabled: Indicates if a software stack is used to communicate with the DNS server
+        :param _builtins.bool chrome_remote_desktop_app_blocked: Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+        :param _builtins.str crowd_strike_agent_id: Agent ID of an installed CrowdStrike agent
+        :param _builtins.str crowd_strike_customer_id: Customer ID of an installed CrowdStrike agent
+        :param _builtins.str device_enrollment_domain: Enrollment domain of the customer that is currently managing the device
+        :param _builtins.bool disk_encrypted: Indicates whether the main disk is encrypted
+        :param _builtins.str key_trust_level: Represents the attestation strength used by the Chrome Verified Access API
+        :param _builtins.bool os_firewall: Indicates whether a firewall is enabled at the OS-level on the device
+        :param 'DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs' os_version: Current version of the operating system (maximum of four components in the versioning scheme)
+        :param _builtins.str password_protection_warning_trigger: Indicates whether the Password Protection Warning feature is enabled
+        :param _builtins.bool realtime_url_check_mode: Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+        :param _builtins.str safe_browsing_protection_level: Represents the current value of the Safe Browsing protection level
+        :param _builtins.bool screen_lock_secured: Indicates whether the device is password-protected
+        :param _builtins.bool secure_boot_enabled: Indicates whether the device's startup software has its Secure Boot feature enabled
+        :param _builtins.bool site_isolation_enabled: Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+        :param _builtins.bool third_party_blocking_enabled: Indicates whether Chrome is blocking third-party software injection
+        :param _builtins.str windows_machine_domain: Windows domain that the current machine has joined
+        :param _builtins.str windows_user_domain: Windows domain for the current OS user
+        """
+        if antivirus_enabled is not None:
+            pulumi.set(__self__, "antivirus_enabled", antivirus_enabled)
+        if browser_version is not None:
+            pulumi.set(__self__, "browser_version", browser_version)
+        if built_in_dns_client_enabled is not None:
+            pulumi.set(__self__, "built_in_dns_client_enabled", built_in_dns_client_enabled)
+        if chrome_remote_desktop_app_blocked is not None:
+            pulumi.set(__self__, "chrome_remote_desktop_app_blocked", chrome_remote_desktop_app_blocked)
+        if crowd_strike_agent_id is not None:
+            pulumi.set(__self__, "crowd_strike_agent_id", crowd_strike_agent_id)
+        if crowd_strike_customer_id is not None:
+            pulumi.set(__self__, "crowd_strike_customer_id", crowd_strike_customer_id)
+        if device_enrollment_domain is not None:
+            pulumi.set(__self__, "device_enrollment_domain", device_enrollment_domain)
+        if disk_encrypted is not None:
+            pulumi.set(__self__, "disk_encrypted", disk_encrypted)
+        if key_trust_level is not None:
+            pulumi.set(__self__, "key_trust_level", key_trust_level)
+        if os_firewall is not None:
+            pulumi.set(__self__, "os_firewall", os_firewall)
+        if os_version is not None:
+            pulumi.set(__self__, "os_version", os_version)
+        if password_protection_warning_trigger is not None:
+            pulumi.set(__self__, "password_protection_warning_trigger", password_protection_warning_trigger)
+        if realtime_url_check_mode is not None:
+            pulumi.set(__self__, "realtime_url_check_mode", realtime_url_check_mode)
+        if safe_browsing_protection_level is not None:
+            pulumi.set(__self__, "safe_browsing_protection_level", safe_browsing_protection_level)
+        if screen_lock_secured is not None:
+            pulumi.set(__self__, "screen_lock_secured", screen_lock_secured)
+        if secure_boot_enabled is not None:
+            pulumi.set(__self__, "secure_boot_enabled", secure_boot_enabled)
+        if site_isolation_enabled is not None:
+            pulumi.set(__self__, "site_isolation_enabled", site_isolation_enabled)
+        if third_party_blocking_enabled is not None:
+            pulumi.set(__self__, "third_party_blocking_enabled", third_party_blocking_enabled)
+        if windows_machine_domain is not None:
+            pulumi.set(__self__, "windows_machine_domain", windows_machine_domain)
+        if windows_user_domain is not None:
+            pulumi.set(__self__, "windows_user_domain", windows_user_domain)
+
+    @_builtins.property
+    @pulumi.getter(name="antivirusEnabled")
+    def antivirus_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether antivirus software is enabled
+        """
+        return pulumi.get(self, "antivirus_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="browserVersion")
+    def browser_version(self) -> Optional['outputs.DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion']:
+        """
+        Current version of the Chrome Browser
+        """
+        return pulumi.get(self, "browser_version")
+
+    @_builtins.property
+    @pulumi.getter(name="builtInDnsClientEnabled")
+    def built_in_dns_client_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Indicates if a software stack is used to communicate with the DNS server
+        """
+        return pulumi.get(self, "built_in_dns_client_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="chromeRemoteDesktopAppBlocked")
+    def chrome_remote_desktop_app_blocked(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+        """
+        return pulumi.get(self, "chrome_remote_desktop_app_blocked")
+
+    @_builtins.property
+    @pulumi.getter(name="crowdStrikeAgentId")
+    def crowd_strike_agent_id(self) -> Optional[_builtins.str]:
+        """
+        Agent ID of an installed CrowdStrike agent
+        """
+        return pulumi.get(self, "crowd_strike_agent_id")
+
+    @_builtins.property
+    @pulumi.getter(name="crowdStrikeCustomerId")
+    def crowd_strike_customer_id(self) -> Optional[_builtins.str]:
+        """
+        Customer ID of an installed CrowdStrike agent
+        """
+        return pulumi.get(self, "crowd_strike_customer_id")
+
+    @_builtins.property
+    @pulumi.getter(name="deviceEnrollmentDomain")
+    def device_enrollment_domain(self) -> Optional[_builtins.str]:
+        """
+        Enrollment domain of the customer that is currently managing the device
+        """
+        return pulumi.get(self, "device_enrollment_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="diskEncrypted")
+    def disk_encrypted(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the main disk is encrypted
+        """
+        return pulumi.get(self, "disk_encrypted")
+
+    @_builtins.property
+    @pulumi.getter(name="keyTrustLevel")
+    def key_trust_level(self) -> Optional[_builtins.str]:
+        """
+        Represents the attestation strength used by the Chrome Verified Access API
+        """
+        return pulumi.get(self, "key_trust_level")
+
+    @_builtins.property
+    @pulumi.getter(name="osFirewall")
+    def os_firewall(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether a firewall is enabled at the OS-level on the device
+        """
+        return pulumi.get(self, "os_firewall")
+
+    @_builtins.property
+    @pulumi.getter(name="osVersion")
+    def os_version(self) -> Optional['outputs.DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion']:
+        """
+        Current version of the operating system (maximum of four components in the versioning scheme)
+        """
+        return pulumi.get(self, "os_version")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordProtectionWarningTrigger")
+    def password_protection_warning_trigger(self) -> Optional[_builtins.str]:
+        """
+        Indicates whether the Password Protection Warning feature is enabled
+        """
+        return pulumi.get(self, "password_protection_warning_trigger")
+
+    @_builtins.property
+    @pulumi.getter(name="realtimeUrlCheckMode")
+    def realtime_url_check_mode(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+        """
+        return pulumi.get(self, "realtime_url_check_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="safeBrowsingProtectionLevel")
+    def safe_browsing_protection_level(self) -> Optional[_builtins.str]:
+        """
+        Represents the current value of the Safe Browsing protection level
+        """
+        return pulumi.get(self, "safe_browsing_protection_level")
+
+    @_builtins.property
+    @pulumi.getter(name="screenLockSecured")
+    def screen_lock_secured(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device is password-protected
+        """
+        return pulumi.get(self, "screen_lock_secured")
+
+    @_builtins.property
+    @pulumi.getter(name="secureBootEnabled")
+    def secure_boot_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the device's startup software has its Secure Boot feature enabled
+        """
+        return pulumi.get(self, "secure_boot_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="siteIsolationEnabled")
+    def site_isolation_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+        """
+        return pulumi.get(self, "site_isolation_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="thirdPartyBlockingEnabled")
+    def third_party_blocking_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether Chrome is blocking third-party software injection
+        """
+        return pulumi.get(self, "third_party_blocking_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="windowsMachineDomain")
+    def windows_machine_domain(self) -> Optional[_builtins.str]:
+        """
+        Windows domain that the current machine has joined
+        """
+        return pulumi.get(self, "windows_machine_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="windowsUserDomain")
+    def windows_user_domain(self) -> Optional[_builtins.str]:
+        """
+        Windows domain for the current OS user
+        """
+        return pulumi.get(self, "windows_user_domain")
+
+
+@pulumi.output_type
+class DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion(dict):
+    def __init__(__self__, *,
+                 minimum: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str minimum: Minimum
+        """
+        if minimum is not None:
+            pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> Optional[_builtins.str]:
+        """
+        Minimum
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion(dict):
+    def __init__(__self__, *,
+                 minimum: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str minimum: Minimum
+        """
+        if minimum is not None:
+            pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> Optional[_builtins.str]:
+        """
+        Minimum
+        """
+        return pulumi.get(self, "minimum")
+
 
 @pulumi.output_type
 class RuleIdpDiscoveryAppExclude(dict):
@@ -493,6 +2705,2153 @@ class RuleSignonFactorSequenceSecondaryCriteria(dict):
         Factor provider
         """
         return pulumi.get(self, "provider")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceAndroidDiskEncryptionTypeResult(dict):
+    def __init__(__self__, *,
+                 includes: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] includes: Include
+        """
+        pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Sequence[_builtins.str]:
+        """
+        Include
+        """
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceAndroidGracePeriodResult(dict):
+    def __init__(__self__, *,
+                 expiry: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str expiry: When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        :param _builtins.str type: Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        pulumi.set(__self__, "expiry", expiry)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def expiry(self) -> _builtins.str:
+        """
+        When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "expiry")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceAndroidOsVersionResult(dict):
+    def __init__(__self__, *,
+                 minimum: _builtins.str,
+                 dynamic_version_requirement: Optional['outputs.GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementResult'] = None):
+        """
+        :param _builtins.str minimum: The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+        :param 'GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs' dynamic_version_requirement: Contains the necessary properties for a dynamic OS version requirement
+        """
+        pulumi.set(__self__, "minimum", minimum)
+        if dynamic_version_requirement is not None:
+            pulumi.set(__self__, "dynamic_version_requirement", dynamic_version_requirement)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> _builtins.str:
+        """
+        The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+        """
+        return pulumi.get(self, "minimum")
+
+    @_builtins.property
+    @pulumi.getter(name="dynamicVersionRequirement")
+    def dynamic_version_requirement(self) -> Optional['outputs.GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementResult']:
+        """
+        Contains the necessary properties for a dynamic OS version requirement
+        """
+        return pulumi.get(self, "dynamic_version_requirement")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementResult(dict):
+    def __init__(__self__, *,
+                 distance_from_latest_major: _builtins.int,
+                 latest_security_patch: _builtins.bool,
+                 type: _builtins.str):
+        """
+        :param _builtins.int distance_from_latest_major: Indicates the distance from the latest major version
+        :param _builtins.bool latest_security_patch: Indicates whether the device needs to be on the latest security patch
+        :param _builtins.str type: Indicates the type of the dynamic OS version requirement
+        """
+        pulumi.set(__self__, "distance_from_latest_major", distance_from_latest_major)
+        pulumi.set(__self__, "latest_security_patch", latest_security_patch)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="distanceFromLatestMajor")
+    def distance_from_latest_major(self) -> _builtins.int:
+        """
+        Indicates the distance from the latest major version
+        """
+        return pulumi.get(self, "distance_from_latest_major")
+
+    @_builtins.property
+    @pulumi.getter(name="latestSecurityPatch")
+    def latest_security_patch(self) -> _builtins.bool:
+        """
+        Indicates whether the device needs to be on the latest security patch
+        """
+        return pulumi.get(self, "latest_security_patch")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Indicates the type of the dynamic OS version requirement
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceAndroidScreenLockTypeResult(dict):
+    def __init__(__self__, *,
+                 includes: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] includes: Include
+        """
+        pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Sequence[_builtins.str]:
+        """
+        Include
+        """
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceAndroidThirdPartySignalProvidersResult(dict):
+    def __init__(__self__, *,
+                 android_device_trust: Optional['outputs.GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustResult'] = None,
+                 device_posture_id_p: Optional['outputs.GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPResult'] = None):
+        """
+        :param 'GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs' android_device_trust: Android Device Trust integration provider
+        :param 'GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs' device_posture_id_p: Device Posture IdP provider
+        """
+        if android_device_trust is not None:
+            pulumi.set(__self__, "android_device_trust", android_device_trust)
+        if device_posture_id_p is not None:
+            pulumi.set(__self__, "device_posture_id_p", device_posture_id_p)
+
+    @_builtins.property
+    @pulumi.getter(name="androidDeviceTrust")
+    def android_device_trust(self) -> Optional['outputs.GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustResult']:
+        """
+        Android Device Trust integration provider
+        """
+        return pulumi.get(self, "android_device_trust")
+
+    @_builtins.property
+    @pulumi.getter(name="devicePostureIdP")
+    def device_posture_id_p(self) -> Optional['outputs.GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPResult']:
+        """
+        Device Posture IdP provider
+        """
+        return pulumi.get(self, "device_posture_id_p")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustResult(dict):
+    def __init__(__self__, *,
+                 device_integrity_level: _builtins.str,
+                 network_proxy_disabled: _builtins.bool,
+                 play_protect_verdict: _builtins.str,
+                 require_major_version_update: _builtins.bool,
+                 screen_lock_complexity: _builtins.str,
+                 usb_debugging_disabled: _builtins.bool,
+                 wifi_secured: _builtins.bool):
+        """
+        :param _builtins.str device_integrity_level: Indicates how well a device can enforce app integrity
+        :param _builtins.bool network_proxy_disabled: Indicates whether a device has a network proxy disabled
+        :param _builtins.str play_protect_verdict: Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+        :param _builtins.bool require_major_version_update: Indicates whether the device needs to be on the latest major version available to the device  **Note:** This option requires an `osVersion.
+        :param _builtins.str screen_lock_complexity: Indicates whether a device has a screen lock set, and the type or complexity of the screen lock  **Note:** This option requires a `screenLockType.
+        :param _builtins.bool usb_debugging_disabled: Indicates whether Android Debug Bridge (adb) over USB is disabled
+        :param _builtins.bool wifi_secured: Indicates whether a device is on a password-protected Wi-Fi network
+        """
+        pulumi.set(__self__, "device_integrity_level", device_integrity_level)
+        pulumi.set(__self__, "network_proxy_disabled", network_proxy_disabled)
+        pulumi.set(__self__, "play_protect_verdict", play_protect_verdict)
+        pulumi.set(__self__, "require_major_version_update", require_major_version_update)
+        pulumi.set(__self__, "screen_lock_complexity", screen_lock_complexity)
+        pulumi.set(__self__, "usb_debugging_disabled", usb_debugging_disabled)
+        pulumi.set(__self__, "wifi_secured", wifi_secured)
+
+    @_builtins.property
+    @pulumi.getter(name="deviceIntegrityLevel")
+    def device_integrity_level(self) -> _builtins.str:
+        """
+        Indicates how well a device can enforce app integrity
+        """
+        return pulumi.get(self, "device_integrity_level")
+
+    @_builtins.property
+    @pulumi.getter(name="networkProxyDisabled")
+    def network_proxy_disabled(self) -> _builtins.bool:
+        """
+        Indicates whether a device has a network proxy disabled
+        """
+        return pulumi.get(self, "network_proxy_disabled")
+
+    @_builtins.property
+    @pulumi.getter(name="playProtectVerdict")
+    def play_protect_verdict(self) -> _builtins.str:
+        """
+        Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+        """
+        return pulumi.get(self, "play_protect_verdict")
+
+    @_builtins.property
+    @pulumi.getter(name="requireMajorVersionUpdate")
+    def require_major_version_update(self) -> _builtins.bool:
+        """
+        Indicates whether the device needs to be on the latest major version available to the device  **Note:** This option requires an `osVersion.
+        """
+        return pulumi.get(self, "require_major_version_update")
+
+    @_builtins.property
+    @pulumi.getter(name="screenLockComplexity")
+    def screen_lock_complexity(self) -> _builtins.str:
+        """
+        Indicates whether a device has a screen lock set, and the type or complexity of the screen lock  **Note:** This option requires a `screenLockType.
+        """
+        return pulumi.get(self, "screen_lock_complexity")
+
+    @_builtins.property
+    @pulumi.getter(name="usbDebuggingDisabled")
+    def usb_debugging_disabled(self) -> _builtins.bool:
+        """
+        Indicates whether Android Debug Bridge (adb) over USB is disabled
+        """
+        return pulumi.get(self, "usb_debugging_disabled")
+
+    @_builtins.property
+    @pulumi.getter(name="wifiSecured")
+    def wifi_secured(self) -> _builtins.bool:
+        """
+        Indicates whether a device is on a password-protected Wi-Fi network
+        """
+        return pulumi.get(self, "wifi_secured")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPResult(dict):
+    def __init__(__self__, *,
+                 compliant: _builtins.bool,
+                 managed: _builtins.bool):
+        """
+        :param _builtins.bool compliant: Indicates whether the device is compliant according to the custom IDP
+        :param _builtins.bool managed: Indicates whether the device is managed according to the custom IDP
+        """
+        pulumi.set(__self__, "compliant", compliant)
+        pulumi.set(__self__, "managed", managed)
+
+    @_builtins.property
+    @pulumi.getter
+    def compliant(self) -> _builtins.bool:
+        """
+        Indicates whether the device is compliant according to the custom IDP
+        """
+        return pulumi.get(self, "compliant")
+
+    @_builtins.property
+    @pulumi.getter
+    def managed(self) -> _builtins.bool:
+        """
+        Indicates whether the device is managed according to the custom IDP
+        """
+        return pulumi.get(self, "managed")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceChromeosGracePeriodResult(dict):
+    def __init__(__self__, *,
+                 expiry: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str expiry: When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        :param _builtins.str type: Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        pulumi.set(__self__, "expiry", expiry)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def expiry(self) -> _builtins.str:
+        """
+        When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "expiry")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceChromeosThirdPartySignalProvidersResult(dict):
+    def __init__(__self__, *,
+                 device_posture_id_p: Optional['outputs.GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPResult'] = None,
+                 dtc: Optional['outputs.GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcResult'] = None):
+        """
+        :param 'GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs' device_posture_id_p: Device Posture IdP provider
+        :param 'GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs' dtc: Google Chrome Device Trust Connector provider
+        """
+        if device_posture_id_p is not None:
+            pulumi.set(__self__, "device_posture_id_p", device_posture_id_p)
+        if dtc is not None:
+            pulumi.set(__self__, "dtc", dtc)
+
+    @_builtins.property
+    @pulumi.getter(name="devicePostureIdP")
+    def device_posture_id_p(self) -> Optional['outputs.GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPResult']:
+        """
+        Device Posture IdP provider
+        """
+        return pulumi.get(self, "device_posture_id_p")
+
+    @_builtins.property
+    @pulumi.getter
+    def dtc(self) -> Optional['outputs.GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcResult']:
+        """
+        Google Chrome Device Trust Connector provider
+        """
+        return pulumi.get(self, "dtc")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPResult(dict):
+    def __init__(__self__, *,
+                 compliant: _builtins.bool,
+                 managed: _builtins.bool):
+        """
+        :param _builtins.bool compliant: Indicates whether the device is compliant according to the custom IDP
+        :param _builtins.bool managed: Indicates whether the device is managed according to the custom IDP
+        """
+        pulumi.set(__self__, "compliant", compliant)
+        pulumi.set(__self__, "managed", managed)
+
+    @_builtins.property
+    @pulumi.getter
+    def compliant(self) -> _builtins.bool:
+        """
+        Indicates whether the device is compliant according to the custom IDP
+        """
+        return pulumi.get(self, "compliant")
+
+    @_builtins.property
+    @pulumi.getter
+    def managed(self) -> _builtins.bool:
+        """
+        Indicates whether the device is managed according to the custom IDP
+        """
+        return pulumi.get(self, "managed")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcResult(dict):
+    def __init__(__self__, *,
+                 allow_screen_lock: _builtins.bool,
+                 built_in_dns_client_enabled: _builtins.bool,
+                 chrome_remote_desktop_app_blocked: _builtins.bool,
+                 device_enrollment_domain: _builtins.str,
+                 disk_encrypted: _builtins.bool,
+                 key_trust_level: _builtins.str,
+                 managed_device: _builtins.bool,
+                 os_firewall: _builtins.bool,
+                 password_protection_warning_trigger: _builtins.str,
+                 realtime_url_check_mode: _builtins.bool,
+                 safe_browsing_protection_level: _builtins.str,
+                 screen_lock_secured: _builtins.bool,
+                 site_isolation_enabled: _builtins.bool,
+                 browser_version: Optional['outputs.GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionResult'] = None,
+                 os_version: Optional['outputs.GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionResult'] = None):
+        """
+        :param _builtins.bool allow_screen_lock: Indicates whether the AllowScreenLock enterprise policy is enabled
+        :param _builtins.bool built_in_dns_client_enabled: Indicates if a software stack is used to communicate with the DNS server
+        :param _builtins.bool chrome_remote_desktop_app_blocked: Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+        :param _builtins.str device_enrollment_domain: Enrollment domain of the customer that is currently managing the device
+        :param _builtins.bool disk_encrypted: Indicates whether the main disk is encrypted
+        :param _builtins.str key_trust_level: Represents the attestation strength used by the Chrome Verified Access API
+        :param _builtins.bool managed_device: Indicates whether the device is enrolled in ChromeOS device management
+        :param _builtins.bool os_firewall: Indicates whether a firewall is enabled at the OS-level on the device
+        :param _builtins.str password_protection_warning_trigger: Indicates whether the Password Protection Warning feature is enabled
+        :param _builtins.bool realtime_url_check_mode: Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+        :param _builtins.str safe_browsing_protection_level: Represents the current value of the Safe Browsing protection level
+        :param _builtins.bool screen_lock_secured: Indicates whether the device is password-protected
+        :param _builtins.bool site_isolation_enabled: Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+        :param 'GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs' browser_version: Current version of the Chrome Browser
+        :param 'GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs' os_version: Current version of the operating system (maximum of four components in the versioning scheme)
+        """
+        pulumi.set(__self__, "allow_screen_lock", allow_screen_lock)
+        pulumi.set(__self__, "built_in_dns_client_enabled", built_in_dns_client_enabled)
+        pulumi.set(__self__, "chrome_remote_desktop_app_blocked", chrome_remote_desktop_app_blocked)
+        pulumi.set(__self__, "device_enrollment_domain", device_enrollment_domain)
+        pulumi.set(__self__, "disk_encrypted", disk_encrypted)
+        pulumi.set(__self__, "key_trust_level", key_trust_level)
+        pulumi.set(__self__, "managed_device", managed_device)
+        pulumi.set(__self__, "os_firewall", os_firewall)
+        pulumi.set(__self__, "password_protection_warning_trigger", password_protection_warning_trigger)
+        pulumi.set(__self__, "realtime_url_check_mode", realtime_url_check_mode)
+        pulumi.set(__self__, "safe_browsing_protection_level", safe_browsing_protection_level)
+        pulumi.set(__self__, "screen_lock_secured", screen_lock_secured)
+        pulumi.set(__self__, "site_isolation_enabled", site_isolation_enabled)
+        if browser_version is not None:
+            pulumi.set(__self__, "browser_version", browser_version)
+        if os_version is not None:
+            pulumi.set(__self__, "os_version", os_version)
+
+    @_builtins.property
+    @pulumi.getter(name="allowScreenLock")
+    def allow_screen_lock(self) -> _builtins.bool:
+        """
+        Indicates whether the AllowScreenLock enterprise policy is enabled
+        """
+        return pulumi.get(self, "allow_screen_lock")
+
+    @_builtins.property
+    @pulumi.getter(name="builtInDnsClientEnabled")
+    def built_in_dns_client_enabled(self) -> _builtins.bool:
+        """
+        Indicates if a software stack is used to communicate with the DNS server
+        """
+        return pulumi.get(self, "built_in_dns_client_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="chromeRemoteDesktopAppBlocked")
+    def chrome_remote_desktop_app_blocked(self) -> _builtins.bool:
+        """
+        Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+        """
+        return pulumi.get(self, "chrome_remote_desktop_app_blocked")
+
+    @_builtins.property
+    @pulumi.getter(name="deviceEnrollmentDomain")
+    def device_enrollment_domain(self) -> _builtins.str:
+        """
+        Enrollment domain of the customer that is currently managing the device
+        """
+        return pulumi.get(self, "device_enrollment_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="diskEncrypted")
+    def disk_encrypted(self) -> _builtins.bool:
+        """
+        Indicates whether the main disk is encrypted
+        """
+        return pulumi.get(self, "disk_encrypted")
+
+    @_builtins.property
+    @pulumi.getter(name="keyTrustLevel")
+    def key_trust_level(self) -> _builtins.str:
+        """
+        Represents the attestation strength used by the Chrome Verified Access API
+        """
+        return pulumi.get(self, "key_trust_level")
+
+    @_builtins.property
+    @pulumi.getter(name="managedDevice")
+    def managed_device(self) -> _builtins.bool:
+        """
+        Indicates whether the device is enrolled in ChromeOS device management
+        """
+        return pulumi.get(self, "managed_device")
+
+    @_builtins.property
+    @pulumi.getter(name="osFirewall")
+    def os_firewall(self) -> _builtins.bool:
+        """
+        Indicates whether a firewall is enabled at the OS-level on the device
+        """
+        return pulumi.get(self, "os_firewall")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordProtectionWarningTrigger")
+    def password_protection_warning_trigger(self) -> _builtins.str:
+        """
+        Indicates whether the Password Protection Warning feature is enabled
+        """
+        return pulumi.get(self, "password_protection_warning_trigger")
+
+    @_builtins.property
+    @pulumi.getter(name="realtimeUrlCheckMode")
+    def realtime_url_check_mode(self) -> _builtins.bool:
+        """
+        Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+        """
+        return pulumi.get(self, "realtime_url_check_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="safeBrowsingProtectionLevel")
+    def safe_browsing_protection_level(self) -> _builtins.str:
+        """
+        Represents the current value of the Safe Browsing protection level
+        """
+        return pulumi.get(self, "safe_browsing_protection_level")
+
+    @_builtins.property
+    @pulumi.getter(name="screenLockSecured")
+    def screen_lock_secured(self) -> _builtins.bool:
+        """
+        Indicates whether the device is password-protected
+        """
+        return pulumi.get(self, "screen_lock_secured")
+
+    @_builtins.property
+    @pulumi.getter(name="siteIsolationEnabled")
+    def site_isolation_enabled(self) -> _builtins.bool:
+        """
+        Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+        """
+        return pulumi.get(self, "site_isolation_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="browserVersion")
+    def browser_version(self) -> Optional['outputs.GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionResult']:
+        """
+        Current version of the Chrome Browser
+        """
+        return pulumi.get(self, "browser_version")
+
+    @_builtins.property
+    @pulumi.getter(name="osVersion")
+    def os_version(self) -> Optional['outputs.GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionResult']:
+        """
+        Current version of the operating system (maximum of four components in the versioning scheme)
+        """
+        return pulumi.get(self, "os_version")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionResult(dict):
+    def __init__(__self__, *,
+                 minimum: _builtins.str):
+        """
+        :param _builtins.str minimum: Minimum
+        """
+        pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> _builtins.str:
+        """
+        Minimum
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionResult(dict):
+    def __init__(__self__, *,
+                 minimum: _builtins.str):
+        """
+        :param _builtins.str minimum: Minimum
+        """
+        pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> _builtins.str:
+        """
+        Minimum
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceIosGracePeriodResult(dict):
+    def __init__(__self__, *,
+                 expiry: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str expiry: When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        :param _builtins.str type: Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        pulumi.set(__self__, "expiry", expiry)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def expiry(self) -> _builtins.str:
+        """
+        When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "expiry")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceIosOsVersionResult(dict):
+    def __init__(__self__, *,
+                 minimum: _builtins.str,
+                 dynamic_version_requirement: Optional['outputs.GetDeviceAssuranceIosOsVersionDynamicVersionRequirementResult'] = None):
+        """
+        :param _builtins.str minimum: The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+        :param 'GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs' dynamic_version_requirement: Contains the necessary properties for a dynamic OS version requirement
+        """
+        pulumi.set(__self__, "minimum", minimum)
+        if dynamic_version_requirement is not None:
+            pulumi.set(__self__, "dynamic_version_requirement", dynamic_version_requirement)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> _builtins.str:
+        """
+        The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+        """
+        return pulumi.get(self, "minimum")
+
+    @_builtins.property
+    @pulumi.getter(name="dynamicVersionRequirement")
+    def dynamic_version_requirement(self) -> Optional['outputs.GetDeviceAssuranceIosOsVersionDynamicVersionRequirementResult']:
+        """
+        Contains the necessary properties for a dynamic OS version requirement
+        """
+        return pulumi.get(self, "dynamic_version_requirement")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceIosOsVersionDynamicVersionRequirementResult(dict):
+    def __init__(__self__, *,
+                 distance_from_latest_major: _builtins.int,
+                 latest_security_patch: _builtins.bool,
+                 type: _builtins.str):
+        """
+        :param _builtins.int distance_from_latest_major: Indicates the distance from the latest major version
+        :param _builtins.bool latest_security_patch: Indicates whether the device needs to be on the latest security patch
+        :param _builtins.str type: Indicates the type of the dynamic OS version requirement
+        """
+        pulumi.set(__self__, "distance_from_latest_major", distance_from_latest_major)
+        pulumi.set(__self__, "latest_security_patch", latest_security_patch)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="distanceFromLatestMajor")
+    def distance_from_latest_major(self) -> _builtins.int:
+        """
+        Indicates the distance from the latest major version
+        """
+        return pulumi.get(self, "distance_from_latest_major")
+
+    @_builtins.property
+    @pulumi.getter(name="latestSecurityPatch")
+    def latest_security_patch(self) -> _builtins.bool:
+        """
+        Indicates whether the device needs to be on the latest security patch
+        """
+        return pulumi.get(self, "latest_security_patch")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Indicates the type of the dynamic OS version requirement
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceIosScreenLockTypeResult(dict):
+    def __init__(__self__, *,
+                 includes: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] includes: Include
+        """
+        pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Sequence[_builtins.str]:
+        """
+        Include
+        """
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceIosThirdPartySignalProvidersResult(dict):
+    def __init__(__self__, *,
+                 device_posture_id_p: Optional['outputs.GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPResult'] = None):
+        """
+        :param 'GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs' device_posture_id_p: Device Posture IdP provider
+        """
+        if device_posture_id_p is not None:
+            pulumi.set(__self__, "device_posture_id_p", device_posture_id_p)
+
+    @_builtins.property
+    @pulumi.getter(name="devicePostureIdP")
+    def device_posture_id_p(self) -> Optional['outputs.GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPResult']:
+        """
+        Device Posture IdP provider
+        """
+        return pulumi.get(self, "device_posture_id_p")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPResult(dict):
+    def __init__(__self__, *,
+                 compliant: _builtins.bool,
+                 managed: _builtins.bool):
+        """
+        :param _builtins.bool compliant: Indicates whether the device is compliant according to the custom IDP
+        :param _builtins.bool managed: Indicates whether the device is managed according to the custom IDP
+        """
+        pulumi.set(__self__, "compliant", compliant)
+        pulumi.set(__self__, "managed", managed)
+
+    @_builtins.property
+    @pulumi.getter
+    def compliant(self) -> _builtins.bool:
+        """
+        Indicates whether the device is compliant according to the custom IDP
+        """
+        return pulumi.get(self, "compliant")
+
+    @_builtins.property
+    @pulumi.getter
+    def managed(self) -> _builtins.bool:
+        """
+        Indicates whether the device is managed according to the custom IDP
+        """
+        return pulumi.get(self, "managed")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceMacosDiskEncryptionTypeResult(dict):
+    def __init__(__self__, *,
+                 includes: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] includes: Include
+        """
+        pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Sequence[_builtins.str]:
+        """
+        Include
+        """
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceMacosGracePeriodResult(dict):
+    def __init__(__self__, *,
+                 expiry: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str expiry: When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        :param _builtins.str type: Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        pulumi.set(__self__, "expiry", expiry)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def expiry(self) -> _builtins.str:
+        """
+        When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "expiry")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceMacosOsVersionResult(dict):
+    def __init__(__self__, *,
+                 minimum: _builtins.str,
+                 dynamic_version_requirement: Optional['outputs.GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementResult'] = None):
+        """
+        :param _builtins.str minimum: The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+        :param 'GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs' dynamic_version_requirement: Contains the necessary properties for a dynamic OS version requirement
+        """
+        pulumi.set(__self__, "minimum", minimum)
+        if dynamic_version_requirement is not None:
+            pulumi.set(__self__, "dynamic_version_requirement", dynamic_version_requirement)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> _builtins.str:
+        """
+        The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+        """
+        return pulumi.get(self, "minimum")
+
+    @_builtins.property
+    @pulumi.getter(name="dynamicVersionRequirement")
+    def dynamic_version_requirement(self) -> Optional['outputs.GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementResult']:
+        """
+        Contains the necessary properties for a dynamic OS version requirement
+        """
+        return pulumi.get(self, "dynamic_version_requirement")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementResult(dict):
+    def __init__(__self__, *,
+                 distance_from_latest_major: _builtins.int,
+                 latest_security_patch: _builtins.bool,
+                 type: _builtins.str):
+        """
+        :param _builtins.int distance_from_latest_major: Indicates the distance from the latest major version
+        :param _builtins.bool latest_security_patch: Indicates whether the device needs to be on the latest security patch
+        :param _builtins.str type: Indicates the type of the dynamic OS version requirement
+        """
+        pulumi.set(__self__, "distance_from_latest_major", distance_from_latest_major)
+        pulumi.set(__self__, "latest_security_patch", latest_security_patch)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="distanceFromLatestMajor")
+    def distance_from_latest_major(self) -> _builtins.int:
+        """
+        Indicates the distance from the latest major version
+        """
+        return pulumi.get(self, "distance_from_latest_major")
+
+    @_builtins.property
+    @pulumi.getter(name="latestSecurityPatch")
+    def latest_security_patch(self) -> _builtins.bool:
+        """
+        Indicates whether the device needs to be on the latest security patch
+        """
+        return pulumi.get(self, "latest_security_patch")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Indicates the type of the dynamic OS version requirement
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceMacosScreenLockTypeResult(dict):
+    def __init__(__self__, *,
+                 includes: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] includes: Include
+        """
+        pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Sequence[_builtins.str]:
+        """
+        Include
+        """
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceMacosThirdPartySignalProvidersResult(dict):
+    def __init__(__self__, *,
+                 device_posture_id_p: Optional['outputs.GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPResult'] = None,
+                 dtc: Optional['outputs.GetDeviceAssuranceMacosThirdPartySignalProvidersDtcResult'] = None):
+        """
+        :param 'GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs' device_posture_id_p: Device Posture IdP provider
+        :param 'GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs' dtc: Google Chrome Device Trust Connector provider
+        """
+        if device_posture_id_p is not None:
+            pulumi.set(__self__, "device_posture_id_p", device_posture_id_p)
+        if dtc is not None:
+            pulumi.set(__self__, "dtc", dtc)
+
+    @_builtins.property
+    @pulumi.getter(name="devicePostureIdP")
+    def device_posture_id_p(self) -> Optional['outputs.GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPResult']:
+        """
+        Device Posture IdP provider
+        """
+        return pulumi.get(self, "device_posture_id_p")
+
+    @_builtins.property
+    @pulumi.getter
+    def dtc(self) -> Optional['outputs.GetDeviceAssuranceMacosThirdPartySignalProvidersDtcResult']:
+        """
+        Google Chrome Device Trust Connector provider
+        """
+        return pulumi.get(self, "dtc")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPResult(dict):
+    def __init__(__self__, *,
+                 compliant: _builtins.bool,
+                 managed: _builtins.bool):
+        """
+        :param _builtins.bool compliant: Indicates whether the device is compliant according to the custom IDP
+        :param _builtins.bool managed: Indicates whether the device is managed according to the custom IDP
+        """
+        pulumi.set(__self__, "compliant", compliant)
+        pulumi.set(__self__, "managed", managed)
+
+    @_builtins.property
+    @pulumi.getter
+    def compliant(self) -> _builtins.bool:
+        """
+        Indicates whether the device is compliant according to the custom IDP
+        """
+        return pulumi.get(self, "compliant")
+
+    @_builtins.property
+    @pulumi.getter
+    def managed(self) -> _builtins.bool:
+        """
+        Indicates whether the device is managed according to the custom IDP
+        """
+        return pulumi.get(self, "managed")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceMacosThirdPartySignalProvidersDtcResult(dict):
+    def __init__(__self__, *,
+                 built_in_dns_client_enabled: _builtins.bool,
+                 chrome_remote_desktop_app_blocked: _builtins.bool,
+                 device_enrollment_domain: _builtins.str,
+                 disk_encrypted: _builtins.bool,
+                 key_trust_level: _builtins.str,
+                 os_firewall: _builtins.bool,
+                 password_protection_warning_trigger: _builtins.str,
+                 realtime_url_check_mode: _builtins.bool,
+                 safe_browsing_protection_level: _builtins.str,
+                 screen_lock_secured: _builtins.bool,
+                 site_isolation_enabled: _builtins.bool,
+                 browser_version: Optional['outputs.GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionResult'] = None,
+                 os_version: Optional['outputs.GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionResult'] = None):
+        """
+        :param _builtins.bool built_in_dns_client_enabled: Indicates if a software stack is used to communicate with the DNS server
+        :param _builtins.bool chrome_remote_desktop_app_blocked: Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+        :param _builtins.str device_enrollment_domain: Enrollment domain of the customer that is currently managing the device
+        :param _builtins.bool disk_encrypted: Indicates whether the main disk is encrypted
+        :param _builtins.str key_trust_level: Represents the attestation strength used by the Chrome Verified Access API
+        :param _builtins.bool os_firewall: Indicates whether a firewall is enabled at the OS-level on the device
+        :param _builtins.str password_protection_warning_trigger: Indicates whether the Password Protection Warning feature is enabled
+        :param _builtins.bool realtime_url_check_mode: Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+        :param _builtins.str safe_browsing_protection_level: Represents the current value of the Safe Browsing protection level
+        :param _builtins.bool screen_lock_secured: Indicates whether the device is password-protected
+        :param _builtins.bool site_isolation_enabled: Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+        :param 'GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs' browser_version: Current version of the Chrome Browser
+        :param 'GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs' os_version: Current version of the operating system (maximum of three components in the versioning scheme)
+        """
+        pulumi.set(__self__, "built_in_dns_client_enabled", built_in_dns_client_enabled)
+        pulumi.set(__self__, "chrome_remote_desktop_app_blocked", chrome_remote_desktop_app_blocked)
+        pulumi.set(__self__, "device_enrollment_domain", device_enrollment_domain)
+        pulumi.set(__self__, "disk_encrypted", disk_encrypted)
+        pulumi.set(__self__, "key_trust_level", key_trust_level)
+        pulumi.set(__self__, "os_firewall", os_firewall)
+        pulumi.set(__self__, "password_protection_warning_trigger", password_protection_warning_trigger)
+        pulumi.set(__self__, "realtime_url_check_mode", realtime_url_check_mode)
+        pulumi.set(__self__, "safe_browsing_protection_level", safe_browsing_protection_level)
+        pulumi.set(__self__, "screen_lock_secured", screen_lock_secured)
+        pulumi.set(__self__, "site_isolation_enabled", site_isolation_enabled)
+        if browser_version is not None:
+            pulumi.set(__self__, "browser_version", browser_version)
+        if os_version is not None:
+            pulumi.set(__self__, "os_version", os_version)
+
+    @_builtins.property
+    @pulumi.getter(name="builtInDnsClientEnabled")
+    def built_in_dns_client_enabled(self) -> _builtins.bool:
+        """
+        Indicates if a software stack is used to communicate with the DNS server
+        """
+        return pulumi.get(self, "built_in_dns_client_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="chromeRemoteDesktopAppBlocked")
+    def chrome_remote_desktop_app_blocked(self) -> _builtins.bool:
+        """
+        Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+        """
+        return pulumi.get(self, "chrome_remote_desktop_app_blocked")
+
+    @_builtins.property
+    @pulumi.getter(name="deviceEnrollmentDomain")
+    def device_enrollment_domain(self) -> _builtins.str:
+        """
+        Enrollment domain of the customer that is currently managing the device
+        """
+        return pulumi.get(self, "device_enrollment_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="diskEncrypted")
+    def disk_encrypted(self) -> _builtins.bool:
+        """
+        Indicates whether the main disk is encrypted
+        """
+        return pulumi.get(self, "disk_encrypted")
+
+    @_builtins.property
+    @pulumi.getter(name="keyTrustLevel")
+    def key_trust_level(self) -> _builtins.str:
+        """
+        Represents the attestation strength used by the Chrome Verified Access API
+        """
+        return pulumi.get(self, "key_trust_level")
+
+    @_builtins.property
+    @pulumi.getter(name="osFirewall")
+    def os_firewall(self) -> _builtins.bool:
+        """
+        Indicates whether a firewall is enabled at the OS-level on the device
+        """
+        return pulumi.get(self, "os_firewall")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordProtectionWarningTrigger")
+    def password_protection_warning_trigger(self) -> _builtins.str:
+        """
+        Indicates whether the Password Protection Warning feature is enabled
+        """
+        return pulumi.get(self, "password_protection_warning_trigger")
+
+    @_builtins.property
+    @pulumi.getter(name="realtimeUrlCheckMode")
+    def realtime_url_check_mode(self) -> _builtins.bool:
+        """
+        Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+        """
+        return pulumi.get(self, "realtime_url_check_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="safeBrowsingProtectionLevel")
+    def safe_browsing_protection_level(self) -> _builtins.str:
+        """
+        Represents the current value of the Safe Browsing protection level
+        """
+        return pulumi.get(self, "safe_browsing_protection_level")
+
+    @_builtins.property
+    @pulumi.getter(name="screenLockSecured")
+    def screen_lock_secured(self) -> _builtins.bool:
+        """
+        Indicates whether the device is password-protected
+        """
+        return pulumi.get(self, "screen_lock_secured")
+
+    @_builtins.property
+    @pulumi.getter(name="siteIsolationEnabled")
+    def site_isolation_enabled(self) -> _builtins.bool:
+        """
+        Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+        """
+        return pulumi.get(self, "site_isolation_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="browserVersion")
+    def browser_version(self) -> Optional['outputs.GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionResult']:
+        """
+        Current version of the Chrome Browser
+        """
+        return pulumi.get(self, "browser_version")
+
+    @_builtins.property
+    @pulumi.getter(name="osVersion")
+    def os_version(self) -> Optional['outputs.GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionResult']:
+        """
+        Current version of the operating system (maximum of three components in the versioning scheme)
+        """
+        return pulumi.get(self, "os_version")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionResult(dict):
+    def __init__(__self__, *,
+                 minimum: _builtins.str):
+        """
+        :param _builtins.str minimum: Minimum
+        """
+        pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> _builtins.str:
+        """
+        Minimum
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionResult(dict):
+    def __init__(__self__, *,
+                 minimum: _builtins.str):
+        """
+        :param _builtins.str minimum: Minimum
+        """
+        pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> _builtins.str:
+        """
+        Minimum
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceWindowsDiskEncryptionTypeResult(dict):
+    def __init__(__self__, *,
+                 includes: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] includes: Include
+        """
+        pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Sequence[_builtins.str]:
+        """
+        Include
+        """
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceWindowsGracePeriodResult(dict):
+    def __init__(__self__, *,
+                 expiry: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str expiry: When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        :param _builtins.str type: Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        pulumi.set(__self__, "expiry", expiry)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def expiry(self) -> _builtins.str:
+        """
+        When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "expiry")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceWindowsOsVersionResult(dict):
+    def __init__(__self__, *,
+                 minimum: _builtins.str):
+        """
+        :param _builtins.str minimum: Minimum
+        """
+        pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> _builtins.str:
+        """
+        Minimum
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceWindowsScreenLockTypeResult(dict):
+    def __init__(__self__, *,
+                 includes: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] includes: Include
+        """
+        pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Sequence[_builtins.str]:
+        """
+        Include
+        """
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceWindowsThirdPartySignalProvidersResult(dict):
+    def __init__(__self__, *,
+                 device_posture_id_p: Optional['outputs.GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPResult'] = None,
+                 dtc: Optional['outputs.GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcResult'] = None):
+        """
+        :param 'GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs' device_posture_id_p: Device Posture IdP provider
+        :param 'GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs' dtc: Google Chrome Device Trust Connector provider
+        """
+        if device_posture_id_p is not None:
+            pulumi.set(__self__, "device_posture_id_p", device_posture_id_p)
+        if dtc is not None:
+            pulumi.set(__self__, "dtc", dtc)
+
+    @_builtins.property
+    @pulumi.getter(name="devicePostureIdP")
+    def device_posture_id_p(self) -> Optional['outputs.GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPResult']:
+        """
+        Device Posture IdP provider
+        """
+        return pulumi.get(self, "device_posture_id_p")
+
+    @_builtins.property
+    @pulumi.getter
+    def dtc(self) -> Optional['outputs.GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcResult']:
+        """
+        Google Chrome Device Trust Connector provider
+        """
+        return pulumi.get(self, "dtc")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPResult(dict):
+    def __init__(__self__, *,
+                 compliant: _builtins.bool,
+                 managed: _builtins.bool):
+        """
+        :param _builtins.bool compliant: Indicates whether the device is compliant according to the custom IDP
+        :param _builtins.bool managed: Indicates whether the device is managed according to the custom IDP
+        """
+        pulumi.set(__self__, "compliant", compliant)
+        pulumi.set(__self__, "managed", managed)
+
+    @_builtins.property
+    @pulumi.getter
+    def compliant(self) -> _builtins.bool:
+        """
+        Indicates whether the device is compliant according to the custom IDP
+        """
+        return pulumi.get(self, "compliant")
+
+    @_builtins.property
+    @pulumi.getter
+    def managed(self) -> _builtins.bool:
+        """
+        Indicates whether the device is managed according to the custom IDP
+        """
+        return pulumi.get(self, "managed")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcResult(dict):
+    def __init__(__self__, *,
+                 antivirus_enabled: _builtins.bool,
+                 built_in_dns_client_enabled: _builtins.bool,
+                 chrome_remote_desktop_app_blocked: _builtins.bool,
+                 crowd_strike_agent_id: _builtins.str,
+                 crowd_strike_customer_id: _builtins.str,
+                 device_enrollment_domain: _builtins.str,
+                 disk_encrypted: _builtins.bool,
+                 key_trust_level: _builtins.str,
+                 os_firewall: _builtins.bool,
+                 password_protection_warning_trigger: _builtins.str,
+                 realtime_url_check_mode: _builtins.bool,
+                 safe_browsing_protection_level: _builtins.str,
+                 screen_lock_secured: _builtins.bool,
+                 secure_boot_enabled: _builtins.bool,
+                 site_isolation_enabled: _builtins.bool,
+                 third_party_blocking_enabled: _builtins.bool,
+                 windows_machine_domain: _builtins.str,
+                 windows_user_domain: _builtins.str,
+                 browser_version: Optional['outputs.GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionResult'] = None,
+                 os_version: Optional['outputs.GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionResult'] = None):
+        """
+        :param _builtins.bool antivirus_enabled: Indicates whether antivirus software is enabled
+        :param _builtins.bool built_in_dns_client_enabled: Indicates if a software stack is used to communicate with the DNS server
+        :param _builtins.bool chrome_remote_desktop_app_blocked: Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+        :param _builtins.str crowd_strike_agent_id: Agent ID of an installed CrowdStrike agent
+        :param _builtins.str crowd_strike_customer_id: Customer ID of an installed CrowdStrike agent
+        :param _builtins.str device_enrollment_domain: Enrollment domain of the customer that is currently managing the device
+        :param _builtins.bool disk_encrypted: Indicates whether the main disk is encrypted
+        :param _builtins.str key_trust_level: Represents the attestation strength used by the Chrome Verified Access API
+        :param _builtins.bool os_firewall: Indicates whether a firewall is enabled at the OS-level on the device
+        :param _builtins.str password_protection_warning_trigger: Indicates whether the Password Protection Warning feature is enabled
+        :param _builtins.bool realtime_url_check_mode: Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+        :param _builtins.str safe_browsing_protection_level: Represents the current value of the Safe Browsing protection level
+        :param _builtins.bool screen_lock_secured: Indicates whether the device is password-protected
+        :param _builtins.bool secure_boot_enabled: Indicates whether the device's startup software has its Secure Boot feature enabled
+        :param _builtins.bool site_isolation_enabled: Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+        :param _builtins.bool third_party_blocking_enabled: Indicates whether Chrome is blocking third-party software injection
+        :param _builtins.str windows_machine_domain: Windows domain that the current machine has joined
+        :param _builtins.str windows_user_domain: Windows domain for the current OS user
+        :param 'GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs' browser_version: Current version of the Chrome Browser
+        :param 'GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs' os_version: Current version of the operating system (maximum of four components in the versioning scheme)
+        """
+        pulumi.set(__self__, "antivirus_enabled", antivirus_enabled)
+        pulumi.set(__self__, "built_in_dns_client_enabled", built_in_dns_client_enabled)
+        pulumi.set(__self__, "chrome_remote_desktop_app_blocked", chrome_remote_desktop_app_blocked)
+        pulumi.set(__self__, "crowd_strike_agent_id", crowd_strike_agent_id)
+        pulumi.set(__self__, "crowd_strike_customer_id", crowd_strike_customer_id)
+        pulumi.set(__self__, "device_enrollment_domain", device_enrollment_domain)
+        pulumi.set(__self__, "disk_encrypted", disk_encrypted)
+        pulumi.set(__self__, "key_trust_level", key_trust_level)
+        pulumi.set(__self__, "os_firewall", os_firewall)
+        pulumi.set(__self__, "password_protection_warning_trigger", password_protection_warning_trigger)
+        pulumi.set(__self__, "realtime_url_check_mode", realtime_url_check_mode)
+        pulumi.set(__self__, "safe_browsing_protection_level", safe_browsing_protection_level)
+        pulumi.set(__self__, "screen_lock_secured", screen_lock_secured)
+        pulumi.set(__self__, "secure_boot_enabled", secure_boot_enabled)
+        pulumi.set(__self__, "site_isolation_enabled", site_isolation_enabled)
+        pulumi.set(__self__, "third_party_blocking_enabled", third_party_blocking_enabled)
+        pulumi.set(__self__, "windows_machine_domain", windows_machine_domain)
+        pulumi.set(__self__, "windows_user_domain", windows_user_domain)
+        if browser_version is not None:
+            pulumi.set(__self__, "browser_version", browser_version)
+        if os_version is not None:
+            pulumi.set(__self__, "os_version", os_version)
+
+    @_builtins.property
+    @pulumi.getter(name="antivirusEnabled")
+    def antivirus_enabled(self) -> _builtins.bool:
+        """
+        Indicates whether antivirus software is enabled
+        """
+        return pulumi.get(self, "antivirus_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="builtInDnsClientEnabled")
+    def built_in_dns_client_enabled(self) -> _builtins.bool:
+        """
+        Indicates if a software stack is used to communicate with the DNS server
+        """
+        return pulumi.get(self, "built_in_dns_client_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="chromeRemoteDesktopAppBlocked")
+    def chrome_remote_desktop_app_blocked(self) -> _builtins.bool:
+        """
+        Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+        """
+        return pulumi.get(self, "chrome_remote_desktop_app_blocked")
+
+    @_builtins.property
+    @pulumi.getter(name="crowdStrikeAgentId")
+    def crowd_strike_agent_id(self) -> _builtins.str:
+        """
+        Agent ID of an installed CrowdStrike agent
+        """
+        return pulumi.get(self, "crowd_strike_agent_id")
+
+    @_builtins.property
+    @pulumi.getter(name="crowdStrikeCustomerId")
+    def crowd_strike_customer_id(self) -> _builtins.str:
+        """
+        Customer ID of an installed CrowdStrike agent
+        """
+        return pulumi.get(self, "crowd_strike_customer_id")
+
+    @_builtins.property
+    @pulumi.getter(name="deviceEnrollmentDomain")
+    def device_enrollment_domain(self) -> _builtins.str:
+        """
+        Enrollment domain of the customer that is currently managing the device
+        """
+        return pulumi.get(self, "device_enrollment_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="diskEncrypted")
+    def disk_encrypted(self) -> _builtins.bool:
+        """
+        Indicates whether the main disk is encrypted
+        """
+        return pulumi.get(self, "disk_encrypted")
+
+    @_builtins.property
+    @pulumi.getter(name="keyTrustLevel")
+    def key_trust_level(self) -> _builtins.str:
+        """
+        Represents the attestation strength used by the Chrome Verified Access API
+        """
+        return pulumi.get(self, "key_trust_level")
+
+    @_builtins.property
+    @pulumi.getter(name="osFirewall")
+    def os_firewall(self) -> _builtins.bool:
+        """
+        Indicates whether a firewall is enabled at the OS-level on the device
+        """
+        return pulumi.get(self, "os_firewall")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordProtectionWarningTrigger")
+    def password_protection_warning_trigger(self) -> _builtins.str:
+        """
+        Indicates whether the Password Protection Warning feature is enabled
+        """
+        return pulumi.get(self, "password_protection_warning_trigger")
+
+    @_builtins.property
+    @pulumi.getter(name="realtimeUrlCheckMode")
+    def realtime_url_check_mode(self) -> _builtins.bool:
+        """
+        Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+        """
+        return pulumi.get(self, "realtime_url_check_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="safeBrowsingProtectionLevel")
+    def safe_browsing_protection_level(self) -> _builtins.str:
+        """
+        Represents the current value of the Safe Browsing protection level
+        """
+        return pulumi.get(self, "safe_browsing_protection_level")
+
+    @_builtins.property
+    @pulumi.getter(name="screenLockSecured")
+    def screen_lock_secured(self) -> _builtins.bool:
+        """
+        Indicates whether the device is password-protected
+        """
+        return pulumi.get(self, "screen_lock_secured")
+
+    @_builtins.property
+    @pulumi.getter(name="secureBootEnabled")
+    def secure_boot_enabled(self) -> _builtins.bool:
+        """
+        Indicates whether the device's startup software has its Secure Boot feature enabled
+        """
+        return pulumi.get(self, "secure_boot_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="siteIsolationEnabled")
+    def site_isolation_enabled(self) -> _builtins.bool:
+        """
+        Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+        """
+        return pulumi.get(self, "site_isolation_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="thirdPartyBlockingEnabled")
+    def third_party_blocking_enabled(self) -> _builtins.bool:
+        """
+        Indicates whether Chrome is blocking third-party software injection
+        """
+        return pulumi.get(self, "third_party_blocking_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="windowsMachineDomain")
+    def windows_machine_domain(self) -> _builtins.str:
+        """
+        Windows domain that the current machine has joined
+        """
+        return pulumi.get(self, "windows_machine_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="windowsUserDomain")
+    def windows_user_domain(self) -> _builtins.str:
+        """
+        Windows domain for the current OS user
+        """
+        return pulumi.get(self, "windows_user_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="browserVersion")
+    def browser_version(self) -> Optional['outputs.GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionResult']:
+        """
+        Current version of the Chrome Browser
+        """
+        return pulumi.get(self, "browser_version")
+
+    @_builtins.property
+    @pulumi.getter(name="osVersion")
+    def os_version(self) -> Optional['outputs.GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionResult']:
+        """
+        Current version of the operating system (maximum of four components in the versioning scheme)
+        """
+        return pulumi.get(self, "os_version")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionResult(dict):
+    def __init__(__self__, *,
+                 minimum: _builtins.str):
+        """
+        :param _builtins.str minimum: Minimum
+        """
+        pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> _builtins.str:
+        """
+        Minimum
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionResult(dict):
+    def __init__(__self__, *,
+                 minimum: _builtins.str):
+        """
+        :param _builtins.str minimum: Minimum
+        """
+        pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> _builtins.str:
+        """
+        Minimum
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class GetDeviceAssurancesItemResult(dict):
+    def __init__(__self__, *,
+                 created_by: _builtins.str,
+                 created_date: _builtins.str,
+                 disk_encryption_type: 'outputs.GetDeviceAssurancesItemDiskEncryptionTypeResult',
+                 display_remediation_mode: _builtins.str,
+                 grace_period: 'outputs.GetDeviceAssurancesItemGracePeriodResult',
+                 id: _builtins.str,
+                 jailbreak: _builtins.bool,
+                 last_update: _builtins.str,
+                 last_updated_by: _builtins.str,
+                 name: _builtins.str,
+                 os_version: 'outputs.GetDeviceAssurancesItemOsVersionResult',
+                 os_version_constraints: Sequence['outputs.GetDeviceAssurancesItemOsVersionConstraintResult'],
+                 platform: _builtins.str,
+                 screen_lock_type: 'outputs.GetDeviceAssurancesItemScreenLockTypeResult',
+                 secure_hardware_present: _builtins.bool,
+                 third_party_signal_providers: 'outputs.GetDeviceAssurancesItemThirdPartySignalProvidersResult'):
+        """
+        :param _builtins.str created_by: ID of the user who created the policy.
+        :param _builtins.str created_date: When the policy was created.
+        :param 'GetDeviceAssurancesItemDiskEncryptionTypeArgs' disk_encryption_type: List of disk encryption type, can be `FULL`, `USER`
+        :param _builtins.str display_remediation_mode: Whether users denied access because of device noncompliance see remediation instructions: `SHOW` or `HIDE`.
+        :param 'GetDeviceAssurancesItemGracePeriodArgs' grace_period: Represents the Grace Period configuration for the device assurance policy
+        :param _builtins.str id: Unique identifier of the policy.
+        :param _builtins.bool jailbreak: Whether the policy allows jailbroken or rooted devices. Only set for Android and iOS policies.
+        :param _builtins.str last_update: When the policy was last updated.
+        :param _builtins.str last_updated_by: ID of the user who last updated the policy.
+        :param _builtins.str name: Display name of the policy.
+        :param 'GetDeviceAssurancesItemOsVersionArgs' os_version: Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+        :param Sequence['GetDeviceAssurancesItemOsVersionConstraintArgs'] os_version_constraints: Operating system version requirements per major version. Only set for Windows policies.
+        :param _builtins.str platform: Platform of the policy: `ANDROID`, `CHROMEOS`, `IOS`, `MACOS` or `WINDOWS`.
+        :param 'GetDeviceAssurancesItemScreenLockTypeArgs' screen_lock_type: List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+        :param _builtins.bool secure_hardware_present: Whether the policy requires secure hardware. Only set for Android, macOS and Windows policies.
+        :param 'GetDeviceAssurancesItemThirdPartySignalProvidersArgs' third_party_signal_providers: Settings for third-party signal providers (based on the `ANDROID` platform)
+        """
+        pulumi.set(__self__, "created_by", created_by)
+        pulumi.set(__self__, "created_date", created_date)
+        pulumi.set(__self__, "disk_encryption_type", disk_encryption_type)
+        pulumi.set(__self__, "display_remediation_mode", display_remediation_mode)
+        pulumi.set(__self__, "grace_period", grace_period)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "jailbreak", jailbreak)
+        pulumi.set(__self__, "last_update", last_update)
+        pulumi.set(__self__, "last_updated_by", last_updated_by)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "os_version", os_version)
+        pulumi.set(__self__, "os_version_constraints", os_version_constraints)
+        pulumi.set(__self__, "platform", platform)
+        pulumi.set(__self__, "screen_lock_type", screen_lock_type)
+        pulumi.set(__self__, "secure_hardware_present", secure_hardware_present)
+        pulumi.set(__self__, "third_party_signal_providers", third_party_signal_providers)
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> _builtins.str:
+        """
+        ID of the user who created the policy.
+        """
+        return pulumi.get(self, "created_by")
+
+    @_builtins.property
+    @pulumi.getter(name="createdDate")
+    def created_date(self) -> _builtins.str:
+        """
+        When the policy was created.
+        """
+        return pulumi.get(self, "created_date")
+
+    @_builtins.property
+    @pulumi.getter(name="diskEncryptionType")
+    def disk_encryption_type(self) -> 'outputs.GetDeviceAssurancesItemDiskEncryptionTypeResult':
+        """
+        List of disk encryption type, can be `FULL`, `USER`
+        """
+        return pulumi.get(self, "disk_encryption_type")
+
+    @_builtins.property
+    @pulumi.getter(name="displayRemediationMode")
+    def display_remediation_mode(self) -> _builtins.str:
+        """
+        Whether users denied access because of device noncompliance see remediation instructions: `SHOW` or `HIDE`.
+        """
+        return pulumi.get(self, "display_remediation_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="gracePeriod")
+    def grace_period(self) -> 'outputs.GetDeviceAssurancesItemGracePeriodResult':
+        """
+        Represents the Grace Period configuration for the device assurance policy
+        """
+        return pulumi.get(self, "grace_period")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Unique identifier of the policy.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def jailbreak(self) -> _builtins.bool:
+        """
+        Whether the policy allows jailbroken or rooted devices. Only set for Android and iOS policies.
+        """
+        return pulumi.get(self, "jailbreak")
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdate")
+    def last_update(self) -> _builtins.str:
+        """
+        When the policy was last updated.
+        """
+        return pulumi.get(self, "last_update")
+
+    @_builtins.property
+    @pulumi.getter(name="lastUpdatedBy")
+    def last_updated_by(self) -> _builtins.str:
+        """
+        ID of the user who last updated the policy.
+        """
+        return pulumi.get(self, "last_updated_by")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Display name of the policy.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="osVersion")
+    def os_version(self) -> 'outputs.GetDeviceAssurancesItemOsVersionResult':
+        """
+        Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+        """
+        return pulumi.get(self, "os_version")
+
+    @_builtins.property
+    @pulumi.getter(name="osVersionConstraints")
+    def os_version_constraints(self) -> Sequence['outputs.GetDeviceAssurancesItemOsVersionConstraintResult']:
+        """
+        Operating system version requirements per major version. Only set for Windows policies.
+        """
+        return pulumi.get(self, "os_version_constraints")
+
+    @_builtins.property
+    @pulumi.getter
+    def platform(self) -> _builtins.str:
+        """
+        Platform of the policy: `ANDROID`, `CHROMEOS`, `IOS`, `MACOS` or `WINDOWS`.
+        """
+        return pulumi.get(self, "platform")
+
+    @_builtins.property
+    @pulumi.getter(name="screenLockType")
+    def screen_lock_type(self) -> 'outputs.GetDeviceAssurancesItemScreenLockTypeResult':
+        """
+        List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+        """
+        return pulumi.get(self, "screen_lock_type")
+
+    @_builtins.property
+    @pulumi.getter(name="secureHardwarePresent")
+    def secure_hardware_present(self) -> _builtins.bool:
+        """
+        Whether the policy requires secure hardware. Only set for Android, macOS and Windows policies.
+        """
+        return pulumi.get(self, "secure_hardware_present")
+
+    @_builtins.property
+    @pulumi.getter(name="thirdPartySignalProviders")
+    def third_party_signal_providers(self) -> 'outputs.GetDeviceAssurancesItemThirdPartySignalProvidersResult':
+        """
+        Settings for third-party signal providers (based on the `ANDROID` platform)
+        """
+        return pulumi.get(self, "third_party_signal_providers")
+
+
+@pulumi.output_type
+class GetDeviceAssurancesItemDiskEncryptionTypeResult(dict):
+    def __init__(__self__, *,
+                 includes: Sequence[_builtins.str]):
+        pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class GetDeviceAssurancesItemGracePeriodResult(dict):
+    def __init__(__self__, *,
+                 type: _builtins.str):
+        """
+        :param _builtins.str type: Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+        """
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetDeviceAssurancesItemOsVersionResult(dict):
+    def __init__(__self__, *,
+                 dynamic_version_requirement: 'outputs.GetDeviceAssurancesItemOsVersionDynamicVersionRequirementResult',
+                 minimum: _builtins.str):
+        """
+        :param 'GetDeviceAssurancesItemOsVersionDynamicVersionRequirementArgs' dynamic_version_requirement: Dynamic OS version requirement, relative to the latest release. Not set for Windows policies.
+        :param _builtins.str minimum: Minimum operating system version.
+        """
+        pulumi.set(__self__, "dynamic_version_requirement", dynamic_version_requirement)
+        pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter(name="dynamicVersionRequirement")
+    def dynamic_version_requirement(self) -> 'outputs.GetDeviceAssurancesItemOsVersionDynamicVersionRequirementResult':
+        """
+        Dynamic OS version requirement, relative to the latest release. Not set for Windows policies.
+        """
+        return pulumi.get(self, "dynamic_version_requirement")
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> _builtins.str:
+        """
+        Minimum operating system version.
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class GetDeviceAssurancesItemOsVersionConstraintResult(dict):
+    def __init__(__self__, *,
+                 dynamic_version_requirement: 'outputs.GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementResult',
+                 major_version_constraint: _builtins.str,
+                 minimum: _builtins.str):
+        """
+        :param 'GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementArgs' dynamic_version_requirement: Dynamic OS version requirement for this major version.
+        :param _builtins.str major_version_constraint: The Windows major version the constraint applies to, for example `WINDOWS_11`.
+        :param _builtins.str minimum: Minimum operating system version for this major version.
+        """
+        pulumi.set(__self__, "dynamic_version_requirement", dynamic_version_requirement)
+        pulumi.set(__self__, "major_version_constraint", major_version_constraint)
+        pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter(name="dynamicVersionRequirement")
+    def dynamic_version_requirement(self) -> 'outputs.GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementResult':
+        """
+        Dynamic OS version requirement for this major version.
+        """
+        return pulumi.get(self, "dynamic_version_requirement")
+
+    @_builtins.property
+    @pulumi.getter(name="majorVersionConstraint")
+    def major_version_constraint(self) -> _builtins.str:
+        """
+        The Windows major version the constraint applies to, for example `WINDOWS_11`.
+        """
+        return pulumi.get(self, "major_version_constraint")
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> _builtins.str:
+        """
+        Minimum operating system version for this major version.
+        """
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementResult(dict):
+    def __init__(__self__, *,
+                 distance_from_latest_major: _builtins.int,
+                 latest_security_patch: _builtins.bool,
+                 type: _builtins.str):
+        """
+        :param _builtins.int distance_from_latest_major: Number of major versions behind the latest release that is still allowed.
+        :param _builtins.bool latest_security_patch: Whether the latest security patch is required.
+        :param _builtins.str type: Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+        """
+        pulumi.set(__self__, "distance_from_latest_major", distance_from_latest_major)
+        pulumi.set(__self__, "latest_security_patch", latest_security_patch)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="distanceFromLatestMajor")
+    def distance_from_latest_major(self) -> _builtins.int:
+        """
+        Number of major versions behind the latest release that is still allowed.
+        """
+        return pulumi.get(self, "distance_from_latest_major")
+
+    @_builtins.property
+    @pulumi.getter(name="latestSecurityPatch")
+    def latest_security_patch(self) -> _builtins.bool:
+        """
+        Whether the latest security patch is required.
+        """
+        return pulumi.get(self, "latest_security_patch")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetDeviceAssurancesItemOsVersionDynamicVersionRequirementResult(dict):
+    def __init__(__self__, *,
+                 distance_from_latest_major: _builtins.int,
+                 latest_security_patch: _builtins.bool,
+                 type: _builtins.str):
+        """
+        :param _builtins.int distance_from_latest_major: Number of major versions behind the latest release that is still allowed.
+        :param _builtins.bool latest_security_patch: Whether the latest security patch is required.
+        :param _builtins.str type: Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+        """
+        pulumi.set(__self__, "distance_from_latest_major", distance_from_latest_major)
+        pulumi.set(__self__, "latest_security_patch", latest_security_patch)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="distanceFromLatestMajor")
+    def distance_from_latest_major(self) -> _builtins.int:
+        """
+        Number of major versions behind the latest release that is still allowed.
+        """
+        return pulumi.get(self, "distance_from_latest_major")
+
+    @_builtins.property
+    @pulumi.getter(name="latestSecurityPatch")
+    def latest_security_patch(self) -> _builtins.bool:
+        """
+        Whether the latest security patch is required.
+        """
+        return pulumi.get(self, "latest_security_patch")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetDeviceAssurancesItemScreenLockTypeResult(dict):
+    def __init__(__self__, *,
+                 includes: Sequence[_builtins.str]):
+        pulumi.set(__self__, "includes", includes)
+
+    @_builtins.property
+    @pulumi.getter
+    def includes(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "includes")
+
+
+@pulumi.output_type
+class GetDeviceAssurancesItemThirdPartySignalProvidersResult(dict):
+    def __init__(__self__, *,
+                 android_device_trust: 'outputs.GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustResult',
+                 device_posture_id_p: 'outputs.GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPResult',
+                 dtc: 'outputs.GetDeviceAssurancesItemThirdPartySignalProvidersDtcResult'):
+        pulumi.set(__self__, "android_device_trust", android_device_trust)
+        pulumi.set(__self__, "device_posture_id_p", device_posture_id_p)
+        pulumi.set(__self__, "dtc", dtc)
+
+    @_builtins.property
+    @pulumi.getter(name="androidDeviceTrust")
+    def android_device_trust(self) -> 'outputs.GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustResult':
+        return pulumi.get(self, "android_device_trust")
+
+    @_builtins.property
+    @pulumi.getter(name="devicePostureIdP")
+    def device_posture_id_p(self) -> 'outputs.GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPResult':
+        return pulumi.get(self, "device_posture_id_p")
+
+    @_builtins.property
+    @pulumi.getter
+    def dtc(self) -> 'outputs.GetDeviceAssurancesItemThirdPartySignalProvidersDtcResult':
+        return pulumi.get(self, "dtc")
+
+
+@pulumi.output_type
+class GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustResult(dict):
+    def __init__(__self__, *,
+                 device_integrity_level: _builtins.str,
+                 network_proxy_disabled: _builtins.bool,
+                 play_protect_verdict: _builtins.str,
+                 require_major_version_update: _builtins.bool,
+                 screen_lock_complexity: _builtins.str,
+                 usb_debugging_disabled: _builtins.bool,
+                 wifi_secured: _builtins.bool):
+        pulumi.set(__self__, "device_integrity_level", device_integrity_level)
+        pulumi.set(__self__, "network_proxy_disabled", network_proxy_disabled)
+        pulumi.set(__self__, "play_protect_verdict", play_protect_verdict)
+        pulumi.set(__self__, "require_major_version_update", require_major_version_update)
+        pulumi.set(__self__, "screen_lock_complexity", screen_lock_complexity)
+        pulumi.set(__self__, "usb_debugging_disabled", usb_debugging_disabled)
+        pulumi.set(__self__, "wifi_secured", wifi_secured)
+
+    @_builtins.property
+    @pulumi.getter(name="deviceIntegrityLevel")
+    def device_integrity_level(self) -> _builtins.str:
+        return pulumi.get(self, "device_integrity_level")
+
+    @_builtins.property
+    @pulumi.getter(name="networkProxyDisabled")
+    def network_proxy_disabled(self) -> _builtins.bool:
+        return pulumi.get(self, "network_proxy_disabled")
+
+    @_builtins.property
+    @pulumi.getter(name="playProtectVerdict")
+    def play_protect_verdict(self) -> _builtins.str:
+        return pulumi.get(self, "play_protect_verdict")
+
+    @_builtins.property
+    @pulumi.getter(name="requireMajorVersionUpdate")
+    def require_major_version_update(self) -> _builtins.bool:
+        return pulumi.get(self, "require_major_version_update")
+
+    @_builtins.property
+    @pulumi.getter(name="screenLockComplexity")
+    def screen_lock_complexity(self) -> _builtins.str:
+        return pulumi.get(self, "screen_lock_complexity")
+
+    @_builtins.property
+    @pulumi.getter(name="usbDebuggingDisabled")
+    def usb_debugging_disabled(self) -> _builtins.bool:
+        return pulumi.get(self, "usb_debugging_disabled")
+
+    @_builtins.property
+    @pulumi.getter(name="wifiSecured")
+    def wifi_secured(self) -> _builtins.bool:
+        return pulumi.get(self, "wifi_secured")
+
+
+@pulumi.output_type
+class GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPResult(dict):
+    def __init__(__self__, *,
+                 compliant: _builtins.bool,
+                 managed: _builtins.bool):
+        pulumi.set(__self__, "compliant", compliant)
+        pulumi.set(__self__, "managed", managed)
+
+    @_builtins.property
+    @pulumi.getter
+    def compliant(self) -> _builtins.bool:
+        return pulumi.get(self, "compliant")
+
+    @_builtins.property
+    @pulumi.getter
+    def managed(self) -> _builtins.bool:
+        return pulumi.get(self, "managed")
+
+
+@pulumi.output_type
+class GetDeviceAssurancesItemThirdPartySignalProvidersDtcResult(dict):
+    def __init__(__self__, *,
+                 allow_screen_lock: _builtins.bool,
+                 browser_version: 'outputs.GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionResult',
+                 built_in_dns_client_enabled: _builtins.bool,
+                 chrome_remote_desktop_app_blocked: _builtins.bool,
+                 device_enrollment_domain: _builtins.str,
+                 disk_encrypted: _builtins.bool,
+                 key_trust_level: _builtins.str,
+                 managed_device: _builtins.bool,
+                 os_firewall: _builtins.bool,
+                 os_version: 'outputs.GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionResult',
+                 password_protection_warning_trigger: _builtins.str,
+                 realtime_url_check_mode: _builtins.bool,
+                 safe_browsing_protection_level: _builtins.str,
+                 screen_lock_secured: _builtins.bool,
+                 site_isolation_enabled: _builtins.bool):
+        """
+        :param 'GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionArgs' os_version: Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+        """
+        pulumi.set(__self__, "allow_screen_lock", allow_screen_lock)
+        pulumi.set(__self__, "browser_version", browser_version)
+        pulumi.set(__self__, "built_in_dns_client_enabled", built_in_dns_client_enabled)
+        pulumi.set(__self__, "chrome_remote_desktop_app_blocked", chrome_remote_desktop_app_blocked)
+        pulumi.set(__self__, "device_enrollment_domain", device_enrollment_domain)
+        pulumi.set(__self__, "disk_encrypted", disk_encrypted)
+        pulumi.set(__self__, "key_trust_level", key_trust_level)
+        pulumi.set(__self__, "managed_device", managed_device)
+        pulumi.set(__self__, "os_firewall", os_firewall)
+        pulumi.set(__self__, "os_version", os_version)
+        pulumi.set(__self__, "password_protection_warning_trigger", password_protection_warning_trigger)
+        pulumi.set(__self__, "realtime_url_check_mode", realtime_url_check_mode)
+        pulumi.set(__self__, "safe_browsing_protection_level", safe_browsing_protection_level)
+        pulumi.set(__self__, "screen_lock_secured", screen_lock_secured)
+        pulumi.set(__self__, "site_isolation_enabled", site_isolation_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="allowScreenLock")
+    def allow_screen_lock(self) -> _builtins.bool:
+        return pulumi.get(self, "allow_screen_lock")
+
+    @_builtins.property
+    @pulumi.getter(name="browserVersion")
+    def browser_version(self) -> 'outputs.GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionResult':
+        return pulumi.get(self, "browser_version")
+
+    @_builtins.property
+    @pulumi.getter(name="builtInDnsClientEnabled")
+    def built_in_dns_client_enabled(self) -> _builtins.bool:
+        return pulumi.get(self, "built_in_dns_client_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="chromeRemoteDesktopAppBlocked")
+    def chrome_remote_desktop_app_blocked(self) -> _builtins.bool:
+        return pulumi.get(self, "chrome_remote_desktop_app_blocked")
+
+    @_builtins.property
+    @pulumi.getter(name="deviceEnrollmentDomain")
+    def device_enrollment_domain(self) -> _builtins.str:
+        return pulumi.get(self, "device_enrollment_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="diskEncrypted")
+    def disk_encrypted(self) -> _builtins.bool:
+        return pulumi.get(self, "disk_encrypted")
+
+    @_builtins.property
+    @pulumi.getter(name="keyTrustLevel")
+    def key_trust_level(self) -> _builtins.str:
+        return pulumi.get(self, "key_trust_level")
+
+    @_builtins.property
+    @pulumi.getter(name="managedDevice")
+    def managed_device(self) -> _builtins.bool:
+        return pulumi.get(self, "managed_device")
+
+    @_builtins.property
+    @pulumi.getter(name="osFirewall")
+    def os_firewall(self) -> _builtins.bool:
+        return pulumi.get(self, "os_firewall")
+
+    @_builtins.property
+    @pulumi.getter(name="osVersion")
+    def os_version(self) -> 'outputs.GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionResult':
+        """
+        Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+        """
+        return pulumi.get(self, "os_version")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordProtectionWarningTrigger")
+    def password_protection_warning_trigger(self) -> _builtins.str:
+        return pulumi.get(self, "password_protection_warning_trigger")
+
+    @_builtins.property
+    @pulumi.getter(name="realtimeUrlCheckMode")
+    def realtime_url_check_mode(self) -> _builtins.bool:
+        return pulumi.get(self, "realtime_url_check_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="safeBrowsingProtectionLevel")
+    def safe_browsing_protection_level(self) -> _builtins.str:
+        return pulumi.get(self, "safe_browsing_protection_level")
+
+    @_builtins.property
+    @pulumi.getter(name="screenLockSecured")
+    def screen_lock_secured(self) -> _builtins.bool:
+        return pulumi.get(self, "screen_lock_secured")
+
+    @_builtins.property
+    @pulumi.getter(name="siteIsolationEnabled")
+    def site_isolation_enabled(self) -> _builtins.bool:
+        return pulumi.get(self, "site_isolation_enabled")
+
+
+@pulumi.output_type
+class GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionResult(dict):
+    def __init__(__self__, *,
+                 minimum: _builtins.str):
+        pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> _builtins.str:
+        return pulumi.get(self, "minimum")
+
+
+@pulumi.output_type
+class GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionResult(dict):
+    def __init__(__self__, *,
+                 minimum: _builtins.str):
+        pulumi.set(__self__, "minimum", minimum)
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> _builtins.str:
+        return pulumi.get(self, "minimum")
 
 
 @pulumi.output_type

@@ -30,6 +30,13 @@ import javax.annotation.Nullable;
  * in the v5 release of the provider. Operators should manage the redirect URIs for
  * an oauth app directly on that resource.
  * 
+ * &gt; Some Okta catalog applications have no `applicationType`. When importing
+ * one of these with `preconfiguredApp` set, `type` can be omitted. If reading
+ * an application returns `403 Forbidden`, the provider credentials are not
+ * permitted to read it: check the admin role assigned to the API token or OAuth
+ * service app, and that OAuth 2.0 credentials are granted the `okta.apps.read`
+ * scope.
+ * 
  * ### DPoP (Demonstrating Proof-of-Possession)
  * 
  * Set `dpopBoundAccessTokens = true` to require DPoP for this client. The
@@ -169,6 +176,7 @@ import javax.annotation.Nullable;
  *             .jwks(OAuthJwkArgs.builder()
  *                 .kty(jwks.get("kty"))
  *                 .kid(jwks.get("kid"))
+ *                 .use("sig")
  *                 .e(jwks.get("e"))
  *                 .n(jwks.get("n"))
  *                 .build())
@@ -580,14 +588,14 @@ public class OAuth extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.issuerMode);
     }
     /**
-     * JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+     * JSON Web Key Set (JWKS) for application.
      * 
      */
     @Export(name="jwks", refs={List.class,OAuthJwk.class}, tree="[0,1]")
     private Output</* @Nullable */ List<OAuthJwk>> jwks;
 
     /**
-     * @return JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwksUri instead.
+     * @return JSON Web Key Set (JWKS) for application.
      * 
      */
     public Output<Optional<List<OAuthJwk>>> jwks() {
@@ -958,14 +966,14 @@ public class OAuth extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tosUri);
     }
     /**
-     * The type of client application.
+     * The type of client application. Required unless `preconfiguredApp` is set; some catalog applications have no type.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The type of client application.
+     * @return The type of client application. Required unless `preconfiguredApp` is set; some catalog applications have no type.
      * 
      */
     public Output<String> type() {

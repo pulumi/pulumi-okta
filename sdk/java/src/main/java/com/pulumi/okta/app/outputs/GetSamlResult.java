@@ -7,6 +7,7 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.okta.app.outputs.GetSamlAttributeStatement;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -167,6 +168,11 @@ public final class GetSamlResult {
      * 
      */
     private Boolean responseSigned;
+    /**
+     * @return Determines the SAML app session lifetime with Okta, in seconds.
+     * 
+     */
+    private Integer samlAssertionLifetimeSeconds;
     /**
      * @return SAML Signed Request enabled
      * 
@@ -476,6 +482,13 @@ public final class GetSamlResult {
         return this.responseSigned;
     }
     /**
+     * @return Determines the SAML app session lifetime with Okta, in seconds.
+     * 
+     */
+    public Integer samlAssertionLifetimeSeconds() {
+        return this.samlAssertionLifetimeSeconds;
+    }
+    /**
      * @return SAML Signed Request enabled
      * 
      */
@@ -643,6 +656,7 @@ public final class GetSamlResult {
         private String recipient;
         private @Nullable Boolean requestCompressed;
         private Boolean responseSigned;
+        private Integer samlAssertionLifetimeSeconds;
         private Boolean samlSignedRequestEnabled;
         private String signatureAlgorithm;
         private String singleLogoutCertificate;
@@ -693,6 +707,7 @@ public final class GetSamlResult {
     	      this.recipient = defaults.recipient;
     	      this.requestCompressed = defaults.requestCompressed;
     	      this.responseSigned = defaults.responseSigned;
+    	      this.samlAssertionLifetimeSeconds = defaults.samlAssertionLifetimeSeconds;
     	      this.samlSignedRequestEnabled = defaults.samlSignedRequestEnabled;
     	      this.signatureAlgorithm = defaults.signatureAlgorithm;
     	      this.singleLogoutCertificate = defaults.singleLogoutCertificate;
@@ -955,6 +970,14 @@ public final class GetSamlResult {
             return this;
         }
         @CustomType.Setter
+        public Builder samlAssertionLifetimeSeconds(Integer samlAssertionLifetimeSeconds) {
+            if (samlAssertionLifetimeSeconds == null) {
+              throw new MissingRequiredPropertyException("GetSamlResult", "samlAssertionLifetimeSeconds");
+            }
+            this.samlAssertionLifetimeSeconds = samlAssertionLifetimeSeconds;
+            return this;
+        }
+        @CustomType.Setter
         public Builder samlSignedRequestEnabled(Boolean samlSignedRequestEnabled) {
             if (samlSignedRequestEnabled == null) {
               throw new MissingRequiredPropertyException("GetSamlResult", "samlSignedRequestEnabled");
@@ -1121,6 +1144,7 @@ public final class GetSamlResult {
             _resultValue.recipient = recipient;
             _resultValue.requestCompressed = requestCompressed;
             _resultValue.responseSigned = responseSigned;
+            _resultValue.samlAssertionLifetimeSeconds = samlAssertionLifetimeSeconds;
             _resultValue.samlSignedRequestEnabled = samlSignedRequestEnabled;
             _resultValue.signatureAlgorithm = signatureAlgorithm;
             _resultValue.singleLogoutCertificate = singleLogoutCertificate;

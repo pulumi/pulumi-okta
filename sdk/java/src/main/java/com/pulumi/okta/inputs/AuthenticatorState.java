@@ -228,14 +228,14 @@ public final class AuthenticatorState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`
+     * Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
      * 
      */
     @Import(name="settings")
     private @Nullable Output<String> settings;
 
     /**
-     * @return Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`
+     * @return Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
      * 
      */
     public Optional<Output<String>> settings() {
@@ -607,7 +607,7 @@ public final class AuthenticatorState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param settings Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`
+         * @param settings Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
          * 
          * @return builder
          * 
@@ -618,7 +618,7 @@ public final class AuthenticatorState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param settings Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`
+         * @param settings Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
          * 
          * @return builder
          * 

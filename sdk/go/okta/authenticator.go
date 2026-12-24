@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -42,7 +42,7 @@ import (
 //
 //	"encoding/json"
 //
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -118,6 +118,28 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			tmpJSON4, err := json.Marshal(map[string]interface{}{
+//				"allowedFor":             "any",
+//				"tokenLifetimeInMinutes": 10,
+//				"tokenSettings": map[string]interface{}{
+//					"characterSet": "ALPHANUMERIC",
+//					"codeLength":   8,
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json4 := string(tmpJSON4)
+//			// Alphanumeric email OTP codes require the configurable email OTP feature.
+//			_, err = okta.NewAuthenticator(ctx, "email", &okta.AuthenticatorArgs{
+//				Name:     pulumi.String("Email"),
+//				Key:      pulumi.String("okta_email"),
+//				Status:   pulumi.String("ACTIVE"),
+//				Settings: pulumi.String(json4),
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			return nil
 //		})
 //	}
@@ -160,7 +182,7 @@ type Authenticator struct {
 	ProviderType pulumi.StringOutput `pulumi:"providerType"`
 	// Username template expected by the provider. Used only for authenticators with type `securityKey`.  Conflicts with `providerJson` argument.
 	ProviderUserNameTemplate pulumi.StringPtrOutput `pulumi:"providerUserNameTemplate"`
-	// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`
+	// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
 	Settings pulumi.StringPtrOutput `pulumi:"settings"`
 	// Authenticator status: `ACTIVE` or `INACTIVE`. Default: `ACTIVE`
 	Status pulumi.StringPtrOutput `pulumi:"status"`
@@ -236,7 +258,7 @@ type authenticatorState struct {
 	ProviderType *string `pulumi:"providerType"`
 	// Username template expected by the provider. Used only for authenticators with type `securityKey`.  Conflicts with `providerJson` argument.
 	ProviderUserNameTemplate *string `pulumi:"providerUserNameTemplate"`
-	// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`
+	// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
 	Settings *string `pulumi:"settings"`
 	// Authenticator status: `ACTIVE` or `INACTIVE`. Default: `ACTIVE`
 	Status *string `pulumi:"status"`
@@ -273,7 +295,7 @@ type AuthenticatorState struct {
 	ProviderType pulumi.StringPtrInput
 	// Username template expected by the provider. Used only for authenticators with type `securityKey`.  Conflicts with `providerJson` argument.
 	ProviderUserNameTemplate pulumi.StringPtrInput
-	// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`
+	// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
 	Settings pulumi.StringPtrInput
 	// Authenticator status: `ACTIVE` or `INACTIVE`. Default: `ACTIVE`
 	Status pulumi.StringPtrInput
@@ -316,7 +338,7 @@ type authenticatorArgs struct {
 	ProviderSharedSecret *string `pulumi:"providerSharedSecret"`
 	// Username template expected by the provider. Used only for authenticators with type `securityKey`.  Conflicts with `providerJson` argument.
 	ProviderUserNameTemplate *string `pulumi:"providerUserNameTemplate"`
-	// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`
+	// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
 	Settings *string `pulumi:"settings"`
 	// Authenticator status: `ACTIVE` or `INACTIVE`. Default: `ACTIVE`
 	Status *string `pulumi:"status"`
@@ -348,7 +370,7 @@ type AuthenticatorArgs struct {
 	ProviderSharedSecret pulumi.StringPtrInput
 	// Username template expected by the provider. Used only for authenticators with type `securityKey`.  Conflicts with `providerJson` argument.
 	ProviderUserNameTemplate pulumi.StringPtrInput
-	// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`
+	// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
 	Settings pulumi.StringPtrInput
 	// Authenticator status: `ACTIVE` or `INACTIVE`. Default: `ACTIVE`
 	Status pulumi.StringPtrInput
@@ -511,7 +533,7 @@ func (o AuthenticatorOutput) ProviderUserNameTemplate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Authenticator) pulumi.StringPtrOutput { return v.ProviderUserNameTemplate }).(pulumi.StringPtrOutput)
 }
 
-// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`
+// Settings for the authenticator. The settings JSON contains values based on Authenticator key. It is not used for authenticators with type `securityKey`. Every key is sent to Okta as written, and only the keys set here are tracked for changes. Okta replaces the whole settings object on update, so keys left out are reset to their defaults.
 func (o AuthenticatorOutput) Settings() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Authenticator) pulumi.StringPtrOutput { return v.Settings }).(pulumi.StringPtrOutput)
 }

@@ -5,6 +5,11 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 // Export members:
+export { A2aServersAuthorizationServerArgs, A2aServersAuthorizationServerState } from "./a2aServersAuthorizationServer";
+export type A2aServersAuthorizationServer = import("./a2aServersAuthorizationServer").A2aServersAuthorizationServer;
+export const A2aServersAuthorizationServer: typeof import("./a2aServersAuthorizationServer").A2aServersAuthorizationServer = null as any;
+utilities.lazyLoad(exports, ["A2aServersAuthorizationServer"], () => require("./a2aServersAuthorizationServer"));
+
 export { AdminRoleCustomArgs, AdminRoleCustomState } from "./adminRoleCustom";
 export type AdminRoleCustom = import("./adminRoleCustom").AdminRoleCustom;
 export const AdminRoleCustom: typeof import("./adminRoleCustom").AdminRoleCustom = null as any;
@@ -20,10 +25,70 @@ export type AdminRoleTargets = import("./adminRoleTargets").AdminRoleTargets;
 export const AdminRoleTargets: typeof import("./adminRoleTargets").AdminRoleTargets = null as any;
 utilities.lazyLoad(exports, ["AdminRoleTargets"], () => require("./adminRoleTargets"));
 
+export { AgentGatewayArgs, AgentGatewayState } from "./agentGateway";
+export type AgentGateway = import("./agentGateway").AgentGateway;
+export const AgentGateway: typeof import("./agentGateway").AgentGateway = null as any;
+utilities.lazyLoad(exports, ["AgentGateway"], () => require("./agentGateway"));
+
 export { AgentPoolUpdateArgs, AgentPoolUpdateState } from "./agentPoolUpdate";
 export type AgentPoolUpdate = import("./agentPoolUpdate").AgentPoolUpdate;
 export const AgentPoolUpdate: typeof import("./agentPoolUpdate").AgentPoolUpdate = null as any;
 utilities.lazyLoad(exports, ["AgentPoolUpdate"], () => require("./agentPoolUpdate"));
+
+export { AgentPoolsUpdatesSettingArgs, AgentPoolsUpdatesSettingState } from "./agentPoolsUpdatesSetting";
+export type AgentPoolsUpdatesSetting = import("./agentPoolsUpdatesSetting").AgentPoolsUpdatesSetting;
+export const AgentPoolsUpdatesSetting: typeof import("./agentPoolsUpdatesSetting").AgentPoolsUpdatesSetting = null as any;
+utilities.lazyLoad(exports, ["AgentPoolsUpdatesSetting"], () => require("./agentPoolsUpdatesSetting"));
+
+export { AiAgentArgs, AiAgentState } from "./aiAgent";
+export type AiAgent = import("./aiAgent").AiAgent;
+export const AiAgent: typeof import("./aiAgent").AiAgent = null as any;
+utilities.lazyLoad(exports, ["AiAgent"], () => require("./aiAgent"));
+
+export { AiAgentProviderArgs, AiAgentProviderState } from "./aiAgentProvider";
+export type AiAgentProvider = import("./aiAgentProvider").AiAgentProvider;
+export const AiAgentProvider: typeof import("./aiAgentProvider").AiAgentProvider = null as any;
+utilities.lazyLoad(exports, ["AiAgentProvider"], () => require("./aiAgentProvider"));
+
+export { AiAgentsCredentialsJwkEcArgs, AiAgentsCredentialsJwkEcState } from "./aiAgentsCredentialsJwkEc";
+export type AiAgentsCredentialsJwkEc = import("./aiAgentsCredentialsJwkEc").AiAgentsCredentialsJwkEc;
+export const AiAgentsCredentialsJwkEc: typeof import("./aiAgentsCredentialsJwkEc").AiAgentsCredentialsJwkEc = null as any;
+utilities.lazyLoad(exports, ["AiAgentsCredentialsJwkEc"], () => require("./aiAgentsCredentialsJwkEc"));
+
+export { AiAgentsCredentialsJwkRsaArgs, AiAgentsCredentialsJwkRsaState } from "./aiAgentsCredentialsJwkRsa";
+export type AiAgentsCredentialsJwkRsa = import("./aiAgentsCredentialsJwkRsa").AiAgentsCredentialsJwkRsa;
+export const AiAgentsCredentialsJwkRsa: typeof import("./aiAgentsCredentialsJwkRsa").AiAgentsCredentialsJwkRsa = null as any;
+utilities.lazyLoad(exports, ["AiAgentsCredentialsJwkRsa"], () => require("./aiAgentsCredentialsJwkRsa"));
+
+export { AiAgentsCredentialsJwksUriArgs, AiAgentsCredentialsJwksUriState } from "./aiAgentsCredentialsJwksUri";
+export type AiAgentsCredentialsJwksUri = import("./aiAgentsCredentialsJwksUri").AiAgentsCredentialsJwksUri;
+export const AiAgentsCredentialsJwksUri: typeof import("./aiAgentsCredentialsJwksUri").AiAgentsCredentialsJwksUri = null as any;
+utilities.lazyLoad(exports, ["AiAgentsCredentialsJwksUri"], () => require("./aiAgentsCredentialsJwksUri"));
+
+export { AiAgentsCredentialsPublicKeyModeArgs, AiAgentsCredentialsPublicKeyModeState } from "./aiAgentsCredentialsPublicKeyMode";
+export type AiAgentsCredentialsPublicKeyMode = import("./aiAgentsCredentialsPublicKeyMode").AiAgentsCredentialsPublicKeyMode;
+export const AiAgentsCredentialsPublicKeyMode: typeof import("./aiAgentsCredentialsPublicKeyMode").AiAgentsCredentialsPublicKeyMode = null as any;
+utilities.lazyLoad(exports, ["AiAgentsCredentialsPublicKeyMode"], () => require("./aiAgentsCredentialsPublicKeyMode"));
+
+export { AiAgentsCredentialsSecretArgs, AiAgentsCredentialsSecretState } from "./aiAgentsCredentialsSecret";
+export type AiAgentsCredentialsSecret = import("./aiAgentsCredentialsSecret").AiAgentsCredentialsSecret;
+export const AiAgentsCredentialsSecret: typeof import("./aiAgentsCredentialsSecret").AiAgentsCredentialsSecret = null as any;
+utilities.lazyLoad(exports, ["AiAgentsCredentialsSecret"], () => require("./aiAgentsCredentialsSecret"));
+
+export { AiAgentsSchemaDefaultArgs, AiAgentsSchemaDefaultState } from "./aiAgentsSchemaDefault";
+export type AiAgentsSchemaDefault = import("./aiAgentsSchemaDefault").AiAgentsSchemaDefault;
+export const AiAgentsSchemaDefault: typeof import("./aiAgentsSchemaDefault").AiAgentsSchemaDefault = null as any;
+utilities.lazyLoad(exports, ["AiAgentsSchemaDefault"], () => require("./aiAgentsSchemaDefault"));
+
+export { ApiServerArgs, ApiServerState } from "./apiServer";
+export type ApiServer = import("./apiServer").ApiServer;
+export const ApiServer: typeof import("./apiServer").ApiServer = null as any;
+utilities.lazyLoad(exports, ["ApiServer"], () => require("./apiServer"));
+
+export { ApiServersAuthorizationServerArgs, ApiServersAuthorizationServerState } from "./apiServersAuthorizationServer";
+export type ApiServersAuthorizationServer = import("./apiServersAuthorizationServer").ApiServersAuthorizationServer;
+export const ApiServersAuthorizationServer: typeof import("./apiServersAuthorizationServer").ApiServersAuthorizationServer = null as any;
+utilities.lazyLoad(exports, ["ApiServersAuthorizationServer"], () => require("./apiServersAuthorizationServer"));
 
 export { ApiServiceIntegrationArgs, ApiServiceIntegrationState } from "./apiServiceIntegration";
 export type ApiServiceIntegration = import("./apiServiceIntegration").ApiServiceIntegration;
@@ -75,6 +140,11 @@ export type AppUserSchemaProperty = import("./appUserSchemaProperty").AppUserSch
 export const AppUserSchemaProperty: typeof import("./appUserSchemaProperty").AppUserSchemaProperty = null as any;
 utilities.lazyLoad(exports, ["AppUserSchemaProperty"], () => require("./appUserSchemaProperty"));
 
+export { AttackProtectionAuthenticatorSettingsArgs, AttackProtectionAuthenticatorSettingsState } from "./attackProtectionAuthenticatorSettings";
+export type AttackProtectionAuthenticatorSettings = import("./attackProtectionAuthenticatorSettings").AttackProtectionAuthenticatorSettings;
+export const AttackProtectionAuthenticatorSettings: typeof import("./attackProtectionAuthenticatorSettings").AttackProtectionAuthenticatorSettings = null as any;
+utilities.lazyLoad(exports, ["AttackProtectionAuthenticatorSettings"], () => require("./attackProtectionAuthenticatorSettings"));
+
 export { AuthServerClaimDefaultArgs, AuthServerClaimDefaultState } from "./authServerClaimDefault";
 export type AuthServerClaimDefault = import("./authServerClaimDefault").AuthServerClaimDefault;
 export const AuthServerClaimDefault: typeof import("./authServerClaimDefault").AuthServerClaimDefault = null as any;
@@ -90,25 +160,75 @@ export type Authenticator = import("./authenticator").Authenticator;
 export const Authenticator: typeof import("./authenticator").Authenticator = null as any;
 utilities.lazyLoad(exports, ["Authenticator"], () => require("./authenticator"));
 
+export { AuthenticatorAaguidArgs, AuthenticatorAaguidState } from "./authenticatorAaguid";
+export type AuthenticatorAaguid = import("./authenticatorAaguid").AuthenticatorAaguid;
+export const AuthenticatorAaguid: typeof import("./authenticatorAaguid").AuthenticatorAaguid = null as any;
+utilities.lazyLoad(exports, ["AuthenticatorAaguid"], () => require("./authenticatorAaguid"));
+
 export { AuthenticatorMethodWebauthnArgs, AuthenticatorMethodWebauthnState } from "./authenticatorMethodWebauthn";
 export type AuthenticatorMethodWebauthn = import("./authenticatorMethodWebauthn").AuthenticatorMethodWebauthn;
 export const AuthenticatorMethodWebauthn: typeof import("./authenticatorMethodWebauthn").AuthenticatorMethodWebauthn = null as any;
 utilities.lazyLoad(exports, ["AuthenticatorMethodWebauthn"], () => require("./authenticatorMethodWebauthn"));
+
+export { AuthenticatorTacArgs, AuthenticatorTacState } from "./authenticatorTac";
+export type AuthenticatorTac = import("./authenticatorTac").AuthenticatorTac;
+export const AuthenticatorTac: typeof import("./authenticatorTac").AuthenticatorTac = null as any;
+utilities.lazyLoad(exports, ["AuthenticatorTac"], () => require("./authenticatorTac"));
 
 export { AuthenticatorWebauthnCustomAaguidArgs, AuthenticatorWebauthnCustomAaguidState } from "./authenticatorWebauthnCustomAaguid";
 export type AuthenticatorWebauthnCustomAaguid = import("./authenticatorWebauthnCustomAaguid").AuthenticatorWebauthnCustomAaguid;
 export const AuthenticatorWebauthnCustomAaguid: typeof import("./authenticatorWebauthnCustomAaguid").AuthenticatorWebauthnCustomAaguid = null as any;
 utilities.lazyLoad(exports, ["AuthenticatorWebauthnCustomAaguid"], () => require("./authenticatorWebauthnCustomAaguid"));
 
+export { BehaviorAnomalousDeviceArgs, BehaviorAnomalousDeviceState } from "./behaviorAnomalousDevice";
+export type BehaviorAnomalousDevice = import("./behaviorAnomalousDevice").BehaviorAnomalousDevice;
+export const BehaviorAnomalousDevice: typeof import("./behaviorAnomalousDevice").BehaviorAnomalousDevice = null as any;
+utilities.lazyLoad(exports, ["BehaviorAnomalousDevice"], () => require("./behaviorAnomalousDevice"));
+
+export { BehaviorAnomalousIpArgs, BehaviorAnomalousIpState } from "./behaviorAnomalousIp";
+export type BehaviorAnomalousIp = import("./behaviorAnomalousIp").BehaviorAnomalousIp;
+export const BehaviorAnomalousIp: typeof import("./behaviorAnomalousIp").BehaviorAnomalousIp = null as any;
+utilities.lazyLoad(exports, ["BehaviorAnomalousIp"], () => require("./behaviorAnomalousIp"));
+
+export { BehaviorAnomalousLocationArgs, BehaviorAnomalousLocationState } from "./behaviorAnomalousLocation";
+export type BehaviorAnomalousLocation = import("./behaviorAnomalousLocation").BehaviorAnomalousLocation;
+export const BehaviorAnomalousLocation: typeof import("./behaviorAnomalousLocation").BehaviorAnomalousLocation = null as any;
+utilities.lazyLoad(exports, ["BehaviorAnomalousLocation"], () => require("./behaviorAnomalousLocation"));
+
+export { BehaviorNewAsnArgs, BehaviorNewAsnState } from "./behaviorNewAsn";
+export type BehaviorNewAsn = import("./behaviorNewAsn").BehaviorNewAsn;
+export const BehaviorNewAsn: typeof import("./behaviorNewAsn").BehaviorNewAsn = null as any;
+utilities.lazyLoad(exports, ["BehaviorNewAsn"], () => require("./behaviorNewAsn"));
+
+export { BehaviorVelocityArgs, BehaviorVelocityState } from "./behaviorVelocity";
+export type BehaviorVelocity = import("./behaviorVelocity").BehaviorVelocity;
+export const BehaviorVelocity: typeof import("./behaviorVelocity").BehaviorVelocity = null as any;
+utilities.lazyLoad(exports, ["BehaviorVelocity"], () => require("./behaviorVelocity"));
+
 export { BehaviourArgs, BehaviourState } from "./behaviour";
 export type Behaviour = import("./behaviour").Behaviour;
 export const Behaviour: typeof import("./behaviour").Behaviour = null as any;
 utilities.lazyLoad(exports, ["Behaviour"], () => require("./behaviour"));
 
+export { BotProtectionArgs, BotProtectionState } from "./botProtection";
+export type BotProtection = import("./botProtection").BotProtection;
+export const BotProtection: typeof import("./botProtection").BotProtection = null as any;
+utilities.lazyLoad(exports, ["BotProtection"], () => require("./botProtection"));
+
 export { BrandArgs, BrandState } from "./brand";
 export type Brand = import("./brand").Brand;
 export const Brand: typeof import("./brand").Brand = null as any;
 utilities.lazyLoad(exports, ["Brand"], () => require("./brand"));
+
+export { BrandSignOutPageArgs, BrandSignOutPageState } from "./brandSignOutPage";
+export type BrandSignOutPage = import("./brandSignOutPage").BrandSignOutPage;
+export const BrandSignOutPage: typeof import("./brandSignOutPage").BrandSignOutPage = null as any;
+utilities.lazyLoad(exports, ["BrandSignOutPage"], () => require("./brandSignOutPage"));
+
+export { BreachedCredentialProtectionArgs, BreachedCredentialProtectionState } from "./breachedCredentialProtection";
+export type BreachedCredentialProtection = import("./breachedCredentialProtection").BreachedCredentialProtection;
+export const BreachedCredentialProtection: typeof import("./breachedCredentialProtection").BreachedCredentialProtection = null as any;
+utilities.lazyLoad(exports, ["BreachedCredentialProtection"], () => require("./breachedCredentialProtection"));
 
 export { CampaignArgs, CampaignState } from "./campaign";
 export type Campaign = import("./campaign").Campaign;
@@ -125,15 +245,55 @@ export type CaptchaOrgWideSettings = import("./captchaOrgWideSettings").CaptchaO
 export const CaptchaOrgWideSettings: typeof import("./captchaOrgWideSettings").CaptchaOrgWideSettings = null as any;
 utilities.lazyLoad(exports, ["CaptchaOrgWideSettings"], () => require("./captchaOrgWideSettings"));
 
+export { CertificateAuthorityMappingArgs, CertificateAuthorityMappingState } from "./certificateAuthorityMapping";
+export type CertificateAuthorityMapping = import("./certificateAuthorityMapping").CertificateAuthorityMapping;
+export const CertificateAuthorityMapping: typeof import("./certificateAuthorityMapping").CertificateAuthorityMapping = null as any;
+utilities.lazyLoad(exports, ["CertificateAuthorityMapping"], () => require("./certificateAuthorityMapping"));
+
+export { ClientAuthSettingArgs, ClientAuthSettingState } from "./clientAuthSetting";
+export type ClientAuthSetting = import("./clientAuthSetting").ClientAuthSetting;
+export const ClientAuthSetting: typeof import("./clientAuthSetting").ClientAuthSetting = null as any;
+utilities.lazyLoad(exports, ["ClientAuthSetting"], () => require("./clientAuthSetting"));
+
+export { CollectionArgs, CollectionState } from "./collection";
+export type Collection = import("./collection").Collection;
+export const Collection: typeof import("./collection").Collection = null as any;
+utilities.lazyLoad(exports, ["Collection"], () => require("./collection"));
+
+export { CollectionsAssignmentArgs, CollectionsAssignmentState } from "./collectionsAssignment";
+export type CollectionsAssignment = import("./collectionsAssignment").CollectionsAssignment;
+export const CollectionsAssignment: typeof import("./collectionsAssignment").CollectionsAssignment = null as any;
+utilities.lazyLoad(exports, ["CollectionsAssignment"], () => require("./collectionsAssignment"));
+
+export { CollectionsResourceArgs, CollectionsResourceState } from "./collectionsResource";
+export type CollectionsResource = import("./collectionsResource").CollectionsResource;
+export const CollectionsResource: typeof import("./collectionsResource").CollectionsResource = null as any;
+utilities.lazyLoad(exports, ["CollectionsResource"], () => require("./collectionsResource"));
+
+export { ConnectionArgs, ConnectionState } from "./connection";
+export type Connection = import("./connection").Connection;
+export const Connection: typeof import("./connection").Connection = null as any;
+utilities.lazyLoad(exports, ["Connection"], () => require("./connection"));
+
 export { CustomizedSigninPageArgs, CustomizedSigninPageState } from "./customizedSigninPage";
 export type CustomizedSigninPage = import("./customizedSigninPage").CustomizedSigninPage;
 export const CustomizedSigninPage: typeof import("./customizedSigninPage").CustomizedSigninPage = null as any;
 utilities.lazyLoad(exports, ["CustomizedSigninPage"], () => require("./customizedSigninPage"));
 
+export { DelegationLinkArgs, DelegationLinkState } from "./delegationLink";
+export type DelegationLink = import("./delegationLink").DelegationLink;
+export const DelegationLink: typeof import("./delegationLink").DelegationLink = null as any;
+utilities.lazyLoad(exports, ["DelegationLink"], () => require("./delegationLink"));
+
 export { DeviceArgs, DeviceState } from "./device";
 export type Device = import("./device").Device;
 export const Device: typeof import("./device").Device = null as any;
 utilities.lazyLoad(exports, ["Device"], () => require("./device"));
+
+export { DevicePostureCheckArgs, DevicePostureCheckState } from "./devicePostureCheck";
+export type DevicePostureCheck = import("./devicePostureCheck").DevicePostureCheck;
+export const DevicePostureCheck: typeof import("./devicePostureCheck").DevicePostureCheck = null as any;
+utilities.lazyLoad(exports, ["DevicePostureCheck"], () => require("./devicePostureCheck"));
 
 export { DomainArgs, DomainState } from "./domain";
 export type Domain = import("./domain").Domain;
@@ -225,15 +385,165 @@ export type Feature = import("./feature").Feature;
 export const Feature: typeof import("./feature").Feature = null as any;
 utilities.lazyLoad(exports, ["Feature"], () => require("./feature"));
 
+export { FirstPartyAppSettingsArgs, FirstPartyAppSettingsState } from "./firstPartyAppSettings";
+export type FirstPartyAppSettings = import("./firstPartyAppSettings").FirstPartyAppSettings;
+export const FirstPartyAppSettings: typeof import("./firstPartyAppSettings").FirstPartyAppSettings = null as any;
+utilities.lazyLoad(exports, ["FirstPartyAppSettings"], () => require("./firstPartyAppSettings"));
+
+export { GetA2aServersArgs, GetA2aServersResult, GetA2aServersOutputArgs } from "./getA2aServers";
+export const getA2aServers: typeof import("./getA2aServers").getA2aServers = null as any;
+export const getA2aServersOutput: typeof import("./getA2aServers").getA2aServersOutput = null as any;
+utilities.lazyLoad(exports, ["getA2aServers","getA2aServersOutput"], () => require("./getA2aServers"));
+
+export { GetA2aServersAuthorizationServerArgs, GetA2aServersAuthorizationServerResult, GetA2aServersAuthorizationServerOutputArgs } from "./getA2aServersAuthorizationServer";
+export const getA2aServersAuthorizationServer: typeof import("./getA2aServersAuthorizationServer").getA2aServersAuthorizationServer = null as any;
+export const getA2aServersAuthorizationServerOutput: typeof import("./getA2aServersAuthorizationServer").getA2aServersAuthorizationServerOutput = null as any;
+utilities.lazyLoad(exports, ["getA2aServersAuthorizationServer","getA2aServersAuthorizationServerOutput"], () => require("./getA2aServersAuthorizationServer"));
+
+export { GetA2aServersAuthorizationServersArgs, GetA2aServersAuthorizationServersResult, GetA2aServersAuthorizationServersOutputArgs } from "./getA2aServersAuthorizationServers";
+export const getA2aServersAuthorizationServers: typeof import("./getA2aServersAuthorizationServers").getA2aServersAuthorizationServers = null as any;
+export const getA2aServersAuthorizationServersOutput: typeof import("./getA2aServersAuthorizationServers").getA2aServersAuthorizationServersOutput = null as any;
+utilities.lazyLoad(exports, ["getA2aServersAuthorizationServers","getA2aServersAuthorizationServersOutput"], () => require("./getA2aServersAuthorizationServers"));
+
 export { GetAdminRoleCustomArgs, GetAdminRoleCustomResult, GetAdminRoleCustomOutputArgs } from "./getAdminRoleCustom";
 export const getAdminRoleCustom: typeof import("./getAdminRoleCustom").getAdminRoleCustom = null as any;
 export const getAdminRoleCustomOutput: typeof import("./getAdminRoleCustom").getAdminRoleCustomOutput = null as any;
 utilities.lazyLoad(exports, ["getAdminRoleCustom","getAdminRoleCustomOutput"], () => require("./getAdminRoleCustom"));
 
+export { GetAgentGatewayArgs, GetAgentGatewayResult, GetAgentGatewayOutputArgs } from "./getAgentGateway";
+export const getAgentGateway: typeof import("./getAgentGateway").getAgentGateway = null as any;
+export const getAgentGatewayOutput: typeof import("./getAgentGateway").getAgentGatewayOutput = null as any;
+utilities.lazyLoad(exports, ["getAgentGateway","getAgentGatewayOutput"], () => require("./getAgentGateway"));
+
+export { GetAgentGatewaysArgs, GetAgentGatewaysResult, GetAgentGatewaysOutputArgs } from "./getAgentGateways";
+export const getAgentGateways: typeof import("./getAgentGateways").getAgentGateways = null as any;
+export const getAgentGatewaysOutput: typeof import("./getAgentGateways").getAgentGatewaysOutput = null as any;
+utilities.lazyLoad(exports, ["getAgentGateways","getAgentGatewaysOutput"], () => require("./getAgentGateways"));
+
+export { GetAgentGatewaysAuthorizationServerArgs, GetAgentGatewaysAuthorizationServerResult, GetAgentGatewaysAuthorizationServerOutputArgs } from "./getAgentGatewaysAuthorizationServer";
+export const getAgentGatewaysAuthorizationServer: typeof import("./getAgentGatewaysAuthorizationServer").getAgentGatewaysAuthorizationServer = null as any;
+export const getAgentGatewaysAuthorizationServerOutput: typeof import("./getAgentGatewaysAuthorizationServer").getAgentGatewaysAuthorizationServerOutput = null as any;
+utilities.lazyLoad(exports, ["getAgentGatewaysAuthorizationServer","getAgentGatewaysAuthorizationServerOutput"], () => require("./getAgentGatewaysAuthorizationServer"));
+
+export { GetAgentGatewaysAuthorizationServersArgs, GetAgentGatewaysAuthorizationServersResult, GetAgentGatewaysAuthorizationServersOutputArgs } from "./getAgentGatewaysAuthorizationServers";
+export const getAgentGatewaysAuthorizationServers: typeof import("./getAgentGatewaysAuthorizationServers").getAgentGatewaysAuthorizationServers = null as any;
+export const getAgentGatewaysAuthorizationServersOutput: typeof import("./getAgentGatewaysAuthorizationServers").getAgentGatewaysAuthorizationServersOutput = null as any;
+utilities.lazyLoad(exports, ["getAgentGatewaysAuthorizationServers","getAgentGatewaysAuthorizationServersOutput"], () => require("./getAgentGatewaysAuthorizationServers"));
+
+export { GetAgentGatewaysToolArgs, GetAgentGatewaysToolResult, GetAgentGatewaysToolOutputArgs } from "./getAgentGatewaysTool";
+export const getAgentGatewaysTool: typeof import("./getAgentGatewaysTool").getAgentGatewaysTool = null as any;
+export const getAgentGatewaysToolOutput: typeof import("./getAgentGatewaysTool").getAgentGatewaysToolOutput = null as any;
+utilities.lazyLoad(exports, ["getAgentGatewaysTool","getAgentGatewaysToolOutput"], () => require("./getAgentGatewaysTool"));
+
+export { GetAgentGatewaysToolsArgs, GetAgentGatewaysToolsResult, GetAgentGatewaysToolsOutputArgs } from "./getAgentGatewaysTools";
+export const getAgentGatewaysTools: typeof import("./getAgentGatewaysTools").getAgentGatewaysTools = null as any;
+export const getAgentGatewaysToolsOutput: typeof import("./getAgentGatewaysTools").getAgentGatewaysToolsOutput = null as any;
+utilities.lazyLoad(exports, ["getAgentGatewaysTools","getAgentGatewaysToolsOutput"], () => require("./getAgentGatewaysTools"));
+
+export { GetAgentPoolArgs, GetAgentPoolResult, GetAgentPoolOutputArgs } from "./getAgentPool";
+export const getAgentPool: typeof import("./getAgentPool").getAgentPool = null as any;
+export const getAgentPoolOutput: typeof import("./getAgentPool").getAgentPoolOutput = null as any;
+utilities.lazyLoad(exports, ["getAgentPool","getAgentPoolOutput"], () => require("./getAgentPool"));
+
 export { GetAgentPoolUpdateArgs, GetAgentPoolUpdateResult, GetAgentPoolUpdateOutputArgs } from "./getAgentPoolUpdate";
 export const getAgentPoolUpdate: typeof import("./getAgentPoolUpdate").getAgentPoolUpdate = null as any;
 export const getAgentPoolUpdateOutput: typeof import("./getAgentPoolUpdate").getAgentPoolUpdateOutput = null as any;
 utilities.lazyLoad(exports, ["getAgentPoolUpdate","getAgentPoolUpdateOutput"], () => require("./getAgentPoolUpdate"));
+
+export { GetAgentPoolsUpdatesSettingArgs, GetAgentPoolsUpdatesSettingResult, GetAgentPoolsUpdatesSettingOutputArgs } from "./getAgentPoolsUpdatesSetting";
+export const getAgentPoolsUpdatesSetting: typeof import("./getAgentPoolsUpdatesSetting").getAgentPoolsUpdatesSetting = null as any;
+export const getAgentPoolsUpdatesSettingOutput: typeof import("./getAgentPoolsUpdatesSetting").getAgentPoolsUpdatesSettingOutput = null as any;
+utilities.lazyLoad(exports, ["getAgentPoolsUpdatesSetting","getAgentPoolsUpdatesSettingOutput"], () => require("./getAgentPoolsUpdatesSetting"));
+
+export { GetAiAgentArgs, GetAiAgentResult, GetAiAgentOutputArgs } from "./getAiAgent";
+export const getAiAgent: typeof import("./getAiAgent").getAiAgent = null as any;
+export const getAiAgentOutput: typeof import("./getAiAgent").getAiAgentOutput = null as any;
+utilities.lazyLoad(exports, ["getAiAgent","getAiAgentOutput"], () => require("./getAiAgent"));
+
+export { GetAiAgentProviderArgs, GetAiAgentProviderResult, GetAiAgentProviderOutputArgs } from "./getAiAgentProvider";
+export const getAiAgentProvider: typeof import("./getAiAgentProvider").getAiAgentProvider = null as any;
+export const getAiAgentProviderOutput: typeof import("./getAiAgentProvider").getAiAgentProviderOutput = null as any;
+utilities.lazyLoad(exports, ["getAiAgentProvider","getAiAgentProviderOutput"], () => require("./getAiAgentProvider"));
+
+export { GetAiAgentProvidersArgs, GetAiAgentProvidersResult, GetAiAgentProvidersOutputArgs } from "./getAiAgentProviders";
+export const getAiAgentProviders: typeof import("./getAiAgentProviders").getAiAgentProviders = null as any;
+export const getAiAgentProvidersOutput: typeof import("./getAiAgentProviders").getAiAgentProvidersOutput = null as any;
+utilities.lazyLoad(exports, ["getAiAgentProviders","getAiAgentProvidersOutput"], () => require("./getAiAgentProviders"));
+
+export { GetAiAgentProvidersProfileMappingArgs, GetAiAgentProvidersProfileMappingResult, GetAiAgentProvidersProfileMappingOutputArgs } from "./getAiAgentProvidersProfileMapping";
+export const getAiAgentProvidersProfileMapping: typeof import("./getAiAgentProvidersProfileMapping").getAiAgentProvidersProfileMapping = null as any;
+export const getAiAgentProvidersProfileMappingOutput: typeof import("./getAiAgentProvidersProfileMapping").getAiAgentProvidersProfileMappingOutput = null as any;
+utilities.lazyLoad(exports, ["getAiAgentProvidersProfileMapping","getAiAgentProvidersProfileMappingOutput"], () => require("./getAiAgentProvidersProfileMapping"));
+
+export { GetAiAgentProvidersStagingArgs, GetAiAgentProvidersStagingResult, GetAiAgentProvidersStagingOutputArgs } from "./getAiAgentProvidersStaging";
+export const getAiAgentProvidersStaging: typeof import("./getAiAgentProvidersStaging").getAiAgentProvidersStaging = null as any;
+export const getAiAgentProvidersStagingOutput: typeof import("./getAiAgentProvidersStaging").getAiAgentProvidersStagingOutput = null as any;
+utilities.lazyLoad(exports, ["getAiAgentProvidersStaging","getAiAgentProvidersStagingOutput"], () => require("./getAiAgentProvidersStaging"));
+
+export { GetAiAgentProvidersStagingStatArgs, GetAiAgentProvidersStagingStatResult, GetAiAgentProvidersStagingStatOutputArgs } from "./getAiAgentProvidersStagingStat";
+export const getAiAgentProvidersStagingStat: typeof import("./getAiAgentProvidersStagingStat").getAiAgentProvidersStagingStat = null as any;
+export const getAiAgentProvidersStagingStatOutput: typeof import("./getAiAgentProvidersStagingStat").getAiAgentProvidersStagingStatOutput = null as any;
+utilities.lazyLoad(exports, ["getAiAgentProvidersStagingStat","getAiAgentProvidersStagingStatOutput"], () => require("./getAiAgentProvidersStagingStat"));
+
+export { GetAiAgentProvidersStagingsArgs, GetAiAgentProvidersStagingsResult, GetAiAgentProvidersStagingsOutputArgs } from "./getAiAgentProvidersStagings";
+export const getAiAgentProvidersStagings: typeof import("./getAiAgentProvidersStagings").getAiAgentProvidersStagings = null as any;
+export const getAiAgentProvidersStagingsOutput: typeof import("./getAiAgentProvidersStagings").getAiAgentProvidersStagingsOutput = null as any;
+utilities.lazyLoad(exports, ["getAiAgentProvidersStagings","getAiAgentProvidersStagingsOutput"], () => require("./getAiAgentProvidersStagings"));
+
+export { GetAiAgentsArgs, GetAiAgentsResult, GetAiAgentsOutputArgs } from "./getAiAgents";
+export const getAiAgents: typeof import("./getAiAgents").getAiAgents = null as any;
+export const getAiAgentsOutput: typeof import("./getAiAgents").getAiAgentsOutput = null as any;
+utilities.lazyLoad(exports, ["getAiAgents","getAiAgentsOutput"], () => require("./getAiAgents"));
+
+export { GetAiAgentsCredentialsJwkEcArgs, GetAiAgentsCredentialsJwkEcResult, GetAiAgentsCredentialsJwkEcOutputArgs } from "./getAiAgentsCredentialsJwkEc";
+export const getAiAgentsCredentialsJwkEc: typeof import("./getAiAgentsCredentialsJwkEc").getAiAgentsCredentialsJwkEc = null as any;
+export const getAiAgentsCredentialsJwkEcOutput: typeof import("./getAiAgentsCredentialsJwkEc").getAiAgentsCredentialsJwkEcOutput = null as any;
+utilities.lazyLoad(exports, ["getAiAgentsCredentialsJwkEc","getAiAgentsCredentialsJwkEcOutput"], () => require("./getAiAgentsCredentialsJwkEc"));
+
+export { GetAiAgentsCredentialsJwkRsaArgs, GetAiAgentsCredentialsJwkRsaResult, GetAiAgentsCredentialsJwkRsaOutputArgs } from "./getAiAgentsCredentialsJwkRsa";
+export const getAiAgentsCredentialsJwkRsa: typeof import("./getAiAgentsCredentialsJwkRsa").getAiAgentsCredentialsJwkRsa = null as any;
+export const getAiAgentsCredentialsJwkRsaOutput: typeof import("./getAiAgentsCredentialsJwkRsa").getAiAgentsCredentialsJwkRsaOutput = null as any;
+utilities.lazyLoad(exports, ["getAiAgentsCredentialsJwkRsa","getAiAgentsCredentialsJwkRsaOutput"], () => require("./getAiAgentsCredentialsJwkRsa"));
+
+export { GetAiAgentsCredentialsJwksArgs, GetAiAgentsCredentialsJwksResult, GetAiAgentsCredentialsJwksOutputArgs } from "./getAiAgentsCredentialsJwks";
+export const getAiAgentsCredentialsJwks: typeof import("./getAiAgentsCredentialsJwks").getAiAgentsCredentialsJwks = null as any;
+export const getAiAgentsCredentialsJwksOutput: typeof import("./getAiAgentsCredentialsJwks").getAiAgentsCredentialsJwksOutput = null as any;
+utilities.lazyLoad(exports, ["getAiAgentsCredentialsJwks","getAiAgentsCredentialsJwksOutput"], () => require("./getAiAgentsCredentialsJwks"));
+
+export { GetAiAgentsCredentialsJwksUriArgs, GetAiAgentsCredentialsJwksUriResult, GetAiAgentsCredentialsJwksUriOutputArgs } from "./getAiAgentsCredentialsJwksUri";
+export const getAiAgentsCredentialsJwksUri: typeof import("./getAiAgentsCredentialsJwksUri").getAiAgentsCredentialsJwksUri = null as any;
+export const getAiAgentsCredentialsJwksUriOutput: typeof import("./getAiAgentsCredentialsJwksUri").getAiAgentsCredentialsJwksUriOutput = null as any;
+utilities.lazyLoad(exports, ["getAiAgentsCredentialsJwksUri","getAiAgentsCredentialsJwksUriOutput"], () => require("./getAiAgentsCredentialsJwksUri"));
+
+export { GetAiAgentsCredentialsPublicKeyModeArgs, GetAiAgentsCredentialsPublicKeyModeResult, GetAiAgentsCredentialsPublicKeyModeOutputArgs } from "./getAiAgentsCredentialsPublicKeyMode";
+export const getAiAgentsCredentialsPublicKeyMode: typeof import("./getAiAgentsCredentialsPublicKeyMode").getAiAgentsCredentialsPublicKeyMode = null as any;
+export const getAiAgentsCredentialsPublicKeyModeOutput: typeof import("./getAiAgentsCredentialsPublicKeyMode").getAiAgentsCredentialsPublicKeyModeOutput = null as any;
+utilities.lazyLoad(exports, ["getAiAgentsCredentialsPublicKeyMode","getAiAgentsCredentialsPublicKeyModeOutput"], () => require("./getAiAgentsCredentialsPublicKeyMode"));
+
+export { GetAiAgentsCredentialsSecretArgs, GetAiAgentsCredentialsSecretResult, GetAiAgentsCredentialsSecretOutputArgs } from "./getAiAgentsCredentialsSecret";
+export const getAiAgentsCredentialsSecret: typeof import("./getAiAgentsCredentialsSecret").getAiAgentsCredentialsSecret = null as any;
+export const getAiAgentsCredentialsSecretOutput: typeof import("./getAiAgentsCredentialsSecret").getAiAgentsCredentialsSecretOutput = null as any;
+utilities.lazyLoad(exports, ["getAiAgentsCredentialsSecret","getAiAgentsCredentialsSecretOutput"], () => require("./getAiAgentsCredentialsSecret"));
+
+export { GetAiAgentsSchemaDefaultArgs, GetAiAgentsSchemaDefaultResult, GetAiAgentsSchemaDefaultOutputArgs } from "./getAiAgentsSchemaDefault";
+export const getAiAgentsSchemaDefault: typeof import("./getAiAgentsSchemaDefault").getAiAgentsSchemaDefault = null as any;
+export const getAiAgentsSchemaDefaultOutput: typeof import("./getAiAgentsSchemaDefault").getAiAgentsSchemaDefaultOutput = null as any;
+utilities.lazyLoad(exports, ["getAiAgentsSchemaDefault","getAiAgentsSchemaDefaultOutput"], () => require("./getAiAgentsSchemaDefault"));
+
+export { GetApiServerArgs, GetApiServerResult, GetApiServerOutputArgs } from "./getApiServer";
+export const getApiServer: typeof import("./getApiServer").getApiServer = null as any;
+export const getApiServerOutput: typeof import("./getApiServer").getApiServerOutput = null as any;
+utilities.lazyLoad(exports, ["getApiServer","getApiServerOutput"], () => require("./getApiServer"));
+
+export { GetApiServersArgs, GetApiServersResult, GetApiServersOutputArgs } from "./getApiServers";
+export const getApiServers: typeof import("./getApiServers").getApiServers = null as any;
+export const getApiServersOutput: typeof import("./getApiServers").getApiServersOutput = null as any;
+utilities.lazyLoad(exports, ["getApiServers","getApiServersOutput"], () => require("./getApiServers"));
+
+export { GetApiServersAuthorizationServersArgs, GetApiServersAuthorizationServersResult, GetApiServersAuthorizationServersOutputArgs } from "./getApiServersAuthorizationServers";
+export const getApiServersAuthorizationServers: typeof import("./getApiServersAuthorizationServers").getApiServersAuthorizationServers = null as any;
+export const getApiServersAuthorizationServersOutput: typeof import("./getApiServersAuthorizationServers").getApiServersAuthorizationServersOutput = null as any;
+utilities.lazyLoad(exports, ["getApiServersAuthorizationServers","getApiServersAuthorizationServersOutput"], () => require("./getApiServersAuthorizationServers"));
 
 export { GetApiServiceIntegrationArgs, GetApiServiceIntegrationResult, GetApiServiceIntegrationOutputArgs } from "./getApiServiceIntegration";
 export const getApiServiceIntegration: typeof import("./getApiServiceIntegration").getApiServiceIntegration = null as any;
@@ -244,6 +554,11 @@ export { GetApiTokenArgs, GetApiTokenResult, GetApiTokenOutputArgs } from "./get
 export const getApiToken: typeof import("./getApiToken").getApiToken = null as any;
 export const getApiTokenOutput: typeof import("./getApiToken").getApiTokenOutput = null as any;
 utilities.lazyLoad(exports, ["getApiToken","getApiTokenOutput"], () => require("./getApiToken"));
+
+export { GetApiTokensArgs, GetApiTokensResult, GetApiTokensOutputArgs } from "./getApiTokens";
+export const getApiTokens: typeof import("./getApiTokens").getApiTokens = null as any;
+export const getApiTokensOutput: typeof import("./getApiTokens").getApiTokensOutput = null as any;
+utilities.lazyLoad(exports, ["getApiTokens","getApiTokensOutput"], () => require("./getApiTokens"));
 
 export { GetAppGroupAssignmentsArgs, GetAppGroupAssignmentsResult, GetAppGroupAssignmentsOutputArgs } from "./getAppGroupAssignments";
 export const getAppGroupAssignments: typeof import("./getAppGroupAssignments").getAppGroupAssignments = null as any;
@@ -265,6 +580,16 @@ export const getApps: typeof import("./getApps").getApps = null as any;
 export const getAppsOutput: typeof import("./getApps").getAppsOutput = null as any;
 utilities.lazyLoad(exports, ["getApps","getAppsOutput"], () => require("./getApps"));
 
+export { GetAppsInterclientAllowedAppArgs, GetAppsInterclientAllowedAppResult, GetAppsInterclientAllowedAppOutputArgs } from "./getAppsInterclientAllowedApp";
+export const getAppsInterclientAllowedApp: typeof import("./getAppsInterclientAllowedApp").getAppsInterclientAllowedApp = null as any;
+export const getAppsInterclientAllowedAppOutput: typeof import("./getAppsInterclientAllowedApp").getAppsInterclientAllowedAppOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsInterclientAllowedApp","getAppsInterclientAllowedAppOutput"], () => require("./getAppsInterclientAllowedApp"));
+
+export { GetAppsInterclientTargetAppArgs, GetAppsInterclientTargetAppResult, GetAppsInterclientTargetAppOutputArgs } from "./getAppsInterclientTargetApp";
+export const getAppsInterclientTargetApp: typeof import("./getAppsInterclientTargetApp").getAppsInterclientTargetApp = null as any;
+export const getAppsInterclientTargetAppOutput: typeof import("./getAppsInterclientTargetApp").getAppsInterclientTargetAppOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsInterclientTargetApp","getAppsInterclientTargetAppOutput"], () => require("./getAppsInterclientTargetApp"));
+
 export { GetAuthServerClaimArgs, GetAuthServerClaimResult, GetAuthServerClaimOutputArgs } from "./getAuthServerClaim";
 export const getAuthServerClaim: typeof import("./getAuthServerClaim").getAuthServerClaim = null as any;
 export const getAuthServerClaimOutput: typeof import("./getAuthServerClaim").getAuthServerClaimOutput = null as any;
@@ -280,20 +605,70 @@ export const getAuthenticator: typeof import("./getAuthenticator").getAuthentica
 export const getAuthenticatorOutput: typeof import("./getAuthenticator").getAuthenticatorOutput = null as any;
 utilities.lazyLoad(exports, ["getAuthenticator","getAuthenticatorOutput"], () => require("./getAuthenticator"));
 
+export { GetAuthenticatorAaguidArgs, GetAuthenticatorAaguidResult, GetAuthenticatorAaguidOutputArgs } from "./getAuthenticatorAaguid";
+export const getAuthenticatorAaguid: typeof import("./getAuthenticatorAaguid").getAuthenticatorAaguid = null as any;
+export const getAuthenticatorAaguidOutput: typeof import("./getAuthenticatorAaguid").getAuthenticatorAaguidOutput = null as any;
+utilities.lazyLoad(exports, ["getAuthenticatorAaguid","getAuthenticatorAaguidOutput"], () => require("./getAuthenticatorAaguid"));
+
 export { GetAuthenticatorMethodWebauthnArgs, GetAuthenticatorMethodWebauthnResult, GetAuthenticatorMethodWebauthnOutputArgs } from "./getAuthenticatorMethodWebauthn";
 export const getAuthenticatorMethodWebauthn: typeof import("./getAuthenticatorMethodWebauthn").getAuthenticatorMethodWebauthn = null as any;
 export const getAuthenticatorMethodWebauthnOutput: typeof import("./getAuthenticatorMethodWebauthn").getAuthenticatorMethodWebauthnOutput = null as any;
 utilities.lazyLoad(exports, ["getAuthenticatorMethodWebauthn","getAuthenticatorMethodWebauthnOutput"], () => require("./getAuthenticatorMethodWebauthn"));
+
+export { GetAuthenticatorSettingResult } from "./getAuthenticatorSetting";
+export const getAuthenticatorSetting: typeof import("./getAuthenticatorSetting").getAuthenticatorSetting = null as any;
+export const getAuthenticatorSettingOutput: typeof import("./getAuthenticatorSetting").getAuthenticatorSettingOutput = null as any;
+utilities.lazyLoad(exports, ["getAuthenticatorSetting","getAuthenticatorSettingOutput"], () => require("./getAuthenticatorSetting"));
+
+export { GetAuthenticatorTacArgs, GetAuthenticatorTacResult, GetAuthenticatorTacOutputArgs } from "./getAuthenticatorTac";
+export const getAuthenticatorTac: typeof import("./getAuthenticatorTac").getAuthenticatorTac = null as any;
+export const getAuthenticatorTacOutput: typeof import("./getAuthenticatorTac").getAuthenticatorTacOutput = null as any;
+utilities.lazyLoad(exports, ["getAuthenticatorTac","getAuthenticatorTacOutput"], () => require("./getAuthenticatorTac"));
 
 export { GetAuthenticatorWebauthnCustomAaguidsArgs, GetAuthenticatorWebauthnCustomAaguidsResult, GetAuthenticatorWebauthnCustomAaguidsOutputArgs } from "./getAuthenticatorWebauthnCustomAaguids";
 export const getAuthenticatorWebauthnCustomAaguids: typeof import("./getAuthenticatorWebauthnCustomAaguids").getAuthenticatorWebauthnCustomAaguids = null as any;
 export const getAuthenticatorWebauthnCustomAaguidsOutput: typeof import("./getAuthenticatorWebauthnCustomAaguids").getAuthenticatorWebauthnCustomAaguidsOutput = null as any;
 utilities.lazyLoad(exports, ["getAuthenticatorWebauthnCustomAaguids","getAuthenticatorWebauthnCustomAaguidsOutput"], () => require("./getAuthenticatorWebauthnCustomAaguids"));
 
+export { GetAuthorizationServerCredentialKeysArgs, GetAuthorizationServerCredentialKeysResult, GetAuthorizationServerCredentialKeysOutputArgs } from "./getAuthorizationServerCredentialKeys";
+export const getAuthorizationServerCredentialKeys: typeof import("./getAuthorizationServerCredentialKeys").getAuthorizationServerCredentialKeys = null as any;
+export const getAuthorizationServerCredentialKeysOutput: typeof import("./getAuthorizationServerCredentialKeys").getAuthorizationServerCredentialKeysOutput = null as any;
+utilities.lazyLoad(exports, ["getAuthorizationServerCredentialKeys","getAuthorizationServerCredentialKeysOutput"], () => require("./getAuthorizationServerCredentialKeys"));
+
+export { GetAuthorizationServerPolicyRulesArgs, GetAuthorizationServerPolicyRulesResult, GetAuthorizationServerPolicyRulesOutputArgs } from "./getAuthorizationServerPolicyRules";
+export const getAuthorizationServerPolicyRules: typeof import("./getAuthorizationServerPolicyRules").getAuthorizationServerPolicyRules = null as any;
+export const getAuthorizationServerPolicyRulesOutput: typeof import("./getAuthorizationServerPolicyRules").getAuthorizationServerPolicyRulesOutput = null as any;
+utilities.lazyLoad(exports, ["getAuthorizationServerPolicyRules","getAuthorizationServerPolicyRulesOutput"], () => require("./getAuthorizationServerPolicyRules"));
+
 export { GetAuthorizationServersPoliciesRuleArgs, GetAuthorizationServersPoliciesRuleResult, GetAuthorizationServersPoliciesRuleOutputArgs } from "./getAuthorizationServersPoliciesRule";
 export const getAuthorizationServersPoliciesRule: typeof import("./getAuthorizationServersPoliciesRule").getAuthorizationServersPoliciesRule = null as any;
 export const getAuthorizationServersPoliciesRuleOutput: typeof import("./getAuthorizationServersPoliciesRule").getAuthorizationServersPoliciesRuleOutput = null as any;
 utilities.lazyLoad(exports, ["getAuthorizationServersPoliciesRule","getAuthorizationServersPoliciesRuleOutput"], () => require("./getAuthorizationServersPoliciesRule"));
+
+export { GetBehaviorAnomalousDeviceArgs, GetBehaviorAnomalousDeviceResult, GetBehaviorAnomalousDeviceOutputArgs } from "./getBehaviorAnomalousDevice";
+export const getBehaviorAnomalousDevice: typeof import("./getBehaviorAnomalousDevice").getBehaviorAnomalousDevice = null as any;
+export const getBehaviorAnomalousDeviceOutput: typeof import("./getBehaviorAnomalousDevice").getBehaviorAnomalousDeviceOutput = null as any;
+utilities.lazyLoad(exports, ["getBehaviorAnomalousDevice","getBehaviorAnomalousDeviceOutput"], () => require("./getBehaviorAnomalousDevice"));
+
+export { GetBehaviorAnomalousIpArgs, GetBehaviorAnomalousIpResult, GetBehaviorAnomalousIpOutputArgs } from "./getBehaviorAnomalousIp";
+export const getBehaviorAnomalousIp: typeof import("./getBehaviorAnomalousIp").getBehaviorAnomalousIp = null as any;
+export const getBehaviorAnomalousIpOutput: typeof import("./getBehaviorAnomalousIp").getBehaviorAnomalousIpOutput = null as any;
+utilities.lazyLoad(exports, ["getBehaviorAnomalousIp","getBehaviorAnomalousIpOutput"], () => require("./getBehaviorAnomalousIp"));
+
+export { GetBehaviorAnomalousLocationArgs, GetBehaviorAnomalousLocationResult, GetBehaviorAnomalousLocationOutputArgs } from "./getBehaviorAnomalousLocation";
+export const getBehaviorAnomalousLocation: typeof import("./getBehaviorAnomalousLocation").getBehaviorAnomalousLocation = null as any;
+export const getBehaviorAnomalousLocationOutput: typeof import("./getBehaviorAnomalousLocation").getBehaviorAnomalousLocationOutput = null as any;
+utilities.lazyLoad(exports, ["getBehaviorAnomalousLocation","getBehaviorAnomalousLocationOutput"], () => require("./getBehaviorAnomalousLocation"));
+
+export { GetBehaviorNewAsnArgs, GetBehaviorNewAsnResult, GetBehaviorNewAsnOutputArgs } from "./getBehaviorNewAsn";
+export const getBehaviorNewAsn: typeof import("./getBehaviorNewAsn").getBehaviorNewAsn = null as any;
+export const getBehaviorNewAsnOutput: typeof import("./getBehaviorNewAsn").getBehaviorNewAsnOutput = null as any;
+utilities.lazyLoad(exports, ["getBehaviorNewAsn","getBehaviorNewAsnOutput"], () => require("./getBehaviorNewAsn"));
+
+export { GetBehaviorVelocityArgs, GetBehaviorVelocityResult, GetBehaviorVelocityOutputArgs } from "./getBehaviorVelocity";
+export const getBehaviorVelocity: typeof import("./getBehaviorVelocity").getBehaviorVelocity = null as any;
+export const getBehaviorVelocityOutput: typeof import("./getBehaviorVelocity").getBehaviorVelocityOutput = null as any;
+utilities.lazyLoad(exports, ["getBehaviorVelocity","getBehaviorVelocityOutput"], () => require("./getBehaviorVelocity"));
 
 export { GetBehaviourArgs, GetBehaviourResult, GetBehaviourOutputArgs } from "./getBehaviour";
 export const getBehaviour: typeof import("./getBehaviour").getBehaviour = null as any;
@@ -305,6 +680,11 @@ export const getBehaviours: typeof import("./getBehaviours").getBehaviours = nul
 export const getBehavioursOutput: typeof import("./getBehaviours").getBehavioursOutput = null as any;
 utilities.lazyLoad(exports, ["getBehaviours","getBehavioursOutput"], () => require("./getBehaviours"));
 
+export { GetBotProtectionConfigurationArgs, GetBotProtectionConfigurationResult, GetBotProtectionConfigurationOutputArgs } from "./getBotProtectionConfiguration";
+export const getBotProtectionConfiguration: typeof import("./getBotProtectionConfiguration").getBotProtectionConfiguration = null as any;
+export const getBotProtectionConfigurationOutput: typeof import("./getBotProtectionConfiguration").getBotProtectionConfigurationOutput = null as any;
+utilities.lazyLoad(exports, ["getBotProtectionConfiguration","getBotProtectionConfigurationOutput"], () => require("./getBotProtectionConfiguration"));
+
 export { GetBrandArgs, GetBrandResult, GetBrandOutputArgs } from "./getBrand";
 export const getBrand: typeof import("./getBrand").getBrand = null as any;
 export const getBrandOutput: typeof import("./getBrand").getBrandOutput = null as any;
@@ -314,6 +694,16 @@ export { GetBrandsResult } from "./getBrands";
 export const getBrands: typeof import("./getBrands").getBrands = null as any;
 export const getBrandsOutput: typeof import("./getBrands").getBrandsOutput = null as any;
 utilities.lazyLoad(exports, ["getBrands","getBrandsOutput"], () => require("./getBrands"));
+
+export { GetBrandsPagesSignOutCustomizedArgs, GetBrandsPagesSignOutCustomizedResult, GetBrandsPagesSignOutCustomizedOutputArgs } from "./getBrandsPagesSignOutCustomized";
+export const getBrandsPagesSignOutCustomized: typeof import("./getBrandsPagesSignOutCustomized").getBrandsPagesSignOutCustomized = null as any;
+export const getBrandsPagesSignOutCustomizedOutput: typeof import("./getBrandsPagesSignOutCustomized").getBrandsPagesSignOutCustomizedOutput = null as any;
+utilities.lazyLoad(exports, ["getBrandsPagesSignOutCustomized","getBrandsPagesSignOutCustomizedOutput"], () => require("./getBrandsPagesSignOutCustomized"));
+
+export { GetBreachedCredentialProtectionConfigurationArgs, GetBreachedCredentialProtectionConfigurationResult, GetBreachedCredentialProtectionConfigurationOutputArgs } from "./getBreachedCredentialProtectionConfiguration";
+export const getBreachedCredentialProtectionConfiguration: typeof import("./getBreachedCredentialProtectionConfiguration").getBreachedCredentialProtectionConfiguration = null as any;
+export const getBreachedCredentialProtectionConfigurationOutput: typeof import("./getBreachedCredentialProtectionConfiguration").getBreachedCredentialProtectionConfigurationOutput = null as any;
+utilities.lazyLoad(exports, ["getBreachedCredentialProtectionConfiguration","getBreachedCredentialProtectionConfigurationOutput"], () => require("./getBreachedCredentialProtectionConfiguration"));
 
 export { GetCampaignArgs, GetCampaignResult, GetCampaignOutputArgs } from "./getCampaign";
 export const getCampaign: typeof import("./getCampaign").getCampaign = null as any;
@@ -325,6 +715,11 @@ export const getCaptcha: typeof import("./getCaptcha").getCaptcha = null as any;
 export const getCaptchaOutput: typeof import("./getCaptcha").getCaptchaOutput = null as any;
 utilities.lazyLoad(exports, ["getCaptcha","getCaptchaOutput"], () => require("./getCaptcha"));
 
+export { GetCaptchasArgs, GetCaptchasResult, GetCaptchasOutputArgs } from "./getCaptchas";
+export const getCaptchas: typeof import("./getCaptchas").getCaptchas = null as any;
+export const getCaptchasOutput: typeof import("./getCaptchas").getCaptchasOutput = null as any;
+utilities.lazyLoad(exports, ["getCaptchas","getCaptchasOutput"], () => require("./getCaptchas"));
+
 export { GetCatalogEntryDefaultArgs, GetCatalogEntryDefaultResult, GetCatalogEntryDefaultOutputArgs } from "./getCatalogEntryDefault";
 export const getCatalogEntryDefault: typeof import("./getCatalogEntryDefault").getCatalogEntryDefault = null as any;
 export const getCatalogEntryDefaultOutput: typeof import("./getCatalogEntryDefault").getCatalogEntryDefaultOutput = null as any;
@@ -335,20 +730,80 @@ export const getCatalogEntryUserAccessRequestFields: typeof import("./getCatalog
 export const getCatalogEntryUserAccessRequestFieldsOutput: typeof import("./getCatalogEntryUserAccessRequestFields").getCatalogEntryUserAccessRequestFieldsOutput = null as any;
 utilities.lazyLoad(exports, ["getCatalogEntryUserAccessRequestFields","getCatalogEntryUserAccessRequestFieldsOutput"], () => require("./getCatalogEntryUserAccessRequestFields"));
 
+export { GetClientAuthSettingArgs, GetClientAuthSettingResult, GetClientAuthSettingOutputArgs } from "./getClientAuthSetting";
+export const getClientAuthSetting: typeof import("./getClientAuthSetting").getClientAuthSetting = null as any;
+export const getClientAuthSettingOutput: typeof import("./getClientAuthSetting").getClientAuthSettingOutput = null as any;
+utilities.lazyLoad(exports, ["getClientAuthSetting","getClientAuthSettingOutput"], () => require("./getClientAuthSetting"));
+
+export { GetClientAuthSettingsArgs, GetClientAuthSettingsResult, GetClientAuthSettingsOutputArgs } from "./getClientAuthSettings";
+export const getClientAuthSettings: typeof import("./getClientAuthSettings").getClientAuthSettings = null as any;
+export const getClientAuthSettingsOutput: typeof import("./getClientAuthSettings").getClientAuthSettingsOutput = null as any;
+utilities.lazyLoad(exports, ["getClientAuthSettings","getClientAuthSettingsOutput"], () => require("./getClientAuthSettings"));
+
+export { GetCollectionArgs, GetCollectionResult, GetCollectionOutputArgs } from "./getCollection";
+export const getCollection: typeof import("./getCollection").getCollection = null as any;
+export const getCollectionOutput: typeof import("./getCollection").getCollectionOutput = null as any;
+utilities.lazyLoad(exports, ["getCollection","getCollectionOutput"], () => require("./getCollection"));
+
+export { GetCollectionsArgs, GetCollectionsResult, GetCollectionsOutputArgs } from "./getCollections";
+export const getCollections: typeof import("./getCollections").getCollections = null as any;
+export const getCollectionsOutput: typeof import("./getCollections").getCollectionsOutput = null as any;
+utilities.lazyLoad(exports, ["getCollections","getCollectionsOutput"], () => require("./getCollections"));
+
+export { GetCollectionsAssignmentArgs, GetCollectionsAssignmentResult, GetCollectionsAssignmentOutputArgs } from "./getCollectionsAssignment";
+export const getCollectionsAssignment: typeof import("./getCollectionsAssignment").getCollectionsAssignment = null as any;
+export const getCollectionsAssignmentOutput: typeof import("./getCollectionsAssignment").getCollectionsAssignmentOutput = null as any;
+utilities.lazyLoad(exports, ["getCollectionsAssignment","getCollectionsAssignmentOutput"], () => require("./getCollectionsAssignment"));
+
+export { GetCollectionsResourceArgs, GetCollectionsResourceResult, GetCollectionsResourceOutputArgs } from "./getCollectionsResource";
+export const getCollectionsResource: typeof import("./getCollectionsResource").getCollectionsResource = null as any;
+export const getCollectionsResourceOutput: typeof import("./getCollectionsResource").getCollectionsResourceOutput = null as any;
+utilities.lazyLoad(exports, ["getCollectionsResource","getCollectionsResourceOutput"], () => require("./getCollectionsResource"));
+
+export { GetConnectionArgs, GetConnectionResult, GetConnectionOutputArgs } from "./getConnection";
+export const getConnection: typeof import("./getConnection").getConnection = null as any;
+export const getConnectionOutput: typeof import("./getConnection").getConnectionOutput = null as any;
+utilities.lazyLoad(exports, ["getConnection","getConnectionOutput"], () => require("./getConnection"));
+
+export { GetConnectionsArgs, GetConnectionsResult, GetConnectionsOutputArgs } from "./getConnections";
+export const getConnections: typeof import("./getConnections").getConnections = null as any;
+export const getConnectionsOutput: typeof import("./getConnections").getConnectionsOutput = null as any;
+utilities.lazyLoad(exports, ["getConnections","getConnectionsOutput"], () => require("./getConnections"));
+
 export { GetDefaultSigninPageArgs, GetDefaultSigninPageResult, GetDefaultSigninPageOutputArgs } from "./getDefaultSigninPage";
 export const getDefaultSigninPage: typeof import("./getDefaultSigninPage").getDefaultSigninPage = null as any;
 export const getDefaultSigninPageOutput: typeof import("./getDefaultSigninPage").getDefaultSigninPageOutput = null as any;
 utilities.lazyLoad(exports, ["getDefaultSigninPage","getDefaultSigninPageOutput"], () => require("./getDefaultSigninPage"));
+
+export { GetDelegationLinkArgs, GetDelegationLinkResult, GetDelegationLinkOutputArgs } from "./getDelegationLink";
+export const getDelegationLink: typeof import("./getDelegationLink").getDelegationLink = null as any;
+export const getDelegationLinkOutput: typeof import("./getDelegationLink").getDelegationLinkOutput = null as any;
+utilities.lazyLoad(exports, ["getDelegationLink","getDelegationLinkOutput"], () => require("./getDelegationLink"));
+
+export { GetDelegationLinksArgs, GetDelegationLinksResult, GetDelegationLinksOutputArgs } from "./getDelegationLinks";
+export const getDelegationLinks: typeof import("./getDelegationLinks").getDelegationLinks = null as any;
+export const getDelegationLinksOutput: typeof import("./getDelegationLinks").getDelegationLinksOutput = null as any;
+utilities.lazyLoad(exports, ["getDelegationLinks","getDelegationLinksOutput"], () => require("./getDelegationLinks"));
 
 export { GetDeviceArgs, GetDeviceResult, GetDeviceOutputArgs } from "./getDevice";
 export const getDevice: typeof import("./getDevice").getDevice = null as any;
 export const getDeviceOutput: typeof import("./getDevice").getDeviceOutput = null as any;
 utilities.lazyLoad(exports, ["getDevice","getDeviceOutput"], () => require("./getDevice"));
 
-export { GetDeviceAssurancePolicyArgs, GetDeviceAssurancePolicyResult, GetDeviceAssurancePolicyOutputArgs } from "./getDeviceAssurancePolicy";
-export const getDeviceAssurancePolicy: typeof import("./getDeviceAssurancePolicy").getDeviceAssurancePolicy = null as any;
-export const getDeviceAssurancePolicyOutput: typeof import("./getDeviceAssurancePolicy").getDeviceAssurancePolicyOutput = null as any;
-utilities.lazyLoad(exports, ["getDeviceAssurancePolicy","getDeviceAssurancePolicyOutput"], () => require("./getDeviceAssurancePolicy"));
+export { GetDevicePostureCheckArgs, GetDevicePostureCheckResult, GetDevicePostureCheckOutputArgs } from "./getDevicePostureCheck";
+export const getDevicePostureCheck: typeof import("./getDevicePostureCheck").getDevicePostureCheck = null as any;
+export const getDevicePostureCheckOutput: typeof import("./getDevicePostureCheck").getDevicePostureCheckOutput = null as any;
+utilities.lazyLoad(exports, ["getDevicePostureCheck","getDevicePostureCheckOutput"], () => require("./getDevicePostureCheck"));
+
+export { GetDevicePostureChecksArgs, GetDevicePostureChecksResult, GetDevicePostureChecksOutputArgs } from "./getDevicePostureChecks";
+export const getDevicePostureChecks: typeof import("./getDevicePostureChecks").getDevicePostureChecks = null as any;
+export const getDevicePostureChecksOutput: typeof import("./getDevicePostureChecks").getDevicePostureChecksOutput = null as any;
+utilities.lazyLoad(exports, ["getDevicePostureChecks","getDevicePostureChecksOutput"], () => require("./getDevicePostureChecks"));
+
+export { GetDevicePostureChecksDefaultArgs, GetDevicePostureChecksDefaultResult, GetDevicePostureChecksDefaultOutputArgs } from "./getDevicePostureChecksDefault";
+export const getDevicePostureChecksDefault: typeof import("./getDevicePostureChecksDefault").getDevicePostureChecksDefault = null as any;
+export const getDevicePostureChecksDefaultOutput: typeof import("./getDevicePostureChecksDefault").getDevicePostureChecksDefaultOutput = null as any;
+utilities.lazyLoad(exports, ["getDevicePostureChecksDefault","getDevicePostureChecksDefaultOutput"], () => require("./getDevicePostureChecksDefault"));
 
 export { GetDomainArgs, GetDomainResult, GetDomainOutputArgs } from "./getDomain";
 export const getDomain: typeof import("./getDomain").getDomain = null as any;
@@ -394,6 +849,11 @@ export { GetFeaturesArgs, GetFeaturesResult, GetFeaturesOutputArgs } from "./get
 export const getFeatures: typeof import("./getFeatures").getFeatures = null as any;
 export const getFeaturesOutput: typeof import("./getFeatures").getFeaturesOutput = null as any;
 utilities.lazyLoad(exports, ["getFeatures","getFeaturesOutput"], () => require("./getFeatures"));
+
+export { GetFirstPartyAppSettingArgs, GetFirstPartyAppSettingResult, GetFirstPartyAppSettingOutputArgs } from "./getFirstPartyAppSetting";
+export const getFirstPartyAppSetting: typeof import("./getFirstPartyAppSetting").getFirstPartyAppSetting = null as any;
+export const getFirstPartyAppSettingOutput: typeof import("./getFirstPartyAppSetting").getFirstPartyAppSettingOutput = null as any;
+utilities.lazyLoad(exports, ["getFirstPartyAppSetting","getFirstPartyAppSettingOutput"], () => require("./getFirstPartyAppSetting"));
 
 export { GetGroupsArgs, GetGroupsResult, GetGroupsOutputArgs } from "./getGroups";
 export const getGroups: typeof import("./getGroups").getGroups = null as any;
@@ -445,6 +905,46 @@ export const getLogStream: typeof import("./getLogStream").getLogStream = null a
 export const getLogStreamOutput: typeof import("./getLogStream").getLogStreamOutput = null as any;
 utilities.lazyLoad(exports, ["getLogStream","getLogStreamOutput"], () => require("./getLogStream"));
 
+export { GetMcpServerArgs, GetMcpServerResult, GetMcpServerOutputArgs } from "./getMcpServer";
+export const getMcpServer: typeof import("./getMcpServer").getMcpServer = null as any;
+export const getMcpServerOutput: typeof import("./getMcpServer").getMcpServerOutput = null as any;
+utilities.lazyLoad(exports, ["getMcpServer","getMcpServerOutput"], () => require("./getMcpServer"));
+
+export { GetMcpServersArgs, GetMcpServersResult, GetMcpServersOutputArgs } from "./getMcpServers";
+export const getMcpServers: typeof import("./getMcpServers").getMcpServers = null as any;
+export const getMcpServersOutput: typeof import("./getMcpServers").getMcpServersOutput = null as any;
+utilities.lazyLoad(exports, ["getMcpServers","getMcpServersOutput"], () => require("./getMcpServers"));
+
+export { GetMcpServersAuthorizationServerArgs, GetMcpServersAuthorizationServerResult, GetMcpServersAuthorizationServerOutputArgs } from "./getMcpServersAuthorizationServer";
+export const getMcpServersAuthorizationServer: typeof import("./getMcpServersAuthorizationServer").getMcpServersAuthorizationServer = null as any;
+export const getMcpServersAuthorizationServerOutput: typeof import("./getMcpServersAuthorizationServer").getMcpServersAuthorizationServerOutput = null as any;
+utilities.lazyLoad(exports, ["getMcpServersAuthorizationServer","getMcpServersAuthorizationServerOutput"], () => require("./getMcpServersAuthorizationServer"));
+
+export { GetMcpServersAuthorizationServersArgs, GetMcpServersAuthorizationServersResult, GetMcpServersAuthorizationServersOutputArgs } from "./getMcpServersAuthorizationServers";
+export const getMcpServersAuthorizationServers: typeof import("./getMcpServersAuthorizationServers").getMcpServersAuthorizationServers = null as any;
+export const getMcpServersAuthorizationServersOutput: typeof import("./getMcpServersAuthorizationServers").getMcpServersAuthorizationServersOutput = null as any;
+utilities.lazyLoad(exports, ["getMcpServersAuthorizationServers","getMcpServersAuthorizationServersOutput"], () => require("./getMcpServersAuthorizationServers"));
+
+export { GetMcpServersMetadataDiscoveriesArgs, GetMcpServersMetadataDiscoveriesResult, GetMcpServersMetadataDiscoveriesOutputArgs } from "./getMcpServersMetadataDiscoveries";
+export const getMcpServersMetadataDiscoveries: typeof import("./getMcpServersMetadataDiscoveries").getMcpServersMetadataDiscoveries = null as any;
+export const getMcpServersMetadataDiscoveriesOutput: typeof import("./getMcpServersMetadataDiscoveries").getMcpServersMetadataDiscoveriesOutput = null as any;
+utilities.lazyLoad(exports, ["getMcpServersMetadataDiscoveries","getMcpServersMetadataDiscoveriesOutput"], () => require("./getMcpServersMetadataDiscoveries"));
+
+export { GetMcpServersMetadataDiscoveryArgs, GetMcpServersMetadataDiscoveryResult, GetMcpServersMetadataDiscoveryOutputArgs } from "./getMcpServersMetadataDiscovery";
+export const getMcpServersMetadataDiscovery: typeof import("./getMcpServersMetadataDiscovery").getMcpServersMetadataDiscovery = null as any;
+export const getMcpServersMetadataDiscoveryOutput: typeof import("./getMcpServersMetadataDiscovery").getMcpServersMetadataDiscoveryOutput = null as any;
+utilities.lazyLoad(exports, ["getMcpServersMetadataDiscovery","getMcpServersMetadataDiscoveryOutput"], () => require("./getMcpServersMetadataDiscovery"));
+
+export { GetMcpServersToolArgs, GetMcpServersToolResult, GetMcpServersToolOutputArgs } from "./getMcpServersTool";
+export const getMcpServersTool: typeof import("./getMcpServersTool").getMcpServersTool = null as any;
+export const getMcpServersToolOutput: typeof import("./getMcpServersTool").getMcpServersToolOutput = null as any;
+utilities.lazyLoad(exports, ["getMcpServersTool","getMcpServersToolOutput"], () => require("./getMcpServersTool"));
+
+export { GetMcpServersToolsArgs, GetMcpServersToolsResult, GetMcpServersToolsOutputArgs } from "./getMcpServersTools";
+export const getMcpServersTools: typeof import("./getMcpServersTools").getMcpServersTools = null as any;
+export const getMcpServersToolsOutput: typeof import("./getMcpServersTools").getMcpServersToolsOutput = null as any;
+utilities.lazyLoad(exports, ["getMcpServersTools","getMcpServersToolsOutput"], () => require("./getMcpServersTools"));
+
 export { GetNetworkZoneArgs, GetNetworkZoneResult, GetNetworkZoneOutputArgs } from "./getNetworkZone";
 export const getNetworkZone: typeof import("./getNetworkZone").getNetworkZone = null as any;
 export const getNetworkZoneOutput: typeof import("./getNetworkZone").getNetworkZoneOutput = null as any;
@@ -454,6 +954,11 @@ export { GetOauthAuthorizationServerArgs, GetOauthAuthorizationServerResult, Get
 export const getOauthAuthorizationServer: typeof import("./getOauthAuthorizationServer").getOauthAuthorizationServer = null as any;
 export const getOauthAuthorizationServerOutput: typeof import("./getOauthAuthorizationServer").getOauthAuthorizationServerOutput = null as any;
 utilities.lazyLoad(exports, ["getOauthAuthorizationServer","getOauthAuthorizationServerOutput"], () => require("./getOauthAuthorizationServer"));
+
+export { GetOrgArgs, GetOrgResult, GetOrgOutputArgs } from "./getOrg";
+export const getOrg: typeof import("./getOrg").getOrg = null as any;
+export const getOrgOutput: typeof import("./getOrg").getOrgOutput = null as any;
+utilities.lazyLoad(exports, ["getOrg","getOrgOutput"], () => require("./getOrg"));
 
 export { GetOrgCaptchaArgs, GetOrgCaptchaResult, GetOrgCaptchaOutputArgs } from "./getOrgCaptcha";
 export const getOrgCaptcha: typeof import("./getOrgCaptcha").getOrgCaptcha = null as any;
@@ -494,6 +999,11 @@ export { GetPushProviderArgs, GetPushProviderResult, GetPushProviderOutputArgs }
 export const getPushProvider: typeof import("./getPushProvider").getPushProvider = null as any;
 export const getPushProviderOutput: typeof import("./getPushProvider").getPushProviderOutput = null as any;
 utilities.lazyLoad(exports, ["getPushProvider","getPushProviderOutput"], () => require("./getPushProvider"));
+
+export { GetPushProvidersArgs, GetPushProvidersResult, GetPushProvidersOutputArgs } from "./getPushProviders";
+export const getPushProviders: typeof import("./getPushProviders").getPushProviders = null as any;
+export const getPushProvidersOutput: typeof import("./getPushProviders").getPushProvidersOutput = null as any;
+utilities.lazyLoad(exports, ["getPushProviders","getPushProvidersOutput"], () => require("./getPushProviders"));
 
 export { GetRateLimitAdminNotificationSettingsResult } from "./getRateLimitAdminNotificationSettings";
 export const getRateLimitAdminNotificationSettings: typeof import("./getRateLimitAdminNotificationSettings").getRateLimitAdminNotificationSettings = null as any;
@@ -674,6 +1184,16 @@ export { LogStreamArgs, LogStreamState } from "./logStream";
 export type LogStream = import("./logStream").LogStream;
 export const LogStream: typeof import("./logStream").LogStream = null as any;
 utilities.lazyLoad(exports, ["LogStream"], () => require("./logStream"));
+
+export { McpServerArgs, McpServerState } from "./mcpServer";
+export type McpServer = import("./mcpServer").McpServer;
+export const McpServer: typeof import("./mcpServer").McpServer = null as any;
+utilities.lazyLoad(exports, ["McpServer"], () => require("./mcpServer"));
+
+export { McpServersAuthorizationServerArgs, McpServersAuthorizationServerState } from "./mcpServersAuthorizationServer";
+export type McpServersAuthorizationServer = import("./mcpServersAuthorizationServer").McpServersAuthorizationServer;
+export const McpServersAuthorizationServer: typeof import("./mcpServersAuthorizationServer").McpServersAuthorizationServer = null as any;
+utilities.lazyLoad(exports, ["McpServersAuthorizationServer"], () => require("./mcpServersAuthorizationServer"));
 
 export { Oauth2V1ClientsRoleAccessCertificationsAdminArgs, Oauth2V1ClientsRoleAccessCertificationsAdminState } from "./oauth2V1ClientsRoleAccessCertificationsAdmin";
 export type Oauth2V1ClientsRoleAccessCertificationsAdmin = import("./oauth2V1ClientsRoleAccessCertificationsAdmin").Oauth2V1ClientsRoleAccessCertificationsAdmin;
@@ -984,14 +1504,40 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "okta:index/a2aServersAuthorizationServer:A2aServersAuthorizationServer":
+                return new A2aServersAuthorizationServer(name, <any>undefined, { urn })
             case "okta:index/adminRoleCustom:AdminRoleCustom":
                 return new AdminRoleCustom(name, <any>undefined, { urn })
             case "okta:index/adminRoleCustomAssignments:AdminRoleCustomAssignments":
                 return new AdminRoleCustomAssignments(name, <any>undefined, { urn })
             case "okta:index/adminRoleTargets:AdminRoleTargets":
                 return new AdminRoleTargets(name, <any>undefined, { urn })
+            case "okta:index/agentGateway:AgentGateway":
+                return new AgentGateway(name, <any>undefined, { urn })
             case "okta:index/agentPoolUpdate:AgentPoolUpdate":
                 return new AgentPoolUpdate(name, <any>undefined, { urn })
+            case "okta:index/agentPoolsUpdatesSetting:AgentPoolsUpdatesSetting":
+                return new AgentPoolsUpdatesSetting(name, <any>undefined, { urn })
+            case "okta:index/aiAgent:AiAgent":
+                return new AiAgent(name, <any>undefined, { urn })
+            case "okta:index/aiAgentProvider:AiAgentProvider":
+                return new AiAgentProvider(name, <any>undefined, { urn })
+            case "okta:index/aiAgentsCredentialsJwkEc:AiAgentsCredentialsJwkEc":
+                return new AiAgentsCredentialsJwkEc(name, <any>undefined, { urn })
+            case "okta:index/aiAgentsCredentialsJwkRsa:AiAgentsCredentialsJwkRsa":
+                return new AiAgentsCredentialsJwkRsa(name, <any>undefined, { urn })
+            case "okta:index/aiAgentsCredentialsJwksUri:AiAgentsCredentialsJwksUri":
+                return new AiAgentsCredentialsJwksUri(name, <any>undefined, { urn })
+            case "okta:index/aiAgentsCredentialsPublicKeyMode:AiAgentsCredentialsPublicKeyMode":
+                return new AiAgentsCredentialsPublicKeyMode(name, <any>undefined, { urn })
+            case "okta:index/aiAgentsCredentialsSecret:AiAgentsCredentialsSecret":
+                return new AiAgentsCredentialsSecret(name, <any>undefined, { urn })
+            case "okta:index/aiAgentsSchemaDefault:AiAgentsSchemaDefault":
+                return new AiAgentsSchemaDefault(name, <any>undefined, { urn })
+            case "okta:index/apiServer:ApiServer":
+                return new ApiServer(name, <any>undefined, { urn })
+            case "okta:index/apiServersAuthorizationServer:ApiServersAuthorizationServer":
+                return new ApiServersAuthorizationServer(name, <any>undefined, { urn })
             case "okta:index/apiServiceIntegration:ApiServiceIntegration":
                 return new ApiServiceIntegration(name, <any>undefined, { urn })
             case "okta:index/apiToken:ApiToken":
@@ -1012,30 +1558,68 @@ const _module = {
                 return new AppUserBaseSchemaProperty(name, <any>undefined, { urn })
             case "okta:index/appUserSchemaProperty:AppUserSchemaProperty":
                 return new AppUserSchemaProperty(name, <any>undefined, { urn })
+            case "okta:index/attackProtectionAuthenticatorSettings:AttackProtectionAuthenticatorSettings":
+                return new AttackProtectionAuthenticatorSettings(name, <any>undefined, { urn })
             case "okta:index/authServerClaimDefault:AuthServerClaimDefault":
                 return new AuthServerClaimDefault(name, <any>undefined, { urn })
             case "okta:index/authServerDefault:AuthServerDefault":
                 return new AuthServerDefault(name, <any>undefined, { urn })
             case "okta:index/authenticator:Authenticator":
                 return new Authenticator(name, <any>undefined, { urn })
+            case "okta:index/authenticatorAaguid:AuthenticatorAaguid":
+                return new AuthenticatorAaguid(name, <any>undefined, { urn })
             case "okta:index/authenticatorMethodWebauthn:AuthenticatorMethodWebauthn":
                 return new AuthenticatorMethodWebauthn(name, <any>undefined, { urn })
+            case "okta:index/authenticatorTac:AuthenticatorTac":
+                return new AuthenticatorTac(name, <any>undefined, { urn })
             case "okta:index/authenticatorWebauthnCustomAaguid:AuthenticatorWebauthnCustomAaguid":
                 return new AuthenticatorWebauthnCustomAaguid(name, <any>undefined, { urn })
+            case "okta:index/behaviorAnomalousDevice:BehaviorAnomalousDevice":
+                return new BehaviorAnomalousDevice(name, <any>undefined, { urn })
+            case "okta:index/behaviorAnomalousIp:BehaviorAnomalousIp":
+                return new BehaviorAnomalousIp(name, <any>undefined, { urn })
+            case "okta:index/behaviorAnomalousLocation:BehaviorAnomalousLocation":
+                return new BehaviorAnomalousLocation(name, <any>undefined, { urn })
+            case "okta:index/behaviorNewAsn:BehaviorNewAsn":
+                return new BehaviorNewAsn(name, <any>undefined, { urn })
+            case "okta:index/behaviorVelocity:BehaviorVelocity":
+                return new BehaviorVelocity(name, <any>undefined, { urn })
             case "okta:index/behaviour:Behaviour":
                 return new Behaviour(name, <any>undefined, { urn })
+            case "okta:index/botProtection:BotProtection":
+                return new BotProtection(name, <any>undefined, { urn })
             case "okta:index/brand:Brand":
                 return new Brand(name, <any>undefined, { urn })
+            case "okta:index/brandSignOutPage:BrandSignOutPage":
+                return new BrandSignOutPage(name, <any>undefined, { urn })
+            case "okta:index/breachedCredentialProtection:BreachedCredentialProtection":
+                return new BreachedCredentialProtection(name, <any>undefined, { urn })
             case "okta:index/campaign:Campaign":
                 return new Campaign(name, <any>undefined, { urn })
             case "okta:index/captcha:Captcha":
                 return new Captcha(name, <any>undefined, { urn })
             case "okta:index/captchaOrgWideSettings:CaptchaOrgWideSettings":
                 return new CaptchaOrgWideSettings(name, <any>undefined, { urn })
+            case "okta:index/certificateAuthorityMapping:CertificateAuthorityMapping":
+                return new CertificateAuthorityMapping(name, <any>undefined, { urn })
+            case "okta:index/clientAuthSetting:ClientAuthSetting":
+                return new ClientAuthSetting(name, <any>undefined, { urn })
+            case "okta:index/collection:Collection":
+                return new Collection(name, <any>undefined, { urn })
+            case "okta:index/collectionsAssignment:CollectionsAssignment":
+                return new CollectionsAssignment(name, <any>undefined, { urn })
+            case "okta:index/collectionsResource:CollectionsResource":
+                return new CollectionsResource(name, <any>undefined, { urn })
+            case "okta:index/connection:Connection":
+                return new Connection(name, <any>undefined, { urn })
             case "okta:index/customizedSigninPage:CustomizedSigninPage":
                 return new CustomizedSigninPage(name, <any>undefined, { urn })
+            case "okta:index/delegationLink:DelegationLink":
+                return new DelegationLink(name, <any>undefined, { urn })
             case "okta:index/device:Device":
                 return new Device(name, <any>undefined, { urn })
+            case "okta:index/devicePostureCheck:DevicePostureCheck":
+                return new DevicePostureCheck(name, <any>undefined, { urn })
             case "okta:index/domain:Domain":
                 return new Domain(name, <any>undefined, { urn })
             case "okta:index/domainCertificate:DomainCertificate":
@@ -1072,6 +1656,8 @@ const _module = {
                 return new FactorTotp(name, <any>undefined, { urn })
             case "okta:index/feature:Feature":
                 return new Feature(name, <any>undefined, { urn })
+            case "okta:index/firstPartyAppSettings:FirstPartyAppSettings":
+                return new FirstPartyAppSettings(name, <any>undefined, { urn })
             case "okta:index/groupMemberships:GroupMemberships":
                 return new GroupMemberships(name, <any>undefined, { urn })
             case "okta:index/groupSchemaProperty:GroupSchemaProperty":
@@ -1094,6 +1680,10 @@ const _module = {
                 return new LinkValue(name, <any>undefined, { urn })
             case "okta:index/logStream:LogStream":
                 return new LogStream(name, <any>undefined, { urn })
+            case "okta:index/mcpServer:McpServer":
+                return new McpServer(name, <any>undefined, { urn })
+            case "okta:index/mcpServersAuthorizationServer:McpServersAuthorizationServer":
+                return new McpServersAuthorizationServer(name, <any>undefined, { urn })
             case "okta:index/oauth2V1ClientsRoleAccessCertificationsAdmin:Oauth2V1ClientsRoleAccessCertificationsAdmin":
                 return new Oauth2V1ClientsRoleAccessCertificationsAdmin(name, <any>undefined, { urn })
             case "okta:index/oauth2V1ClientsRoleAccessRequestsAdmin:Oauth2V1ClientsRoleAccessRequestsAdmin":
@@ -1207,10 +1797,23 @@ const _module = {
         }
     },
 };
+pulumi.runtime.registerResourceModule("okta", "index/a2aServersAuthorizationServer", _module)
 pulumi.runtime.registerResourceModule("okta", "index/adminRoleCustom", _module)
 pulumi.runtime.registerResourceModule("okta", "index/adminRoleCustomAssignments", _module)
 pulumi.runtime.registerResourceModule("okta", "index/adminRoleTargets", _module)
+pulumi.runtime.registerResourceModule("okta", "index/agentGateway", _module)
 pulumi.runtime.registerResourceModule("okta", "index/agentPoolUpdate", _module)
+pulumi.runtime.registerResourceModule("okta", "index/agentPoolsUpdatesSetting", _module)
+pulumi.runtime.registerResourceModule("okta", "index/aiAgent", _module)
+pulumi.runtime.registerResourceModule("okta", "index/aiAgentProvider", _module)
+pulumi.runtime.registerResourceModule("okta", "index/aiAgentsCredentialsJwkEc", _module)
+pulumi.runtime.registerResourceModule("okta", "index/aiAgentsCredentialsJwkRsa", _module)
+pulumi.runtime.registerResourceModule("okta", "index/aiAgentsCredentialsJwksUri", _module)
+pulumi.runtime.registerResourceModule("okta", "index/aiAgentsCredentialsPublicKeyMode", _module)
+pulumi.runtime.registerResourceModule("okta", "index/aiAgentsCredentialsSecret", _module)
+pulumi.runtime.registerResourceModule("okta", "index/aiAgentsSchemaDefault", _module)
+pulumi.runtime.registerResourceModule("okta", "index/apiServer", _module)
+pulumi.runtime.registerResourceModule("okta", "index/apiServersAuthorizationServer", _module)
 pulumi.runtime.registerResourceModule("okta", "index/apiServiceIntegration", _module)
 pulumi.runtime.registerResourceModule("okta", "index/apiToken", _module)
 pulumi.runtime.registerResourceModule("okta", "index/appGroupAssignments", _module)
@@ -1221,18 +1824,37 @@ pulumi.runtime.registerResourceModule("okta", "index/appSignonPolicy", _module)
 pulumi.runtime.registerResourceModule("okta", "index/appSignonPolicyRule", _module)
 pulumi.runtime.registerResourceModule("okta", "index/appUserBaseSchemaProperty", _module)
 pulumi.runtime.registerResourceModule("okta", "index/appUserSchemaProperty", _module)
+pulumi.runtime.registerResourceModule("okta", "index/attackProtectionAuthenticatorSettings", _module)
 pulumi.runtime.registerResourceModule("okta", "index/authServerClaimDefault", _module)
 pulumi.runtime.registerResourceModule("okta", "index/authServerDefault", _module)
 pulumi.runtime.registerResourceModule("okta", "index/authenticator", _module)
+pulumi.runtime.registerResourceModule("okta", "index/authenticatorAaguid", _module)
 pulumi.runtime.registerResourceModule("okta", "index/authenticatorMethodWebauthn", _module)
+pulumi.runtime.registerResourceModule("okta", "index/authenticatorTac", _module)
 pulumi.runtime.registerResourceModule("okta", "index/authenticatorWebauthnCustomAaguid", _module)
+pulumi.runtime.registerResourceModule("okta", "index/behaviorAnomalousDevice", _module)
+pulumi.runtime.registerResourceModule("okta", "index/behaviorAnomalousIp", _module)
+pulumi.runtime.registerResourceModule("okta", "index/behaviorAnomalousLocation", _module)
+pulumi.runtime.registerResourceModule("okta", "index/behaviorNewAsn", _module)
+pulumi.runtime.registerResourceModule("okta", "index/behaviorVelocity", _module)
 pulumi.runtime.registerResourceModule("okta", "index/behaviour", _module)
+pulumi.runtime.registerResourceModule("okta", "index/botProtection", _module)
 pulumi.runtime.registerResourceModule("okta", "index/brand", _module)
+pulumi.runtime.registerResourceModule("okta", "index/brandSignOutPage", _module)
+pulumi.runtime.registerResourceModule("okta", "index/breachedCredentialProtection", _module)
 pulumi.runtime.registerResourceModule("okta", "index/campaign", _module)
 pulumi.runtime.registerResourceModule("okta", "index/captcha", _module)
 pulumi.runtime.registerResourceModule("okta", "index/captchaOrgWideSettings", _module)
+pulumi.runtime.registerResourceModule("okta", "index/certificateAuthorityMapping", _module)
+pulumi.runtime.registerResourceModule("okta", "index/clientAuthSetting", _module)
+pulumi.runtime.registerResourceModule("okta", "index/collection", _module)
+pulumi.runtime.registerResourceModule("okta", "index/collectionsAssignment", _module)
+pulumi.runtime.registerResourceModule("okta", "index/collectionsResource", _module)
+pulumi.runtime.registerResourceModule("okta", "index/connection", _module)
 pulumi.runtime.registerResourceModule("okta", "index/customizedSigninPage", _module)
+pulumi.runtime.registerResourceModule("okta", "index/delegationLink", _module)
 pulumi.runtime.registerResourceModule("okta", "index/device", _module)
+pulumi.runtime.registerResourceModule("okta", "index/devicePostureCheck", _module)
 pulumi.runtime.registerResourceModule("okta", "index/domain", _module)
 pulumi.runtime.registerResourceModule("okta", "index/domainCertificate", _module)
 pulumi.runtime.registerResourceModule("okta", "index/domainVerification", _module)
@@ -1251,6 +1873,7 @@ pulumi.runtime.registerResourceModule("okta", "index/eventHook", _module)
 pulumi.runtime.registerResourceModule("okta", "index/eventHookVerification", _module)
 pulumi.runtime.registerResourceModule("okta", "index/factorTotp", _module)
 pulumi.runtime.registerResourceModule("okta", "index/feature", _module)
+pulumi.runtime.registerResourceModule("okta", "index/firstPartyAppSettings", _module)
 pulumi.runtime.registerResourceModule("okta", "index/groupMemberships", _module)
 pulumi.runtime.registerResourceModule("okta", "index/groupSchemaProperty", _module)
 pulumi.runtime.registerResourceModule("okta", "index/hookKey", _module)
@@ -1262,6 +1885,8 @@ pulumi.runtime.registerResourceModule("okta", "index/label", _module)
 pulumi.runtime.registerResourceModule("okta", "index/linkDefinition", _module)
 pulumi.runtime.registerResourceModule("okta", "index/linkValue", _module)
 pulumi.runtime.registerResourceModule("okta", "index/logStream", _module)
+pulumi.runtime.registerResourceModule("okta", "index/mcpServer", _module)
+pulumi.runtime.registerResourceModule("okta", "index/mcpServersAuthorizationServer", _module)
 pulumi.runtime.registerResourceModule("okta", "index/oauth2V1ClientsRoleAccessCertificationsAdmin", _module)
 pulumi.runtime.registerResourceModule("okta", "index/oauth2V1ClientsRoleAccessRequestsAdmin", _module)
 pulumi.runtime.registerResourceModule("okta", "index/oauth2V1ClientsRoleApiAccessManagementAdmin", _module)

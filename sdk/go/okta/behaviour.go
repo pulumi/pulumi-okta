@@ -8,11 +8,18 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
 // This resource allows you to create and configure a behavior.
+//
+// > **DEPRECATION WARNING: The `Behaviour` resource is deprecated and will be removed in a future release. Users of this resource should consider migrating to the following resources:**
+//
+// - `BehaviorAnomalousDevice`
+// - `BehaviorAnomalousIp`
+// - `BehaviorAnomalousLocation`
+// - `BehaviorVelocity`
 //
 // ## Example Usage
 //
@@ -21,7 +28,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta"
+//	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )

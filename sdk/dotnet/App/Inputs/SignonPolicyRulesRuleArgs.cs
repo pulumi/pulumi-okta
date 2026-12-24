@@ -73,7 +73,7 @@ namespace Pulumi.Okta.App.Inputs
         public Input<bool>? DeviceIsRegistered { get; set; }
 
         /// <summary>
-        /// Number of factors required: 1FA or 2FA.
+        /// Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
         /// </summary>
         [Input("factorMode")]
         public Input<string>? FactorMode { get; set; }

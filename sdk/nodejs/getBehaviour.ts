@@ -7,6 +7,13 @@ import * as utilities from "./utilities";
 /**
  * Get a behavior by name or ID.
  *
+ * > **DEPRECATION WARNING: The `okta.Behaviour` data source is deprecated and will be removed in a future release. Users of this data source should consider migrating to the following data sources:**
+ *
+ * - `okta.BehaviorAnomalousDevice`
+ * - `okta.BehaviorAnomalousIp`
+ * - `okta.BehaviorAnomalousLocation`
+ * - `okta.BehaviorVelocity`
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -68,6 +75,13 @@ export interface GetBehaviourResult {
 }
 /**
  * Get a behavior by name or ID.
+ *
+ * > **DEPRECATION WARNING: The `okta.Behaviour` data source is deprecated and will be removed in a future release. Users of this data source should consider migrating to the following data sources:**
+ *
+ * - `okta.BehaviorAnomalousDevice`
+ * - `okta.BehaviorAnomalousIp`
+ * - `okta.BehaviorAnomalousLocation`
+ * - `okta.BehaviorVelocity`
  *
  * ## Example Usage
  *

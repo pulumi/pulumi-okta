@@ -106,7 +106,7 @@ export class SessionViolationPolicyRule extends pulumi.CustomResource {
      */
     declare public readonly policyId: pulumi.Output<string>;
     /**
-     * Priority of the rule. Rules are evaluated in priority order.
+     * Priority of the rule. If not set, the rule keeps its current priority.
      */
     declare public readonly priority: pulumi.Output<number>;
     /**
@@ -192,7 +192,7 @@ export interface SessionViolationPolicyRuleState {
      */
     policyId?: pulumi.Input<string | undefined>;
     /**
-     * Priority of the rule. Rules are evaluated in priority order.
+     * Priority of the rule. If not set, the rule keeps its current priority.
      */
     priority?: pulumi.Input<number | undefined>;
     /**
@@ -234,7 +234,7 @@ export interface SessionViolationPolicyRuleArgs {
      */
     policyId: pulumi.Input<string>;
     /**
-     * Priority of the rule. Rules are evaluated in priority order.
+     * Priority of the rule. If not set, the rule keeps its current priority.
      */
     priority?: pulumi.Input<number | undefined>;
     /**

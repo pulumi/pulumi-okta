@@ -14,6 +14,13 @@ namespace Pulumi.Okta
         /// <summary>
         /// Get a behavior by name or ID.
         /// 
+        /// &gt; **DEPRECATION WARNING: The `okta.Behaviour` data source is deprecated and will be removed in a future release. Users of this data source should consider migrating to the following data sources:**
+        /// 
+        /// - `okta.BehaviorAnomalousDevice`
+        /// - `okta.BehaviorAnomalousIp`
+        /// - `okta.BehaviorAnomalousLocation`
+        /// - `okta.BehaviorVelocity`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -38,6 +45,13 @@ namespace Pulumi.Okta
         /// <summary>
         /// Get a behavior by name or ID.
         /// 
+        /// &gt; **DEPRECATION WARNING: The `okta.Behaviour` data source is deprecated and will be removed in a future release. Users of this data source should consider migrating to the following data sources:**
+        /// 
+        /// - `okta.BehaviorAnomalousDevice`
+        /// - `okta.BehaviorAnomalousIp`
+        /// - `okta.BehaviorAnomalousLocation`
+        /// - `okta.BehaviorVelocity`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -61,6 +75,13 @@ namespace Pulumi.Okta
 
         /// <summary>
         /// Get a behavior by name or ID.
+        /// 
+        /// &gt; **DEPRECATION WARNING: The `okta.Behaviour` data source is deprecated and will be removed in a future release. Users of this data source should consider migrating to the following data sources:**
+        /// 
+        /// - `okta.BehaviorAnomalousDevice`
+        /// - `okta.BehaviorAnomalousIp`
+        /// - `okta.BehaviorAnomalousLocation`
+        /// - `okta.BehaviorVelocity`
         /// 
         /// ## Example Usage
         /// 

@@ -5,6 +5,26 @@ import * as pulumi from "@pulumi/pulumi";
 import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 
+export interface A2aServersAuthorizationServerAuthorizationServer {
+    id: pulumi.Input<string>;
+    issuer: pulumi.Input<string>;
+    orn: pulumi.Input<string>;
+    status: pulumi.Input<string>;
+    subjectMappingExpression: pulumi.Input<string>;
+    type: pulumi.Input<string>;
+}
+
+export interface AgentGatewayProfile {
+    /**
+     * Description of the agent gateway
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Human-readable display name for the agent gateway
+     */
+    displayName: pulumi.Input<string>;
+}
+
 export interface AgentPoolUpdateAgent {
     /**
      * The unique identifier of the agent.
@@ -37,6 +57,492 @@ export interface AgentPoolUpdateSchedule {
      * Timezone of where the scheduled job takes place.
      */
     timezone?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentOauthClient {
+    /**
+     * The HTTPS URL of the agent's Client ID Metadata Document (CIMD).
+     */
+    clientIdMatchPattern?: pulumi.Input<string | undefined>;
+    /**
+     * OAuth client type. Okta sets a default when omitted.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentProfile {
+    /**
+     * Description of the AI agent.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Unique external ID for an AI agent.
+     */
+    externalId?: pulumi.Input<string | undefined>;
+    /**
+     * Unique name of the AI agent.
+     */
+    name: pulumi.Input<string>;
+    /**
+     * The hosting platform of the AI agent.
+     */
+    platform?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentProviderOwners {
+    /**
+     * The resource-owner group [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn).
+     */
+    groupOrn?: pulumi.Input<string | undefined>;
+    /**
+     * List of resource-owner user [ORNs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn).
+     */
+    userOrns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface AiAgentProviderSchedule {
+    /**
+     * The import schedule in cron format, for example `"0 0 * * *"` for daily at midnight.
+     */
+    cron?: pulumi.Input<string | undefined>;
+    /**
+     * Time zone the cron expression is evaluated in, for example `"America/New_York"`.
+     */
+    timezone?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentSignOnProvider {
+    /**
+     * ID of the app instance to bind the workload principal to.
+     */
+    appInstanceId?: pulumi.Input<string | undefined>;
+    /**
+     * Sign-on provider type.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitions {
+    /**
+     * The `#base` subschema: Okta's built-in attributes (`name`, `description`, `externalId`, `platform`). You normally leave this out of your configuration. Okta defines the base attributes, and they are only read back when you configure this block or import the resource.
+     */
+    base?: pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBase | undefined>;
+    /**
+     * The `#custom` subschema: attributes your org adds to AI agents.
+     */
+    custom?: pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsCustom | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBase {
+    /**
+     * The subschema name.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The `#base` object properties.
+     */
+    properties?: pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBaseProperties | undefined>;
+    /**
+     * Names of the base attributes that are required.
+     */
+    requireds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The object type.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBaseProperties {
+    /**
+     * The AI agent's description.
+     */
+    description?: pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesDescription | undefined>;
+    /**
+     * The AI agent's ID on the external platform.
+     */
+    externalId?: pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalId | undefined>;
+    /**
+     * The AI agent's name.
+     */
+    name?: pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesName | undefined>;
+    /**
+     * The platform the AI agent was built on.
+     */
+    platform?: pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatform | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesDescription {
+    /**
+     * Description for the schema.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Enumerated values of the property
+     */
+    enums?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Defines the source of truth for the property value
+     */
+    master?: pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionMaster | undefined>;
+    /**
+     * Maximum character length of a string property
+     */
+    maxLength?: pulumi.Input<number | undefined>;
+    /**
+     * Minimum character length of a string property
+     */
+    minLength?: pulumi.Input<number | undefined>;
+    /**
+     * Defines the mutability of the property
+     */
+    mutability?: pulumi.Input<string | undefined>;
+    /**
+     * Non-empty array of valid JSON schemas.
+     */
+    oneOfs?: pulumi.Input<pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionOneOf>[] | undefined>;
+    /**
+     * Access control permissions for the property
+     */
+    permissions?: pulumi.Input<pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionPermission>[] | undefined>;
+    /**
+     * Determines whether the property is required
+     */
+    required?: pulumi.Input<boolean | undefined>;
+    /**
+     * Determines the property access scope
+     */
+    scope?: pulumi.Input<string | undefined>;
+    /**
+     * Display name for the schema.
+     */
+    title?: pulumi.Input<string | undefined>;
+    /**
+     * Type of the root schema.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionMaster {
+    /**
+     * Type of the root schema.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionOneOf {
+    /**
+     * The enumerated value
+     */
+    const?: pulumi.Input<string | undefined>;
+    /**
+     * Display name for the schema.
+     */
+    title?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesDescriptionPermission {
+    /**
+     * Allowed action for the property
+     */
+    action?: pulumi.Input<string | undefined>;
+    /**
+     * Security principal
+     */
+    principal?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalId {
+    /**
+     * Description for the schema.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Enumerated values of the property
+     */
+    enums?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Defines the source of truth for the property value
+     */
+    master?: pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdMaster | undefined>;
+    /**
+     * Maximum character length of a string property
+     */
+    maxLength?: pulumi.Input<number | undefined>;
+    /**
+     * Minimum character length of a string property
+     */
+    minLength?: pulumi.Input<number | undefined>;
+    /**
+     * Defines the mutability of the property
+     */
+    mutability?: pulumi.Input<string | undefined>;
+    /**
+     * Non-empty array of valid JSON schemas.
+     */
+    oneOfs?: pulumi.Input<pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdOneOf>[] | undefined>;
+    /**
+     * Access control permissions for the property
+     */
+    permissions?: pulumi.Input<pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdPermission>[] | undefined>;
+    /**
+     * Determines whether the property is required
+     */
+    required?: pulumi.Input<boolean | undefined>;
+    /**
+     * Determines the property access scope
+     */
+    scope?: pulumi.Input<string | undefined>;
+    /**
+     * Display name for the schema.
+     */
+    title?: pulumi.Input<string | undefined>;
+    /**
+     * Type of the root schema.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdMaster {
+    /**
+     * Type of the root schema.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdOneOf {
+    /**
+     * The enumerated value
+     */
+    const?: pulumi.Input<string | undefined>;
+    /**
+     * Display name for the schema.
+     */
+    title?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesExternalIdPermission {
+    /**
+     * Allowed action for the property
+     */
+    action?: pulumi.Input<string | undefined>;
+    /**
+     * Security principal
+     */
+    principal?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesName {
+    /**
+     * Description for the schema.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Enumerated values of the property
+     */
+    enums?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Defines the source of truth for the property value
+     */
+    master?: pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesNameMaster | undefined>;
+    /**
+     * Maximum character length of a string property
+     */
+    maxLength?: pulumi.Input<number | undefined>;
+    /**
+     * Minimum character length of a string property
+     */
+    minLength?: pulumi.Input<number | undefined>;
+    /**
+     * Defines the mutability of the property
+     */
+    mutability?: pulumi.Input<string | undefined>;
+    /**
+     * Non-empty array of valid JSON schemas.
+     */
+    oneOfs?: pulumi.Input<pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesNameOneOf>[] | undefined>;
+    /**
+     * Access control permissions for the property
+     */
+    permissions?: pulumi.Input<pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesNamePermission>[] | undefined>;
+    /**
+     * Determines whether the property is required
+     */
+    required?: pulumi.Input<boolean | undefined>;
+    /**
+     * Determines the property access scope
+     */
+    scope?: pulumi.Input<string | undefined>;
+    /**
+     * Display name for the schema.
+     */
+    title?: pulumi.Input<string | undefined>;
+    /**
+     * Type of the root schema.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesNameMaster {
+    /**
+     * Type of the root schema.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesNameOneOf {
+    /**
+     * The enumerated value
+     */
+    const?: pulumi.Input<string | undefined>;
+    /**
+     * Display name for the schema.
+     */
+    title?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesNamePermission {
+    /**
+     * Allowed action for the property
+     */
+    action?: pulumi.Input<string | undefined>;
+    /**
+     * Security principal
+     */
+    principal?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatform {
+    /**
+     * Description for the schema.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Enumerated values of the property
+     */
+    enums?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Defines the source of truth for the property value
+     */
+    master?: pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformMaster | undefined>;
+    /**
+     * Maximum character length of a string property
+     */
+    maxLength?: pulumi.Input<number | undefined>;
+    /**
+     * Minimum character length of a string property
+     */
+    minLength?: pulumi.Input<number | undefined>;
+    /**
+     * Defines the mutability of the property
+     */
+    mutability?: pulumi.Input<string | undefined>;
+    /**
+     * Non-empty array of valid JSON schemas.
+     */
+    oneOfs?: pulumi.Input<pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformOneOf>[] | undefined>;
+    /**
+     * Access control permissions for the property
+     */
+    permissions?: pulumi.Input<pulumi.Input<inputs.AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformPermission>[] | undefined>;
+    /**
+     * Determines whether the property is required
+     */
+    required?: pulumi.Input<boolean | undefined>;
+    /**
+     * Determines the property access scope
+     */
+    scope?: pulumi.Input<string | undefined>;
+    /**
+     * Display name for the schema.
+     */
+    title?: pulumi.Input<string | undefined>;
+    /**
+     * Type of the root schema.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformMaster {
+    /**
+     * Type of the root schema.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformOneOf {
+    /**
+     * The enumerated value
+     */
+    const?: pulumi.Input<string | undefined>;
+    /**
+     * Display name for the schema.
+     */
+    title?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsBasePropertiesPlatformPermission {
+    /**
+     * Allowed action for the property
+     */
+    action?: pulumi.Input<string | undefined>;
+    /**
+     * Security principal
+     */
+    principal?: pulumi.Input<string | undefined>;
+}
+
+export interface AiAgentsSchemaDefaultDefinitionsCustom {
+    /**
+     * The subschema name.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * JSON object of custom attributes, keyed by attribute name. Each value is an attribute definition with fields such as `title`, `type`, `description`, `mutability` and `required`. Build it with `jsonencode()`.
+     */
+    properties?: pulumi.Input<string | undefined>;
+    /**
+     * Names of the custom attributes that are required.
+     */
+    requireds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The object type.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface ApiServerMetadata {
+    /**
+     * The app instance that represents the API resource server in the Cross App Access (XAA) flow.
+     */
+    app?: pulumi.Input<inputs.ApiServerMetadataApp | undefined>;
+    /**
+     * Description of the API server
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Human-readable display name for the API server
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * The OAuth 2.0 scopes that the API server supports. Provide these when you manually register an API server.
+     */
+    scopesSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface ApiServerMetadataApp {
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+     */
+    orn?: pulumi.Input<string | undefined>;
+}
+
+export interface ApiServersAuthorizationServerAuthorizationServer {
+    id: pulumi.Input<string>;
+    issuer: pulumi.Input<string>;
+    orn: pulumi.Input<string>;
+    status: pulumi.Input<string>;
+    subjectMappingExpression: pulumi.Input<string>;
+    type: pulumi.Input<string>;
 }
 
 export interface ApiServiceIntegrationGrantedScope {
@@ -118,6 +624,28 @@ export interface AppUserSchemaPropertyOneOf {
     title: pulumi.Input<string>;
 }
 
+export interface AuthenticatorAaguidAttestationRootCertificate {
+    /**
+     * X.
+     */
+    x5c?: pulumi.Input<string | undefined>;
+}
+
+export interface AuthenticatorAaguidAuthenticatorCharacteristics {
+    /**
+     * Indicates whether the authenticator meets Federal Information Processing Standards (FIPS) compliance requirements
+     */
+    fipsCompliant?: pulumi.Input<boolean | undefined>;
+    /**
+     * Indicates whether the authenticator stores the private key on a hardware component
+     */
+    hardwareProtected?: pulumi.Input<boolean | undefined>;
+    /**
+     * Indicates whether the custom AAGUID is built into the authenticator (`true`) or if it's a separate, external authenticator
+     */
+    platformAttached?: pulumi.Input<boolean | undefined>;
+}
+
 export interface AuthenticatorMethodWebauthnAaguidGroup {
     /**
      * A list of FIDO2 AAGUIDs in this group.
@@ -149,6 +677,59 @@ export interface AuthenticatorMethodWebauthnRpIdDomain {
      * The validation status of the domain.
      */
     validationStatus?: pulumi.Input<string | undefined>;
+}
+
+export interface AuthenticatorTacProviderTac {
+    /**
+     * Define the configuration settings of the TAC
+     */
+    configuration?: pulumi.Input<inputs.AuthenticatorTacProviderTacConfiguration | undefined>;
+    /**
+     * Provider type
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface AuthenticatorTacProviderTacConfiguration {
+    /**
+     * Define the complexity of the TAC
+     */
+    complexity?: pulumi.Input<inputs.AuthenticatorTacProviderTacConfigurationComplexity | undefined>;
+    /**
+     * The default TTL in minutes when you create a TAC.
+     */
+    defaultTtl?: pulumi.Input<number | undefined>;
+    /**
+     * Defines the number of characters in a TAC.
+     */
+    length?: pulumi.Input<number | undefined>;
+    /**
+     * Maximum TTL of the TAC in minutes.
+     */
+    maxTtl?: pulumi.Input<number | undefined>;
+    /**
+     * Minimum time-to-live (TTL) of the TAC in minutes.
+     */
+    minTtl?: pulumi.Input<number | undefined>;
+    /**
+     * Indicates whether a TAC can be used multiple times.
+     */
+    multiUseAllowed?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AuthenticatorTacProviderTacConfigurationComplexity {
+    /**
+     * Use letters in the TAC
+     */
+    letters?: pulumi.Input<boolean | undefined>;
+    /**
+     * Use numbers in the TAC.
+     */
+    numbers?: pulumi.Input<boolean | undefined>;
+    /**
+     * Use special characters in the TAC
+     */
+    specialCharacters?: pulumi.Input<boolean | undefined>;
 }
 
 export interface AuthenticatorWebauthnCustomAaguidAttestationRootCertificate {
@@ -183,6 +764,65 @@ export interface AuthenticatorWebauthnCustomAaguidAuthenticatorCharacteristics {
      * Indicates whether the custom AAGUID is built into the authenticator or is external.
      */
     platformAttached?: pulumi.Input<boolean | undefined>;
+}
+
+export interface BehaviorAnomalousDeviceSettings {
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation?: pulumi.Input<number | undefined>;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation?: pulumi.Input<number | undefined>;
+}
+
+export interface BehaviorAnomalousIpSettings {
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation?: pulumi.Input<number | undefined>;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation?: pulumi.Input<number | undefined>;
+}
+
+export interface BehaviorAnomalousLocationSettings {
+    /**
+     * Granularity
+     */
+    granularity?: pulumi.Input<string | undefined>;
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation?: pulumi.Input<number | undefined>;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation?: pulumi.Input<number | undefined>;
+    /**
+     * Required when `granularity` is `LAT_LONG`.
+     */
+    radiusKilometers?: pulumi.Input<number | undefined>;
+}
+
+export interface BehaviorNewAsnSettings {
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation?: pulumi.Input<number | undefined>;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation?: pulumi.Input<number | undefined>;
+}
+
+export interface BehaviorVelocitySettings {
+    /**
+     * VelocityKph
+     */
+    velocityKph?: pulumi.Input<number | undefined>;
 }
 
 export interface CampaignNotificationSettings {
@@ -499,6 +1139,307 @@ export interface CampaignScheduleSettingsRecurrence {
     repeatOnType?: pulumi.Input<string | undefined>;
 }
 
+export interface ClientAuthSettingAuthorizationServerConfiguration {
+    /**
+     * The custom `/authorize` endpoint URL for the authorization server.
+     */
+    authorizeEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * The custom `/token` endpoint URL for the authorization server.
+     */
+    tokenEndpoint?: pulumi.Input<string | undefined>;
+}
+
+export interface ClientAuthSettingOauthClientConfiguration {
+    /**
+     * Custom parameters appended to OAuth requests made by Okta on behalf of this connection.
+     */
+    additionalRequestParameters?: pulumi.Input<inputs.ClientAuthSettingOauthClientConfigurationAdditionalRequestParameters | undefined>;
+    /**
+     * OAuth client credentials.
+     */
+    clientCredentials?: pulumi.Input<inputs.ClientAuthSettingOauthClientConfigurationClientCredentials | undefined>;
+    /**
+     * The OAuth 2.0 grant types used for this connection. Currently limited to a single value.
+     */
+    grantTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * How the OAuth client credentials for this connection are registered, for example `STATIC`. Changing this forces replacement.
+     */
+    registrationMethod?: pulumi.Input<string | undefined>;
+    /**
+     * OAuth scopes to request when obtaining tokens.
+     */
+    scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface ClientAuthSettingOauthClientConfigurationAdditionalRequestParameters {
+    /**
+     * Additional parameters for the `/authorize` endpoint, keyed by grant type.
+     */
+    authorize?: pulumi.Input<inputs.ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorize | undefined>;
+    /**
+     * Additional parameters for the `/token` endpoint, keyed by grant type.
+     */
+    token?: pulumi.Input<inputs.ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersToken | undefined>;
+}
+
+export interface ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorize {
+    /**
+     * Additional parameters sent with `grant_type=authorization_code` requests to the `/authorize` endpoint.
+     */
+    authorizationCode?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+}
+
+export interface ClientAuthSettingOauthClientConfigurationAdditionalRequestParametersToken {
+    /**
+     * Additional parameters sent with `grant_type=authorization_code` requests to the `/token` endpoint.
+     */
+    authorizationCode?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Additional parameters sent with `grant_type=client_credentials` requests to the `/token` endpoint.
+     */
+    clientCredentials?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Additional parameters sent with `grant_type=refresh_token` requests to the `/token` endpoint.
+     */
+    refreshToken?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Additional parameters sent with JWT Bearer assertion grant requests to the `/token` endpoint.
+     */
+    urnIetfParamsOauthGrantTypeJwtBearer?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+}
+
+export interface ClientAuthSettingOauthClientConfigurationClientCredentials {
+    /**
+     * OAuth client ID.
+     */
+    clientId?: pulumi.Input<string | undefined>;
+    /**
+     * OAuth client secret. The API never returns it, so Terraform keeps the configured value.
+     */
+    clientSecret?: pulumi.Input<string | undefined>;
+    /**
+     * The type of client credential, Defaults to `CLIENT_SECRET`.
+     */
+    credentialType?: pulumi.Input<string | undefined>;
+}
+
+export interface CollectionCounts {
+    /**
+     * The number of principals the collection is assigned to.
+     */
+    principalAssignmentCount: pulumi.Input<number>;
+    /**
+     * The number of resources in the collection.
+     */
+    resourceCount: pulumi.Input<number>;
+}
+
+export interface CollectionsAssignmentPrincipal {
+    /**
+     * The Okta user `id`.
+     */
+    externalId?: pulumi.Input<string | undefined>;
+    /**
+     * The type of principal. Enum: `"OKTA_USER"`.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface CollectionsAssignmentPrincipalProfile {
+    /**
+     * The Okta user's email address.
+     */
+    email: pulumi.Input<string>;
+    /**
+     * The Okta user's first name.
+     */
+    firstName: pulumi.Input<string>;
+    /**
+     * The Okta user `id`.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * The Okta user's last name.
+     */
+    lastName: pulumi.Input<string>;
+    /**
+     * The Okta user's sign-in name.
+     */
+    login: pulumi.Input<string>;
+    /**
+     * The Okta user's status.
+     */
+    status: pulumi.Input<string>;
+}
+
+export interface CollectionsResourceEntitlement {
+    /**
+     * The `id` of an entitlement.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Entitlement value identifiers .
+     */
+    values?: pulumi.Input<pulumi.Input<inputs.CollectionsResourceEntitlementValue>[] | undefined>;
+}
+
+export interface CollectionsResourceEntitlementValue {
+    /**
+     * The `id` of the entitlement value.
+     */
+    id?: pulumi.Input<string | undefined>;
+}
+
+export interface CollectionsResourceResourceConfiguration {
+    /**
+     * Counts of related objects for this resource .
+     */
+    counts: pulumi.Input<inputs.CollectionsResourceResourceConfigurationCounts>;
+    /**
+     * Whether entitlement management is enabled for the resource.
+     */
+    entitlementManagementEnabled: pulumi.Input<boolean>;
+    /**
+     * Whether the group is mapped to apps through a push group.
+     */
+    hasPushMapping: pulumi.Input<boolean>;
+    /**
+     * The resource type, for example `APPLICATION`.
+     */
+    type: pulumi.Input<string>;
+}
+
+export interface CollectionsResourceResourceConfigurationCounts {
+    entitlements: pulumi.Input<number>;
+    labels: pulumi.Input<number>;
+    pushGroups: pulumi.Input<number>;
+    relatedApps: pulumi.Input<number>;
+}
+
+export interface CollectionsResourceResourceProfile {
+    description: pulumi.Input<string>;
+    id: pulumi.Input<string>;
+    label: pulumi.Input<string>;
+    logos: pulumi.Input<pulumi.Input<string>[]>;
+    name: pulumi.Input<string>;
+}
+
+export interface ConnectionActor {
+    /**
+     * Display name of the workload principal
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * ID of the workload principal (for example, an AI agent or an MCP server)
+     */
+    wlpId: pulumi.Input<string>;
+    /**
+     * Type of the workload principal that acts as the actor of the connection.
+     */
+    wlpType?: pulumi.Input<string | undefined>;
+}
+
+export interface ConnectionAuthorizationServer {
+    /**
+     * Display name of the authorization server.
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Issuer URL of the authorization server.
+     */
+    issuerUrl?: pulumi.Input<string | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+     */
+    orn?: pulumi.Input<string | undefined>;
+}
+
+export interface ConnectionProtocol {
+    /**
+     * The OAuth client identifier that the actor is registered as at the external authorization server.
+     */
+    clientIdAtResource?: pulumi.Input<string | undefined>;
+    /**
+     * The credential that the STS uses to obtain a token for the resource.
+     */
+    credential?: pulumi.Input<inputs.ConnectionProtocolCredential | undefined>;
+    /**
+     * How the actor obtains the credential.
+     */
+    protocolType: pulumi.Input<string>;
+    /**
+     * Determines how Okta evaluates requested scopes for the connection
+     */
+    scopeCondition?: pulumi.Input<string | undefined>;
+    /**
+     * Array of scopes.
+     */
+    scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface ConnectionProtocolCredential {
+    /**
+     * Type of the credential that the STS uses to obtain a token for the resource
+     */
+    credentialType?: pulumi.Input<string | undefined>;
+    /**
+     * Display name of the credential
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client authentication settings.
+     */
+    orn?: pulumi.Input<string | undefined>;
+    /**
+     * The OAuth scopes configured on the client auth settings that back this credential.
+     */
+    scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface ConnectionResource {
+    /**
+     * The app instance that owns the resource.
+     */
+    appInstance?: pulumi.Input<inputs.ConnectionResourceAppInstance | undefined>;
+    /**
+     * Description of the vaulted secret
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Display name of the vaulted secret
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Path of the secret in Okta Privileged Access.
+     */
+    location?: pulumi.Input<string | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+     */
+    orn?: pulumi.Input<string | undefined>;
+    /**
+     * Type of the target resource.
+     */
+    resourceType?: pulumi.Input<string | undefined>;
+}
+
+export interface ConnectionResourceAppInstance {
+    /**
+     * Display name of the app instance
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Image URL for the app logo
+     */
+    logo?: pulumi.Input<string | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+     */
+    orn?: pulumi.Input<string | undefined>;
+}
+
 export interface CustomizedSigninPageContentSecurityPolicySetting {
     /**
      * enforced or report_only
@@ -530,6 +1471,65 @@ export interface CustomizedSigninPageWidgetCustomizations {
     usernameInfoTip?: pulumi.Input<string | undefined>;
     usernameLabel?: pulumi.Input<string | undefined>;
     widgetGeneration: pulumi.Input<string>;
+}
+
+export interface DelegationLinkFrom {
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+     */
+    appInstanceOrn?: pulumi.Input<string | undefined>;
+    /**
+     * The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the OAuth 2.0 client whose tokens are accepted.
+     */
+    clientOrn?: pulumi.Input<string | undefined>;
+    /**
+     * The type of token accepted by the delegation link.
+     */
+    tokenType?: pulumi.Input<string | undefined>;
+    /**
+     * The type of token source.
+     */
+    type: pulumi.Input<string>;
+}
+
+export interface DelegationLinkTo {
+    /**
+     * The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target resource
+     */
+    resourceOrn: pulumi.Input<string>;
+}
+
+export interface DevicePostureCheckRemediationSettings {
+    /**
+     * Link
+     */
+    link?: pulumi.Input<inputs.DevicePostureCheckRemediationSettingsLink | undefined>;
+    /**
+     * Message
+     */
+    message?: pulumi.Input<inputs.DevicePostureCheckRemediationSettingsMessage | undefined>;
+}
+
+export interface DevicePostureCheckRemediationSettingsLink {
+    /**
+     * Custom URL for the link
+     */
+    customUrl?: pulumi.Input<string | undefined>;
+    /**
+     * Default URL for the link.
+     */
+    defaultUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface DevicePostureCheckRemediationSettingsMessage {
+    /**
+     * Custom text for the message
+     */
+    customText?: pulumi.Input<string | undefined>;
+    /**
+     * Default i18n key for the message.
+     */
+    defaultI18nKey?: pulumi.Input<string | undefined>;
 }
 
 export interface DomainDnsRecord {
@@ -676,6 +1676,986 @@ export interface FeatureStage {
     value: pulumi.Input<string>;
 }
 
+export interface GetA2aServersAuthorizationServerAuthorizationServer {
+    /**
+     * Timestamp when the authorization server was created.
+     */
+    created?: string;
+    /**
+     * Unique identifier for the authorization server.
+     */
+    id?: string;
+    /**
+     * OAuth 2.0 issuer of the authorization server.
+     */
+    issuer?: string;
+    /**
+     * Timestamp when the authorization server was last updated.
+     */
+    lastUpdated?: string;
+    /**
+     * Metadata about the authorization server. See below.
+     */
+    metadata?: inputs.GetA2aServersAuthorizationServerAuthorizationServerMetadata;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+     */
+    orn?: string;
+    /**
+     * Current status of the authorization server in its lifecycle.
+     */
+    status?: string;
+    /**
+     * Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+     */
+    subjectMappingExpression?: string;
+    /**
+     * How the authorization server's metadata is sourced.
+     */
+    type?: string;
+}
+
+export interface GetA2aServersAuthorizationServerAuthorizationServerArgs {
+    /**
+     * Timestamp when the authorization server was created.
+     */
+    created?: pulumi.Input<string | undefined>;
+    /**
+     * Unique identifier for the authorization server.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * OAuth 2.0 issuer of the authorization server.
+     */
+    issuer?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the authorization server was last updated.
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * Metadata about the authorization server. See below.
+     */
+    metadata?: pulumi.Input<inputs.GetA2aServersAuthorizationServerAuthorizationServerMetadataArgs | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+     */
+    orn?: pulumi.Input<string | undefined>;
+    /**
+     * Current status of the authorization server in its lifecycle.
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+     */
+    subjectMappingExpression?: pulumi.Input<string | undefined>;
+    /**
+     * How the authorization server's metadata is sourced.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface GetA2aServersAuthorizationServerAuthorizationServerMetadata {
+    /**
+     * URL of the authorization endpoint.
+     */
+    authorizationEndpoint?: string;
+    /**
+     * OAuth 2.0 grant types supported by the authorization server.
+     */
+    grantTypesSupporteds?: string[];
+    /**
+     * Token types supported for identity chaining requested tokens.
+     */
+    identityChainingRequestedTokenTypesSupporteds?: string[];
+    /**
+     * The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+     */
+    protocolSupporteds?: string[];
+    /**
+     * URL of the OAuth 2.0 dynamic client registration endpoint.
+     */
+    registrationEndpoint?: string;
+    /**
+     * URL of the token endpoint.
+     */
+    tokenEndpoint?: string;
+    /**
+     * The client authentication method used when presenting tokens to the authorization server's token endpoint.
+     */
+    tokenEndpointAuthMethod?: string;
+    /**
+     * Client authentication methods supported by the token endpoint.
+     */
+    tokenEndpointAuthMethodsSupporteds?: string[];
+}
+
+export interface GetA2aServersAuthorizationServerAuthorizationServerMetadataArgs {
+    /**
+     * URL of the authorization endpoint.
+     */
+    authorizationEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * OAuth 2.0 grant types supported by the authorization server.
+     */
+    grantTypesSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Token types supported for identity chaining requested tokens.
+     */
+    identityChainingRequestedTokenTypesSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+     */
+    protocolSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * URL of the OAuth 2.0 dynamic client registration endpoint.
+     */
+    registrationEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * URL of the token endpoint.
+     */
+    tokenEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * The client authentication method used when presenting tokens to the authorization server's token endpoint.
+     */
+    tokenEndpointAuthMethod?: pulumi.Input<string | undefined>;
+    /**
+     * Client authentication methods supported by the token endpoint.
+     */
+    tokenEndpointAuthMethodsSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetA2aServersAuthorizationServersItem {
+    /**
+     * The linked authorization server.
+     */
+    authorizationServer?: inputs.GetA2aServersAuthorizationServersItemAuthorizationServer;
+    /**
+     * Timestamp when the authorization server was linked to the A2A server.
+     */
+    created?: string;
+    /**
+     * Position of the link in the list. A link has no ID of its own; use `authorization_server.id` to identify it.
+     */
+    id?: string;
+    /**
+     * Timestamp when the link was last updated.
+     */
+    lastUpdated?: string;
+}
+
+export interface GetA2aServersAuthorizationServersItemArgs {
+    /**
+     * The linked authorization server.
+     */
+    authorizationServer?: pulumi.Input<inputs.GetA2aServersAuthorizationServersItemAuthorizationServerArgs | undefined>;
+    /**
+     * Timestamp when the authorization server was linked to the A2A server.
+     */
+    created?: pulumi.Input<string | undefined>;
+    /**
+     * Position of the link in the list. A link has no ID of its own; use `authorization_server.id` to identify it.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the link was last updated.
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+}
+
+export interface GetA2aServersAuthorizationServersItemAuthorizationServer {
+    /**
+     * Timestamp when the authorization server was created.
+     */
+    created: string;
+    /**
+     * Unique identifier for the authorization server.
+     */
+    id: string;
+    /**
+     * OAuth 2.0 issuer of the authorization server.
+     */
+    issuer: string;
+    /**
+     * Timestamp when the authorization server was last updated.
+     */
+    lastUpdated: string;
+    /**
+     * Metadata about the authorization server. .
+     */
+    metadata: inputs.GetA2aServersAuthorizationServersItemAuthorizationServerMetadata;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+     */
+    orn: string;
+    /**
+     * Current status of the authorization server in its lifecycle.
+     */
+    status: string;
+    /**
+     * Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+     */
+    subjectMappingExpression: string;
+    /**
+     * How the authorization server's metadata is sourced.
+     */
+    type: string;
+}
+
+export interface GetA2aServersAuthorizationServersItemAuthorizationServerArgs {
+    /**
+     * Timestamp when the authorization server was created.
+     */
+    created: pulumi.Input<string>;
+    /**
+     * Unique identifier for the authorization server.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * OAuth 2.0 issuer of the authorization server.
+     */
+    issuer: pulumi.Input<string>;
+    /**
+     * Timestamp when the authorization server was last updated.
+     */
+    lastUpdated: pulumi.Input<string>;
+    /**
+     * Metadata about the authorization server. .
+     */
+    metadata: pulumi.Input<inputs.GetA2aServersAuthorizationServersItemAuthorizationServerMetadataArgs>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+     */
+    orn: pulumi.Input<string>;
+    /**
+     * Current status of the authorization server in its lifecycle.
+     */
+    status: pulumi.Input<string>;
+    /**
+     * Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+     */
+    subjectMappingExpression: pulumi.Input<string>;
+    /**
+     * How the authorization server's metadata is sourced.
+     */
+    type: pulumi.Input<string>;
+}
+
+export interface GetA2aServersAuthorizationServersItemAuthorizationServerMetadata {
+    /**
+     * URL of the authorization endpoint.
+     */
+    authorizationEndpoint: string;
+    /**
+     * OAuth 2.0 grant types supported by the authorization server.
+     */
+    grantTypesSupporteds: string[];
+    /**
+     * Token types supported for identity chaining requested tokens.
+     */
+    identityChainingRequestedTokenTypesSupporteds: string[];
+    /**
+     * The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+     */
+    protocolSupporteds: string[];
+    /**
+     * URL of the OAuth 2.0 dynamic client registration endpoint.
+     */
+    registrationEndpoint: string;
+    /**
+     * URL of the token endpoint.
+     */
+    tokenEndpoint: string;
+    /**
+     * The client authentication method used when presenting tokens to the authorization server's token endpoint.
+     */
+    tokenEndpointAuthMethod: string;
+    /**
+     * Client authentication methods supported by the token endpoint.
+     */
+    tokenEndpointAuthMethodsSupporteds: string[];
+}
+
+export interface GetA2aServersAuthorizationServersItemAuthorizationServerMetadataArgs {
+    /**
+     * URL of the authorization endpoint.
+     */
+    authorizationEndpoint: pulumi.Input<string>;
+    /**
+     * OAuth 2.0 grant types supported by the authorization server.
+     */
+    grantTypesSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * Token types supported for identity chaining requested tokens.
+     */
+    identityChainingRequestedTokenTypesSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+     */
+    protocolSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * URL of the OAuth 2.0 dynamic client registration endpoint.
+     */
+    registrationEndpoint: pulumi.Input<string>;
+    /**
+     * URL of the token endpoint.
+     */
+    tokenEndpoint: pulumi.Input<string>;
+    /**
+     * The client authentication method used when presenting tokens to the authorization server's token endpoint.
+     */
+    tokenEndpointAuthMethod: pulumi.Input<string>;
+    /**
+     * Client authentication methods supported by the token endpoint.
+     */
+    tokenEndpointAuthMethodsSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetA2aServersItem {
+    /**
+     * Unique identifier of the A2A server.
+     */
+    a2aServerId?: string;
+    /**
+     * Timestamp when the A2A server was created.
+     */
+    created?: string;
+    /**
+     * Unique identifier of the A2A server; the same value as `a2aServerId`.
+     */
+    id?: string;
+    /**
+     * Timestamp when the A2A server was last updated.
+     */
+    lastUpdated?: string;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the A2A server, used to reference it in connections (`okta.Connection` with `resourceType = "A2A_SERVER"`).
+     */
+    orn?: string;
+    /**
+     * The resource URL of the A2A server.
+     */
+    resourceUrl?: string;
+}
+
+export interface GetA2aServersItemArgs {
+    /**
+     * Unique identifier of the A2A server.
+     */
+    a2aServerId?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the A2A server was created.
+     */
+    created?: pulumi.Input<string | undefined>;
+    /**
+     * Unique identifier of the A2A server; the same value as `a2aServerId`.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the A2A server was last updated.
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the A2A server, used to reference it in connections (`okta.Connection` with `resourceType = "A2A_SERVER"`).
+     */
+    orn?: pulumi.Input<string | undefined>;
+    /**
+     * The resource URL of the A2A server.
+     */
+    resourceUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAgentGatewayProfile {
+    /**
+     * (String) Description of the agent gateway
+     */
+    description?: string;
+    /**
+     * (String) Human-readable display name for the agent gateway
+     */
+    displayName?: string;
+}
+
+export interface GetAgentGatewayProfileArgs {
+    /**
+     * (String) Description of the agent gateway
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Human-readable display name for the agent gateway
+     */
+    displayName?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAgentGatewaysAuthorizationServerAuthorizationServer {
+    /**
+     * Timestamp when the authorization server was created
+     */
+    created?: string;
+    /**
+     * Unique identifier for the authorization server
+     */
+    id?: string;
+    /**
+     * (String) OAuth 2.0 issuer URL for the authorization server
+     */
+    issuer?: string;
+    /**
+     * (String) Timestamp when the authorization server was last updated (RFC3339 format)
+     */
+    lastUpdated?: string;
+    /**
+     * (Block) OAuth 2.0 metadata about the authorization server
+     */
+    metadata?: inputs.GetAgentGatewaysAuthorizationServerAuthorizationServerMetadata;
+    /**
+     * (String) The [ORN](https://developer.okta.com/docs/concepts/orn/) identifier
+     */
+    orn?: string;
+    /**
+     * (String) Current status of the authorization server
+     */
+    status?: string;
+    /**
+     * Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+     */
+    subjectMappingExpression?: string;
+    /**
+     * How the authorization server's metadata is sourced
+     */
+    type?: string;
+}
+
+export interface GetAgentGatewaysAuthorizationServerAuthorizationServerArgs {
+    /**
+     * Timestamp when the authorization server was created
+     */
+    created?: pulumi.Input<string | undefined>;
+    /**
+     * Unique identifier for the authorization server
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * (String) OAuth 2.0 issuer URL for the authorization server
+     */
+    issuer?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Timestamp when the authorization server was last updated (RFC3339 format)
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * (Block) OAuth 2.0 metadata about the authorization server
+     */
+    metadata?: pulumi.Input<inputs.GetAgentGatewaysAuthorizationServerAuthorizationServerMetadataArgs | undefined>;
+    /**
+     * (String) The [ORN](https://developer.okta.com/docs/concepts/orn/) identifier
+     */
+    orn?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Current status of the authorization server
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+     */
+    subjectMappingExpression?: pulumi.Input<string | undefined>;
+    /**
+     * How the authorization server's metadata is sourced
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAgentGatewaysAuthorizationServerAuthorizationServerMetadata {
+    /**
+     * (String) URL of the authorization endpoint
+     */
+    authorizationEndpoint?: string;
+    /**
+     * (List of String) Supported OAuth 2.0 grant types
+     */
+    grantTypesSupporteds?: string[];
+    /**
+     * Token types supported for identity chaining requested tokens.
+     */
+    identityChainingRequestedTokenTypesSupporteds?: string[];
+    /**
+     * The mechanism(s) this authorization server supports for obtaining tokens for resource servers — some combination of `STS` and `IDENTITY_ASSERTION`.
+     */
+    protocolSupporteds?: string[];
+    /**
+     * URL of the OAuth 2.0 Dynamic Client Registration endpoint.
+     */
+    registrationEndpoint?: string;
+    /**
+     * (String) URL of the token endpoint
+     */
+    tokenEndpoint?: string;
+    /**
+     * (String) Client authentication method for the token endpoint
+     */
+    tokenEndpointAuthMethod?: string;
+    /**
+     * Client authentication methods supported by the token endpoint.
+     */
+    tokenEndpointAuthMethodsSupporteds?: string[];
+}
+
+export interface GetAgentGatewaysAuthorizationServerAuthorizationServerMetadataArgs {
+    /**
+     * (String) URL of the authorization endpoint
+     */
+    authorizationEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * (List of String) Supported OAuth 2.0 grant types
+     */
+    grantTypesSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Token types supported for identity chaining requested tokens.
+     */
+    identityChainingRequestedTokenTypesSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The mechanism(s) this authorization server supports for obtaining tokens for resource servers — some combination of `STS` and `IDENTITY_ASSERTION`.
+     */
+    protocolSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * URL of the OAuth 2.0 Dynamic Client Registration endpoint.
+     */
+    registrationEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * (String) URL of the token endpoint
+     */
+    tokenEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Client authentication method for the token endpoint
+     */
+    tokenEndpointAuthMethod?: pulumi.Input<string | undefined>;
+    /**
+     * Client authentication methods supported by the token endpoint.
+     */
+    tokenEndpointAuthMethodsSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetAgentGatewaysAuthorizationServersItem {
+    /**
+     * The linked authorization server.
+     */
+    authorizationServer?: inputs.GetAgentGatewaysAuthorizationServersItemAuthorizationServer;
+    /**
+     * Timestamp when the authorization server was linked to the agent gateway.
+     */
+    created?: string;
+    /**
+     * Position of the link in the list. A link has no ID of its own; use `authorization_server.id` to identify it.
+     */
+    id?: string;
+    /**
+     * Timestamp when the link was last updated.
+     */
+    lastUpdated?: string;
+}
+
+export interface GetAgentGatewaysAuthorizationServersItemArgs {
+    /**
+     * The linked authorization server.
+     */
+    authorizationServer?: pulumi.Input<inputs.GetAgentGatewaysAuthorizationServersItemAuthorizationServerArgs | undefined>;
+    /**
+     * Timestamp when the authorization server was linked to the agent gateway.
+     */
+    created?: pulumi.Input<string | undefined>;
+    /**
+     * Position of the link in the list. A link has no ID of its own; use `authorization_server.id` to identify it.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the link was last updated.
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAgentGatewaysAuthorizationServersItemAuthorizationServer {
+    /**
+     * Timestamp when the authorization server was created.
+     */
+    created: string;
+    /**
+     * Unique identifier for the authorization server.
+     */
+    id: string;
+    /**
+     * OAuth 2.0 issuer of the authorization server.
+     */
+    issuer: string;
+    /**
+     * Timestamp when the authorization server was last updated.
+     */
+    lastUpdated: string;
+    /**
+     * Metadata about the authorization server. .
+     */
+    metadata: inputs.GetAgentGatewaysAuthorizationServersItemAuthorizationServerMetadata;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+     */
+    orn: string;
+    /**
+     * Current status of the authorization server in its lifecycle.
+     */
+    status: string;
+    /**
+     * Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+     */
+    subjectMappingExpression: string;
+    /**
+     * How the authorization server's metadata is sourced.
+     */
+    type: string;
+}
+
+export interface GetAgentGatewaysAuthorizationServersItemAuthorizationServerArgs {
+    /**
+     * Timestamp when the authorization server was created.
+     */
+    created: pulumi.Input<string>;
+    /**
+     * Unique identifier for the authorization server.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * OAuth 2.0 issuer of the authorization server.
+     */
+    issuer: pulumi.Input<string>;
+    /**
+     * Timestamp when the authorization server was last updated.
+     */
+    lastUpdated: pulumi.Input<string>;
+    /**
+     * Metadata about the authorization server. .
+     */
+    metadata: pulumi.Input<inputs.GetAgentGatewaysAuthorizationServersItemAuthorizationServerMetadataArgs>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+     */
+    orn: pulumi.Input<string>;
+    /**
+     * Current status of the authorization server in its lifecycle.
+     */
+    status: pulumi.Input<string>;
+    /**
+     * Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+     */
+    subjectMappingExpression: pulumi.Input<string>;
+    /**
+     * How the authorization server's metadata is sourced.
+     */
+    type: pulumi.Input<string>;
+}
+
+export interface GetAgentGatewaysAuthorizationServersItemAuthorizationServerMetadata {
+    /**
+     * URL of the authorization endpoint.
+     */
+    authorizationEndpoint: string;
+    /**
+     * OAuth 2.0 grant types supported by the authorization server.
+     */
+    grantTypesSupporteds: string[];
+    /**
+     * Token types supported for identity chaining requested tokens.
+     */
+    identityChainingRequestedTokenTypesSupporteds: string[];
+    /**
+     * The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+     */
+    protocolSupporteds: string[];
+    /**
+     * URL of the OAuth 2.0 dynamic client registration endpoint.
+     */
+    registrationEndpoint: string;
+    /**
+     * URL of the token endpoint.
+     */
+    tokenEndpoint: string;
+    /**
+     * The client authentication method used when presenting tokens to the authorization server's token endpoint.
+     */
+    tokenEndpointAuthMethod: string;
+    /**
+     * Client authentication methods supported by the token endpoint.
+     */
+    tokenEndpointAuthMethodsSupporteds: string[];
+}
+
+export interface GetAgentGatewaysAuthorizationServersItemAuthorizationServerMetadataArgs {
+    /**
+     * URL of the authorization endpoint.
+     */
+    authorizationEndpoint: pulumi.Input<string>;
+    /**
+     * OAuth 2.0 grant types supported by the authorization server.
+     */
+    grantTypesSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * Token types supported for identity chaining requested tokens.
+     */
+    identityChainingRequestedTokenTypesSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * The mechanism(s) this authorization server supports for obtaining tokens for resource servers, some combination of `STS` and `IDENTITY_ASSERTION`.
+     */
+    protocolSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * URL of the OAuth 2.0 dynamic client registration endpoint.
+     */
+    registrationEndpoint: pulumi.Input<string>;
+    /**
+     * URL of the token endpoint.
+     */
+    tokenEndpoint: pulumi.Input<string>;
+    /**
+     * The client authentication method used when presenting tokens to the authorization server's token endpoint.
+     */
+    tokenEndpointAuthMethod: pulumi.Input<string>;
+    /**
+     * Client authentication methods supported by the token endpoint.
+     */
+    tokenEndpointAuthMethodsSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetAgentGatewaysItem {
+    /**
+     * Timestamp when the agent gateway was created.
+     */
+    created?: string;
+    /**
+     * Unique identifier of the agent gateway.
+     */
+    id?: string;
+    /**
+     * Timestamp when the agent gateway was last updated.
+     */
+    lastUpdated?: string;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the agent gateway.
+     */
+    orn?: string;
+    /**
+     * Admin-editable profile of the agent gateway.
+     */
+    profile?: inputs.GetAgentGatewaysItemProfile;
+    /**
+     * Current lifecycle status of the agent gateway: `ACTIVE` or `INACTIVE`.
+     */
+    status?: string;
+}
+
+export interface GetAgentGatewaysItemArgs {
+    /**
+     * Timestamp when the agent gateway was created.
+     */
+    created?: pulumi.Input<string | undefined>;
+    /**
+     * Unique identifier of the agent gateway.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the agent gateway was last updated.
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the agent gateway.
+     */
+    orn?: pulumi.Input<string | undefined>;
+    /**
+     * Admin-editable profile of the agent gateway.
+     */
+    profile?: pulumi.Input<inputs.GetAgentGatewaysItemProfileArgs | undefined>;
+    /**
+     * Current lifecycle status of the agent gateway: `ACTIVE` or `INACTIVE`.
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAgentGatewaysItemProfile {
+    /**
+     * Description of the agent gateway.
+     */
+    description: string;
+    /**
+     * Display name of the agent gateway.
+     */
+    displayName: string;
+}
+
+export interface GetAgentGatewaysItemProfileArgs {
+    /**
+     * Description of the agent gateway.
+     */
+    description: pulumi.Input<string>;
+    /**
+     * Display name of the agent gateway.
+     */
+    displayName: pulumi.Input<string>;
+}
+
+export interface GetAgentGatewaysToolProfile {
+    /**
+     * (String) Admin-defined alias that overrides the tool's default name
+     */
+    alias?: string;
+    /**
+     * (String) Description of the tool from the upstream MCP server
+     */
+    description?: string;
+    /**
+     * (String) Name of the tool as reported by the upstream MCP server
+     */
+    name?: string;
+}
+
+export interface GetAgentGatewaysToolProfileArgs {
+    /**
+     * (String) Admin-defined alias that overrides the tool's default name
+     */
+    alias?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Description of the tool from the upstream MCP server
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Name of the tool as reported by the upstream MCP server
+     */
+    name?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAgentGatewaysToolsItem {
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the connection the tool is reached through.
+     */
+    connectionOrn?: string;
+    /**
+     * Unique identifier of the tool.
+     */
+    id?: string;
+    /**
+     * Profile of the tool as selected on the agent gateway.
+     */
+    profile?: inputs.GetAgentGatewaysToolsItemProfile;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the MCP server the tool comes from.
+     */
+    sourceOrn?: string;
+    /**
+     * Validity status of the tool relative to the upstream MCP server.
+     */
+    status?: string;
+}
+
+export interface GetAgentGatewaysToolsItemArgs {
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the connection the tool is reached through.
+     */
+    connectionOrn?: pulumi.Input<string | undefined>;
+    /**
+     * Unique identifier of the tool.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Profile of the tool as selected on the agent gateway.
+     */
+    profile?: pulumi.Input<inputs.GetAgentGatewaysToolsItemProfileArgs | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the MCP server the tool comes from.
+     */
+    sourceOrn?: pulumi.Input<string | undefined>;
+    /**
+     * Validity status of the tool relative to the upstream MCP server.
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAgentGatewaysToolsItemProfile {
+    /**
+     * Alias the tool is exposed under on the agent gateway.
+     */
+    alias: string;
+    /**
+     * Description of the tool.
+     */
+    description: string;
+    /**
+     * Name of the tool on the upstream MCP server.
+     */
+    name: string;
+}
+
+export interface GetAgentGatewaysToolsItemProfileArgs {
+    /**
+     * Alias the tool is exposed under on the agent gateway.
+     */
+    alias: pulumi.Input<string>;
+    /**
+     * Description of the tool.
+     */
+    description: pulumi.Input<string>;
+    /**
+     * Name of the tool on the upstream MCP server.
+     */
+    name: pulumi.Input<string>;
+}
+
+export interface GetAgentPoolItem {
+    /**
+     * Number of agents in the pool that are in a disrupted state.
+     */
+    disruptedAgents?: number;
+    /**
+     * Agent pool ID.
+     */
+    id?: string;
+    /**
+     * Number of agents in the pool that are in an inactive state.
+     */
+    inactiveAgents?: number;
+    /**
+     * Agent pool name.
+     */
+    name?: string;
+    /**
+     * Operational status of a given agent.
+     */
+    operationalStatus?: string;
+    /**
+     * Agent types that are being monitored.
+     */
+    type?: string;
+}
+
+export interface GetAgentPoolItemArgs {
+    /**
+     * Number of agents in the pool that are in a disrupted state.
+     */
+    disruptedAgents?: pulumi.Input<number | undefined>;
+    /**
+     * Agent pool ID.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Number of agents in the pool that are in an inactive state.
+     */
+    inactiveAgents?: pulumi.Input<number | undefined>;
+    /**
+     * Agent pool name.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * Operational status of a given agent.
+     */
+    operationalStatus?: pulumi.Input<string | undefined>;
+    /**
+     * Agent types that are being monitored.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
 export interface GetAgentPoolUpdateAgent {
     /**
      * The unique identifier of the agent.
@@ -816,6 +2796,1532 @@ export interface GetAgentPoolUpdateScheduleArgs {
     timezone?: pulumi.Input<string | undefined>;
 }
 
+export interface GetAgentPoolsUpdatesSettingItem {
+    /**
+     * Agent types that are being monitored.
+     */
+    agentType?: string;
+    /**
+     * Continues the update even if some agents fail to update.
+     */
+    continueOnError?: boolean;
+    /**
+     * Identifier of the settings item.
+     */
+    id?: string;
+    /**
+     * Latest version of the agent.
+     */
+    latestVersion?: string;
+    /**
+     * Minimal version of the agent.
+     */
+    minimalSupportedVersion?: string;
+    /**
+     * Pool name.
+     */
+    poolName?: string;
+    /**
+     * Release channel for auto-update.
+     */
+    releaseChannel?: string;
+}
+
+export interface GetAgentPoolsUpdatesSettingItemArgs {
+    /**
+     * Agent types that are being monitored.
+     */
+    agentType?: pulumi.Input<string | undefined>;
+    /**
+     * Continues the update even if some agents fail to update.
+     */
+    continueOnError?: pulumi.Input<boolean | undefined>;
+    /**
+     * Identifier of the settings item.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Latest version of the agent.
+     */
+    latestVersion?: pulumi.Input<string | undefined>;
+    /**
+     * Minimal version of the agent.
+     */
+    minimalSupportedVersion?: pulumi.Input<string | undefined>;
+    /**
+     * Pool name.
+     */
+    poolName?: pulumi.Input<string | undefined>;
+    /**
+     * Release channel for auto-update.
+     */
+    releaseChannel?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentOauthClient {
+    /**
+     * (String) The OAuth client ID for the agent
+     */
+    clientId?: string;
+    /**
+     * (String) Type of OAuth client
+     */
+    type?: string;
+}
+
+export interface GetAiAgentOauthClientArgs {
+    /**
+     * (String) The OAuth client ID for the agent
+     */
+    clientId?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Type of OAuth client
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentProfile {
+    /**
+     * (String) Description of the AI agent
+     */
+    description?: string;
+    /**
+     * (String) External identifier from the source platform
+     */
+    externalId?: string;
+    /**
+     * (String) Unique name of the AI agent
+     */
+    name?: string;
+    /**
+     * (String) The hosting platform of the AI agent (e.g., OpenAI, Anthropic)
+     */
+    platform?: string;
+}
+
+export interface GetAiAgentProfileArgs {
+    /**
+     * (String) Description of the AI agent
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * (String) External identifier from the source platform
+     */
+    externalId?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Unique name of the AI agent
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * (String) The hosting platform of the AI agent (e.g., OpenAI, Anthropic)
+     */
+    platform?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentProviderOwners {
+    /**
+     * (String) The ORN of the owning group.
+     */
+    groupOrn?: string;
+    /**
+     * (List of String) The ORNs of the owning users.
+     */
+    userOrns?: string[];
+}
+
+export interface GetAiAgentProviderOwnersArgs {
+    /**
+     * (String) The ORN of the owning group.
+     */
+    groupOrn?: pulumi.Input<string | undefined>;
+    /**
+     * (List of String) The ORNs of the owning users.
+     */
+    userOrns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetAiAgentProviderSchedule {
+    /**
+     * (String) Cron expression for scheduled imports.
+     */
+    cron?: string;
+    /**
+     * (String) The timezone the cron expression is evaluated in.
+     */
+    timezone?: string;
+}
+
+export interface GetAiAgentProviderScheduleArgs {
+    /**
+     * (String) Cron expression for scheduled imports.
+     */
+    cron?: pulumi.Input<string | undefined>;
+    /**
+     * (String) The timezone the cron expression is evaluated in.
+     */
+    timezone?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentProvidersItem {
+    /**
+     * Provider-specific configuration used to connect to the AI agent provider and import agents.
+     */
+    configuration?: {[key: string]: string};
+    /**
+     * Expression to uniquely identify imported agents.
+     */
+    deDupExpression?: string;
+    id?: string;
+    /**
+     * Whether an import job for this provider is currently queued or running.
+     */
+    importInProgress?: boolean;
+    /**
+     * The date and time when the AI agent provider was integrated
+     */
+    integrationDate?: string;
+    /**
+     * The date and time when the last import from the AI agent provider occurred
+     */
+    lastImportDate?: string;
+    /**
+     * The date and time of the next scheduled import from the AI agent provider
+     */
+    nextScheduledImportDate?: string;
+    /**
+     * Owners
+     */
+    owners?: inputs.GetAiAgentProvidersItemOwners;
+    /**
+     * Schedule
+     */
+    schedule?: inputs.GetAiAgentProvidersItemSchedule;
+    /**
+     * The ID of the source
+     */
+    sourceId?: string;
+    /**
+     * The name of the source
+     */
+    sourceName?: string;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the source.
+     */
+    sourceOrn?: string;
+    /**
+     * The type of the source
+     */
+    sourceType?: string;
+    /**
+     * Preview option to unify identity for imported agents.
+     */
+    stage?: string;
+    /**
+     * The status of the AI agent provider
+     */
+    status?: string;
+}
+
+export interface GetAiAgentProvidersItemArgs {
+    /**
+     * Provider-specific configuration used to connect to the AI agent provider and import agents.
+     */
+    configuration?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Expression to uniquely identify imported agents.
+     */
+    deDupExpression?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether an import job for this provider is currently queued or running.
+     */
+    importInProgress?: pulumi.Input<boolean | undefined>;
+    /**
+     * The date and time when the AI agent provider was integrated
+     */
+    integrationDate?: pulumi.Input<string | undefined>;
+    /**
+     * The date and time when the last import from the AI agent provider occurred
+     */
+    lastImportDate?: pulumi.Input<string | undefined>;
+    /**
+     * The date and time of the next scheduled import from the AI agent provider
+     */
+    nextScheduledImportDate?: pulumi.Input<string | undefined>;
+    /**
+     * Owners
+     */
+    owners?: pulumi.Input<inputs.GetAiAgentProvidersItemOwnersArgs | undefined>;
+    /**
+     * Schedule
+     */
+    schedule?: pulumi.Input<inputs.GetAiAgentProvidersItemScheduleArgs | undefined>;
+    /**
+     * The ID of the source
+     */
+    sourceId?: pulumi.Input<string | undefined>;
+    /**
+     * The name of the source
+     */
+    sourceName?: pulumi.Input<string | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the source.
+     */
+    sourceOrn?: pulumi.Input<string | undefined>;
+    /**
+     * The type of the source
+     */
+    sourceType?: pulumi.Input<string | undefined>;
+    /**
+     * Preview option to unify identity for imported agents.
+     */
+    stage?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the AI agent provider
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentProvidersItemOwners {
+    groupOrn: string;
+    userOrns: string[];
+}
+
+export interface GetAiAgentProvidersItemOwnersArgs {
+    groupOrn: pulumi.Input<string>;
+    userOrns: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetAiAgentProvidersItemSchedule {
+    cron: string;
+    timezone: string;
+}
+
+export interface GetAiAgentProvidersItemScheduleArgs {
+    cron: pulumi.Input<string>;
+    timezone: pulumi.Input<string>;
+}
+
+export interface GetAiAgentProvidersProfileMappingItem {
+    /**
+     * (String) Unique identifier for the mapping
+     */
+    id?: string;
+    /**
+     * (List of Strings) Optional per-platform sources for this attribute, useful for integrations covering several platforms whose source fields differ
+     */
+    perPlatforms?: string[];
+    /**
+     * (String) OEL (Okta Expression Language) expression that maps the source attribute value to the target field
+     */
+    sourceExpression?: string;
+    /**
+     * (String) Target AI agent profile attribute name
+     */
+    targetField?: string;
+}
+
+export interface GetAiAgentProvidersProfileMappingItemArgs {
+    /**
+     * (String) Unique identifier for the mapping
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * (List of Strings) Optional per-platform sources for this attribute, useful for integrations covering several platforms whose source fields differ
+     */
+    perPlatforms?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * (String) OEL (Okta Expression Language) expression that maps the source attribute value to the target field
+     */
+    sourceExpression?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Target AI agent profile attribute name
+     */
+    targetField?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentProvidersStagingExistingAgent {
+    /**
+     * (String) Timestamp when the AI agent was created (RFC3339 format)
+     */
+    created?: string;
+    /**
+     * (String) Unique ID for the AI agent in Okta
+     */
+    id?: string;
+    /**
+     * (String) Timestamp when the AI agent was last updated (RFC3339 format)
+     */
+    lastUpdated?: string;
+    /**
+     * (Block) The workload principal's OAuth client identity
+     */
+    oauthClient?: inputs.GetAiAgentProvidersStagingExistingAgentOauthClient;
+    /**
+     * (Block) AI agent profile information
+     */
+    profile?: inputs.GetAiAgentProvidersStagingExistingAgentProfile;
+    /**
+     * (Block) The sign-on provider bound to the workload principal
+     */
+    signOnProvider?: inputs.GetAiAgentProvidersStagingExistingAgentSignOnProvider;
+    /**
+     * (String) Current status of the AI agent (typically `STAGED` for newly created agents)
+     */
+    status?: string;
+}
+
+export interface GetAiAgentProvidersStagingExistingAgentArgs {
+    /**
+     * (String) Timestamp when the AI agent was created (RFC3339 format)
+     */
+    created?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Unique ID for the AI agent in Okta
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Timestamp when the AI agent was last updated (RFC3339 format)
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * (Block) The workload principal's OAuth client identity
+     */
+    oauthClient?: pulumi.Input<inputs.GetAiAgentProvidersStagingExistingAgentOauthClientArgs | undefined>;
+    /**
+     * (Block) AI agent profile information
+     */
+    profile?: pulumi.Input<inputs.GetAiAgentProvidersStagingExistingAgentProfileArgs | undefined>;
+    /**
+     * (Block) The sign-on provider bound to the workload principal
+     */
+    signOnProvider?: pulumi.Input<inputs.GetAiAgentProvidersStagingExistingAgentSignOnProviderArgs | undefined>;
+    /**
+     * (String) Current status of the AI agent (typically `STAGED` for newly created agents)
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentProvidersStagingExistingAgentOauthClient {
+    /**
+     * (String) The workload principal's OAuth client ID
+     */
+    clientId?: string;
+    /**
+     * (String) OAuth client type
+     */
+    type?: string;
+}
+
+export interface GetAiAgentProvidersStagingExistingAgentOauthClientArgs {
+    /**
+     * (String) The workload principal's OAuth client ID
+     */
+    clientId?: pulumi.Input<string | undefined>;
+    /**
+     * (String) OAuth client type
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentProvidersStagingExistingAgentProfile {
+    /**
+     * (String) Description of the AI agent
+     */
+    description?: string;
+    /**
+     * (String) Unique external ID for the AI agent
+     */
+    externalId?: string;
+    /**
+     * (String) Unique name of the AI agent
+     */
+    name?: string;
+    /**
+     * (String) The hosting platform of the AI agent
+     */
+    platform?: string;
+}
+
+export interface GetAiAgentProvidersStagingExistingAgentProfileArgs {
+    /**
+     * (String) Description of the AI agent
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Unique external ID for the AI agent
+     */
+    externalId?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Unique name of the AI agent
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * (String) The hosting platform of the AI agent
+     */
+    platform?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentProvidersStagingExistingAgentSignOnProvider {
+    /**
+     * (String) ID of the app instance bound to the workload principal
+     */
+    appInstanceId?: string;
+}
+
+export interface GetAiAgentProvidersStagingExistingAgentSignOnProviderArgs {
+    /**
+     * (String) ID of the app instance bound to the workload principal
+     */
+    appInstanceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentProvidersStagingIncomingAgent {
+    /**
+     * (String) Timestamp when the AI agent was created (RFC3339 format)
+     */
+    created?: string;
+    /**
+     * (String) Unique ID for the AI agent in Okta
+     */
+    id?: string;
+    /**
+     * (String) Timestamp when the AI agent was last updated (RFC3339 format)
+     */
+    lastUpdated?: string;
+    /**
+     * (Block) The workload principal's OAuth client identity
+     */
+    oauthClient?: inputs.GetAiAgentProvidersStagingIncomingAgentOauthClient;
+    /**
+     * (Block) AI agent profile information
+     */
+    profile?: inputs.GetAiAgentProvidersStagingIncomingAgentProfile;
+    /**
+     * (Block) The sign-on provider bound to the workload principal
+     */
+    signOnProvider?: inputs.GetAiAgentProvidersStagingIncomingAgentSignOnProvider;
+    /**
+     * (String) Current status of the AI agent (typically `STAGED` for newly created agents)
+     */
+    status?: string;
+}
+
+export interface GetAiAgentProvidersStagingIncomingAgentArgs {
+    /**
+     * (String) Timestamp when the AI agent was created (RFC3339 format)
+     */
+    created?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Unique ID for the AI agent in Okta
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Timestamp when the AI agent was last updated (RFC3339 format)
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * (Block) The workload principal's OAuth client identity
+     */
+    oauthClient?: pulumi.Input<inputs.GetAiAgentProvidersStagingIncomingAgentOauthClientArgs | undefined>;
+    /**
+     * (Block) AI agent profile information
+     */
+    profile?: pulumi.Input<inputs.GetAiAgentProvidersStagingIncomingAgentProfileArgs | undefined>;
+    /**
+     * (Block) The sign-on provider bound to the workload principal
+     */
+    signOnProvider?: pulumi.Input<inputs.GetAiAgentProvidersStagingIncomingAgentSignOnProviderArgs | undefined>;
+    /**
+     * (String) Current status of the AI agent (typically `STAGED` for newly created agents)
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentProvidersStagingIncomingAgentOauthClient {
+    /**
+     * (String) The workload principal's OAuth client ID
+     */
+    clientId?: string;
+    /**
+     * (String) OAuth client type
+     */
+    type?: string;
+}
+
+export interface GetAiAgentProvidersStagingIncomingAgentOauthClientArgs {
+    /**
+     * (String) The workload principal's OAuth client ID
+     */
+    clientId?: pulumi.Input<string | undefined>;
+    /**
+     * (String) OAuth client type
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentProvidersStagingIncomingAgentProfile {
+    /**
+     * (String) Description of the AI agent
+     */
+    description?: string;
+    /**
+     * (String) Unique external ID for the AI agent
+     */
+    externalId?: string;
+    /**
+     * (String) Unique name of the AI agent
+     */
+    name?: string;
+    /**
+     * (String) The hosting platform of the AI agent
+     */
+    platform?: string;
+}
+
+export interface GetAiAgentProvidersStagingIncomingAgentProfileArgs {
+    /**
+     * (String) Description of the AI agent
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Unique external ID for the AI agent
+     */
+    externalId?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Unique name of the AI agent
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * (String) The hosting platform of the AI agent
+     */
+    platform?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentProvidersStagingIncomingAgentSignOnProvider {
+    /**
+     * (String) ID of the app instance bound to the workload principal
+     */
+    appInstanceId?: string;
+}
+
+export interface GetAiAgentProvidersStagingIncomingAgentSignOnProviderArgs {
+    /**
+     * (String) ID of the app instance bound to the workload principal
+     */
+    appInstanceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentProvidersStagingStatItem {
+    /**
+     * (Number) The number of staging items of type `DUPLICATE`.
+     */
+    duplicateCount?: number;
+    /**
+     * (String) Identifier of the staging stat item.
+     */
+    id?: string;
+    /**
+     * (Number) The number of staging items of type `IGNORED`.
+     */
+    ignoredCount?: number;
+    /**
+     * (Number) The number of staging items of type `NEW`.
+     */
+    newCount?: number;
+}
+
+export interface GetAiAgentProvidersStagingStatItemArgs {
+    /**
+     * (Number) The number of staging items of type `DUPLICATE`.
+     */
+    duplicateCount?: pulumi.Input<number | undefined>;
+    /**
+     * (String) Identifier of the staging stat item.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * (Number) The number of staging items of type `IGNORED`.
+     */
+    ignoredCount?: pulumi.Input<number | undefined>;
+    /**
+     * (Number) The number of staging items of type `NEW`.
+     */
+    newCount?: pulumi.Input<number | undefined>;
+}
+
+export interface GetAiAgentProvidersStagingsItem {
+    /**
+     * The existing Okta AI agent the incoming agent matches, if any.
+     */
+    existingAgent?: inputs.GetAiAgentProvidersStagingsItemExistingAgent;
+    /**
+     * Unique identifier of the staging item.
+     */
+    id?: string;
+    /**
+     * The agent as imported from the provider.
+     */
+    incomingAgent?: inputs.GetAiAgentProvidersStagingsItemIncomingAgent;
+    /**
+     * Type of the staging item, for example `NEW` for an agent that does not exist in Okta yet.
+     */
+    type?: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemArgs {
+    /**
+     * The existing Okta AI agent the incoming agent matches, if any.
+     */
+    existingAgent?: pulumi.Input<inputs.GetAiAgentProvidersStagingsItemExistingAgentArgs | undefined>;
+    /**
+     * Unique identifier of the staging item.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The agent as imported from the provider.
+     */
+    incomingAgent?: pulumi.Input<inputs.GetAiAgentProvidersStagingsItemIncomingAgentArgs | undefined>;
+    /**
+     * Type of the staging item, for example `NEW` for an agent that does not exist in Okta yet.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentProvidersStagingsItemExistingAgent {
+    /**
+     * Timestamp when the AI agent was created.
+     */
+    created: string;
+    /**
+     * Unique identifier of the AI agent.
+     */
+    id: string;
+    /**
+     * Timestamp when the AI agent was last updated.
+     */
+    lastUpdated: string;
+    /**
+     * The AI agent's OAuth client identity.
+     */
+    oauthClient: inputs.GetAiAgentProvidersStagingsItemExistingAgentOauthClient;
+    /**
+     * Profile of the AI agent.
+     */
+    profile: inputs.GetAiAgentProvidersStagingsItemExistingAgentProfile;
+    /**
+     * The sign-on provider bound to the AI agent.
+     */
+    signOnProvider: inputs.GetAiAgentProvidersStagingsItemExistingAgentSignOnProvider;
+    /**
+     * How the AI agent was added to Okta.
+     */
+    source: string;
+    /**
+     * Status of the AI agent.
+     */
+    status: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemExistingAgentArgs {
+    /**
+     * Timestamp when the AI agent was created.
+     */
+    created: pulumi.Input<string>;
+    /**
+     * Unique identifier of the AI agent.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Timestamp when the AI agent was last updated.
+     */
+    lastUpdated: pulumi.Input<string>;
+    /**
+     * The AI agent's OAuth client identity.
+     */
+    oauthClient: pulumi.Input<inputs.GetAiAgentProvidersStagingsItemExistingAgentOauthClientArgs>;
+    /**
+     * Profile of the AI agent.
+     */
+    profile: pulumi.Input<inputs.GetAiAgentProvidersStagingsItemExistingAgentProfileArgs>;
+    /**
+     * The sign-on provider bound to the AI agent.
+     */
+    signOnProvider: pulumi.Input<inputs.GetAiAgentProvidersStagingsItemExistingAgentSignOnProviderArgs>;
+    /**
+     * How the AI agent was added to Okta.
+     */
+    source: pulumi.Input<string>;
+    /**
+     * Status of the AI agent.
+     */
+    status: pulumi.Input<string>;
+}
+
+export interface GetAiAgentProvidersStagingsItemExistingAgentOauthClient {
+    /**
+     * Client ID of the OAuth client.
+     */
+    clientId: string;
+    /**
+     * Type of the OAuth client.
+     */
+    type: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemExistingAgentOauthClientArgs {
+    /**
+     * Client ID of the OAuth client.
+     */
+    clientId: pulumi.Input<string>;
+    /**
+     * Type of the OAuth client.
+     */
+    type: pulumi.Input<string>;
+}
+
+export interface GetAiAgentProvidersStagingsItemExistingAgentProfile {
+    /**
+     * Description of the AI agent.
+     */
+    description: string;
+    /**
+     * Identifier of the AI agent in its source system.
+     */
+    externalId: string;
+    /**
+     * Name of the AI agent.
+     */
+    name: string;
+    /**
+     * Platform the AI agent runs on.
+     */
+    platform: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemExistingAgentProfileArgs {
+    /**
+     * Description of the AI agent.
+     */
+    description: pulumi.Input<string>;
+    /**
+     * Identifier of the AI agent in its source system.
+     */
+    externalId: pulumi.Input<string>;
+    /**
+     * Name of the AI agent.
+     */
+    name: pulumi.Input<string>;
+    /**
+     * Platform the AI agent runs on.
+     */
+    platform: pulumi.Input<string>;
+}
+
+export interface GetAiAgentProvidersStagingsItemExistingAgentSignOnProvider {
+    /**
+     * ID of the app instance the AI agent signs on with.
+     */
+    appInstanceId: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemExistingAgentSignOnProviderArgs {
+    /**
+     * ID of the app instance the AI agent signs on with.
+     */
+    appInstanceId: pulumi.Input<string>;
+}
+
+export interface GetAiAgentProvidersStagingsItemIncomingAgent {
+    /**
+     * Timestamp when the AI agent was created.
+     */
+    created: string;
+    /**
+     * Unique identifier of the AI agent.
+     */
+    id: string;
+    /**
+     * Timestamp when the AI agent was last updated.
+     */
+    lastUpdated: string;
+    /**
+     * The AI agent's OAuth client identity.
+     */
+    oauthClient: inputs.GetAiAgentProvidersStagingsItemIncomingAgentOauthClient;
+    /**
+     * Profile of the AI agent.
+     */
+    profile: inputs.GetAiAgentProvidersStagingsItemIncomingAgentProfile;
+    /**
+     * The sign-on provider bound to the AI agent.
+     */
+    signOnProvider: inputs.GetAiAgentProvidersStagingsItemIncomingAgentSignOnProvider;
+    /**
+     * How the AI agent was added to Okta.
+     */
+    source: string;
+    /**
+     * Status of the AI agent.
+     */
+    status: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemIncomingAgentArgs {
+    /**
+     * Timestamp when the AI agent was created.
+     */
+    created: pulumi.Input<string>;
+    /**
+     * Unique identifier of the AI agent.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Timestamp when the AI agent was last updated.
+     */
+    lastUpdated: pulumi.Input<string>;
+    /**
+     * The AI agent's OAuth client identity.
+     */
+    oauthClient: pulumi.Input<inputs.GetAiAgentProvidersStagingsItemIncomingAgentOauthClientArgs>;
+    /**
+     * Profile of the AI agent.
+     */
+    profile: pulumi.Input<inputs.GetAiAgentProvidersStagingsItemIncomingAgentProfileArgs>;
+    /**
+     * The sign-on provider bound to the AI agent.
+     */
+    signOnProvider: pulumi.Input<inputs.GetAiAgentProvidersStagingsItemIncomingAgentSignOnProviderArgs>;
+    /**
+     * How the AI agent was added to Okta.
+     */
+    source: pulumi.Input<string>;
+    /**
+     * Status of the AI agent.
+     */
+    status: pulumi.Input<string>;
+}
+
+export interface GetAiAgentProvidersStagingsItemIncomingAgentOauthClient {
+    /**
+     * Client ID of the OAuth client.
+     */
+    clientId: string;
+    /**
+     * Type of the OAuth client.
+     */
+    type: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemIncomingAgentOauthClientArgs {
+    /**
+     * Client ID of the OAuth client.
+     */
+    clientId: pulumi.Input<string>;
+    /**
+     * Type of the OAuth client.
+     */
+    type: pulumi.Input<string>;
+}
+
+export interface GetAiAgentProvidersStagingsItemIncomingAgentProfile {
+    /**
+     * Description of the AI agent.
+     */
+    description: string;
+    /**
+     * Identifier of the AI agent in its source system.
+     */
+    externalId: string;
+    /**
+     * Name of the AI agent.
+     */
+    name: string;
+    /**
+     * Platform the AI agent runs on.
+     */
+    platform: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemIncomingAgentProfileArgs {
+    /**
+     * Description of the AI agent.
+     */
+    description: pulumi.Input<string>;
+    /**
+     * Identifier of the AI agent in its source system.
+     */
+    externalId: pulumi.Input<string>;
+    /**
+     * Name of the AI agent.
+     */
+    name: pulumi.Input<string>;
+    /**
+     * Platform the AI agent runs on.
+     */
+    platform: pulumi.Input<string>;
+}
+
+export interface GetAiAgentProvidersStagingsItemIncomingAgentSignOnProvider {
+    /**
+     * ID of the app instance the AI agent signs on with.
+     */
+    appInstanceId: string;
+}
+
+export interface GetAiAgentProvidersStagingsItemIncomingAgentSignOnProviderArgs {
+    /**
+     * ID of the app instance the AI agent signs on with.
+     */
+    appInstanceId: pulumi.Input<string>;
+}
+
+export interface GetAiAgentSignOnProvider {
+    /**
+     * (String) ID of the application instance providing authentication
+     */
+    appInstanceId?: string;
+}
+
+export interface GetAiAgentSignOnProviderArgs {
+    /**
+     * (String) ID of the application instance providing authentication
+     */
+    appInstanceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentsCredentialsJwksItem {
+    /**
+     * Algorithm used with the key, for example `RS256` or `ES256`.
+     */
+    alg?: string;
+    /**
+     * Timestamp of when the AI agent JSON Web Key was created.
+     */
+    created?: string;
+    /**
+     * Curve of an EC key, for example `P-256`. Not set for RSA keys.
+     */
+    crv?: string;
+    /**
+     * Public exponent of an RSA key (Base64URL). Not set for EC keys.
+     */
+    e?: string;
+    /**
+     * Unique identifier of the key.
+     */
+    id?: string;
+    /**
+     * The unique identifier of the JSON Web Key in the AI agent's JSON Web Key Set (JWKS).
+     */
+    kid?: string;
+    /**
+     * Key type: `RSA` or `EC`.
+     */
+    kty?: string;
+    /**
+     * Timestamp of when the AI agent JSON Web Key was last updated.
+     */
+    lastUpdated?: string;
+    /**
+     * Modulus of an RSA key (Base64URL). Not set for EC keys.
+     */
+    n?: string;
+    /**
+     * Status of the key: `ACTIVE` or `INACTIVE`.
+     */
+    status?: string;
+    /**
+     * Acceptable use of the key: `sig`.
+     */
+    use?: string;
+    /**
+     * Public x coordinate of an EC key (Base64URL). Not set for RSA keys.
+     */
+    x?: string;
+    /**
+     * Public y coordinate of an EC key (Base64URL). Not set for RSA keys.
+     */
+    y?: string;
+}
+
+export interface GetAiAgentsCredentialsJwksItemArgs {
+    /**
+     * Algorithm used with the key, for example `RS256` or `ES256`.
+     */
+    alg?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp of when the AI agent JSON Web Key was created.
+     */
+    created?: pulumi.Input<string | undefined>;
+    /**
+     * Curve of an EC key, for example `P-256`. Not set for RSA keys.
+     */
+    crv?: pulumi.Input<string | undefined>;
+    /**
+     * Public exponent of an RSA key (Base64URL). Not set for EC keys.
+     */
+    e?: pulumi.Input<string | undefined>;
+    /**
+     * Unique identifier of the key.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The unique identifier of the JSON Web Key in the AI agent's JSON Web Key Set (JWKS).
+     */
+    kid?: pulumi.Input<string | undefined>;
+    /**
+     * Key type: `RSA` or `EC`.
+     */
+    kty?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp of when the AI agent JSON Web Key was last updated.
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * Modulus of an RSA key (Base64URL). Not set for EC keys.
+     */
+    n?: pulumi.Input<string | undefined>;
+    /**
+     * Status of the key: `ACTIVE` or `INACTIVE`.
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * Acceptable use of the key: `sig`.
+     */
+    use?: pulumi.Input<string | undefined>;
+    /**
+     * Public x coordinate of an EC key (Base64URL). Not set for RSA keys.
+     */
+    x?: pulumi.Input<string | undefined>;
+    /**
+     * Public y coordinate of an EC key (Base64URL). Not set for RSA keys.
+     */
+    y?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentsCredentialsJwksUriItem {
+    id?: string;
+    /**
+     * The stored JWKS URI.
+     */
+    jwksUri?: string;
+}
+
+export interface GetAiAgentsCredentialsJwksUriItemArgs {
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The stored JWKS URI.
+     */
+    jwksUri?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentsCredentialsPublicKeyModeItem {
+    id?: string;
+    /**
+     * The active key source mode.
+     */
+    mode?: string;
+}
+
+export interface GetAiAgentsCredentialsPublicKeyModeItemArgs {
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The active key source mode.
+     */
+    mode?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentsItem {
+    /**
+     * Timestamp when the AI agent was created
+     */
+    created?: string;
+    id?: string;
+    /**
+     * Timestamp when the AI agent was updated
+     */
+    lastUpdated?: string;
+    /**
+     * The workload principal's OAuth client identity.
+     */
+    oauthClient?: inputs.GetAiAgentsItemOauthClient;
+    /**
+     * AI agent profile
+     */
+    profile?: inputs.GetAiAgentsItemProfile;
+    /**
+     * The sign-on provider bound to the workload principal.
+     */
+    signOnProvider?: inputs.GetAiAgentsItemSignOnProvider;
+    /**
+     * How the AI agent was added to Okta.
+     */
+    source?: string;
+    /**
+     * When an AI agent is created, it's in the `STAGED` status.
+     */
+    status?: string;
+}
+
+export interface GetAiAgentsItemArgs {
+    /**
+     * Timestamp when the AI agent was created
+     */
+    created?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the AI agent was updated
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * The workload principal's OAuth client identity.
+     */
+    oauthClient?: pulumi.Input<inputs.GetAiAgentsItemOauthClientArgs | undefined>;
+    /**
+     * AI agent profile
+     */
+    profile?: pulumi.Input<inputs.GetAiAgentsItemProfileArgs | undefined>;
+    /**
+     * The sign-on provider bound to the workload principal.
+     */
+    signOnProvider?: pulumi.Input<inputs.GetAiAgentsItemSignOnProviderArgs | undefined>;
+    /**
+     * How the AI agent was added to Okta.
+     */
+    source?: pulumi.Input<string | undefined>;
+    /**
+     * When an AI agent is created, it's in the `STAGED` status.
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAiAgentsItemOauthClient {
+    clientId: string;
+    type: string;
+}
+
+export interface GetAiAgentsItemOauthClientArgs {
+    clientId: pulumi.Input<string>;
+    type: pulumi.Input<string>;
+}
+
+export interface GetAiAgentsItemProfile {
+    description: string;
+    externalId: string;
+    name: string;
+    platform: string;
+}
+
+export interface GetAiAgentsItemProfileArgs {
+    description: pulumi.Input<string>;
+    externalId: pulumi.Input<string>;
+    name: pulumi.Input<string>;
+    platform: pulumi.Input<string>;
+}
+
+export interface GetAiAgentsItemSignOnProvider {
+    appInstanceId: string;
+}
+
+export interface GetAiAgentsItemSignOnProviderArgs {
+    appInstanceId: pulumi.Input<string>;
+}
+
+export interface GetAiAgentsSchemaDefaultItem {
+    /**
+     * Timestamp when the schema was created.
+     */
+    created?: string;
+    /**
+     * Description for the schema.
+     */
+    description?: string;
+    /**
+     * Identifier of the schema. Always `aiAgentsSchemaDefault`.
+     */
+    id?: string;
+    /**
+     * Timestamp when the schema was last updated.
+     */
+    lastUpdated?: string;
+    /**
+     * Name of the schema.
+     */
+    name?: string;
+    /**
+     * AI agent schema properties, as returned by the API. Each value is a string; nested objects are rendered with Go's default formatting, not JSON.
+     */
+    properties?: {[key: string]: string};
+    /**
+     * JSON schema version identifier.
+     */
+    schema?: string;
+    /**
+     * Display name for the schema.
+     */
+    title?: string;
+    /**
+     * Type of the root schema.
+     */
+    type?: string;
+}
+
+export interface GetAiAgentsSchemaDefaultItemArgs {
+    /**
+     * Timestamp when the schema was created.
+     */
+    created?: pulumi.Input<string | undefined>;
+    /**
+     * Description for the schema.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Identifier of the schema. Always `aiAgentsSchemaDefault`.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the schema was last updated.
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the schema.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * AI agent schema properties, as returned by the API. Each value is a string; nested objects are rendered with Go's default formatting, not JSON.
+     */
+    properties?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * JSON schema version identifier.
+     */
+    schema?: pulumi.Input<string | undefined>;
+    /**
+     * Display name for the schema.
+     */
+    title?: pulumi.Input<string | undefined>;
+    /**
+     * Type of the root schema.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface GetApiServerMetadata {
+    /**
+     * The app instance that represents the API resource server in the Cross App Access (XAA) flow.
+     */
+    app?: inputs.GetApiServerMetadataApp;
+    /**
+     * Description of the API server
+     */
+    description?: string;
+    /**
+     * Human-readable display name for the API server
+     */
+    displayName?: string;
+    /**
+     * The OAuth 2.0 scopes that the API server supports. Provide these when you manually register an API server.
+     */
+    scopesSupporteds?: string[];
+}
+
+export interface GetApiServerMetadataArgs {
+    /**
+     * The app instance that represents the API resource server in the Cross App Access (XAA) flow.
+     */
+    app?: pulumi.Input<inputs.GetApiServerMetadataAppArgs | undefined>;
+    /**
+     * Description of the API server
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Human-readable display name for the API server
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * The OAuth 2.0 scopes that the API server supports. Provide these when you manually register an API server.
+     */
+    scopesSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetApiServerMetadataApp {
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+     */
+    orn?: string;
+}
+
+export interface GetApiServerMetadataAppArgs {
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+     */
+    orn?: pulumi.Input<string | undefined>;
+}
+
+export interface GetApiServersAuthorizationServersItem {
+    /**
+     * An authorization server.
+     */
+    authorizationServer?: inputs.GetApiServersAuthorizationServersItemAuthorizationServer;
+    /**
+     * Timestamp when the authorization server was linked to the resource server
+     */
+    created?: string;
+    id?: string;
+    /**
+     * Timestamp when the link was last updated
+     */
+    lastUpdated?: string;
+    /**
+     * Identifier of the tenant at the authorization server for the app instance, emitted as the `audTenant` claim in the ID-JAG token.
+     */
+    tenantId?: string;
+}
+
+export interface GetApiServersAuthorizationServersItemArgs {
+    /**
+     * An authorization server.
+     */
+    authorizationServer?: pulumi.Input<inputs.GetApiServersAuthorizationServersItemAuthorizationServerArgs | undefined>;
+    /**
+     * Timestamp when the authorization server was linked to the resource server
+     */
+    created?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the link was last updated
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * Identifier of the tenant at the authorization server for the app instance, emitted as the `audTenant` claim in the ID-JAG token.
+     */
+    tenantId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetApiServersAuthorizationServersItemAuthorizationServer {
+    created: string;
+    id: string;
+    issuer: string;
+    lastUpdated: string;
+    metadata: inputs.GetApiServersAuthorizationServersItemAuthorizationServerMetadata;
+    orn: string;
+    status: string;
+    subjectMappingExpression: string;
+    type: string;
+}
+
+export interface GetApiServersAuthorizationServersItemAuthorizationServerArgs {
+    created: pulumi.Input<string>;
+    id: pulumi.Input<string>;
+    issuer: pulumi.Input<string>;
+    lastUpdated: pulumi.Input<string>;
+    metadata: pulumi.Input<inputs.GetApiServersAuthorizationServersItemAuthorizationServerMetadataArgs>;
+    orn: pulumi.Input<string>;
+    status: pulumi.Input<string>;
+    subjectMappingExpression: pulumi.Input<string>;
+    type: pulumi.Input<string>;
+}
+
+export interface GetApiServersAuthorizationServersItemAuthorizationServerMetadata {
+    authorizationEndpoint: string;
+    grantTypesSupporteds: string[];
+    identityChainingRequestedTokenTypesSupporteds: string[];
+    protocolSupporteds: string[];
+    registrationEndpoint: string;
+    tokenEndpoint: string;
+    tokenEndpointAuthMethod: string;
+    tokenEndpointAuthMethodsSupporteds: string[];
+}
+
+export interface GetApiServersAuthorizationServersItemAuthorizationServerMetadataArgs {
+    authorizationEndpoint: pulumi.Input<string>;
+    grantTypesSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+    identityChainingRequestedTokenTypesSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+    protocolSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+    registrationEndpoint: pulumi.Input<string>;
+    tokenEndpoint: pulumi.Input<string>;
+    tokenEndpointAuthMethod: pulumi.Input<string>;
+    tokenEndpointAuthMethodsSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetApiServersItem {
+    /**
+     * Timestamp when the API server was created
+     */
+    created?: string;
+    id?: string;
+    /**
+     * Timestamp when the API server was last updated
+     */
+    lastUpdated?: string;
+    /**
+     * Metadata about the API server
+     */
+    metadata?: inputs.GetApiServersItemMetadata;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the API server.
+     */
+    orn?: string;
+    /**
+     * The URL of the API server.
+     */
+    resourceUrl?: string;
+    /**
+     * Current status of the API server in its lifecycle
+     */
+    status?: string;
+}
+
+export interface GetApiServersItemArgs {
+    /**
+     * Timestamp when the API server was created
+     */
+    created?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the API server was last updated
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * Metadata about the API server
+     */
+    metadata?: pulumi.Input<inputs.GetApiServersItemMetadataArgs | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the API server.
+     */
+    orn?: pulumi.Input<string | undefined>;
+    /**
+     * The URL of the API server.
+     */
+    resourceUrl?: pulumi.Input<string | undefined>;
+    /**
+     * Current status of the API server in its lifecycle
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
+export interface GetApiServersItemMetadata {
+    app: inputs.GetApiServersItemMetadataApp;
+    description: string;
+    displayName: string;
+    scopesSupporteds: string[];
+}
+
+export interface GetApiServersItemMetadataArgs {
+    app: pulumi.Input<inputs.GetApiServersItemMetadataAppArgs>;
+    description: pulumi.Input<string>;
+    displayName: pulumi.Input<string>;
+    scopesSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetApiServersItemMetadataApp {
+    orn: string;
+}
+
+export interface GetApiServersItemMetadataAppArgs {
+    orn: pulumi.Input<string>;
+}
+
 export interface GetApiServiceIntegrationGrantedScope {
     /**
      * The scope of the API service integration granted.
@@ -858,6 +4364,160 @@ export interface GetApiTokenNetworkArgs {
      * The IP address the included zone.
      */
     includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetApiTokensItem {
+    /**
+     * The name of the client the API token was created for.
+     */
+    clientName?: string;
+    /**
+     * Timestamp when the API token was created.
+     */
+    created?: string;
+    /**
+     * Timestamp when the API token expires.
+     */
+    expiresAt?: string;
+    /**
+     * Unique identifier of the API token.
+     */
+    id?: string;
+    /**
+     * Timestamp when the API token was last updated.
+     */
+    lastUpdated?: string;
+    /**
+     * The name of the API token.
+     */
+    name?: string;
+    /**
+     * The network condition of the API token.
+     */
+    network?: inputs.GetApiTokensItemNetwork;
+    /**
+     * How long the token stays valid without being used, as an [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations), e.g. `P30D`.
+     */
+    tokenWindow?: string;
+    /**
+     * The ID of the user who created the API token.
+     */
+    userId?: string;
+}
+
+export interface GetApiTokensItemArgs {
+    /**
+     * The name of the client the API token was created for.
+     */
+    clientName?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the API token was created.
+     */
+    created?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the API token expires.
+     */
+    expiresAt?: pulumi.Input<string | undefined>;
+    /**
+     * Unique identifier of the API token.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the API token was last updated.
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * The name of the API token.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The network condition of the API token.
+     */
+    network?: pulumi.Input<inputs.GetApiTokensItemNetworkArgs | undefined>;
+    /**
+     * How long the token stays valid without being used, as an [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations), e.g. `P30D`.
+     */
+    tokenWindow?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the user who created the API token.
+     */
+    userId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetApiTokensItemNetwork {
+    /**
+     * The connection type of the network condition. Possible values: `ANYWHERE`, `ZONE`.
+     */
+    connection: string;
+    /**
+     * IDs of the network zones the token cannot be used from.
+     */
+    excludes: string[];
+    /**
+     * IDs of the network zones the token can be used from.
+     */
+    includes: string[];
+}
+
+export interface GetApiTokensItemNetworkArgs {
+    /**
+     * The connection type of the network condition. Possible values: `ANYWHERE`, `ZONE`.
+     */
+    connection: pulumi.Input<string>;
+    /**
+     * IDs of the network zones the token cannot be used from.
+     */
+    excludes: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * IDs of the network zones the token can be used from.
+     */
+    includes: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetAppsInterclientAllowedAppItem {
+    id?: string;
+}
+
+export interface GetAppsInterclientAllowedAppItemArgs {
+    id?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAppsInterclientTargetAppItem {
+    id?: string;
+}
+
+export interface GetAppsInterclientTargetAppItemArgs {
+    id?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAuthenticatorAaguidAuthenticatorCharacteristics {
+    /**
+     * Indicates whether the authenticator meets Federal Information Processing Standards (FIPS) compliance requirements
+     */
+    fipsCompliant?: boolean;
+    /**
+     * Indicates whether the authenticator stores the private key on a hardware component
+     */
+    hardwareProtected?: boolean;
+    /**
+     * Indicates whether the custom AAGUID is built into the authenticator (`true`) or if it's a separate, external authenticator
+     */
+    platformAttached?: boolean;
+}
+
+export interface GetAuthenticatorAaguidAuthenticatorCharacteristicsArgs {
+    /**
+     * Indicates whether the authenticator meets Federal Information Processing Standards (FIPS) compliance requirements
+     */
+    fipsCompliant?: pulumi.Input<boolean | undefined>;
+    /**
+     * Indicates whether the authenticator stores the private key on a hardware component
+     */
+    hardwareProtected?: pulumi.Input<boolean | undefined>;
+    /**
+     * Indicates whether the custom AAGUID is built into the authenticator (`true`) or if it's a separate, external authenticator
+     */
+    platformAttached?: pulumi.Input<boolean | undefined>;
 }
 
 export interface GetAuthenticatorMethodWebauthnAaguidGroup {
@@ -926,6 +4586,112 @@ export interface GetAuthenticatorMethodWebauthnRpIdDomainArgs {
     validationStatus?: pulumi.Input<string | undefined>;
 }
 
+export interface GetAuthenticatorTacProviderTac {
+    /**
+     * Define the configuration settings of the TAC
+     */
+    configuration?: inputs.GetAuthenticatorTacProviderTacConfiguration;
+    /**
+     * Provider type
+     */
+    type?: string;
+}
+
+export interface GetAuthenticatorTacProviderTacArgs {
+    /**
+     * Define the configuration settings of the TAC
+     */
+    configuration?: pulumi.Input<inputs.GetAuthenticatorTacProviderTacConfigurationArgs | undefined>;
+    /**
+     * Provider type
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAuthenticatorTacProviderTacConfiguration {
+    /**
+     * Define the complexity of the TAC
+     */
+    complexity?: inputs.GetAuthenticatorTacProviderTacConfigurationComplexity;
+    /**
+     * The default TTL in minutes when you create a TAC.
+     */
+    defaultTtl?: number;
+    /**
+     * Defines the number of characters in a TAC.
+     */
+    length?: number;
+    /**
+     * Maximum TTL of the TAC in minutes.
+     */
+    maxTtl?: number;
+    /**
+     * Minimum time-to-live (TTL) of the TAC in minutes.
+     */
+    minTtl?: number;
+    /**
+     * Indicates whether a TAC can be used multiple times.
+     */
+    multiUseAllowed?: boolean;
+}
+
+export interface GetAuthenticatorTacProviderTacConfigurationArgs {
+    /**
+     * Define the complexity of the TAC
+     */
+    complexity?: pulumi.Input<inputs.GetAuthenticatorTacProviderTacConfigurationComplexityArgs | undefined>;
+    /**
+     * The default TTL in minutes when you create a TAC.
+     */
+    defaultTtl?: pulumi.Input<number | undefined>;
+    /**
+     * Defines the number of characters in a TAC.
+     */
+    length?: pulumi.Input<number | undefined>;
+    /**
+     * Maximum TTL of the TAC in minutes.
+     */
+    maxTtl?: pulumi.Input<number | undefined>;
+    /**
+     * Minimum time-to-live (TTL) of the TAC in minutes.
+     */
+    minTtl?: pulumi.Input<number | undefined>;
+    /**
+     * Indicates whether a TAC can be used multiple times.
+     */
+    multiUseAllowed?: pulumi.Input<boolean | undefined>;
+}
+
+export interface GetAuthenticatorTacProviderTacConfigurationComplexity {
+    /**
+     * Use letters in the TAC
+     */
+    letters?: boolean;
+    /**
+     * Use numbers in the TAC.
+     */
+    numbers?: boolean;
+    /**
+     * Use special characters in the TAC
+     */
+    specialCharacters?: boolean;
+}
+
+export interface GetAuthenticatorTacProviderTacConfigurationComplexityArgs {
+    /**
+     * Use letters in the TAC
+     */
+    letters?: pulumi.Input<boolean | undefined>;
+    /**
+     * Use numbers in the TAC.
+     */
+    numbers?: pulumi.Input<boolean | undefined>;
+    /**
+     * Use special characters in the TAC
+     */
+    specialCharacters?: pulumi.Input<boolean | undefined>;
+}
+
 export interface GetAuthenticatorWebauthnCustomAaguidsCustomAaguid {
     /**
      * The AAGUID identifier.
@@ -984,6 +4750,318 @@ export interface GetAuthenticatorWebauthnCustomAaguidsCustomAaguidAuthenticatorC
      * Whether the AAGUID is built into the authenticator or is external.
      */
     platformAttached?: pulumi.Input<boolean | undefined>;
+}
+
+export interface GetAuthorizationServerCredentialKeysItem {
+    /**
+     * The algorithm used with the key. Valid value: `RS256`.
+     */
+    alg?: string;
+    /**
+     * RSA public exponent of the key.
+     */
+    e?: string;
+    /**
+     * Identifier of the key; the same value as `kid`.
+     */
+    id?: string;
+    /**
+     * Unique identifier of the key.
+     */
+    kid?: string;
+    /**
+     * Cryptographic algorithm family of the key pair. Valid value: `RSA`.
+     */
+    kty?: string;
+    /**
+     * RSA modulus of the key.
+     */
+    n?: string;
+    /**
+     * Status of the key: `ACTIVE` (used to sign tokens), `NEXT` (used after the next key rotation) or `EXPIRED` (the previous signing key). `NEXT` and `EXPIRED` keys are listed only when they exist.
+     */
+    status?: string;
+    /**
+     * Acceptable use of the key. Valid value: `sig`.
+     */
+    use?: string;
+}
+
+export interface GetAuthorizationServerCredentialKeysItemArgs {
+    /**
+     * The algorithm used with the key. Valid value: `RS256`.
+     */
+    alg?: pulumi.Input<string | undefined>;
+    /**
+     * RSA public exponent of the key.
+     */
+    e?: pulumi.Input<string | undefined>;
+    /**
+     * Identifier of the key; the same value as `kid`.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Unique identifier of the key.
+     */
+    kid?: pulumi.Input<string | undefined>;
+    /**
+     * Cryptographic algorithm family of the key pair. Valid value: `RSA`.
+     */
+    kty?: pulumi.Input<string | undefined>;
+    /**
+     * RSA modulus of the key.
+     */
+    n?: pulumi.Input<string | undefined>;
+    /**
+     * Status of the key: `ACTIVE` (used to sign tokens), `NEXT` (used after the next key rotation) or `EXPIRED` (the previous signing key). `NEXT` and `EXPIRED` keys are listed only when they exist.
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * Acceptable use of the key. Valid value: `sig`.
+     */
+    use?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAuthorizationServerPolicyRulesItem {
+    /**
+     * What the rule grants when it matches.
+     */
+    actions?: inputs.GetAuthorizationServerPolicyRulesItemActions;
+    /**
+     * When the rule matches.
+     */
+    conditions?: inputs.GetAuthorizationServerPolicyRulesItemConditions;
+    /**
+     * Timestamp when the rule was created.
+     */
+    created?: string;
+    /**
+     * Unique identifier of the rule.
+     */
+    id?: string;
+    /**
+     * Timestamp when the rule was last modified.
+     */
+    lastUpdated?: string;
+    /**
+     * Name of the rule.
+     */
+    name?: string;
+    /**
+     * Priority of the rule.
+     */
+    priority?: number;
+    /**
+     * Status of the rule: `ACTIVE` or `INACTIVE`.
+     */
+    status?: string;
+    /**
+     * `true` for system rules.
+     */
+    system?: boolean;
+    /**
+     * Rule type, e.g. `RESOURCE_ACCESS`.
+     */
+    type?: string;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemArgs {
+    /**
+     * What the rule grants when it matches.
+     */
+    actions?: pulumi.Input<inputs.GetAuthorizationServerPolicyRulesItemActionsArgs | undefined>;
+    /**
+     * When the rule matches.
+     */
+    conditions?: pulumi.Input<inputs.GetAuthorizationServerPolicyRulesItemConditionsArgs | undefined>;
+    /**
+     * Timestamp when the rule was created.
+     */
+    created?: pulumi.Input<string | undefined>;
+    /**
+     * Unique identifier of the rule.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the rule was last modified.
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the rule.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * Priority of the rule.
+     */
+    priority?: pulumi.Input<number | undefined>;
+    /**
+     * Status of the rule: `ACTIVE` or `INACTIVE`.
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * `true` for system rules.
+     */
+    system?: pulumi.Input<boolean | undefined>;
+    /**
+     * Rule type, e.g. `RESOURCE_ACCESS`.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemActions {
+    /**
+     * Token settings.
+     */
+    token: inputs.GetAuthorizationServerPolicyRulesItemActionsToken;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemActionsArgs {
+    /**
+     * Token settings.
+     */
+    token: pulumi.Input<inputs.GetAuthorizationServerPolicyRulesItemActionsTokenArgs>;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemActionsToken {
+    /**
+     * Lifetime of the access token, in minutes.
+     */
+    accessTokenLifetimeMinutes: number;
+    /**
+     * The token inline hook the rule calls. Contains `id` (String).
+     */
+    inlineHook: inputs.GetAuthorizationServerPolicyRulesItemActionsTokenInlineHook;
+    /**
+     * Lifetime of the refresh token, in minutes.
+     */
+    refreshTokenLifetimeMinutes: number;
+    /**
+     * How long the refresh token stays valid without being used, in minutes.
+     */
+    refreshTokenWindowMinutes: number;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemActionsTokenArgs {
+    /**
+     * Lifetime of the access token, in minutes.
+     */
+    accessTokenLifetimeMinutes: pulumi.Input<number>;
+    /**
+     * The token inline hook the rule calls. Contains `id` (String).
+     */
+    inlineHook: pulumi.Input<inputs.GetAuthorizationServerPolicyRulesItemActionsTokenInlineHookArgs>;
+    /**
+     * Lifetime of the refresh token, in minutes.
+     */
+    refreshTokenLifetimeMinutes: pulumi.Input<number>;
+    /**
+     * How long the refresh token stays valid without being used, in minutes.
+     */
+    refreshTokenWindowMinutes: pulumi.Input<number>;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemActionsTokenInlineHook {
+    /**
+     * Identifier of this list read (always `oktaAuthorizationServerPolicyRulesList`).
+     */
+    id: string;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemActionsTokenInlineHookArgs {
+    /**
+     * Identifier of this list read (always `oktaAuthorizationServerPolicyRulesList`).
+     */
+    id: pulumi.Input<string>;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditions {
+    /**
+     * Grant types the rule applies to. Contains `include` (List of String).
+     */
+    grantTypes: inputs.GetAuthorizationServerPolicyRulesItemConditionsGrantTypes;
+    /**
+     * Users and groups the rule applies to. Contains `groups` and `users`, each with `include` (List of String of IDs).
+     */
+    people: inputs.GetAuthorizationServerPolicyRulesItemConditionsPeople;
+    /**
+     * Scopes the rule applies to. Contains `include` (List of String).
+     */
+    scopes: inputs.GetAuthorizationServerPolicyRulesItemConditionsScopes;
+    /**
+     * Identity providers supported for cross-app access. Contains `idpIds` (List of String) and `provider` (String).
+     */
+    xaaSupportedIdentityProvider: inputs.GetAuthorizationServerPolicyRulesItemConditionsXaaSupportedIdentityProvider;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsArgs {
+    /**
+     * Grant types the rule applies to. Contains `include` (List of String).
+     */
+    grantTypes: pulumi.Input<inputs.GetAuthorizationServerPolicyRulesItemConditionsGrantTypesArgs>;
+    /**
+     * Users and groups the rule applies to. Contains `groups` and `users`, each with `include` (List of String of IDs).
+     */
+    people: pulumi.Input<inputs.GetAuthorizationServerPolicyRulesItemConditionsPeopleArgs>;
+    /**
+     * Scopes the rule applies to. Contains `include` (List of String).
+     */
+    scopes: pulumi.Input<inputs.GetAuthorizationServerPolicyRulesItemConditionsScopesArgs>;
+    /**
+     * Identity providers supported for cross-app access. Contains `idpIds` (List of String) and `provider` (String).
+     */
+    xaaSupportedIdentityProvider: pulumi.Input<inputs.GetAuthorizationServerPolicyRulesItemConditionsXaaSupportedIdentityProviderArgs>;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsGrantTypes {
+    includes: string[];
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsGrantTypesArgs {
+    includes: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsPeople {
+    groups: inputs.GetAuthorizationServerPolicyRulesItemConditionsPeopleGroups;
+    users: inputs.GetAuthorizationServerPolicyRulesItemConditionsPeopleUsers;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsPeopleArgs {
+    groups: pulumi.Input<inputs.GetAuthorizationServerPolicyRulesItemConditionsPeopleGroupsArgs>;
+    users: pulumi.Input<inputs.GetAuthorizationServerPolicyRulesItemConditionsPeopleUsersArgs>;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsPeopleGroups {
+    includes: string[];
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsPeopleGroupsArgs {
+    includes: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsPeopleUsers {
+    includes: string[];
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsPeopleUsersArgs {
+    includes: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsScopes {
+    includes: string[];
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsScopesArgs {
+    includes: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsXaaSupportedIdentityProvider {
+    idpIds: string[];
+    provider: string;
+}
+
+export interface GetAuthorizationServerPolicyRulesItemConditionsXaaSupportedIdentityProviderArgs {
+    idpIds: pulumi.Input<pulumi.Input<string>[]>;
+    provider: pulumi.Input<string>;
 }
 
 export interface GetAuthorizationServersPoliciesRuleActions {
@@ -1158,6 +5236,204 @@ export interface GetAuthorizationServersPoliciesRuleConditionsScopesArgs {
      * Include
      */
     includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetBehaviorAnomalousDeviceSettings {
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation?: number;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation?: number;
+}
+
+export interface GetBehaviorAnomalousDeviceSettingsArgs {
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation?: pulumi.Input<number | undefined>;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation?: pulumi.Input<number | undefined>;
+}
+
+export interface GetBehaviorAnomalousIpSettings {
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation?: number;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation?: number;
+}
+
+export interface GetBehaviorAnomalousIpSettingsArgs {
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation?: pulumi.Input<number | undefined>;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation?: pulumi.Input<number | undefined>;
+}
+
+export interface GetBehaviorAnomalousLocationSettings {
+    /**
+     * Granularity
+     */
+    granularity?: string;
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation?: number;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation?: number;
+    /**
+     * Required when `granularity` is `LAT_LONG`.
+     */
+    radiusKilometers?: number;
+}
+
+export interface GetBehaviorAnomalousLocationSettingsArgs {
+    /**
+     * Granularity
+     */
+    granularity?: pulumi.Input<string | undefined>;
+    /**
+     * MaxEventsUsedForEvaluation
+     */
+    maxEventsUsedForEvaluation?: pulumi.Input<number | undefined>;
+    /**
+     * MinEventsNeededForEvaluation
+     */
+    minEventsNeededForEvaluation?: pulumi.Input<number | undefined>;
+    /**
+     * Required when `granularity` is `LAT_LONG`.
+     */
+    radiusKilometers?: pulumi.Input<number | undefined>;
+}
+
+export interface GetBehaviorNewAsnSettings {
+    /**
+     * Maximum number of authentication events used to establish the user's behavior history.
+     */
+    maxEventsUsedForEvaluation?: number;
+    /**
+     * Minimum number of authentication events needed before the behavior is evaluated.
+     */
+    minEventsNeededForEvaluation?: number;
+}
+
+export interface GetBehaviorNewAsnSettingsArgs {
+    /**
+     * Maximum number of authentication events used to establish the user's behavior history.
+     */
+    maxEventsUsedForEvaluation?: pulumi.Input<number | undefined>;
+    /**
+     * Minimum number of authentication events needed before the behavior is evaluated.
+     */
+    minEventsNeededForEvaluation?: pulumi.Input<number | undefined>;
+}
+
+export interface GetBehaviorVelocitySettings {
+    /**
+     * VelocityKph
+     */
+    velocityKph?: number;
+}
+
+export interface GetBehaviorVelocitySettingsArgs {
+    /**
+     * VelocityKph
+     */
+    velocityKph?: pulumi.Input<number | undefined>;
+}
+
+export interface GetBotProtectionConfigurationItem {
+    /**
+     * The type of enforcement to trigger when a bot is detected
+     */
+    enforcementType?: string;
+    id?: string;
+    /**
+     * The sensitivity level of bot detection
+     */
+    level?: string;
+    /**
+     * The enforcement mode for bot protection
+     */
+    mode?: string;
+    /**
+     * An array of authentication flows that have bot protection enabled
+     */
+    supportedFlows?: string[];
+}
+
+export interface GetBotProtectionConfigurationItemArgs {
+    /**
+     * The type of enforcement to trigger when a bot is detected
+     */
+    enforcementType?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The sensitivity level of bot detection
+     */
+    level?: pulumi.Input<string | undefined>;
+    /**
+     * The enforcement mode for bot protection
+     */
+    mode?: pulumi.Input<string | undefined>;
+    /**
+     * An array of authentication flows that have bot protection enabled
+     */
+    supportedFlows?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetBrandsPagesSignOutCustomizedItem {
+    id?: string;
+    /**
+     * Type
+     */
+    type?: string;
+    /**
+     * Url
+     */
+    url?: string;
+}
+
+export interface GetBrandsPagesSignOutCustomizedItemArgs {
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Type
+     */
+    type?: pulumi.Input<string | undefined>;
+    /**
+     * Url
+     */
+    url?: pulumi.Input<string | undefined>;
+}
+
+export interface GetBreachedCredentialProtectionConfigurationItem {
+    /**
+     * The breach detection method used for breached credential protection
+     */
+    detectionMethod?: string;
+    id?: string;
+}
+
+export interface GetBreachedCredentialProtectionConfigurationItemArgs {
+    /**
+     * The breach detection method used for breached credential protection
+     */
+    detectionMethod?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
 }
 
 export interface GetCampaignNotificationSettings {
@@ -1560,6 +5836,44 @@ export interface GetCampaignScheduleSettingsRecurrenceArgs {
     repeatOnType?: pulumi.Input<string | undefined>;
 }
 
+export interface GetCaptchasItem {
+    /**
+     * Unique identifier of the CAPTCHA instance.
+     */
+    id?: string;
+    /**
+     * The name of the CAPTCHA instance.
+     */
+    name?: string;
+    /**
+     * The site key issued from the CAPTCHA provider to render a CAPTCHA on a page.
+     */
+    siteKey?: string;
+    /**
+     * The type of CAPTCHA provider. Possible values: `HCAPTCHA`, `RECAPTCHA_V2`.
+     */
+    type?: string;
+}
+
+export interface GetCaptchasItemArgs {
+    /**
+     * Unique identifier of the CAPTCHA instance.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The name of the CAPTCHA instance.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The site key issued from the CAPTCHA provider to render a CAPTCHA on a page.
+     */
+    siteKey?: pulumi.Input<string | undefined>;
+    /**
+     * The type of CAPTCHA provider. Possible values: `HCAPTCHA`, `RECAPTCHA_V2`.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
 export interface GetCatalogEntryDefaultCounts {
     /**
      * Collection resource counts.
@@ -1694,6 +6008,808 @@ export interface GetCatalogEntryUserAccessRequestFieldsDataChoiceArgs {
     choice?: pulumi.Input<string | undefined>;
 }
 
+export interface GetClientAuthSettingAuthorizationServerConfiguration {
+    /**
+     * The custom `/authorize` endpoint URL for the authorization server.
+     */
+    authorizeEndpoint?: string;
+    /**
+     * The custom `/token` endpoint URL for the authorization server.
+     */
+    tokenEndpoint?: string;
+}
+
+export interface GetClientAuthSettingAuthorizationServerConfigurationArgs {
+    /**
+     * The custom `/authorize` endpoint URL for the authorization server.
+     */
+    authorizeEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * The custom `/token` endpoint URL for the authorization server.
+     */
+    tokenEndpoint?: pulumi.Input<string | undefined>;
+}
+
+export interface GetClientAuthSettingOauthClientConfiguration {
+    /**
+     * Custom parameters appended to OAuth requests made by Okta on behalf of this connection.
+     */
+    additionalRequestParameters?: inputs.GetClientAuthSettingOauthClientConfigurationAdditionalRequestParameters;
+    /**
+     * OAuth client credentials (the credential value is never returned)
+     */
+    clientCredentials?: inputs.GetClientAuthSettingOauthClientConfigurationClientCredentials;
+    /**
+     * The OAuth 2.0 grant types used for this connection. Currently constrained to a single value.
+     */
+    grantTypes?: string[];
+    /**
+     * How the OAuth client credentials for this connection are registered.
+     */
+    registrationMethod?: string;
+    /**
+     * OAuth scopes to request when obtaining tokens.
+     */
+    scopes?: string[];
+}
+
+export interface GetClientAuthSettingOauthClientConfigurationArgs {
+    /**
+     * Custom parameters appended to OAuth requests made by Okta on behalf of this connection.
+     */
+    additionalRequestParameters?: pulumi.Input<inputs.GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgs | undefined>;
+    /**
+     * OAuth client credentials (the credential value is never returned)
+     */
+    clientCredentials?: pulumi.Input<inputs.GetClientAuthSettingOauthClientConfigurationClientCredentialsArgs | undefined>;
+    /**
+     * The OAuth 2.0 grant types used for this connection. Currently constrained to a single value.
+     */
+    grantTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * How the OAuth client credentials for this connection are registered.
+     */
+    registrationMethod?: pulumi.Input<string | undefined>;
+    /**
+     * OAuth scopes to request when obtaining tokens.
+     */
+    scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetClientAuthSettingOauthClientConfigurationAdditionalRequestParameters {
+    /**
+     * Additional parameters for the `/authorize` endpoint, keyed by grant type.
+     */
+    authorize?: inputs.GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorize;
+    /**
+     * Additional parameters for the `/token` endpoint, keyed by grant type.
+     */
+    token?: inputs.GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersToken;
+}
+
+export interface GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersArgs {
+    /**
+     * Additional parameters for the `/authorize` endpoint, keyed by grant type.
+     */
+    authorize?: pulumi.Input<inputs.GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs | undefined>;
+    /**
+     * Additional parameters for the `/token` endpoint, keyed by grant type.
+     */
+    token?: pulumi.Input<inputs.GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgs | undefined>;
+}
+
+export interface GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorize {
+    /**
+     * Additional parameters sent with `grant_type=authorization_code` requests to the `/authorize` endpoint.
+     */
+    authorizationCode?: {[key: string]: string};
+}
+
+export interface GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs {
+    /**
+     * Additional parameters sent with `grant_type=authorization_code` requests to the `/authorize` endpoint.
+     */
+    authorizationCode?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+}
+
+export interface GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersToken {
+    /**
+     * Additional parameters sent with `grant_type=authorization_code` requests to the `/token` endpoint.
+     */
+    authorizationCode?: {[key: string]: string};
+    /**
+     * Additional parameters sent with `grant_type=client_credentials` requests to the `/token` endpoint.
+     */
+    clientCredentials?: {[key: string]: string};
+    /**
+     * Additional parameters sent with `grant_type=refresh_token` requests to the `/token` endpoint.
+     */
+    refreshToken?: {[key: string]: string};
+    /**
+     * Additional parameters sent with JWT Bearer assertion grant requests to the `/token` endpoint.
+     */
+    urnIetfParamsOauthGrantTypeJwtBearer?: {[key: string]: string};
+}
+
+export interface GetClientAuthSettingOauthClientConfigurationAdditionalRequestParametersTokenArgs {
+    /**
+     * Additional parameters sent with `grant_type=authorization_code` requests to the `/token` endpoint.
+     */
+    authorizationCode?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Additional parameters sent with `grant_type=client_credentials` requests to the `/token` endpoint.
+     */
+    clientCredentials?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Additional parameters sent with `grant_type=refresh_token` requests to the `/token` endpoint.
+     */
+    refreshToken?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Additional parameters sent with JWT Bearer assertion grant requests to the `/token` endpoint.
+     */
+    urnIetfParamsOauthGrantTypeJwtBearer?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+}
+
+export interface GetClientAuthSettingOauthClientConfigurationClientCredentials {
+    /**
+     * OAuth client ID
+     */
+    clientId?: string;
+    /**
+     * The type of client credential
+     */
+    credentialType?: string;
+}
+
+export interface GetClientAuthSettingOauthClientConfigurationClientCredentialsArgs {
+    /**
+     * OAuth client ID
+     */
+    clientId?: pulumi.Input<string | undefined>;
+    /**
+     * The type of client credential
+     */
+    credentialType?: pulumi.Input<string | undefined>;
+}
+
+export interface GetClientAuthSettingsItem {
+    /**
+     * Custom authorization server endpoint overrides for this connection.
+     */
+    authorizationServerConfiguration?: inputs.GetClientAuthSettingsItemAuthorizationServerConfiguration;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of an authorization server associated with the resource. This field is required for resources that may be associated with multiple authorization servers, such as MCP servers.
+     */
+    authorizationServerOrn?: string;
+    /**
+     * Timestamp when the client authentication settings were created
+     */
+    created?: string;
+    id?: string;
+    /**
+     * Timestamp when the client authentication settings were last updated
+     */
+    lastUpdated?: string;
+    /**
+     * A human-readable name for this client authentication settings connection.
+     */
+    name?: string;
+    /**
+     * OAuth protocol configuration for the connection.
+     */
+    oauthClientConfiguration?: inputs.GetClientAuthSettingsItemOauthClientConfiguration;
+    /**
+     * The authentication protocol used for this connection.
+     */
+    protocol?: string;
+    /**
+     * The purpose of the client authentication settings.
+     */
+    purposes?: string[];
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target entity. This entity both provides authorization server resolution information and represents the consumer of the resultant OAuth tokens. Only entities which support STS connections or agent import may be referenced.
+     */
+    resourceOrn?: string;
+}
+
+export interface GetClientAuthSettingsItemArgs {
+    /**
+     * Custom authorization server endpoint overrides for this connection.
+     */
+    authorizationServerConfiguration?: pulumi.Input<inputs.GetClientAuthSettingsItemAuthorizationServerConfigurationArgs | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of an authorization server associated with the resource. This field is required for resources that may be associated with multiple authorization servers, such as MCP servers.
+     */
+    authorizationServerOrn?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the client authentication settings were created
+     */
+    created?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the client authentication settings were last updated
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * A human-readable name for this client authentication settings connection.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * OAuth protocol configuration for the connection.
+     */
+    oauthClientConfiguration?: pulumi.Input<inputs.GetClientAuthSettingsItemOauthClientConfigurationArgs | undefined>;
+    /**
+     * The authentication protocol used for this connection.
+     */
+    protocol?: pulumi.Input<string | undefined>;
+    /**
+     * The purpose of the client authentication settings.
+     */
+    purposes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target entity. This entity both provides authorization server resolution information and represents the consumer of the resultant OAuth tokens. Only entities which support STS connections or agent import may be referenced.
+     */
+    resourceOrn?: pulumi.Input<string | undefined>;
+}
+
+export interface GetClientAuthSettingsItemAuthorizationServerConfiguration {
+    authorizeEndpoint: string;
+    tokenEndpoint: string;
+}
+
+export interface GetClientAuthSettingsItemAuthorizationServerConfigurationArgs {
+    authorizeEndpoint: pulumi.Input<string>;
+    tokenEndpoint: pulumi.Input<string>;
+}
+
+export interface GetClientAuthSettingsItemOauthClientConfiguration {
+    additionalRequestParameters: inputs.GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParameters;
+    clientCredentials: inputs.GetClientAuthSettingsItemOauthClientConfigurationClientCredentials;
+    grantTypes: string[];
+    registrationMethod: string;
+    scopes: string[];
+}
+
+export interface GetClientAuthSettingsItemOauthClientConfigurationArgs {
+    additionalRequestParameters: pulumi.Input<inputs.GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersArgs>;
+    clientCredentials: pulumi.Input<inputs.GetClientAuthSettingsItemOauthClientConfigurationClientCredentialsArgs>;
+    grantTypes: pulumi.Input<pulumi.Input<string>[]>;
+    registrationMethod: pulumi.Input<string>;
+    scopes: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParameters {
+    authorize: inputs.GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersAuthorize;
+    token: inputs.GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersToken;
+}
+
+export interface GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersArgs {
+    authorize: pulumi.Input<inputs.GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs>;
+    token: pulumi.Input<inputs.GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersTokenArgs>;
+}
+
+export interface GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersAuthorize {
+    authorizationCode: {[key: string]: string};
+}
+
+export interface GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersAuthorizeArgs {
+    authorizationCode: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+}
+
+export interface GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersToken {
+    authorizationCode: {[key: string]: string};
+    clientCredentials: {[key: string]: string};
+    refreshToken: {[key: string]: string};
+    urnIetfParamsOauthGrantTypeJwtBearer: {[key: string]: string};
+}
+
+export interface GetClientAuthSettingsItemOauthClientConfigurationAdditionalRequestParametersTokenArgs {
+    authorizationCode: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    clientCredentials: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    refreshToken: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    urnIetfParamsOauthGrantTypeJwtBearer: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+}
+
+export interface GetClientAuthSettingsItemOauthClientConfigurationClientCredentials {
+    clientId: string;
+    credentialType: string;
+}
+
+export interface GetClientAuthSettingsItemOauthClientConfigurationClientCredentialsArgs {
+    clientId: pulumi.Input<string>;
+    credentialType: pulumi.Input<string>;
+}
+
+export interface GetCollectionCounts {
+    /**
+     * Number of principals the collection is assigned to.
+     */
+    principalAssignmentCount?: number;
+    /**
+     * The total number of resources in the collection, across all resource types (apps, groups, and push groups).
+     */
+    resourceCount?: number;
+}
+
+export interface GetCollectionCountsArgs {
+    /**
+     * Number of principals the collection is assigned to.
+     */
+    principalAssignmentCount?: pulumi.Input<number | undefined>;
+    /**
+     * The total number of resources in the collection, across all resource types (apps, groups, and push groups).
+     */
+    resourceCount?: pulumi.Input<number | undefined>;
+}
+
+export interface GetCollectionsAssignmentItem {
+    /**
+     * The flow that triggered the grant request, for example `API` or `ACCESS_REQUEST`.
+     */
+    actor?: string;
+    /**
+     * Collection assignment type or source, for example `INDIVIDUAL`.
+     */
+    assignmentType?: string;
+    /**
+     * The RFC 3339 date and time at which the principal's access expires. Unset for indefinite access.
+     */
+    expirationTime?: string;
+    /**
+     * The item's position in the list (`"0"`, `"1"`, …). This is not the assignment ID.
+     */
+    id?: string;
+    /**
+     * The IANA time zone for `expirationTime`.
+     */
+    timeZone?: string;
+}
+
+export interface GetCollectionsAssignmentItemArgs {
+    /**
+     * The flow that triggered the grant request, for example `API` or `ACCESS_REQUEST`.
+     */
+    actor?: pulumi.Input<string | undefined>;
+    /**
+     * Collection assignment type or source, for example `INDIVIDUAL`.
+     */
+    assignmentType?: pulumi.Input<string | undefined>;
+    /**
+     * The RFC 3339 date and time at which the principal's access expires. Unset for indefinite access.
+     */
+    expirationTime?: pulumi.Input<string | undefined>;
+    /**
+     * The item's position in the list (`"0"`, `"1"`, …). This is not the assignment ID.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The IANA time zone for `expirationTime`.
+     */
+    timeZone?: pulumi.Input<string | undefined>;
+}
+
+export interface GetCollectionsResourceResourceConfiguration {
+    /**
+     * Counts of related items for this resource .
+     */
+    counts?: inputs.GetCollectionsResourceResourceConfigurationCounts;
+    /**
+     * Whether Entitlement Management is enabled for this resource.
+     */
+    entitlementManagementEnabled?: boolean;
+    /**
+     * Whether this group resource has push group mappings to applications.
+     */
+    hasPushMapping?: boolean;
+    /**
+     * The type of resource, for example `APPLICATION`.
+     */
+    type?: string;
+}
+
+export interface GetCollectionsResourceResourceConfigurationArgs {
+    /**
+     * Counts of related items for this resource .
+     */
+    counts?: pulumi.Input<inputs.GetCollectionsResourceResourceConfigurationCountsArgs | undefined>;
+    /**
+     * Whether Entitlement Management is enabled for this resource.
+     */
+    entitlementManagementEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether this group resource has push group mappings to applications.
+     */
+    hasPushMapping?: pulumi.Input<boolean | undefined>;
+    /**
+     * The type of resource, for example `APPLICATION`.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface GetCollectionsResourceResourceConfigurationCounts {
+    /**
+     * The number of entitlements included for this app resource in the collection.
+     */
+    entitlements?: number;
+    /**
+     * The number of governance labels associated with this resource.
+     */
+    labels?: number;
+    /**
+     * The number of push groups associated with this app resource in the collection.
+     */
+    pushGroups?: number;
+    /**
+     * The number of related apps for this resource.
+     */
+    relatedApps?: number;
+}
+
+export interface GetCollectionsResourceResourceConfigurationCountsArgs {
+    /**
+     * The number of entitlements included for this app resource in the collection.
+     */
+    entitlements?: pulumi.Input<number | undefined>;
+    /**
+     * The number of governance labels associated with this resource.
+     */
+    labels?: pulumi.Input<number | undefined>;
+    /**
+     * The number of push groups associated with this app resource in the collection.
+     */
+    pushGroups?: pulumi.Input<number | undefined>;
+    /**
+     * The number of related apps for this resource.
+     */
+    relatedApps?: pulumi.Input<number | undefined>;
+}
+
+export interface GetCollectionsResourceResourceProfile {
+    /**
+     * The description of the resource.
+     */
+    description?: string;
+    /**
+     * Okta resource instance ID.
+     */
+    id?: string;
+    /**
+     * The label of the Okta app.
+     */
+    label?: string;
+    /**
+     * Logo links, one JSON-encoded object per element.
+     */
+    logos?: string[];
+    /**
+     * The name of the Okta resource.
+     */
+    name?: string;
+}
+
+export interface GetCollectionsResourceResourceProfileArgs {
+    /**
+     * The description of the resource.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Okta resource instance ID.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The label of the Okta app.
+     */
+    label?: pulumi.Input<string | undefined>;
+    /**
+     * Logo links, one JSON-encoded object per element.
+     */
+    logos?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The name of the Okta resource.
+     */
+    name?: pulumi.Input<string | undefined>;
+}
+
+export interface GetConnectionActor {
+    /**
+     * (String) Display name of the app instance.
+     */
+    displayName?: string;
+    /**
+     * (String) ID of the workload principal, for example an AI agent or an MCP server.
+     */
+    wlpId?: string;
+    /**
+     * (String) Type of the workload principal, for example `AI_AGENT`.
+     */
+    wlpType?: string;
+}
+
+export interface GetConnectionActorArgs {
+    /**
+     * (String) Display name of the app instance.
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * (String) ID of the workload principal, for example an AI agent or an MCP server.
+     */
+    wlpId?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Type of the workload principal, for example `AI_AGENT`.
+     */
+    wlpType?: pulumi.Input<string | undefined>;
+}
+
+export interface GetConnectionAuthorizationServer {
+    /**
+     * (String) Display name of the app instance.
+     */
+    displayName?: string;
+    /**
+     * (String) Issuer URL of the authorization server.
+     */
+    issuerUrl?: string;
+    /**
+     * (String) The ORN of the app instance.
+     */
+    orn?: string;
+}
+
+export interface GetConnectionAuthorizationServerArgs {
+    /**
+     * (String) Display name of the app instance.
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Issuer URL of the authorization server.
+     */
+    issuerUrl?: pulumi.Input<string | undefined>;
+    /**
+     * (String) The ORN of the app instance.
+     */
+    orn?: pulumi.Input<string | undefined>;
+}
+
+export interface GetConnectionProtocol {
+    /**
+     * (String) The OAuth client identifier that the actor is registered as at the external authorization server.
+     */
+    clientIdAtResource?: string;
+    /**
+     * (Block) The credential that the STS uses to obtain a token for the resource. Set for the `STS` protocol type.
+     */
+    credential?: inputs.GetConnectionProtocolCredential;
+    /**
+     * (String) How the actor obtains the credential: `IDENTITY_ASSERTION` or `STS`.
+     */
+    protocolType?: string;
+    /**
+     * (String) How Okta evaluates requested scopes for the connection, for example `INCLUDE_ONLY` or `ALL_SCOPES`.
+     */
+    scopeCondition?: string;
+    /**
+     * (List of String) The OAuth scopes configured on the client auth settings that back this credential.
+     */
+    scopes?: string[];
+}
+
+export interface GetConnectionProtocolArgs {
+    /**
+     * (String) The OAuth client identifier that the actor is registered as at the external authorization server.
+     */
+    clientIdAtResource?: pulumi.Input<string | undefined>;
+    /**
+     * (Block) The credential that the STS uses to obtain a token for the resource. Set for the `STS` protocol type.
+     */
+    credential?: pulumi.Input<inputs.GetConnectionProtocolCredentialArgs | undefined>;
+    /**
+     * (String) How the actor obtains the credential: `IDENTITY_ASSERTION` or `STS`.
+     */
+    protocolType?: pulumi.Input<string | undefined>;
+    /**
+     * (String) How Okta evaluates requested scopes for the connection, for example `INCLUDE_ONLY` or `ALL_SCOPES`.
+     */
+    scopeCondition?: pulumi.Input<string | undefined>;
+    /**
+     * (List of String) The OAuth scopes configured on the client auth settings that back this credential.
+     */
+    scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetConnectionProtocolCredential {
+    /**
+     * (String) Type of the credential, for example `ACCESS_TOKEN`.
+     */
+    credentialType?: string;
+    /**
+     * (String) Display name of the app instance.
+     */
+    displayName?: string;
+    /**
+     * (String) The ORN of the app instance.
+     */
+    orn?: string;
+    /**
+     * (List of String) The OAuth scopes configured on the client auth settings that back this credential.
+     */
+    scopes?: string[];
+}
+
+export interface GetConnectionProtocolCredentialArgs {
+    /**
+     * (String) Type of the credential, for example `ACCESS_TOKEN`.
+     */
+    credentialType?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Display name of the app instance.
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * (String) The ORN of the app instance.
+     */
+    orn?: pulumi.Input<string | undefined>;
+    /**
+     * (List of String) The OAuth scopes configured on the client auth settings that back this credential.
+     */
+    scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetConnectionResource {
+    /**
+     * (Block) The app instance that owns the resource.
+     */
+    appInstance?: inputs.GetConnectionResourceAppInstance;
+    /**
+     * (String) Description of the resource. Set for vaulted secrets.
+     */
+    description?: string;
+    /**
+     * (String) Display name of the app instance.
+     */
+    displayName?: string;
+    /**
+     * (String) Location of the resource, for example the MCP server URL or the secret's path in Okta Privileged Access.
+     */
+    location?: string;
+    /**
+     * (String) The ORN of the app instance.
+     */
+    orn?: string;
+    /**
+     * (String) Type of the target resource: `MCP_SERVER`, `API_SERVER`, `A2A_SERVER`, `SERVICE_ACCOUNT`, or `VAULT_SECRET`.
+     */
+    resourceType?: string;
+}
+
+export interface GetConnectionResourceArgs {
+    /**
+     * (Block) The app instance that owns the resource.
+     */
+    appInstance?: pulumi.Input<inputs.GetConnectionResourceAppInstanceArgs | undefined>;
+    /**
+     * (String) Description of the resource. Set for vaulted secrets.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Display name of the app instance.
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Location of the resource, for example the MCP server URL or the secret's path in Okta Privileged Access.
+     */
+    location?: pulumi.Input<string | undefined>;
+    /**
+     * (String) The ORN of the app instance.
+     */
+    orn?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Type of the target resource: `MCP_SERVER`, `API_SERVER`, `A2A_SERVER`, `SERVICE_ACCOUNT`, or `VAULT_SECRET`.
+     */
+    resourceType?: pulumi.Input<string | undefined>;
+}
+
+export interface GetConnectionResourceAppInstance {
+    /**
+     * (String) Display name of the app instance.
+     */
+    displayName?: string;
+    /**
+     * (String) Image URL for the app logo.
+     */
+    logo?: string;
+    /**
+     * (String) The ORN of the app instance.
+     */
+    orn?: string;
+}
+
+export interface GetConnectionResourceAppInstanceArgs {
+    /**
+     * (String) Display name of the app instance.
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * (String) Image URL for the app logo.
+     */
+    logo?: pulumi.Input<string | undefined>;
+    /**
+     * (String) The ORN of the app instance.
+     */
+    orn?: pulumi.Input<string | undefined>;
+}
+
+export interface GetConnectionsItem {
+    /**
+     * The workload principal that uses the connection to reach the resource
+     */
+    actor?: inputs.GetConnectionsItemActor;
+    /**
+     * The authorization server where the actor redeems the identity assertion.
+     */
+    authorizationServer?: inputs.GetConnectionsItemAuthorizationServer;
+    id?: string;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+     */
+    orn?: string;
+    /**
+     * The resource identifier (audience) used when requesting tokens for the resource.
+     */
+    resourceIdentifier?: string;
+    /**
+     * Status of the resource connection.
+     */
+    status?: string;
+}
+
+export interface GetConnectionsItemArgs {
+    /**
+     * The workload principal that uses the connection to reach the resource
+     */
+    actor?: pulumi.Input<inputs.GetConnectionsItemActorArgs | undefined>;
+    /**
+     * The authorization server where the actor redeems the identity assertion.
+     */
+    authorizationServer?: pulumi.Input<inputs.GetConnectionsItemAuthorizationServerArgs | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the resource connection.
+     */
+    orn?: pulumi.Input<string | undefined>;
+    /**
+     * The resource identifier (audience) used when requesting tokens for the resource.
+     */
+    resourceIdentifier?: pulumi.Input<string | undefined>;
+    /**
+     * Status of the resource connection.
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
+export interface GetConnectionsItemActor {
+    displayName: string;
+    wlpId: string;
+    wlpType: string;
+}
+
+export interface GetConnectionsItemActorArgs {
+    displayName: pulumi.Input<string>;
+    wlpId: pulumi.Input<string>;
+    wlpType: pulumi.Input<string>;
+}
+
+export interface GetConnectionsItemAuthorizationServer {
+    displayName: string;
+    issuerUrl: string;
+    orn: string;
+}
+
+export interface GetConnectionsItemAuthorizationServerArgs {
+    displayName: pulumi.Input<string>;
+    issuerUrl: pulumi.Input<string>;
+    orn: pulumi.Input<string>;
+}
+
 export interface GetDefaultSigninPageContentSecurityPolicySetting {
     /**
      * enforced or report_only
@@ -1760,74 +6876,460 @@ export interface GetDefaultSigninPageWidgetCustomizationsArgs {
     widgetGeneration?: pulumi.Input<string | undefined>;
 }
 
-export interface GetDeviceAssurancePolicyThirdPartySignalProvider {
-    dtc: inputs.GetDeviceAssurancePolicyThirdPartySignalProviderDtc;
+export interface GetDelegationLinkFrom {
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+     */
+    appInstanceOrn?: string;
+    /**
+     * The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the OAuth 2.0 client whose tokens are accepted.
+     */
+    clientOrn?: string;
+    /**
+     * The type of token accepted by the delegation link.
+     */
+    tokenType?: string;
+    /**
+     * The type of token source.
+     */
+    type?: string;
 }
 
-export interface GetDeviceAssurancePolicyThirdPartySignalProviderArgs {
-    dtc: pulumi.Input<inputs.GetDeviceAssurancePolicyThirdPartySignalProviderDtcArgs>;
+export interface GetDelegationLinkFromArgs {
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the app instance.
+     */
+    appInstanceOrn?: pulumi.Input<string | undefined>;
+    /**
+     * The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the OAuth 2.0 client whose tokens are accepted.
+     */
+    clientOrn?: pulumi.Input<string | undefined>;
+    /**
+     * The type of token accepted by the delegation link.
+     */
+    tokenType?: pulumi.Input<string | undefined>;
+    /**
+     * The type of token source.
+     */
+    type?: pulumi.Input<string | undefined>;
 }
 
-export interface GetDeviceAssurancePolicyThirdPartySignalProviderDtc {
-    allowScreenLock: boolean;
-    browserVersion: inputs.GetDeviceAssurancePolicyThirdPartySignalProviderDtcBrowserVersion;
-    builtInDnsClientEnabled: boolean;
-    chromeRemoteDesktopAppBlocked: boolean;
-    crowdStrikeAgentId: string;
-    crowdStrikeCustomerId: string;
-    deviceEnrollmentDomain: string;
-    diskEncrypted: boolean;
-    keyTrustLevel: string;
-    managedDevice: boolean;
-    osFirewall: boolean;
-    osVersion: inputs.GetDeviceAssurancePolicyThirdPartySignalProviderDtcOsVersion;
-    passwordProtectionWarningTrigger: string;
-    realtimeUrlCheckMode: boolean;
-    safeBrowsingProtectionLevel: string;
-    screenLockSecured: boolean;
-    siteIsolationEnabled: boolean;
-    thirdPartyBlockingEnabled: boolean;
-    windowsMachineDomain: string;
-    windowsUserDomain: string;
+export interface GetDelegationLinkTo {
+    /**
+     * The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the custom authorization server that protects the target resource.
+     */
+    authorizationServerOrn?: string;
+    /**
+     * The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target resource
+     */
+    resourceOrn?: string;
 }
 
-export interface GetDeviceAssurancePolicyThirdPartySignalProviderDtcArgs {
-    allowScreenLock: pulumi.Input<boolean>;
-    browserVersion: pulumi.Input<inputs.GetDeviceAssurancePolicyThirdPartySignalProviderDtcBrowserVersionArgs>;
-    builtInDnsClientEnabled: pulumi.Input<boolean>;
-    chromeRemoteDesktopAppBlocked: pulumi.Input<boolean>;
-    crowdStrikeAgentId: pulumi.Input<string>;
-    crowdStrikeCustomerId: pulumi.Input<string>;
-    deviceEnrollmentDomain: pulumi.Input<string>;
-    diskEncrypted: pulumi.Input<boolean>;
-    keyTrustLevel: pulumi.Input<string>;
-    managedDevice: pulumi.Input<boolean>;
-    osFirewall: pulumi.Input<boolean>;
-    osVersion: pulumi.Input<inputs.GetDeviceAssurancePolicyThirdPartySignalProviderDtcOsVersionArgs>;
-    passwordProtectionWarningTrigger: pulumi.Input<string>;
-    realtimeUrlCheckMode: pulumi.Input<boolean>;
-    safeBrowsingProtectionLevel: pulumi.Input<string>;
-    screenLockSecured: pulumi.Input<boolean>;
-    siteIsolationEnabled: pulumi.Input<boolean>;
-    thirdPartyBlockingEnabled: pulumi.Input<boolean>;
-    windowsMachineDomain: pulumi.Input<string>;
-    windowsUserDomain: pulumi.Input<string>;
+export interface GetDelegationLinkToArgs {
+    /**
+     * The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the custom authorization server that protects the target resource.
+     */
+    authorizationServerOrn?: pulumi.Input<string | undefined>;
+    /**
+     * The [Okta Resource Name (ORN)](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the target resource
+     */
+    resourceOrn?: pulumi.Input<string | undefined>;
 }
 
-export interface GetDeviceAssurancePolicyThirdPartySignalProviderDtcBrowserVersion {
-    minimum: string;
+export interface GetDelegationLinksItem {
+    id?: string;
+    /**
+     * The target resource for the delegation link
+     */
+    to?: inputs.GetDelegationLinksItemTo;
 }
 
-export interface GetDeviceAssurancePolicyThirdPartySignalProviderDtcBrowserVersionArgs {
-    minimum: pulumi.Input<string>;
+export interface GetDelegationLinksItemArgs {
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The target resource for the delegation link
+     */
+    to?: pulumi.Input<inputs.GetDelegationLinksItemToArgs | undefined>;
 }
 
-export interface GetDeviceAssurancePolicyThirdPartySignalProviderDtcOsVersion {
-    minimum: string;
+export interface GetDelegationLinksItemTo {
+    authorizationServerOrn: string;
+    resourceOrn: string;
 }
 
-export interface GetDeviceAssurancePolicyThirdPartySignalProviderDtcOsVersionArgs {
-    minimum: pulumi.Input<string>;
+export interface GetDelegationLinksItemToArgs {
+    authorizationServerOrn: pulumi.Input<string>;
+    resourceOrn: pulumi.Input<string>;
+}
+
+export interface GetDevicePostureCheckRemediationSettings {
+    /**
+     * Link
+     */
+    link?: inputs.GetDevicePostureCheckRemediationSettingsLink;
+    /**
+     * Message
+     */
+    message?: inputs.GetDevicePostureCheckRemediationSettingsMessage;
+}
+
+export interface GetDevicePostureCheckRemediationSettingsArgs {
+    /**
+     * Link
+     */
+    link?: pulumi.Input<inputs.GetDevicePostureCheckRemediationSettingsLinkArgs | undefined>;
+    /**
+     * Message
+     */
+    message?: pulumi.Input<inputs.GetDevicePostureCheckRemediationSettingsMessageArgs | undefined>;
+}
+
+export interface GetDevicePostureCheckRemediationSettingsLink {
+    /**
+     * Custom URL for the link
+     */
+    customUrl?: string;
+    /**
+     * Default URL for the link.
+     */
+    defaultUrl?: string;
+}
+
+export interface GetDevicePostureCheckRemediationSettingsLinkArgs {
+    /**
+     * Custom URL for the link
+     */
+    customUrl?: pulumi.Input<string | undefined>;
+    /**
+     * Default URL for the link.
+     */
+    defaultUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface GetDevicePostureCheckRemediationSettingsMessage {
+    /**
+     * Custom text for the message
+     */
+    customText?: string;
+    /**
+     * Default i18n key for the message.
+     */
+    defaultI18nKey?: string;
+}
+
+export interface GetDevicePostureCheckRemediationSettingsMessageArgs {
+    /**
+     * Custom text for the message
+     */
+    customText?: pulumi.Input<string | undefined>;
+    /**
+     * Default i18n key for the message.
+     */
+    defaultI18nKey?: pulumi.Input<string | undefined>;
+}
+
+export interface GetDevicePostureChecksDefaultItem {
+    /**
+     * Not set for default checks.
+     */
+    createdBy?: string;
+    /**
+     * Not set for default checks.
+     */
+    createdDate?: string;
+    /**
+     * Description of the device posture check.
+     */
+    description?: string;
+    /**
+     * The check's `variableName` (default checks have no ID).
+     */
+    id?: string;
+    /**
+     * Not set for default checks.
+     */
+    lastUpdate?: string;
+    /**
+     * Not set for default checks.
+     */
+    lastUpdatedBy?: string;
+    /**
+     * How the check is rendered in device assurance policies: `CHECKBOX` or `TEXTBOX`.
+     */
+    mappingType?: string;
+    /**
+     * Display name of the device posture check.
+     */
+    name?: string;
+    /**
+     * Platform the check applies to: `ANDROID`, `CHROMEOS`, `IOS`, `MACOS` or `WINDOWS`.
+     */
+    platform?: string;
+    /**
+     * OSQuery the check runs on the device.
+     */
+    query?: string;
+    /**
+     * Remediation instructions shown to the end user when the check fails.
+     */
+    remediationSettings?: inputs.GetDevicePostureChecksDefaultItemRemediationSettings;
+    /**
+     * Type of the check: `BUILTIN` (provided by Okta) or `CUSTOM`.
+     */
+    type?: string;
+    /**
+     * Unique name of the device posture check, used to reference it in device assurance policies.
+     */
+    variableName?: string;
+}
+
+export interface GetDevicePostureChecksDefaultItemArgs {
+    /**
+     * Not set for default checks.
+     */
+    createdBy?: pulumi.Input<string | undefined>;
+    /**
+     * Not set for default checks.
+     */
+    createdDate?: pulumi.Input<string | undefined>;
+    /**
+     * Description of the device posture check.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * The check's `variableName` (default checks have no ID).
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Not set for default checks.
+     */
+    lastUpdate?: pulumi.Input<string | undefined>;
+    /**
+     * Not set for default checks.
+     */
+    lastUpdatedBy?: pulumi.Input<string | undefined>;
+    /**
+     * How the check is rendered in device assurance policies: `CHECKBOX` or `TEXTBOX`.
+     */
+    mappingType?: pulumi.Input<string | undefined>;
+    /**
+     * Display name of the device posture check.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * Platform the check applies to: `ANDROID`, `CHROMEOS`, `IOS`, `MACOS` or `WINDOWS`.
+     */
+    platform?: pulumi.Input<string | undefined>;
+    /**
+     * OSQuery the check runs on the device.
+     */
+    query?: pulumi.Input<string | undefined>;
+    /**
+     * Remediation instructions shown to the end user when the check fails.
+     */
+    remediationSettings?: pulumi.Input<inputs.GetDevicePostureChecksDefaultItemRemediationSettingsArgs | undefined>;
+    /**
+     * Type of the check: `BUILTIN` (provided by Okta) or `CUSTOM`.
+     */
+    type?: pulumi.Input<string | undefined>;
+    /**
+     * Unique name of the device posture check, used to reference it in device assurance policies.
+     */
+    variableName?: pulumi.Input<string | undefined>;
+}
+
+export interface GetDevicePostureChecksDefaultItemRemediationSettings {
+    /**
+     * Link to remediation instructions. Contains `customUrl` (String), the URL set for the check, and `defaultUrl` (String), the Okta-provided URL.
+     */
+    link: inputs.GetDevicePostureChecksDefaultItemRemediationSettingsLink;
+    /**
+     * Message shown to the end user. Contains `customText` (String), the text set for the check, and `defaultI18nKey` (String), the key of the Okta-provided text.
+     */
+    message: inputs.GetDevicePostureChecksDefaultItemRemediationSettingsMessage;
+}
+
+export interface GetDevicePostureChecksDefaultItemRemediationSettingsArgs {
+    /**
+     * Link to remediation instructions. Contains `customUrl` (String), the URL set for the check, and `defaultUrl` (String), the Okta-provided URL.
+     */
+    link: pulumi.Input<inputs.GetDevicePostureChecksDefaultItemRemediationSettingsLinkArgs>;
+    /**
+     * Message shown to the end user. Contains `customText` (String), the text set for the check, and `defaultI18nKey` (String), the key of the Okta-provided text.
+     */
+    message: pulumi.Input<inputs.GetDevicePostureChecksDefaultItemRemediationSettingsMessageArgs>;
+}
+
+export interface GetDevicePostureChecksDefaultItemRemediationSettingsLink {
+    customUrl: string;
+    defaultUrl: string;
+}
+
+export interface GetDevicePostureChecksDefaultItemRemediationSettingsLinkArgs {
+    customUrl: pulumi.Input<string>;
+    defaultUrl: pulumi.Input<string>;
+}
+
+export interface GetDevicePostureChecksDefaultItemRemediationSettingsMessage {
+    customText: string;
+    defaultI18nKey: string;
+}
+
+export interface GetDevicePostureChecksDefaultItemRemediationSettingsMessageArgs {
+    customText: pulumi.Input<string>;
+    defaultI18nKey: pulumi.Input<string>;
+}
+
+export interface GetDevicePostureChecksItem {
+    /**
+     * ID of the user who created the device posture check.
+     */
+    createdBy?: string;
+    /**
+     * Time the device posture check was created.
+     */
+    createdDate?: string;
+    /**
+     * Description of the device posture check.
+     */
+    description?: string;
+    /**
+     * Unique identifier of the device posture check.
+     */
+    id?: string;
+    /**
+     * Time the device posture check was last updated.
+     */
+    lastUpdate?: string;
+    /**
+     * ID of the user who last updated the device posture check.
+     */
+    lastUpdatedBy?: string;
+    /**
+     * How the check is rendered in device assurance policies: `CHECKBOX` or `TEXTBOX`.
+     */
+    mappingType?: string;
+    /**
+     * Display name of the device posture check.
+     */
+    name?: string;
+    /**
+     * Platform the check applies to, e.g. `MACOS` or `WINDOWS`.
+     */
+    platform?: string;
+    /**
+     * OSQuery the check runs on the device.
+     */
+    query?: string;
+    /**
+     * Remediation instructions shown to the end user when the check fails.
+     */
+    remediationSettings?: inputs.GetDevicePostureChecksItemRemediationSettings;
+    /**
+     * Type of the check: `BUILTIN` (provided by Okta) or `CUSTOM`.
+     */
+    type?: string;
+    /**
+     * Unique name of the device posture check, used to reference it in device assurance policies.
+     */
+    variableName?: string;
+}
+
+export interface GetDevicePostureChecksItemArgs {
+    /**
+     * ID of the user who created the device posture check.
+     */
+    createdBy?: pulumi.Input<string | undefined>;
+    /**
+     * Time the device posture check was created.
+     */
+    createdDate?: pulumi.Input<string | undefined>;
+    /**
+     * Description of the device posture check.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Unique identifier of the device posture check.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Time the device posture check was last updated.
+     */
+    lastUpdate?: pulumi.Input<string | undefined>;
+    /**
+     * ID of the user who last updated the device posture check.
+     */
+    lastUpdatedBy?: pulumi.Input<string | undefined>;
+    /**
+     * How the check is rendered in device assurance policies: `CHECKBOX` or `TEXTBOX`.
+     */
+    mappingType?: pulumi.Input<string | undefined>;
+    /**
+     * Display name of the device posture check.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * Platform the check applies to, e.g. `MACOS` or `WINDOWS`.
+     */
+    platform?: pulumi.Input<string | undefined>;
+    /**
+     * OSQuery the check runs on the device.
+     */
+    query?: pulumi.Input<string | undefined>;
+    /**
+     * Remediation instructions shown to the end user when the check fails.
+     */
+    remediationSettings?: pulumi.Input<inputs.GetDevicePostureChecksItemRemediationSettingsArgs | undefined>;
+    /**
+     * Type of the check: `BUILTIN` (provided by Okta) or `CUSTOM`.
+     */
+    type?: pulumi.Input<string | undefined>;
+    /**
+     * Unique name of the device posture check, used to reference it in device assurance policies.
+     */
+    variableName?: pulumi.Input<string | undefined>;
+}
+
+export interface GetDevicePostureChecksItemRemediationSettings {
+    /**
+     * Link to remediation instructions. Contains `customUrl` (String), the URL set for the check, and `defaultUrl` (String), the Okta-provided URL.
+     */
+    link: inputs.GetDevicePostureChecksItemRemediationSettingsLink;
+    /**
+     * Message shown to the end user. Contains `customText` (String), the text set for the check, and `defaultI18nKey` (String), the key of the Okta-provided text.
+     */
+    message: inputs.GetDevicePostureChecksItemRemediationSettingsMessage;
+}
+
+export interface GetDevicePostureChecksItemRemediationSettingsArgs {
+    /**
+     * Link to remediation instructions. Contains `customUrl` (String), the URL set for the check, and `defaultUrl` (String), the Okta-provided URL.
+     */
+    link: pulumi.Input<inputs.GetDevicePostureChecksItemRemediationSettingsLinkArgs>;
+    /**
+     * Message shown to the end user. Contains `customText` (String), the text set for the check, and `defaultI18nKey` (String), the key of the Okta-provided text.
+     */
+    message: pulumi.Input<inputs.GetDevicePostureChecksItemRemediationSettingsMessageArgs>;
+}
+
+export interface GetDevicePostureChecksItemRemediationSettingsLink {
+    customUrl: string;
+    defaultUrl: string;
+}
+
+export interface GetDevicePostureChecksItemRemediationSettingsLinkArgs {
+    customUrl: pulumi.Input<string>;
+    defaultUrl: pulumi.Input<string>;
+}
+
+export interface GetDevicePostureChecksItemRemediationSettingsMessage {
+    customText: string;
+    defaultI18nKey: string;
+}
+
+export interface GetDevicePostureChecksItemRemediationSettingsMessageArgs {
+    customText: pulumi.Input<string>;
+    defaultI18nKey: pulumi.Input<string>;
 }
 
 export interface GetDeviceProfile {
@@ -2502,6 +8004,872 @@ export interface GetLogStreamSettingsArgs {
     token?: pulumi.Input<string | undefined>;
 }
 
+export interface GetMcpServerMetadata {
+    /**
+     * Description of the MCP server.
+     */
+    description?: string;
+    /**
+     * Human-readable display name for the MCP server.
+     */
+    displayName?: string;
+    /**
+     * Timestamp when the metadata was last detected from the MCP server.
+     */
+    lastRefreshedAt?: string;
+    /**
+     * Canonical resource name of the MCP server as reported by the server itself (auto-detected).
+     */
+    resourceName?: string;
+    /**
+     * List of OAuth scopes supported by the MCP server.
+     */
+    scopesSupporteds?: string[];
+}
+
+export interface GetMcpServerMetadataArgs {
+    /**
+     * Description of the MCP server.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Human-readable display name for the MCP server.
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the metadata was last detected from the MCP server.
+     */
+    lastRefreshedAt?: pulumi.Input<string | undefined>;
+    /**
+     * Canonical resource name of the MCP server as reported by the server itself (auto-detected).
+     */
+    resourceName?: pulumi.Input<string | undefined>;
+    /**
+     * List of OAuth scopes supported by the MCP server.
+     */
+    scopesSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetMcpServerOauthClient {
+    /**
+     * The OAuth client ID that Okta uses when issuing downstream tokens for this MCP server.
+     */
+    clientId?: string;
+    /**
+     * Number of resource connections defined on the MCP server's client identity.
+     */
+    connectionCount?: number;
+    /**
+     * OAuth 2.0 grant types for the client identity.
+     */
+    grantTypes?: string[];
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client identity.
+     */
+    orn?: string;
+    /**
+     * Status of the MCP server's client identity.
+     */
+    status?: string;
+    /**
+     * The client authentication method that the MCP server uses at the Okta token endpoint.
+     */
+    tokenEndpointAuthMethod?: string;
+}
+
+export interface GetMcpServerOauthClientArgs {
+    /**
+     * The OAuth client ID that Okta uses when issuing downstream tokens for this MCP server.
+     */
+    clientId?: pulumi.Input<string | undefined>;
+    /**
+     * Number of resource connections defined on the MCP server's client identity.
+     */
+    connectionCount?: pulumi.Input<number | undefined>;
+    /**
+     * OAuth 2.0 grant types for the client identity.
+     */
+    grantTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client identity.
+     */
+    orn?: pulumi.Input<string | undefined>;
+    /**
+     * Status of the MCP server's client identity.
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * The client authentication method that the MCP server uses at the Okta token endpoint.
+     */
+    tokenEndpointAuthMethod?: pulumi.Input<string | undefined>;
+}
+
+export interface GetMcpServersAuthorizationServerAuthorizationServer {
+    /**
+     * Timestamp when the authorization server was created.
+     */
+    created?: string;
+    /**
+     * Unique identifier for the authorization server.
+     */
+    id?: string;
+    /**
+     * OAuth 2.0 issuer of the authorization server.
+     */
+    issuer?: string;
+    /**
+     * Timestamp when the authorization server was last updated.
+     */
+    lastUpdated?: string;
+    /**
+     * Metadata about the authorization server. See the schema in the generated provider documentation for the full list of fields.
+     */
+    metadata?: inputs.GetMcpServersAuthorizationServerAuthorizationServerMetadata;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+     */
+    orn?: string;
+    /**
+     * Current status of the authorization server in its lifecycle.
+     */
+    status?: string;
+    /**
+     * Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+     */
+    subjectMappingExpression?: string;
+    /**
+     * How the authorization server's metadata is sourced.
+     */
+    type?: string;
+}
+
+export interface GetMcpServersAuthorizationServerAuthorizationServerArgs {
+    /**
+     * Timestamp when the authorization server was created.
+     */
+    created?: pulumi.Input<string | undefined>;
+    /**
+     * Unique identifier for the authorization server.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * OAuth 2.0 issuer of the authorization server.
+     */
+    issuer?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the authorization server was last updated.
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * Metadata about the authorization server. See the schema in the generated provider documentation for the full list of fields.
+     */
+    metadata?: pulumi.Input<inputs.GetMcpServersAuthorizationServerAuthorizationServerMetadataArgs | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the authorization server.
+     */
+    orn?: pulumi.Input<string | undefined>;
+    /**
+     * Current status of the authorization server in its lifecycle.
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * Okta Expression Language formula that computes the `sub` claim value for the ID-JAG token minted for this authorization server.
+     */
+    subjectMappingExpression?: pulumi.Input<string | undefined>;
+    /**
+     * How the authorization server's metadata is sourced.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface GetMcpServersAuthorizationServerAuthorizationServerMetadata {
+    /**
+     * URL of the authorization endpoint
+     */
+    authorizationEndpoint?: string;
+    /**
+     * OAuth 2.0 grant types supported by this authorization server.
+     */
+    grantTypesSupporteds?: string[];
+    /**
+     * Token types supported for identity chaining requested tokens.
+     */
+    identityChainingRequestedTokenTypesSupporteds?: string[];
+    /**
+     * The mechanism(s) this authorization server supports for obtaining tokens for resource servers — some combination of `STS` and `IDENTITY_ASSERTION`.
+     */
+    protocolSupporteds?: string[];
+    /**
+     * URL of the OAuth 2.0 Dynamic Client Registration endpoint.
+     */
+    registrationEndpoint?: string;
+    /**
+     * URL of the token endpoint
+     */
+    tokenEndpoint?: string;
+    /**
+     * The client authentication method used when presenting tokens to the authorization server's token endpoint.
+     */
+    tokenEndpointAuthMethod?: string;
+    /**
+     * Client authentication methods supported by the token endpoint.
+     */
+    tokenEndpointAuthMethodsSupporteds?: string[];
+}
+
+export interface GetMcpServersAuthorizationServerAuthorizationServerMetadataArgs {
+    /**
+     * URL of the authorization endpoint
+     */
+    authorizationEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * OAuth 2.0 grant types supported by this authorization server.
+     */
+    grantTypesSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Token types supported for identity chaining requested tokens.
+     */
+    identityChainingRequestedTokenTypesSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The mechanism(s) this authorization server supports for obtaining tokens for resource servers — some combination of `STS` and `IDENTITY_ASSERTION`.
+     */
+    protocolSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * URL of the OAuth 2.0 Dynamic Client Registration endpoint.
+     */
+    registrationEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * URL of the token endpoint
+     */
+    tokenEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * The client authentication method used when presenting tokens to the authorization server's token endpoint.
+     */
+    tokenEndpointAuthMethod?: pulumi.Input<string | undefined>;
+    /**
+     * Client authentication methods supported by the token endpoint.
+     */
+    tokenEndpointAuthMethodsSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetMcpServersAuthorizationServerProtocolConfigurations {
+    /**
+     * Configuration of the `IDENTITY_ASSERTION` protocol (cross-app access) for this authorization server on this MCP server
+     */
+    identityAssertion?: inputs.GetMcpServersAuthorizationServerProtocolConfigurationsIdentityAssertion;
+    /**
+     * Configuration of the `STS` protocol for this authorization server on this MCP server
+     */
+    sts?: inputs.GetMcpServersAuthorizationServerProtocolConfigurationsSts;
+}
+
+export interface GetMcpServersAuthorizationServerProtocolConfigurationsArgs {
+    /**
+     * Configuration of the `IDENTITY_ASSERTION` protocol (cross-app access) for this authorization server on this MCP server
+     */
+    identityAssertion?: pulumi.Input<inputs.GetMcpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgs | undefined>;
+    /**
+     * Configuration of the `STS` protocol for this authorization server on this MCP server
+     */
+    sts?: pulumi.Input<inputs.GetMcpServersAuthorizationServerProtocolConfigurationsStsArgs | undefined>;
+}
+
+export interface GetMcpServersAuthorizationServerProtocolConfigurationsIdentityAssertion {
+    /**
+     * Whether `IDENTITY_ASSERTION` is enabled for this authorization server on this MCP server
+     */
+    enabled?: boolean;
+    /**
+     * Identifier of the tenant at the authorization server for this MCP server (for example, a Slack workspace ID).
+     */
+    tenantId?: string;
+}
+
+export interface GetMcpServersAuthorizationServerProtocolConfigurationsIdentityAssertionArgs {
+    /**
+     * Whether `IDENTITY_ASSERTION` is enabled for this authorization server on this MCP server
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Identifier of the tenant at the authorization server for this MCP server (for example, a Slack workspace ID).
+     */
+    tenantId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetMcpServersAuthorizationServerProtocolConfigurationsSts {
+    /**
+     * Whether `STS` is enabled for this authorization server on this MCP server
+     */
+    enabled?: boolean;
+}
+
+export interface GetMcpServersAuthorizationServerProtocolConfigurationsStsArgs {
+    /**
+     * Whether `STS` is enabled for this authorization server on this MCP server
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+}
+
+export interface GetMcpServersAuthorizationServersItem {
+    /**
+     * An authorization server.
+     */
+    authorizationServer?: inputs.GetMcpServersAuthorizationServersItemAuthorizationServer;
+    /**
+     * Timestamp when the authorization server was linked to the resource server
+     */
+    created?: string;
+    id?: string;
+    /**
+     * Timestamp when the link was last updated
+     */
+    lastUpdated?: string;
+    /**
+     * Admin-controlled configuration of each protocol for this authorization server on this MCP server.
+     */
+    protocolConfigurations?: inputs.GetMcpServersAuthorizationServersItemProtocolConfigurations;
+}
+
+export interface GetMcpServersAuthorizationServersItemArgs {
+    /**
+     * An authorization server.
+     */
+    authorizationServer?: pulumi.Input<inputs.GetMcpServersAuthorizationServersItemAuthorizationServerArgs | undefined>;
+    /**
+     * Timestamp when the authorization server was linked to the resource server
+     */
+    created?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the link was last updated
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * Admin-controlled configuration of each protocol for this authorization server on this MCP server.
+     */
+    protocolConfigurations?: pulumi.Input<inputs.GetMcpServersAuthorizationServersItemProtocolConfigurationsArgs | undefined>;
+}
+
+export interface GetMcpServersAuthorizationServersItemAuthorizationServer {
+    created: string;
+    id: string;
+    issuer: string;
+    lastUpdated: string;
+    metadata: inputs.GetMcpServersAuthorizationServersItemAuthorizationServerMetadata;
+    orn: string;
+    status: string;
+    subjectMappingExpression: string;
+    type: string;
+}
+
+export interface GetMcpServersAuthorizationServersItemAuthorizationServerArgs {
+    created: pulumi.Input<string>;
+    id: pulumi.Input<string>;
+    issuer: pulumi.Input<string>;
+    lastUpdated: pulumi.Input<string>;
+    metadata: pulumi.Input<inputs.GetMcpServersAuthorizationServersItemAuthorizationServerMetadataArgs>;
+    orn: pulumi.Input<string>;
+    status: pulumi.Input<string>;
+    subjectMappingExpression: pulumi.Input<string>;
+    type: pulumi.Input<string>;
+}
+
+export interface GetMcpServersAuthorizationServersItemAuthorizationServerMetadata {
+    authorizationEndpoint: string;
+    grantTypesSupporteds: string[];
+    identityChainingRequestedTokenTypesSupporteds: string[];
+    protocolSupporteds: string[];
+    registrationEndpoint: string;
+    tokenEndpoint: string;
+    tokenEndpointAuthMethod: string;
+    tokenEndpointAuthMethodsSupporteds: string[];
+}
+
+export interface GetMcpServersAuthorizationServersItemAuthorizationServerMetadataArgs {
+    authorizationEndpoint: pulumi.Input<string>;
+    grantTypesSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+    identityChainingRequestedTokenTypesSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+    protocolSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+    registrationEndpoint: pulumi.Input<string>;
+    tokenEndpoint: pulumi.Input<string>;
+    tokenEndpointAuthMethod: pulumi.Input<string>;
+    tokenEndpointAuthMethodsSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetMcpServersAuthorizationServersItemProtocolConfigurations {
+    identityAssertion: inputs.GetMcpServersAuthorizationServersItemProtocolConfigurationsIdentityAssertion;
+    sts: inputs.GetMcpServersAuthorizationServersItemProtocolConfigurationsSts;
+}
+
+export interface GetMcpServersAuthorizationServersItemProtocolConfigurationsArgs {
+    identityAssertion: pulumi.Input<inputs.GetMcpServersAuthorizationServersItemProtocolConfigurationsIdentityAssertionArgs>;
+    sts: pulumi.Input<inputs.GetMcpServersAuthorizationServersItemProtocolConfigurationsStsArgs>;
+}
+
+export interface GetMcpServersAuthorizationServersItemProtocolConfigurationsIdentityAssertion {
+    enabled: boolean;
+    tenantId: string;
+}
+
+export interface GetMcpServersAuthorizationServersItemProtocolConfigurationsIdentityAssertionArgs {
+    enabled: pulumi.Input<boolean>;
+    tenantId: pulumi.Input<string>;
+}
+
+export interface GetMcpServersAuthorizationServersItemProtocolConfigurationsSts {
+    enabled: boolean;
+}
+
+export interface GetMcpServersAuthorizationServersItemProtocolConfigurationsStsArgs {
+    enabled: pulumi.Input<boolean>;
+}
+
+export interface GetMcpServersItem {
+    /**
+     * Number of authorization servers linked to this MCP server
+     */
+    authorizationServerCount?: number;
+    /**
+     * Timestamp when the MCP server was created
+     */
+    created?: string;
+    id?: string;
+    /**
+     * Timestamp when the MCP server was last updated
+     */
+    lastUpdated?: string;
+    /**
+     * Metadata about the MCP server.
+     */
+    metadata?: inputs.GetMcpServersItemMetadata;
+    /**
+     * The MCP server's own OAuth client identity, used when the MCP server acts as a client to a downstream resource.
+     */
+    oauthClient?: inputs.GetMcpServersItemOauthClient;
+    /**
+     * Values for the org-configured properties that the OIN catalog entry defines.
+     */
+    orgConfigPropertyValues?: string[];
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the MCP server.
+     */
+    orn?: string;
+    /**
+     * ID of the resource server in the Okta Integration Network (OIN) catalog that the MCP server was registered from.
+     */
+    resourceServerGlobalId?: string;
+    /**
+     * The URL of the MCP server resource
+     */
+    resourceUrl?: string;
+    /**
+     * Current status of the MCP server in its lifecycle
+     */
+    status?: string;
+}
+
+export interface GetMcpServersItemArgs {
+    /**
+     * Number of authorization servers linked to this MCP server
+     */
+    authorizationServerCount?: pulumi.Input<number | undefined>;
+    /**
+     * Timestamp when the MCP server was created
+     */
+    created?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the MCP server was last updated
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * Metadata about the MCP server.
+     */
+    metadata?: pulumi.Input<inputs.GetMcpServersItemMetadataArgs | undefined>;
+    /**
+     * The MCP server's own OAuth client identity, used when the MCP server acts as a client to a downstream resource.
+     */
+    oauthClient?: pulumi.Input<inputs.GetMcpServersItemOauthClientArgs | undefined>;
+    /**
+     * Values for the org-configured properties that the OIN catalog entry defines.
+     */
+    orgConfigPropertyValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the MCP server.
+     */
+    orn?: pulumi.Input<string | undefined>;
+    /**
+     * ID of the resource server in the Okta Integration Network (OIN) catalog that the MCP server was registered from.
+     */
+    resourceServerGlobalId?: pulumi.Input<string | undefined>;
+    /**
+     * The URL of the MCP server resource
+     */
+    resourceUrl?: pulumi.Input<string | undefined>;
+    /**
+     * Current status of the MCP server in its lifecycle
+     */
+    status?: pulumi.Input<string | undefined>;
+}
+
+export interface GetMcpServersItemMetadata {
+    description: string;
+    displayName: string;
+    lastRefreshedAt: string;
+    resourceName: string;
+    scopesSupporteds: string[];
+}
+
+export interface GetMcpServersItemMetadataArgs {
+    description: pulumi.Input<string>;
+    displayName: pulumi.Input<string>;
+    lastRefreshedAt: pulumi.Input<string>;
+    resourceName: pulumi.Input<string>;
+    scopesSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetMcpServersItemOauthClient {
+    clientId: string;
+    connectionCount: number;
+    grantTypes: string[];
+    orn: string;
+    status: string;
+    tokenEndpointAuthMethod: string;
+}
+
+export interface GetMcpServersItemOauthClientArgs {
+    clientId: pulumi.Input<string>;
+    connectionCount: pulumi.Input<number>;
+    grantTypes: pulumi.Input<pulumi.Input<string>[]>;
+    orn: pulumi.Input<string>;
+    status: pulumi.Input<string>;
+    tokenEndpointAuthMethod: pulumi.Input<string>;
+}
+
+export interface GetMcpServersMetadataDiscoveriesItem {
+    /**
+     * The credential context that produced this discovery.
+     */
+    credential?: inputs.GetMcpServersMetadataDiscoveriesItemCredential;
+    /**
+     * Reason for the most recent discovery failure.
+     */
+    errorReason?: string;
+    id?: string;
+    /**
+     * Timestamp when discovery last completed successfully.
+     */
+    lastDiscoveredAt?: string;
+    /**
+     * Current status of the discovery record.
+     */
+    status?: string;
+    /**
+     * Number of tools found by the most recent successful discovery.
+     */
+    toolsCount?: number;
+}
+
+export interface GetMcpServersMetadataDiscoveriesItemArgs {
+    /**
+     * The credential context that produced this discovery.
+     */
+    credential?: pulumi.Input<inputs.GetMcpServersMetadataDiscoveriesItemCredentialArgs | undefined>;
+    /**
+     * Reason for the most recent discovery failure.
+     */
+    errorReason?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when discovery last completed successfully.
+     */
+    lastDiscoveredAt?: pulumi.Input<string | undefined>;
+    /**
+     * Current status of the discovery record.
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * Number of tools found by the most recent successful discovery.
+     */
+    toolsCount?: pulumi.Input<number | undefined>;
+}
+
+export interface GetMcpServersMetadataDiscoveriesItemCredential {
+    authType: string;
+    clientAuthSettingsId: string;
+    tokenRequestSettingsId: string;
+}
+
+export interface GetMcpServersMetadataDiscoveriesItemCredentialArgs {
+    authType: pulumi.Input<string>;
+    clientAuthSettingsId: pulumi.Input<string>;
+    tokenRequestSettingsId: pulumi.Input<string>;
+}
+
+export interface GetMcpServersMetadataDiscoveryCredential {
+    /**
+     * (String) Authentication type used for discovery
+     */
+    authType?: string;
+    /**
+     * (String) ID of the resource server client auth settings
+     */
+    clientAuthSettingsId?: string;
+    /**
+     * ID of the `TokenRequestSettings` that supplied the credential.
+     */
+    tokenRequestSettingsId?: string;
+}
+
+export interface GetMcpServersMetadataDiscoveryCredentialArgs {
+    /**
+     * (String) Authentication type used for discovery
+     */
+    authType?: pulumi.Input<string | undefined>;
+    /**
+     * (String) ID of the resource server client auth settings
+     */
+    clientAuthSettingsId?: pulumi.Input<string | undefined>;
+    /**
+     * ID of the `TokenRequestSettings` that supplied the credential.
+     */
+    tokenRequestSettingsId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetMcpServersToolCredential {
+    /**
+     * (String) Authentication type used for discovery
+     */
+    authType?: string;
+    /**
+     * (String) ID of the resource server client auth settings
+     */
+    clientAuthSettingsId?: string;
+    /**
+     * ID of the `TokenRequestSettings` that supplied the credential.
+     */
+    tokenRequestSettingsId?: string;
+}
+
+export interface GetMcpServersToolCredentialArgs {
+    /**
+     * (String) Authentication type used for discovery
+     */
+    authType?: pulumi.Input<string | undefined>;
+    /**
+     * (String) ID of the resource server client auth settings
+     */
+    clientAuthSettingsId?: pulumi.Input<string | undefined>;
+    /**
+     * ID of the `TokenRequestSettings` that supplied the credential.
+     */
+    tokenRequestSettingsId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetMcpServersToolsItem {
+    /**
+     * Timestamp when the tool was first discovered.
+     */
+    created?: string;
+    /**
+     * The credential context that produced this discovery.
+     */
+    credential?: inputs.GetMcpServersToolsItemCredential;
+    /**
+     * Human-readable description of what the tool does.
+     */
+    description?: string;
+    id?: string;
+    /**
+     * JSON Schema describing the tool's input parameters.
+     */
+    inputSchema?: {[key: string]: string};
+    /**
+     * Timestamp when the tool was last updated by a discovery run.
+     */
+    lastUpdated?: string;
+    /**
+     * Name of the tool as reported by the MCP server.
+     */
+    name?: string;
+}
+
+export interface GetMcpServersToolsItemArgs {
+    /**
+     * Timestamp when the tool was first discovered.
+     */
+    created?: pulumi.Input<string | undefined>;
+    /**
+     * The credential context that produced this discovery.
+     */
+    credential?: pulumi.Input<inputs.GetMcpServersToolsItemCredentialArgs | undefined>;
+    /**
+     * Human-readable description of what the tool does.
+     */
+    description?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * JSON Schema describing the tool's input parameters.
+     */
+    inputSchema?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Timestamp when the tool was last updated by a discovery run.
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the tool as reported by the MCP server.
+     */
+    name?: pulumi.Input<string | undefined>;
+}
+
+export interface GetMcpServersToolsItemCredential {
+    authType: string;
+    clientAuthSettingsId: string;
+    tokenRequestSettingsId: string;
+}
+
+export interface GetMcpServersToolsItemCredentialArgs {
+    authType: pulumi.Input<string>;
+    clientAuthSettingsId: pulumi.Input<string>;
+    tokenRequestSettingsId: pulumi.Input<string>;
+}
+
+export interface GetOrgItem {
+    /**
+     * Primary address of the organization associated with the org
+     */
+    address1?: string;
+    /**
+     * Secondary address of the organization associated with the org
+     */
+    address2?: string;
+    /**
+     * City of the organization associated with the org
+     */
+    city?: string;
+    /**
+     * Name of org
+     */
+    companyName?: string;
+    /**
+     * County of the organization associated with the org
+     */
+    country?: string;
+    /**
+     * When org was created
+     */
+    created?: string;
+    /**
+     * Support link of org
+     */
+    endUserSupportHelpUrl?: string;
+    /**
+     * Expiration of org
+     */
+    expiresAt?: string;
+    id?: string;
+    /**
+     * When org was last updated
+     */
+    lastUpdated?: string;
+    /**
+     * Phone number of the organization associated with the org
+     */
+    phoneNumber?: string;
+    /**
+     * Postal code of the organization associated with the org
+     */
+    postalCode?: string;
+    /**
+     * State of the organization associated with the org
+     */
+    state?: string;
+    /**
+     * Status of org
+     */
+    status?: string;
+    /**
+     * Subdomain of org
+     */
+    subdomain?: string;
+    /**
+     * Support help phone of the organization associated with the org
+     */
+    supportPhoneNumber?: string;
+    /**
+     * Website of the organization associated with the org
+     */
+    website?: string;
+}
+
+export interface GetOrgItemArgs {
+    /**
+     * Primary address of the organization associated with the org
+     */
+    address1?: pulumi.Input<string | undefined>;
+    /**
+     * Secondary address of the organization associated with the org
+     */
+    address2?: pulumi.Input<string | undefined>;
+    /**
+     * City of the organization associated with the org
+     */
+    city?: pulumi.Input<string | undefined>;
+    /**
+     * Name of org
+     */
+    companyName?: pulumi.Input<string | undefined>;
+    /**
+     * County of the organization associated with the org
+     */
+    country?: pulumi.Input<string | undefined>;
+    /**
+     * When org was created
+     */
+    created?: pulumi.Input<string | undefined>;
+    /**
+     * Support link of org
+     */
+    endUserSupportHelpUrl?: pulumi.Input<string | undefined>;
+    /**
+     * Expiration of org
+     */
+    expiresAt?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * When org was last updated
+     */
+    lastUpdated?: pulumi.Input<string | undefined>;
+    /**
+     * Phone number of the organization associated with the org
+     */
+    phoneNumber?: pulumi.Input<string | undefined>;
+    /**
+     * Postal code of the organization associated with the org
+     */
+    postalCode?: pulumi.Input<string | undefined>;
+    /**
+     * State of the organization associated with the org
+     */
+    state?: pulumi.Input<string | undefined>;
+    /**
+     * Status of org
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * Subdomain of org
+     */
+    subdomain?: pulumi.Input<string | undefined>;
+    /**
+     * Support help phone of the organization associated with the org
+     */
+    supportPhoneNumber?: pulumi.Input<string | undefined>;
+    /**
+     * Website of the organization associated with the org
+     */
+    website?: pulumi.Input<string | undefined>;
+}
+
 export interface GetOrgMetadataDomains {
     /**
      * Custom Domain Org URI
@@ -2820,6 +9188,44 @@ export interface GetPushProviderConfigurationFcmConfigurationServiceAccountJsonA
      * The project ID.
      */
     projectId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetPushProvidersItem {
+    /**
+     * Unique identifier of the push provider.
+     */
+    id?: string;
+    /**
+     * Timestamp when the push provider was last modified.
+     */
+    lastUpdatedDate?: string;
+    /**
+     * Display name of the push provider.
+     */
+    name?: string;
+    /**
+     * Type of the push provider: `APNS` or `FCM`.
+     */
+    providerType?: string;
+}
+
+export interface GetPushProvidersItemArgs {
+    /**
+     * Unique identifier of the push provider.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Timestamp when the push provider was last modified.
+     */
+    lastUpdatedDate?: pulumi.Input<string | undefined>;
+    /**
+     * Display name of the push provider.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * Type of the push provider: `APNS` or `FCM`.
+     */
+    providerType?: pulumi.Input<string | undefined>;
 }
 
 export interface GetRequestConditionAccessScopeSettings {
@@ -3833,17 +10239,188 @@ export interface LogStreamSettings {
     token?: pulumi.Input<string | undefined>;
 }
 
-export interface PolicyRuleProfileEnrollmentProfileAttribute {
+export interface McpServerMetadata {
+    /**
+     * Description of the MCP server.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Human-readable display name for the MCP server.
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * OAuth scopes supported by the MCP server.
+     */
+    scopesSupporteds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface McpServerOauthClient {
+    /**
+     * The OAuth client ID that Okta uses when issuing downstream tokens for this MCP server.
+     */
+    clientId: pulumi.Input<string>;
+    /**
+     * Number of resource connections defined on the MCP server's client identity.
+     */
+    connectionCount: pulumi.Input<number>;
+    /**
+     * OAuth 2.0 grant types for the client identity.
+     */
+    grantTypes: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * The [ORN](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the client identity.
+     */
+    orn: pulumi.Input<string>;
+    /**
+     * Status of the MCP server's client identity.
+     */
+    status: pulumi.Input<string>;
+    /**
+     * The client authentication method that the MCP server uses at the Okta token endpoint.
+     */
+    tokenEndpointAuthMethod: pulumi.Input<string>;
+}
+
+export interface McpServerOrgConfigPropertyValue {
+    /**
+     * Name of the org-configured property, as defined by the OIN catalog entry.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * Value for the org-configured property.
+     */
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface McpServersAuthorizationServerAuthorizationServer {
+    id: pulumi.Input<string>;
+    issuer: pulumi.Input<string>;
+    metadata: pulumi.Input<inputs.McpServersAuthorizationServerAuthorizationServerMetadata>;
+    orn: pulumi.Input<string>;
+    status: pulumi.Input<string>;
+    subjectMappingExpression: pulumi.Input<string>;
+    type: pulumi.Input<string>;
+}
+
+export interface McpServersAuthorizationServerAuthorizationServerMetadata {
+    authorizationEndpoint: pulumi.Input<string>;
+    grantTypesSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+    identityChainingRequestedTokenTypesSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+    protocolSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+    registrationEndpoint: pulumi.Input<string>;
+    tokenEndpoint: pulumi.Input<string>;
+    tokenEndpointAuthMethod: pulumi.Input<string>;
+    tokenEndpointAuthMethodsSupporteds: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface McpServersAuthorizationServerProtocolConfigurations {
+    /**
+     * Configuration of the `IDENTITY_ASSERTION` protocol (cross-app access) for this authorization server on this MCP server
+     */
+    identityAssertion?: pulumi.Input<inputs.McpServersAuthorizationServerProtocolConfigurationsIdentityAssertion | undefined>;
+    /**
+     * Configuration of the `STS` protocol for this authorization server on this MCP server
+     */
+    sts?: pulumi.Input<inputs.McpServersAuthorizationServerProtocolConfigurationsSts | undefined>;
+}
+
+export interface McpServersAuthorizationServerProtocolConfigurationsIdentityAssertion {
+    /**
+     * Whether `IDENTITY_ASSERTION` is enabled for this authorization server on this MCP server
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Identifier of the tenant at the authorization server for this MCP server (for example, a Slack workspace ID).
+     */
+    tenantId?: pulumi.Input<string | undefined>;
+}
+
+export interface McpServersAuthorizationServerProtocolConfigurationsSts {
+    /**
+     * Whether `STS` is enabled for this authorization server on this MCP server
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+}
+
+export interface PolicyRuleProfileEnrollmentActions {
+    /**
+     * The rule's profile enrollment settings
+     */
+    profileEnrollment?: pulumi.Input<inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollment | undefined>;
+}
+
+export interface PolicyRuleProfileEnrollmentActionsProfileEnrollment {
+    /**
+     * Indicates if the user profile is granted access  > **Note:** You can't set the `access` property to `DENY` after you create the policy
+     */
+    access?: pulumi.Input<string | undefined>;
+    /**
+     * Activation requirements for new users. Contains a single Boolean property that indicates whether `emailVerification` should occur (`true`) or not (`false`, default)
+     */
+    activationRequirements?: pulumi.Input<inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirements | undefined>;
+    /**
+     * A list of profile attributes the user can use to identify themselves, for example `["login"]`.
+     */
+    allowedIdentifiers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Additional authenticator fields that can be used on the first page of user registration.
+     */
+    enrollAuthenticatorTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * At most one pre-registration inline hook to invoke during registration.
+     */
+    preRegistrationInlineHooks?: pulumi.Input<pulumi.Input<inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHook>[] | undefined>;
+    /**
+     * A list of attributes to prompt the user for during registration or progressive profiling.
+     */
+    profileAttributes?: pulumi.Input<pulumi.Input<inputs.PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttribute>[] | undefined>;
+    /**
+     * Progressive profile enrollment helps evaluate the user profile policy at every user login.
+     */
+    progressiveProfilingAction?: pulumi.Input<string | undefined>;
+    /**
+     * (Optional, max 1 entry) The `id` of a group that new users are added to.
+     */
+    targetGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Value created by the backend.
+     */
+    uiSchemaId?: pulumi.Input<string | undefined>;
+    /**
+     * Which action should be taken if this user is new
+     */
+    unknownUserAction?: pulumi.Input<string | undefined>;
+}
+
+export interface PolicyRuleProfileEnrollmentActionsProfileEnrollmentActivationRequirements {
+    /**
+     * Indicates whether email verification must happen before access is granted.
+     */
+    emailVerification?: pulumi.Input<boolean | undefined>;
+}
+
+export interface PolicyRuleProfileEnrollmentActionsProfileEnrollmentPreRegistrationInlineHook {
+    /**
+     * The `id` of the pre-registration inline hook.
+     */
+    inlineHookId?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies the use cases when the configured pre-registration inline hook is invoked. Valid values are: `SELF_SERVICE_REGISTRATION`, `PROGRESSIVE_PROFILING`.
+     */
+    scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface PolicyRuleProfileEnrollmentActionsProfileEnrollmentProfileAttribute {
     /**
      * A display-friendly label for this property
      */
-    label: pulumi.Input<string>;
+    label?: pulumi.Input<string | undefined>;
     /**
-     * The name of a User Profile property
+     * The name of a user profile property.
      */
-    name: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
-     * Indicates if this property is required for enrollment
+     * (Optional, default `FALSE`) Indicates if this property is required for enrollment
      */
     required?: pulumi.Input<boolean | undefined>;
 }
@@ -5418,9 +11995,9 @@ export namespace app {
          */
         e?: pulumi.Input<string | undefined>;
         /**
-         * Key ID
+         * Key ID. May be omitted, as Okta accepts keys without a key ID.
          */
-        kid: pulumi.Input<string>;
+        kid?: pulumi.Input<string | undefined>;
         /**
          * Key type
          */
@@ -5429,6 +12006,10 @@ export namespace app {
          * RSA Modulus
          */
         n?: pulumi.Input<string | undefined>;
+        /**
+         * Acceptable use of the key. Valid values are `sig` (signing) and `enc` (encryption, RSA keys only). Defaults to `sig`. Removing `use` from an existing key keeps its current value, so set `use = "sig"` explicitly to change an encryption key into a signing key.
+         */
+        use?: pulumi.Input<string | undefined>;
         /**
          * X coordinate of the elliptic curve point
          */
@@ -5556,7 +12137,7 @@ export namespace app {
          */
         deviceIsRegistered?: pulumi.Input<boolean | undefined>;
         /**
-         * Number of factors required: 1FA or 2FA.
+         * Number of factors required: 1FA, 2FA, or 2FA_If_Possible.
          */
         factorMode?: pulumi.Input<string | undefined>;
         /**
@@ -5692,6 +12273,2119 @@ export namespace inline {
 }
 
 export namespace policy {
+    export interface DeviceAssuranceAndroidDiskEncryptionType {
+        /**
+         * Include
+         */
+        includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface DeviceAssuranceAndroidGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: pulumi.Input<string | undefined>;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceAndroidOsVersion {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: pulumi.Input<inputs.policy.DeviceAssuranceAndroidOsVersionDynamicVersionRequirement | undefined>;
+        /**
+         * The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceAndroidOsVersionDynamicVersionRequirement {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor?: pulumi.Input<number | undefined>;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceAndroidScreenLockType {
+        /**
+         * Include
+         */
+        includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface DeviceAssuranceAndroidThirdPartySignalProviders {
+        /**
+         * Android Device Trust integration provider
+         */
+        androidDeviceTrust?: pulumi.Input<inputs.policy.DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust | undefined>;
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: pulumi.Input<inputs.policy.DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP | undefined>;
+    }
+
+    export interface DeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust {
+        /**
+         * Indicates how well a device can enforce app integrity
+         */
+        deviceIntegrityLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether a device has a network proxy disabled
+         */
+        networkProxyDisabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+         */
+        playProtectVerdict?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the device needs to be on the latest major version available to the device. **Note:** This option requires an `osVersion`.
+         */
+        requireMajorVersionUpdate?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether a device has a screen lock set, and the type or complexity of the screen lock. **Note:** This option requires a `screenLockType`.
+         */
+        screenLockComplexity?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether Android Debug Bridge (adb) over USB is disabled
+         */
+        usbDebuggingDisabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether a device is on a password-protected Wi-Fi network
+         */
+        wifiSecured?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface DeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface DeviceAssuranceChromeosGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: pulumi.Input<string | undefined>;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceChromeosThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: pulumi.Input<inputs.policy.DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP | undefined>;
+        /**
+         * Google Chrome Device Trust Connector provider
+         */
+        dtc?: pulumi.Input<inputs.policy.DeviceAssuranceChromeosThirdPartySignalProvidersDtc | undefined>;
+    }
+
+    export interface DeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface DeviceAssuranceChromeosThirdPartySignalProvidersDtc {
+        /**
+         * Indicates whether the AllowScreenLock enterprise policy is enabled
+         */
+        allowScreenLock?: pulumi.Input<boolean | undefined>;
+        /**
+         * Current version of the Chrome Browser
+         */
+        browserVersion?: pulumi.Input<inputs.policy.DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion | undefined>;
+        /**
+         * Indicates if a software stack is used to communicate with the DNS server
+         */
+        builtInDnsClientEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+         */
+        chromeRemoteDesktopAppBlocked?: pulumi.Input<boolean | undefined>;
+        /**
+         * Enrollment domain of the customer that is currently managing the device
+         */
+        deviceEnrollmentDomain?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the main disk is encrypted
+         */
+        diskEncrypted?: pulumi.Input<boolean | undefined>;
+        /**
+         * Represents the attestation strength used by the Chrome Verified Access API
+         */
+        keyTrustLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the device is enrolled in ChromeOS device management
+         */
+        managedDevice?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether a firewall is enabled at the OS-level on the device
+         */
+        osFirewall?: pulumi.Input<boolean | undefined>;
+        /**
+         * Current version of the operating system (maximum of four components in the versioning scheme)
+         */
+        osVersion?: pulumi.Input<inputs.policy.DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion | undefined>;
+        /**
+         * Indicates whether the Password Protection Warning feature is enabled
+         */
+        passwordProtectionWarningTrigger?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+         */
+        realtimeUrlCheckMode?: pulumi.Input<boolean | undefined>;
+        /**
+         * Represents the current value of the Safe Browsing protection level
+         */
+        safeBrowsingProtectionLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the device is password-protected
+         */
+        screenLockSecured?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+         */
+        siteIsolationEnabled?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface DeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion {
+        /**
+         * Minimum
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion {
+        /**
+         * Minimum
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceIosGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: pulumi.Input<string | undefined>;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceIosOsVersion {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: pulumi.Input<inputs.policy.DeviceAssuranceIosOsVersionDynamicVersionRequirement | undefined>;
+        /**
+         * The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceIosOsVersionDynamicVersionRequirement {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor?: pulumi.Input<number | undefined>;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceIosScreenLockType {
+        /**
+         * Include
+         */
+        includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface DeviceAssuranceIosThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: pulumi.Input<inputs.policy.DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP | undefined>;
+    }
+
+    export interface DeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface DeviceAssuranceMacosDiskEncryptionType {
+        /**
+         * Include
+         */
+        includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface DeviceAssuranceMacosGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: pulumi.Input<string | undefined>;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceMacosOsVersion {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: pulumi.Input<inputs.policy.DeviceAssuranceMacosOsVersionDynamicVersionRequirement | undefined>;
+        /**
+         * The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceMacosOsVersionDynamicVersionRequirement {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor?: pulumi.Input<number | undefined>;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceMacosScreenLockType {
+        /**
+         * Include
+         */
+        includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface DeviceAssuranceMacosThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: pulumi.Input<inputs.policy.DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP | undefined>;
+        /**
+         * Google Chrome Device Trust Connector provider
+         */
+        dtc?: pulumi.Input<inputs.policy.DeviceAssuranceMacosThirdPartySignalProvidersDtc | undefined>;
+    }
+
+    export interface DeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface DeviceAssuranceMacosThirdPartySignalProvidersDtc {
+        /**
+         * Current version of the Chrome Browser
+         */
+        browserVersion?: pulumi.Input<inputs.policy.DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion | undefined>;
+        /**
+         * Indicates if a software stack is used to communicate with the DNS server
+         */
+        builtInDnsClientEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+         */
+        chromeRemoteDesktopAppBlocked?: pulumi.Input<boolean | undefined>;
+        /**
+         * Enrollment domain of the customer that is currently managing the device
+         */
+        deviceEnrollmentDomain?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the main disk is encrypted
+         */
+        diskEncrypted?: pulumi.Input<boolean | undefined>;
+        /**
+         * Represents the attestation strength used by the Chrome Verified Access API
+         */
+        keyTrustLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether a firewall is enabled at the OS-level on the device
+         */
+        osFirewall?: pulumi.Input<boolean | undefined>;
+        /**
+         * Current version of the operating system (maximum of three components in the versioning scheme)
+         */
+        osVersion?: pulumi.Input<inputs.policy.DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion | undefined>;
+        /**
+         * Indicates whether the Password Protection Warning feature is enabled
+         */
+        passwordProtectionWarningTrigger?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+         */
+        realtimeUrlCheckMode?: pulumi.Input<boolean | undefined>;
+        /**
+         * Represents the current value of the Safe Browsing protection level
+         */
+        safeBrowsingProtectionLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the device is password-protected
+         */
+        screenLockSecured?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+         */
+        siteIsolationEnabled?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface DeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion {
+        /**
+         * Minimum
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion {
+        /**
+         * Minimum
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceWindowsDiskEncryptionType {
+        /**
+         * Include
+         */
+        includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface DeviceAssuranceWindowsGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: pulumi.Input<string | undefined>;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceWindowsOsVersion {
+        /**
+         * Minimum
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceWindowsOsVersionConstraint {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: pulumi.Input<inputs.policy.DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement | undefined>;
+        /**
+         * Indicates the major OS version
+         */
+        majorVersionConstraint?: pulumi.Input<string | undefined>;
+        /**
+         * The device version must be equal to or newer than the specified version
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceWindowsOsVersionConstraintDynamicVersionRequirement {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor?: pulumi.Input<number | undefined>;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceWindowsScreenLockType {
+        /**
+         * Include
+         */
+        includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface DeviceAssuranceWindowsThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: pulumi.Input<inputs.policy.DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP | undefined>;
+        /**
+         * Google Chrome Device Trust Connector provider
+         */
+        dtc?: pulumi.Input<inputs.policy.DeviceAssuranceWindowsThirdPartySignalProvidersDtc | undefined>;
+    }
+
+    export interface DeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface DeviceAssuranceWindowsThirdPartySignalProvidersDtc {
+        /**
+         * Indicates whether antivirus software is enabled
+         */
+        antivirusEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Current version of the Chrome Browser
+         */
+        browserVersion?: pulumi.Input<inputs.policy.DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion | undefined>;
+        /**
+         * Indicates if a software stack is used to communicate with the DNS server
+         */
+        builtInDnsClientEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+         */
+        chromeRemoteDesktopAppBlocked?: pulumi.Input<boolean | undefined>;
+        /**
+         * Agent ID of an installed CrowdStrike agent
+         */
+        crowdStrikeAgentId?: pulumi.Input<string | undefined>;
+        /**
+         * Customer ID of an installed CrowdStrike agent
+         */
+        crowdStrikeCustomerId?: pulumi.Input<string | undefined>;
+        /**
+         * Enrollment domain of the customer that is currently managing the device
+         */
+        deviceEnrollmentDomain?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the main disk is encrypted
+         */
+        diskEncrypted?: pulumi.Input<boolean | undefined>;
+        /**
+         * Represents the attestation strength used by the Chrome Verified Access API
+         */
+        keyTrustLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether a firewall is enabled at the OS-level on the device
+         */
+        osFirewall?: pulumi.Input<boolean | undefined>;
+        /**
+         * Current version of the operating system (maximum of four components in the versioning scheme)
+         */
+        osVersion?: pulumi.Input<inputs.policy.DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion | undefined>;
+        /**
+         * Indicates whether the Password Protection Warning feature is enabled
+         */
+        passwordProtectionWarningTrigger?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+         */
+        realtimeUrlCheckMode?: pulumi.Input<boolean | undefined>;
+        /**
+         * Represents the current value of the Safe Browsing protection level
+         */
+        safeBrowsingProtectionLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the device is password-protected
+         */
+        screenLockSecured?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the device's startup software has its Secure Boot feature enabled
+         */
+        secureBootEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+         */
+        siteIsolationEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether Chrome is blocking third-party software injection
+         */
+        thirdPartyBlockingEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Windows domain that the current machine has joined
+         */
+        windowsMachineDomain?: pulumi.Input<string | undefined>;
+        /**
+         * Windows domain for the current OS user
+         */
+        windowsUserDomain?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion {
+        /**
+         * Minimum
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion {
+        /**
+         * Minimum
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceAndroidDiskEncryptionType {
+        /**
+         * Include
+         */
+        includes?: string[];
+    }
+
+    export interface GetDeviceAssuranceAndroidDiskEncryptionTypeArgs {
+        /**
+         * Include
+         */
+        includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GetDeviceAssuranceAndroidGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: string;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: string;
+    }
+
+    export interface GetDeviceAssuranceAndroidGracePeriodArgs {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: pulumi.Input<string | undefined>;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceAndroidOsVersion {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: inputs.policy.GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement;
+        /**
+         * The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+         */
+        minimum?: string;
+    }
+
+    export interface GetDeviceAssuranceAndroidOsVersionArgs {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: pulumi.Input<inputs.policy.GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs | undefined>;
+        /**
+         * The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirement {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor?: number;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch?: boolean;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type?: string;
+    }
+
+    export interface GetDeviceAssuranceAndroidOsVersionDynamicVersionRequirementArgs {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor?: pulumi.Input<number | undefined>;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceAndroidScreenLockType {
+        /**
+         * Include
+         */
+        includes?: string[];
+    }
+
+    export interface GetDeviceAssuranceAndroidScreenLockTypeArgs {
+        /**
+         * Include
+         */
+        includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GetDeviceAssuranceAndroidThirdPartySignalProviders {
+        /**
+         * Android Device Trust integration provider
+         */
+        androidDeviceTrust?: inputs.policy.GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust;
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: inputs.policy.GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP;
+    }
+
+    export interface GetDeviceAssuranceAndroidThirdPartySignalProvidersArgs {
+        /**
+         * Android Device Trust integration provider
+         */
+        androidDeviceTrust?: pulumi.Input<inputs.policy.GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs | undefined>;
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: pulumi.Input<inputs.policy.GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs | undefined>;
+    }
+
+    export interface GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrust {
+        /**
+         * Indicates how well a device can enforce app integrity
+         */
+        deviceIntegrityLevel?: string;
+        /**
+         * Indicates whether a device has a network proxy disabled
+         */
+        networkProxyDisabled?: boolean;
+        /**
+         * Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+         */
+        playProtectVerdict?: string;
+        /**
+         * Indicates whether the device needs to be on the latest major version available to the device  **Note:** This option requires an `osVersion.
+         */
+        requireMajorVersionUpdate?: boolean;
+        /**
+         * Indicates whether a device has a screen lock set, and the type or complexity of the screen lock  **Note:** This option requires a `screenLockType.
+         */
+        screenLockComplexity?: string;
+        /**
+         * Indicates whether Android Debug Bridge (adb) over USB is disabled
+         */
+        usbDebuggingDisabled?: boolean;
+        /**
+         * Indicates whether a device is on a password-protected Wi-Fi network
+         */
+        wifiSecured?: boolean;
+    }
+
+    export interface GetDeviceAssuranceAndroidThirdPartySignalProvidersAndroidDeviceTrustArgs {
+        /**
+         * Indicates how well a device can enforce app integrity
+         */
+        deviceIntegrityLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether a device has a network proxy disabled
+         */
+        networkProxyDisabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates if Google Play Protect is enabled on the device and whether it has found known malware
+         */
+        playProtectVerdict?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the device needs to be on the latest major version available to the device  **Note:** This option requires an `osVersion.
+         */
+        requireMajorVersionUpdate?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether a device has a screen lock set, and the type or complexity of the screen lock  **Note:** This option requires a `screenLockType.
+         */
+        screenLockComplexity?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether Android Debug Bridge (adb) over USB is disabled
+         */
+        usbDebuggingDisabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether a device is on a password-protected Wi-Fi network
+         */
+        wifiSecured?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant?: boolean;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed?: boolean;
+    }
+
+    export interface GetDeviceAssuranceAndroidThirdPartySignalProvidersDevicePostureIdPArgs {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface GetDeviceAssuranceChromeosGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: string;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: string;
+    }
+
+    export interface GetDeviceAssuranceChromeosGracePeriodArgs {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: pulumi.Input<string | undefined>;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceChromeosThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: inputs.policy.GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP;
+        /**
+         * Google Chrome Device Trust Connector provider
+         */
+        dtc?: inputs.policy.GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc;
+    }
+
+    export interface GetDeviceAssuranceChromeosThirdPartySignalProvidersArgs {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: pulumi.Input<inputs.policy.GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs | undefined>;
+        /**
+         * Google Chrome Device Trust Connector provider
+         */
+        dtc?: pulumi.Input<inputs.policy.GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs | undefined>;
+    }
+
+    export interface GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant?: boolean;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed?: boolean;
+    }
+
+    export interface GetDeviceAssuranceChromeosThirdPartySignalProvidersDevicePostureIdPArgs {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface GetDeviceAssuranceChromeosThirdPartySignalProvidersDtc {
+        /**
+         * Indicates whether the AllowScreenLock enterprise policy is enabled
+         */
+        allowScreenLock?: boolean;
+        /**
+         * Current version of the Chrome Browser
+         */
+        browserVersion?: inputs.policy.GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion;
+        /**
+         * Indicates if a software stack is used to communicate with the DNS server
+         */
+        builtInDnsClientEnabled?: boolean;
+        /**
+         * Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+         */
+        chromeRemoteDesktopAppBlocked?: boolean;
+        /**
+         * Enrollment domain of the customer that is currently managing the device
+         */
+        deviceEnrollmentDomain?: string;
+        /**
+         * Indicates whether the main disk is encrypted
+         */
+        diskEncrypted?: boolean;
+        /**
+         * Represents the attestation strength used by the Chrome Verified Access API
+         */
+        keyTrustLevel?: string;
+        /**
+         * Indicates whether the device is enrolled in ChromeOS device management
+         */
+        managedDevice?: boolean;
+        /**
+         * Indicates whether a firewall is enabled at the OS-level on the device
+         */
+        osFirewall?: boolean;
+        /**
+         * Current version of the operating system (maximum of four components in the versioning scheme)
+         */
+        osVersion?: inputs.policy.GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion;
+        /**
+         * Indicates whether the Password Protection Warning feature is enabled
+         */
+        passwordProtectionWarningTrigger?: string;
+        /**
+         * Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+         */
+        realtimeUrlCheckMode?: boolean;
+        /**
+         * Represents the current value of the Safe Browsing protection level
+         */
+        safeBrowsingProtectionLevel?: string;
+        /**
+         * Indicates whether the device is password-protected
+         */
+        screenLockSecured?: boolean;
+        /**
+         * Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+         */
+        siteIsolationEnabled?: boolean;
+    }
+
+    export interface GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcArgs {
+        /**
+         * Indicates whether the AllowScreenLock enterprise policy is enabled
+         */
+        allowScreenLock?: pulumi.Input<boolean | undefined>;
+        /**
+         * Current version of the Chrome Browser
+         */
+        browserVersion?: pulumi.Input<inputs.policy.GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs | undefined>;
+        /**
+         * Indicates if a software stack is used to communicate with the DNS server
+         */
+        builtInDnsClientEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+         */
+        chromeRemoteDesktopAppBlocked?: pulumi.Input<boolean | undefined>;
+        /**
+         * Enrollment domain of the customer that is currently managing the device
+         */
+        deviceEnrollmentDomain?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the main disk is encrypted
+         */
+        diskEncrypted?: pulumi.Input<boolean | undefined>;
+        /**
+         * Represents the attestation strength used by the Chrome Verified Access API
+         */
+        keyTrustLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the device is enrolled in ChromeOS device management
+         */
+        managedDevice?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether a firewall is enabled at the OS-level on the device
+         */
+        osFirewall?: pulumi.Input<boolean | undefined>;
+        /**
+         * Current version of the operating system (maximum of four components in the versioning scheme)
+         */
+        osVersion?: pulumi.Input<inputs.policy.GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs | undefined>;
+        /**
+         * Indicates whether the Password Protection Warning feature is enabled
+         */
+        passwordProtectionWarningTrigger?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+         */
+        realtimeUrlCheckMode?: pulumi.Input<boolean | undefined>;
+        /**
+         * Represents the current value of the Safe Browsing protection level
+         */
+        safeBrowsingProtectionLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the device is password-protected
+         */
+        screenLockSecured?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+         */
+        siteIsolationEnabled?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersion {
+        /**
+         * Minimum
+         */
+        minimum?: string;
+    }
+
+    export interface GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcBrowserVersionArgs {
+        /**
+         * Minimum
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersion {
+        /**
+         * Minimum
+         */
+        minimum?: string;
+    }
+
+    export interface GetDeviceAssuranceChromeosThirdPartySignalProvidersDtcOsVersionArgs {
+        /**
+         * Minimum
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceIosGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: string;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: string;
+    }
+
+    export interface GetDeviceAssuranceIosGracePeriodArgs {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: pulumi.Input<string | undefined>;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceIosOsVersion {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: inputs.policy.GetDeviceAssuranceIosOsVersionDynamicVersionRequirement;
+        /**
+         * The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+         */
+        minimum?: string;
+    }
+
+    export interface GetDeviceAssuranceIosOsVersionArgs {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: pulumi.Input<inputs.policy.GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs | undefined>;
+        /**
+         * The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceIosOsVersionDynamicVersionRequirement {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor?: number;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch?: boolean;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type?: string;
+    }
+
+    export interface GetDeviceAssuranceIosOsVersionDynamicVersionRequirementArgs {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor?: pulumi.Input<number | undefined>;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceIosScreenLockType {
+        /**
+         * Include
+         */
+        includes?: string[];
+    }
+
+    export interface GetDeviceAssuranceIosScreenLockTypeArgs {
+        /**
+         * Include
+         */
+        includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GetDeviceAssuranceIosThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: inputs.policy.GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP;
+    }
+
+    export interface GetDeviceAssuranceIosThirdPartySignalProvidersArgs {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: pulumi.Input<inputs.policy.GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs | undefined>;
+    }
+
+    export interface GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant?: boolean;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed?: boolean;
+    }
+
+    export interface GetDeviceAssuranceIosThirdPartySignalProvidersDevicePostureIdPArgs {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface GetDeviceAssuranceMacosDiskEncryptionType {
+        /**
+         * Include
+         */
+        includes?: string[];
+    }
+
+    export interface GetDeviceAssuranceMacosDiskEncryptionTypeArgs {
+        /**
+         * Include
+         */
+        includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GetDeviceAssuranceMacosGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: string;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: string;
+    }
+
+    export interface GetDeviceAssuranceMacosGracePeriodArgs {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: pulumi.Input<string | undefined>;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceMacosOsVersion {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: inputs.policy.GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement;
+        /**
+         * The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+         */
+        minimum?: string;
+    }
+
+    export interface GetDeviceAssuranceMacosOsVersionArgs {
+        /**
+         * Contains the necessary properties for a dynamic OS version requirement
+         */
+        dynamicVersionRequirement?: pulumi.Input<inputs.policy.GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs | undefined>;
+        /**
+         * The device version must be equal to or newer than the specified version string (maximum of three components for iOS and macOS, and maximum of four components for Android)
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceMacosOsVersionDynamicVersionRequirement {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor?: number;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch?: boolean;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type?: string;
+    }
+
+    export interface GetDeviceAssuranceMacosOsVersionDynamicVersionRequirementArgs {
+        /**
+         * Indicates the distance from the latest major version
+         */
+        distanceFromLatestMajor?: pulumi.Input<number | undefined>;
+        /**
+         * Indicates whether the device needs to be on the latest security patch
+         */
+        latestSecurityPatch?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates the type of the dynamic OS version requirement
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceMacosScreenLockType {
+        /**
+         * Include
+         */
+        includes?: string[];
+    }
+
+    export interface GetDeviceAssuranceMacosScreenLockTypeArgs {
+        /**
+         * Include
+         */
+        includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GetDeviceAssuranceMacosThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: inputs.policy.GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP;
+        /**
+         * Google Chrome Device Trust Connector provider
+         */
+        dtc?: inputs.policy.GetDeviceAssuranceMacosThirdPartySignalProvidersDtc;
+    }
+
+    export interface GetDeviceAssuranceMacosThirdPartySignalProvidersArgs {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: pulumi.Input<inputs.policy.GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs | undefined>;
+        /**
+         * Google Chrome Device Trust Connector provider
+         */
+        dtc?: pulumi.Input<inputs.policy.GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs | undefined>;
+    }
+
+    export interface GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant?: boolean;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed?: boolean;
+    }
+
+    export interface GetDeviceAssuranceMacosThirdPartySignalProvidersDevicePostureIdPArgs {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface GetDeviceAssuranceMacosThirdPartySignalProvidersDtc {
+        /**
+         * Current version of the Chrome Browser
+         */
+        browserVersion?: inputs.policy.GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion;
+        /**
+         * Indicates if a software stack is used to communicate with the DNS server
+         */
+        builtInDnsClientEnabled?: boolean;
+        /**
+         * Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+         */
+        chromeRemoteDesktopAppBlocked?: boolean;
+        /**
+         * Enrollment domain of the customer that is currently managing the device
+         */
+        deviceEnrollmentDomain?: string;
+        /**
+         * Indicates whether the main disk is encrypted
+         */
+        diskEncrypted?: boolean;
+        /**
+         * Represents the attestation strength used by the Chrome Verified Access API
+         */
+        keyTrustLevel?: string;
+        /**
+         * Indicates whether a firewall is enabled at the OS-level on the device
+         */
+        osFirewall?: boolean;
+        /**
+         * Current version of the operating system (maximum of three components in the versioning scheme)
+         */
+        osVersion?: inputs.policy.GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion;
+        /**
+         * Indicates whether the Password Protection Warning feature is enabled
+         */
+        passwordProtectionWarningTrigger?: string;
+        /**
+         * Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+         */
+        realtimeUrlCheckMode?: boolean;
+        /**
+         * Represents the current value of the Safe Browsing protection level
+         */
+        safeBrowsingProtectionLevel?: string;
+        /**
+         * Indicates whether the device is password-protected
+         */
+        screenLockSecured?: boolean;
+        /**
+         * Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+         */
+        siteIsolationEnabled?: boolean;
+    }
+
+    export interface GetDeviceAssuranceMacosThirdPartySignalProvidersDtcArgs {
+        /**
+         * Current version of the Chrome Browser
+         */
+        browserVersion?: pulumi.Input<inputs.policy.GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs | undefined>;
+        /**
+         * Indicates if a software stack is used to communicate with the DNS server
+         */
+        builtInDnsClientEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+         */
+        chromeRemoteDesktopAppBlocked?: pulumi.Input<boolean | undefined>;
+        /**
+         * Enrollment domain of the customer that is currently managing the device
+         */
+        deviceEnrollmentDomain?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the main disk is encrypted
+         */
+        diskEncrypted?: pulumi.Input<boolean | undefined>;
+        /**
+         * Represents the attestation strength used by the Chrome Verified Access API
+         */
+        keyTrustLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether a firewall is enabled at the OS-level on the device
+         */
+        osFirewall?: pulumi.Input<boolean | undefined>;
+        /**
+         * Current version of the operating system (maximum of three components in the versioning scheme)
+         */
+        osVersion?: pulumi.Input<inputs.policy.GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs | undefined>;
+        /**
+         * Indicates whether the Password Protection Warning feature is enabled
+         */
+        passwordProtectionWarningTrigger?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+         */
+        realtimeUrlCheckMode?: pulumi.Input<boolean | undefined>;
+        /**
+         * Represents the current value of the Safe Browsing protection level
+         */
+        safeBrowsingProtectionLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the device is password-protected
+         */
+        screenLockSecured?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+         */
+        siteIsolationEnabled?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersion {
+        /**
+         * Minimum
+         */
+        minimum?: string;
+    }
+
+    export interface GetDeviceAssuranceMacosThirdPartySignalProvidersDtcBrowserVersionArgs {
+        /**
+         * Minimum
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersion {
+        /**
+         * Minimum
+         */
+        minimum?: string;
+    }
+
+    export interface GetDeviceAssuranceMacosThirdPartySignalProvidersDtcOsVersionArgs {
+        /**
+         * Minimum
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceWindowsDiskEncryptionType {
+        /**
+         * Include
+         */
+        includes?: string[];
+    }
+
+    export interface GetDeviceAssuranceWindowsDiskEncryptionTypeArgs {
+        /**
+         * Include
+         */
+        includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GetDeviceAssuranceWindowsGracePeriod {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: string;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: string;
+    }
+
+    export interface GetDeviceAssuranceWindowsGracePeriodArgs {
+        /**
+         * When the grace period ends: an ISO 8601 duration such as `P30D` when `type` is `BY_DURATION`, or an ISO 8601 date-time when `type` is `BY_DATE_TIME`.
+         */
+        expiry?: pulumi.Input<string | undefined>;
+        /**
+         * Represents the type of Grace Period configured for the device assurance policy. Valid values: `BY_DURATION`, `BY_DATE_TIME`.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceWindowsOsVersion {
+        /**
+         * Minimum
+         */
+        minimum?: string;
+    }
+
+    export interface GetDeviceAssuranceWindowsOsVersionArgs {
+        /**
+         * Minimum
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceWindowsScreenLockType {
+        /**
+         * Include
+         */
+        includes?: string[];
+    }
+
+    export interface GetDeviceAssuranceWindowsScreenLockTypeArgs {
+        /**
+         * Include
+         */
+        includes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GetDeviceAssuranceWindowsThirdPartySignalProviders {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: inputs.policy.GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP;
+        /**
+         * Google Chrome Device Trust Connector provider
+         */
+        dtc?: inputs.policy.GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc;
+    }
+
+    export interface GetDeviceAssuranceWindowsThirdPartySignalProvidersArgs {
+        /**
+         * Device Posture IdP provider
+         */
+        devicePostureIdP?: pulumi.Input<inputs.policy.GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs | undefined>;
+        /**
+         * Google Chrome Device Trust Connector provider
+         */
+        dtc?: pulumi.Input<inputs.policy.GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs | undefined>;
+    }
+
+    export interface GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdP {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant?: boolean;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed?: boolean;
+    }
+
+    export interface GetDeviceAssuranceWindowsThirdPartySignalProvidersDevicePostureIdPArgs {
+        /**
+         * Indicates whether the device is compliant according to the custom IDP
+         */
+        compliant?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the device is managed according to the custom IDP
+         */
+        managed?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface GetDeviceAssuranceWindowsThirdPartySignalProvidersDtc {
+        /**
+         * Indicates whether antivirus software is enabled
+         */
+        antivirusEnabled?: boolean;
+        /**
+         * Current version of the Chrome Browser
+         */
+        browserVersion?: inputs.policy.GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion;
+        /**
+         * Indicates if a software stack is used to communicate with the DNS server
+         */
+        builtInDnsClientEnabled?: boolean;
+        /**
+         * Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+         */
+        chromeRemoteDesktopAppBlocked?: boolean;
+        /**
+         * Agent ID of an installed CrowdStrike agent
+         */
+        crowdStrikeAgentId?: string;
+        /**
+         * Customer ID of an installed CrowdStrike agent
+         */
+        crowdStrikeCustomerId?: string;
+        /**
+         * Enrollment domain of the customer that is currently managing the device
+         */
+        deviceEnrollmentDomain?: string;
+        /**
+         * Indicates whether the main disk is encrypted
+         */
+        diskEncrypted?: boolean;
+        /**
+         * Represents the attestation strength used by the Chrome Verified Access API
+         */
+        keyTrustLevel?: string;
+        /**
+         * Indicates whether a firewall is enabled at the OS-level on the device
+         */
+        osFirewall?: boolean;
+        /**
+         * Current version of the operating system (maximum of four components in the versioning scheme)
+         */
+        osVersion?: inputs.policy.GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion;
+        /**
+         * Indicates whether the Password Protection Warning feature is enabled
+         */
+        passwordProtectionWarningTrigger?: string;
+        /**
+         * Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+         */
+        realtimeUrlCheckMode?: boolean;
+        /**
+         * Represents the current value of the Safe Browsing protection level
+         */
+        safeBrowsingProtectionLevel?: string;
+        /**
+         * Indicates whether the device is password-protected
+         */
+        screenLockSecured?: boolean;
+        /**
+         * Indicates whether the device's startup software has its Secure Boot feature enabled
+         */
+        secureBootEnabled?: boolean;
+        /**
+         * Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+         */
+        siteIsolationEnabled?: boolean;
+        /**
+         * Indicates whether Chrome is blocking third-party software injection
+         */
+        thirdPartyBlockingEnabled?: boolean;
+        /**
+         * Windows domain that the current machine has joined
+         */
+        windowsMachineDomain?: string;
+        /**
+         * Windows domain for the current OS user
+         */
+        windowsUserDomain?: string;
+    }
+
+    export interface GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcArgs {
+        /**
+         * Indicates whether antivirus software is enabled
+         */
+        antivirusEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Current version of the Chrome Browser
+         */
+        browserVersion?: pulumi.Input<inputs.policy.GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs | undefined>;
+        /**
+         * Indicates if a software stack is used to communicate with the DNS server
+         */
+        builtInDnsClientEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether access to the Chrome Remote Desktop application is blocked through a policy
+         */
+        chromeRemoteDesktopAppBlocked?: pulumi.Input<boolean | undefined>;
+        /**
+         * Agent ID of an installed CrowdStrike agent
+         */
+        crowdStrikeAgentId?: pulumi.Input<string | undefined>;
+        /**
+         * Customer ID of an installed CrowdStrike agent
+         */
+        crowdStrikeCustomerId?: pulumi.Input<string | undefined>;
+        /**
+         * Enrollment domain of the customer that is currently managing the device
+         */
+        deviceEnrollmentDomain?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the main disk is encrypted
+         */
+        diskEncrypted?: pulumi.Input<boolean | undefined>;
+        /**
+         * Represents the attestation strength used by the Chrome Verified Access API
+         */
+        keyTrustLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether a firewall is enabled at the OS-level on the device
+         */
+        osFirewall?: pulumi.Input<boolean | undefined>;
+        /**
+         * Current version of the operating system (maximum of four components in the versioning scheme)
+         */
+        osVersion?: pulumi.Input<inputs.policy.GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs | undefined>;
+        /**
+         * Indicates whether the Password Protection Warning feature is enabled
+         */
+        passwordProtectionWarningTrigger?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether enterprise-grade (custom) unsafe URL scanning is enabled
+         */
+        realtimeUrlCheckMode?: pulumi.Input<boolean | undefined>;
+        /**
+         * Represents the current value of the Safe Browsing protection level
+         */
+        safeBrowsingProtectionLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the device is password-protected
+         */
+        screenLockSecured?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the device's startup software has its Secure Boot feature enabled
+         */
+        secureBootEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether the Site Isolation (also known as **Site Per Process**) setting is enabled
+         */
+        siteIsolationEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether Chrome is blocking third-party software injection
+         */
+        thirdPartyBlockingEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Windows domain that the current machine has joined
+         */
+        windowsMachineDomain?: pulumi.Input<string | undefined>;
+        /**
+         * Windows domain for the current OS user
+         */
+        windowsUserDomain?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersion {
+        /**
+         * Minimum
+         */
+        minimum?: string;
+    }
+
+    export interface GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcBrowserVersionArgs {
+        /**
+         * Minimum
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersion {
+        /**
+         * Minimum
+         */
+        minimum?: string;
+    }
+
+    export interface GetDeviceAssuranceWindowsThirdPartySignalProvidersDtcOsVersionArgs {
+        /**
+         * Minimum
+         */
+        minimum?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetDeviceAssurancesItem {
+        /**
+         * ID of the user who created the policy.
+         */
+        createdBy?: string;
+        /**
+         * When the policy was created.
+         */
+        createdDate?: string;
+        /**
+         * List of disk encryption type, can be `FULL`, `USER`
+         */
+        diskEncryptionType?: inputs.policy.GetDeviceAssurancesItemDiskEncryptionType;
+        /**
+         * Whether users denied access because of device noncompliance see remediation instructions: `SHOW` or `HIDE`.
+         */
+        displayRemediationMode?: string;
+        /**
+         * Represents the Grace Period configuration for the device assurance policy
+         */
+        gracePeriod?: inputs.policy.GetDeviceAssurancesItemGracePeriod;
+        /**
+         * Unique identifier of the policy.
+         */
+        id?: string;
+        /**
+         * Whether the policy allows jailbroken or rooted devices. Only set for Android and iOS policies.
+         */
+        jailbreak?: boolean;
+        /**
+         * When the policy was last updated.
+         */
+        lastUpdate?: string;
+        /**
+         * ID of the user who last updated the policy.
+         */
+        lastUpdatedBy?: string;
+        /**
+         * Display name of the policy.
+         */
+        name?: string;
+        /**
+         * Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+         */
+        osVersion?: inputs.policy.GetDeviceAssurancesItemOsVersion;
+        /**
+         * Operating system version requirements per major version. Only set for Windows policies.
+         */
+        osVersionConstraints?: inputs.policy.GetDeviceAssurancesItemOsVersionConstraint[];
+        /**
+         * Platform of the policy: `ANDROID`, `CHROMEOS`, `IOS`, `MACOS` or `WINDOWS`.
+         */
+        platform?: string;
+        /**
+         * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+         */
+        screenLockType?: inputs.policy.GetDeviceAssurancesItemScreenLockType;
+        /**
+         * Whether the policy requires secure hardware. Only set for Android, macOS and Windows policies.
+         */
+        secureHardwarePresent?: boolean;
+        /**
+         * Settings for third-party signal providers (based on the `ANDROID` platform)
+         */
+        thirdPartySignalProviders?: inputs.policy.GetDeviceAssurancesItemThirdPartySignalProviders;
+    }
+
+    export interface GetDeviceAssurancesItemArgs {
+        /**
+         * ID of the user who created the policy.
+         */
+        createdBy?: pulumi.Input<string | undefined>;
+        /**
+         * When the policy was created.
+         */
+        createdDate?: pulumi.Input<string | undefined>;
+        /**
+         * List of disk encryption type, can be `FULL`, `USER`
+         */
+        diskEncryptionType?: pulumi.Input<inputs.policy.GetDeviceAssurancesItemDiskEncryptionTypeArgs | undefined>;
+        /**
+         * Whether users denied access because of device noncompliance see remediation instructions: `SHOW` or `HIDE`.
+         */
+        displayRemediationMode?: pulumi.Input<string | undefined>;
+        /**
+         * Represents the Grace Period configuration for the device assurance policy
+         */
+        gracePeriod?: pulumi.Input<inputs.policy.GetDeviceAssurancesItemGracePeriodArgs | undefined>;
+        /**
+         * Unique identifier of the policy.
+         */
+        id?: pulumi.Input<string | undefined>;
+        /**
+         * Whether the policy allows jailbroken or rooted devices. Only set for Android and iOS policies.
+         */
+        jailbreak?: pulumi.Input<boolean | undefined>;
+        /**
+         * When the policy was last updated.
+         */
+        lastUpdate?: pulumi.Input<string | undefined>;
+        /**
+         * ID of the user who last updated the policy.
+         */
+        lastUpdatedBy?: pulumi.Input<string | undefined>;
+        /**
+         * Display name of the policy.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+         */
+        osVersion?: pulumi.Input<inputs.policy.GetDeviceAssurancesItemOsVersionArgs | undefined>;
+        /**
+         * Operating system version requirements per major version. Only set for Windows policies.
+         */
+        osVersionConstraints?: pulumi.Input<pulumi.Input<inputs.policy.GetDeviceAssurancesItemOsVersionConstraintArgs>[] | undefined>;
+        /**
+         * Platform of the policy: `ANDROID`, `CHROMEOS`, `IOS`, `MACOS` or `WINDOWS`.
+         */
+        platform?: pulumi.Input<string | undefined>;
+        /**
+         * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+         */
+        screenLockType?: pulumi.Input<inputs.policy.GetDeviceAssurancesItemScreenLockTypeArgs | undefined>;
+        /**
+         * Whether the policy requires secure hardware. Only set for Android, macOS and Windows policies.
+         */
+        secureHardwarePresent?: pulumi.Input<boolean | undefined>;
+        /**
+         * Settings for third-party signal providers (based on the `ANDROID` platform)
+         */
+        thirdPartySignalProviders?: pulumi.Input<inputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersArgs | undefined>;
+    }
+
+    export interface GetDeviceAssurancesItemDiskEncryptionType {
+        includes: string[];
+    }
+
+    export interface GetDeviceAssurancesItemDiskEncryptionTypeArgs {
+        includes: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface GetDeviceAssurancesItemGracePeriod {
+        /**
+         * Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+         */
+        type: string;
+    }
+
+    export interface GetDeviceAssurancesItemGracePeriodArgs {
+        /**
+         * Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+         */
+        type: pulumi.Input<string>;
+    }
+
+    export interface GetDeviceAssurancesItemOsVersion {
+        /**
+         * Dynamic OS version requirement, relative to the latest release. Not set for Windows policies.
+         */
+        dynamicVersionRequirement: inputs.policy.GetDeviceAssurancesItemOsVersionDynamicVersionRequirement;
+        /**
+         * Minimum operating system version.
+         */
+        minimum: string;
+    }
+
+    export interface GetDeviceAssurancesItemOsVersionArgs {
+        /**
+         * Dynamic OS version requirement, relative to the latest release. Not set for Windows policies.
+         */
+        dynamicVersionRequirement: pulumi.Input<inputs.policy.GetDeviceAssurancesItemOsVersionDynamicVersionRequirementArgs>;
+        /**
+         * Minimum operating system version.
+         */
+        minimum: pulumi.Input<string>;
+    }
+
+    export interface GetDeviceAssurancesItemOsVersionConstraint {
+        /**
+         * Dynamic OS version requirement for this major version.
+         */
+        dynamicVersionRequirement: inputs.policy.GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirement;
+        /**
+         * The Windows major version the constraint applies to, for example `WINDOWS_11`.
+         */
+        majorVersionConstraint: string;
+        /**
+         * Minimum operating system version for this major version.
+         */
+        minimum: string;
+    }
+
+    export interface GetDeviceAssurancesItemOsVersionConstraintArgs {
+        /**
+         * Dynamic OS version requirement for this major version.
+         */
+        dynamicVersionRequirement: pulumi.Input<inputs.policy.GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementArgs>;
+        /**
+         * The Windows major version the constraint applies to, for example `WINDOWS_11`.
+         */
+        majorVersionConstraint: pulumi.Input<string>;
+        /**
+         * Minimum operating system version for this major version.
+         */
+        minimum: pulumi.Input<string>;
+    }
+
+    export interface GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirement {
+        /**
+         * Number of major versions behind the latest release that is still allowed.
+         */
+        distanceFromLatestMajor: number;
+        /**
+         * Whether the latest security patch is required.
+         */
+        latestSecurityPatch: boolean;
+        /**
+         * Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+         */
+        type: string;
+    }
+
+    export interface GetDeviceAssurancesItemOsVersionConstraintDynamicVersionRequirementArgs {
+        /**
+         * Number of major versions behind the latest release that is still allowed.
+         */
+        distanceFromLatestMajor: pulumi.Input<number>;
+        /**
+         * Whether the latest security patch is required.
+         */
+        latestSecurityPatch: pulumi.Input<boolean>;
+        /**
+         * Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+         */
+        type: pulumi.Input<string>;
+    }
+
+    export interface GetDeviceAssurancesItemOsVersionDynamicVersionRequirement {
+        /**
+         * Number of major versions behind the latest release that is still allowed.
+         */
+        distanceFromLatestMajor: number;
+        /**
+         * Whether the latest security patch is required.
+         */
+        latestSecurityPatch: boolean;
+        /**
+         * Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+         */
+        type: string;
+    }
+
+    export interface GetDeviceAssurancesItemOsVersionDynamicVersionRequirementArgs {
+        /**
+         * Number of major versions behind the latest release that is still allowed.
+         */
+        distanceFromLatestMajor: pulumi.Input<number>;
+        /**
+         * Whether the latest security patch is required.
+         */
+        latestSecurityPatch: pulumi.Input<boolean>;
+        /**
+         * Type of the dynamic OS version requirement, for example `EXACT` or `MINIMUM`.
+         */
+        type: pulumi.Input<string>;
+    }
+
+    export interface GetDeviceAssurancesItemScreenLockType {
+        includes: string[];
+    }
+
+    export interface GetDeviceAssurancesItemScreenLockTypeArgs {
+        includes: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProviders {
+        androidDeviceTrust: inputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust;
+        devicePostureIdP: inputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdP;
+        dtc: inputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersDtc;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersArgs {
+        androidDeviceTrust: pulumi.Input<inputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustArgs>;
+        devicePostureIdP: pulumi.Input<inputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPArgs>;
+        dtc: pulumi.Input<inputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersDtcArgs>;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrust {
+        deviceIntegrityLevel: string;
+        networkProxyDisabled: boolean;
+        playProtectVerdict: string;
+        requireMajorVersionUpdate: boolean;
+        screenLockComplexity: string;
+        usbDebuggingDisabled: boolean;
+        wifiSecured: boolean;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersAndroidDeviceTrustArgs {
+        deviceIntegrityLevel: pulumi.Input<string>;
+        networkProxyDisabled: pulumi.Input<boolean>;
+        playProtectVerdict: pulumi.Input<string>;
+        requireMajorVersionUpdate: pulumi.Input<boolean>;
+        screenLockComplexity: pulumi.Input<string>;
+        usbDebuggingDisabled: pulumi.Input<boolean>;
+        wifiSecured: pulumi.Input<boolean>;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdP {
+        compliant: boolean;
+        managed: boolean;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersDevicePostureIdPArgs {
+        compliant: pulumi.Input<boolean>;
+        managed: pulumi.Input<boolean>;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersDtc {
+        allowScreenLock: boolean;
+        browserVersion: inputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersion;
+        builtInDnsClientEnabled: boolean;
+        chromeRemoteDesktopAppBlocked: boolean;
+        deviceEnrollmentDomain: string;
+        diskEncrypted: boolean;
+        keyTrustLevel: string;
+        managedDevice: boolean;
+        osFirewall: boolean;
+        /**
+         * Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+         */
+        osVersion: inputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersion;
+        passwordProtectionWarningTrigger: string;
+        realtimeUrlCheckMode: boolean;
+        safeBrowsingProtectionLevel: string;
+        screenLockSecured: boolean;
+        siteIsolationEnabled: boolean;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersDtcArgs {
+        allowScreenLock: pulumi.Input<boolean>;
+        browserVersion: pulumi.Input<inputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionArgs>;
+        builtInDnsClientEnabled: pulumi.Input<boolean>;
+        chromeRemoteDesktopAppBlocked: pulumi.Input<boolean>;
+        deviceEnrollmentDomain: pulumi.Input<string>;
+        diskEncrypted: pulumi.Input<boolean>;
+        keyTrustLevel: pulumi.Input<string>;
+        managedDevice: pulumi.Input<boolean>;
+        osFirewall: pulumi.Input<boolean>;
+        /**
+         * Operating system version requirement. Set for Android, iOS, macOS and Windows policies.
+         */
+        osVersion: pulumi.Input<inputs.policy.GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionArgs>;
+        passwordProtectionWarningTrigger: pulumi.Input<string>;
+        realtimeUrlCheckMode: pulumi.Input<boolean>;
+        safeBrowsingProtectionLevel: pulumi.Input<string>;
+        screenLockSecured: pulumi.Input<boolean>;
+        siteIsolationEnabled: pulumi.Input<boolean>;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersion {
+        minimum: string;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersDtcBrowserVersionArgs {
+        minimum: pulumi.Input<string>;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersion {
+        minimum: string;
+    }
+
+    export interface GetDeviceAssurancesItemThirdPartySignalProvidersDtcOsVersionArgs {
+        minimum: pulumi.Input<string>;
+    }
+
     export interface RuleIdpDiscoveryAppExclude {
         id?: pulumi.Input<string | undefined>;
         name?: pulumi.Input<string | undefined>;

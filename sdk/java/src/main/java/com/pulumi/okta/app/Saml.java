@@ -680,6 +680,20 @@ public class Saml extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.responseSigned);
     }
     /**
+     * Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta&#39;s default is used.
+     * 
+     */
+    @Export(name="samlAssertionLifetimeSeconds", refs={Integer.class}, tree="[0]")
+    private Output<Integer> samlAssertionLifetimeSeconds;
+
+    /**
+     * @return Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta&#39;s default is used.
+     * 
+     */
+    public Output<Integer> samlAssertionLifetimeSeconds() {
+        return this.samlAssertionLifetimeSeconds;
+    }
+    /**
      * SAML Signed Request enabled
      * 
      */

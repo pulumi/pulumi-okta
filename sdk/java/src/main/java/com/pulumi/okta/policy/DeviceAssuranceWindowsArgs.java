@@ -5,6 +5,13 @@ package com.pulumi.okta.policy;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.okta.policy.inputs.DeviceAssuranceWindowsDiskEncryptionTypeArgs;
+import com.pulumi.okta.policy.inputs.DeviceAssuranceWindowsGracePeriodArgs;
+import com.pulumi.okta.policy.inputs.DeviceAssuranceWindowsOsVersionArgs;
+import com.pulumi.okta.policy.inputs.DeviceAssuranceWindowsOsVersionConstraintArgs;
+import com.pulumi.okta.policy.inputs.DeviceAssuranceWindowsScreenLockTypeArgs;
+import com.pulumi.okta.policy.inputs.DeviceAssuranceWindowsThirdPartySignalProvidersArgs;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
@@ -18,29 +25,59 @@ public final class DeviceAssuranceWindowsArgs extends com.pulumi.resources.Resou
     public static final DeviceAssuranceWindowsArgs Empty = new DeviceAssuranceWindowsArgs();
 
     /**
-     * List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
+     * List of disk encryption type, can be `FULL`, `USER`
      * 
      */
-    @Import(name="diskEncryptionTypes")
-    private @Nullable Output<List<String>> diskEncryptionTypes;
+    @Import(name="diskEncryptionType")
+    private @Nullable Output<DeviceAssuranceWindowsDiskEncryptionTypeArgs> diskEncryptionType;
 
     /**
-     * @return List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
+     * @return List of disk encryption type, can be `FULL`, `USER`
      * 
      */
-    public Optional<Output<List<String>>> diskEncryptionTypes() {
-        return Optional.ofNullable(this.diskEncryptionTypes);
+    public Optional<Output<DeviceAssuranceWindowsDiskEncryptionTypeArgs>> diskEncryptionType() {
+        return Optional.ofNullable(this.diskEncryptionType);
     }
 
     /**
-     * Name of the device assurance policy.
+     * Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+     * 
+     */
+    @Import(name="displayRemediationMode")
+    private @Nullable Output<String> displayRemediationMode;
+
+    /**
+     * @return Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+     * 
+     */
+    public Optional<Output<String>> displayRemediationMode() {
+        return Optional.ofNullable(this.displayRemediationMode);
+    }
+
+    /**
+     * Represents the Grace Period configuration for the device assurance policy
+     * 
+     */
+    @Import(name="gracePeriod")
+    private @Nullable Output<DeviceAssuranceWindowsGracePeriodArgs> gracePeriod;
+
+    /**
+     * @return Represents the Grace Period configuration for the device assurance policy
+     * 
+     */
+    public Optional<Output<DeviceAssuranceWindowsGracePeriodArgs>> gracePeriod() {
+        return Optional.ofNullable(this.gracePeriod);
+    }
+
+    /**
+     * Display name of the device assurance policy
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of the device assurance policy.
+     * @return Display name of the device assurance policy
      * 
      */
     public Optional<Output<String>> name() {
@@ -48,44 +85,74 @@ public final class DeviceAssuranceWindowsArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Minimum os version of the device in the device assurance policy.
+     * Current version of the operating system (maximum of four components in the versioning scheme)
      * 
      */
     @Import(name="osVersion")
-    private @Nullable Output<String> osVersion;
+    private @Nullable Output<DeviceAssuranceWindowsOsVersionArgs> osVersion;
 
     /**
-     * @return Minimum os version of the device in the device assurance policy.
+     * @return Current version of the operating system (maximum of four components in the versioning scheme)
      * 
      */
-    public Optional<Output<String>> osVersion() {
+    public Optional<Output<DeviceAssuranceWindowsOsVersionArgs>> osVersion() {
         return Optional.ofNullable(this.osVersion);
+    }
+
+    /**
+     * Specifies the OS version requirements.
+     * 
+     */
+    @Import(name="osVersionConstraints")
+    private @Nullable Output<List<DeviceAssuranceWindowsOsVersionConstraintArgs>> osVersionConstraints;
+
+    /**
+     * @return Specifies the OS version requirements.
+     * 
+     */
+    public Optional<Output<List<DeviceAssuranceWindowsOsVersionConstraintArgs>>> osVersionConstraints() {
+        return Optional.ofNullable(this.osVersionConstraints);
+    }
+
+    /**
+     * Discriminator field identifying the variant type. Must be set to &#34;WINDOWS&#34;.
+     * 
+     */
+    @Import(name="platform", required=true)
+    private Output<String> platform;
+
+    /**
+     * @return Discriminator field identifying the variant type. Must be set to &#34;WINDOWS&#34;.
+     * 
+     */
+    public Output<String> platform() {
+        return this.platform;
     }
 
     /**
      * List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      * 
      */
-    @Import(name="screenlockTypes")
-    private @Nullable Output<List<String>> screenlockTypes;
+    @Import(name="screenLockType")
+    private @Nullable Output<DeviceAssuranceWindowsScreenLockTypeArgs> screenLockType;
 
     /**
      * @return List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
      * 
      */
-    public Optional<Output<List<String>>> screenlockTypes() {
-        return Optional.ofNullable(this.screenlockTypes);
+    public Optional<Output<DeviceAssuranceWindowsScreenLockTypeArgs>> screenLockType() {
+        return Optional.ofNullable(this.screenLockType);
     }
 
     /**
-     * Is the device secure with hardware in the device assurance policy.
+     * Indicates if the device contains a secure hardware functionality
      * 
      */
     @Import(name="secureHardwarePresent")
     private @Nullable Output<Boolean> secureHardwarePresent;
 
     /**
-     * @return Is the device secure with hardware in the device assurance policy.
+     * @return Indicates if the device contains a secure hardware functionality
      * 
      */
     public Optional<Output<Boolean>> secureHardwarePresent() {
@@ -93,333 +160,33 @@ public final class DeviceAssuranceWindowsArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Check to include third party signal provider
+     * Settings for third-party signal providers (based on the `WINDOWS` platform)
      * 
      */
     @Import(name="thirdPartySignalProviders")
-    private @Nullable Output<Boolean> thirdPartySignalProviders;
+    private @Nullable Output<DeviceAssuranceWindowsThirdPartySignalProvidersArgs> thirdPartySignalProviders;
 
     /**
-     * @return Check to include third party signal provider
+     * @return Settings for third-party signal providers (based on the `WINDOWS` platform)
      * 
      */
-    public Optional<Output<Boolean>> thirdPartySignalProviders() {
+    public Optional<Output<DeviceAssuranceWindowsThirdPartySignalProvidersArgs>> thirdPartySignalProviders() {
         return Optional.ofNullable(this.thirdPartySignalProviders);
-    }
-
-    /**
-     * Third party signal provider minimum browser version
-     * 
-     */
-    @Import(name="tpspBrowserVersion")
-    private @Nullable Output<String> tpspBrowserVersion;
-
-    /**
-     * @return Third party signal provider minimum browser version
-     * 
-     */
-    public Optional<Output<String>> tpspBrowserVersion() {
-        return Optional.ofNullable(this.tpspBrowserVersion);
-    }
-
-    /**
-     * Third party signal provider builtin dns client enable
-     * 
-     */
-    @Import(name="tpspBuiltinDnsClientEnabled")
-    private @Nullable Output<Boolean> tpspBuiltinDnsClientEnabled;
-
-    /**
-     * @return Third party signal provider builtin dns client enable
-     * 
-     */
-    public Optional<Output<Boolean>> tpspBuiltinDnsClientEnabled() {
-        return Optional.ofNullable(this.tpspBuiltinDnsClientEnabled);
-    }
-
-    /**
-     * Third party signal provider chrome remote desktop app blocked
-     * 
-     */
-    @Import(name="tpspChromeRemoteDesktopAppBlocked")
-    private @Nullable Output<Boolean> tpspChromeRemoteDesktopAppBlocked;
-
-    /**
-     * @return Third party signal provider chrome remote desktop app blocked
-     * 
-     */
-    public Optional<Output<Boolean>> tpspChromeRemoteDesktopAppBlocked() {
-        return Optional.ofNullable(this.tpspChromeRemoteDesktopAppBlocked);
-    }
-
-    /**
-     * Third party signal provider crowdstrike agent id
-     * 
-     */
-    @Import(name="tpspCrowdStrikeAgentId")
-    private @Nullable Output<String> tpspCrowdStrikeAgentId;
-
-    /**
-     * @return Third party signal provider crowdstrike agent id
-     * 
-     */
-    public Optional<Output<String>> tpspCrowdStrikeAgentId() {
-        return Optional.ofNullable(this.tpspCrowdStrikeAgentId);
-    }
-
-    /**
-     * Third party signal provider crowdstrike user id
-     * 
-     */
-    @Import(name="tpspCrowdStrikeCustomerId")
-    private @Nullable Output<String> tpspCrowdStrikeCustomerId;
-
-    /**
-     * @return Third party signal provider crowdstrike user id
-     * 
-     */
-    public Optional<Output<String>> tpspCrowdStrikeCustomerId() {
-        return Optional.ofNullable(this.tpspCrowdStrikeCustomerId);
-    }
-
-    /**
-     * Third party signal provider device enrollment domain
-     * 
-     */
-    @Import(name="tpspDeviceEnrollmentDomain")
-    private @Nullable Output<String> tpspDeviceEnrollmentDomain;
-
-    /**
-     * @return Third party signal provider device enrollment domain
-     * 
-     */
-    public Optional<Output<String>> tpspDeviceEnrollmentDomain() {
-        return Optional.ofNullable(this.tpspDeviceEnrollmentDomain);
-    }
-
-    /**
-     * Third party signal provider disk encrypted
-     * 
-     */
-    @Import(name="tpspDiskEncrypted")
-    private @Nullable Output<Boolean> tpspDiskEncrypted;
-
-    /**
-     * @return Third party signal provider disk encrypted
-     * 
-     */
-    public Optional<Output<Boolean>> tpspDiskEncrypted() {
-        return Optional.ofNullable(this.tpspDiskEncrypted);
-    }
-
-    /**
-     * Third party signal provider key trust level
-     * 
-     */
-    @Import(name="tpspKeyTrustLevel")
-    private @Nullable Output<String> tpspKeyTrustLevel;
-
-    /**
-     * @return Third party signal provider key trust level
-     * 
-     */
-    public Optional<Output<String>> tpspKeyTrustLevel() {
-        return Optional.ofNullable(this.tpspKeyTrustLevel);
-    }
-
-    /**
-     * Third party signal provider os firewall
-     * 
-     */
-    @Import(name="tpspOsFirewall")
-    private @Nullable Output<Boolean> tpspOsFirewall;
-
-    /**
-     * @return Third party signal provider os firewall
-     * 
-     */
-    public Optional<Output<Boolean>> tpspOsFirewall() {
-        return Optional.ofNullable(this.tpspOsFirewall);
-    }
-
-    /**
-     * Third party signal provider minimum os version
-     * 
-     */
-    @Import(name="tpspOsVersion")
-    private @Nullable Output<String> tpspOsVersion;
-
-    /**
-     * @return Third party signal provider minimum os version
-     * 
-     */
-    public Optional<Output<String>> tpspOsVersion() {
-        return Optional.ofNullable(this.tpspOsVersion);
-    }
-
-    /**
-     * Third party signal provider password protection warning trigger
-     * 
-     */
-    @Import(name="tpspPasswordProctectionWarningTrigger")
-    private @Nullable Output<String> tpspPasswordProctectionWarningTrigger;
-
-    /**
-     * @return Third party signal provider password protection warning trigger
-     * 
-     */
-    public Optional<Output<String>> tpspPasswordProctectionWarningTrigger() {
-        return Optional.ofNullable(this.tpspPasswordProctectionWarningTrigger);
-    }
-
-    /**
-     * Third party signal provider realtime url check mode
-     * 
-     */
-    @Import(name="tpspRealtimeUrlCheckMode")
-    private @Nullable Output<Boolean> tpspRealtimeUrlCheckMode;
-
-    /**
-     * @return Third party signal provider realtime url check mode
-     * 
-     */
-    public Optional<Output<Boolean>> tpspRealtimeUrlCheckMode() {
-        return Optional.ofNullable(this.tpspRealtimeUrlCheckMode);
-    }
-
-    /**
-     * Third party signal provider safe browsing protection level
-     * 
-     */
-    @Import(name="tpspSafeBrowsingProtectionLevel")
-    private @Nullable Output<String> tpspSafeBrowsingProtectionLevel;
-
-    /**
-     * @return Third party signal provider safe browsing protection level
-     * 
-     */
-    public Optional<Output<String>> tpspSafeBrowsingProtectionLevel() {
-        return Optional.ofNullable(this.tpspSafeBrowsingProtectionLevel);
-    }
-
-    /**
-     * Third party signal provider screen lock secure
-     * 
-     */
-    @Import(name="tpspScreenLockSecured")
-    private @Nullable Output<Boolean> tpspScreenLockSecured;
-
-    /**
-     * @return Third party signal provider screen lock secure
-     * 
-     */
-    public Optional<Output<Boolean>> tpspScreenLockSecured() {
-        return Optional.ofNullable(this.tpspScreenLockSecured);
-    }
-
-    /**
-     * Third party signal provider secure boot enabled
-     * 
-     */
-    @Import(name="tpspSecureBootEnabled")
-    private @Nullable Output<Boolean> tpspSecureBootEnabled;
-
-    /**
-     * @return Third party signal provider secure boot enabled
-     * 
-     */
-    public Optional<Output<Boolean>> tpspSecureBootEnabled() {
-        return Optional.ofNullable(this.tpspSecureBootEnabled);
-    }
-
-    /**
-     * Third party signal provider site isolation enabled
-     * 
-     */
-    @Import(name="tpspSiteIsolationEnabled")
-    private @Nullable Output<Boolean> tpspSiteIsolationEnabled;
-
-    /**
-     * @return Third party signal provider site isolation enabled
-     * 
-     */
-    public Optional<Output<Boolean>> tpspSiteIsolationEnabled() {
-        return Optional.ofNullable(this.tpspSiteIsolationEnabled);
-    }
-
-    /**
-     * Third party signal provider third party blocking enabled
-     * 
-     */
-    @Import(name="tpspThirdPartyBlockingEnabled")
-    private @Nullable Output<Boolean> tpspThirdPartyBlockingEnabled;
-
-    /**
-     * @return Third party signal provider third party blocking enabled
-     * 
-     */
-    public Optional<Output<Boolean>> tpspThirdPartyBlockingEnabled() {
-        return Optional.ofNullable(this.tpspThirdPartyBlockingEnabled);
-    }
-
-    /**
-     * Third party signal provider windows machine domain
-     * 
-     */
-    @Import(name="tpspWindowsMachineDomain")
-    private @Nullable Output<String> tpspWindowsMachineDomain;
-
-    /**
-     * @return Third party signal provider windows machine domain
-     * 
-     */
-    public Optional<Output<String>> tpspWindowsMachineDomain() {
-        return Optional.ofNullable(this.tpspWindowsMachineDomain);
-    }
-
-    /**
-     * Third party signal provider windows user domain
-     * 
-     */
-    @Import(name="tpspWindowsUserDomain")
-    private @Nullable Output<String> tpspWindowsUserDomain;
-
-    /**
-     * @return Third party signal provider windows user domain
-     * 
-     */
-    public Optional<Output<String>> tpspWindowsUserDomain() {
-        return Optional.ofNullable(this.tpspWindowsUserDomain);
     }
 
     private DeviceAssuranceWindowsArgs() {}
 
     private DeviceAssuranceWindowsArgs(DeviceAssuranceWindowsArgs $) {
-        this.diskEncryptionTypes = $.diskEncryptionTypes;
+        this.diskEncryptionType = $.diskEncryptionType;
+        this.displayRemediationMode = $.displayRemediationMode;
+        this.gracePeriod = $.gracePeriod;
         this.name = $.name;
         this.osVersion = $.osVersion;
-        this.screenlockTypes = $.screenlockTypes;
+        this.osVersionConstraints = $.osVersionConstraints;
+        this.platform = $.platform;
+        this.screenLockType = $.screenLockType;
         this.secureHardwarePresent = $.secureHardwarePresent;
         this.thirdPartySignalProviders = $.thirdPartySignalProviders;
-        this.tpspBrowserVersion = $.tpspBrowserVersion;
-        this.tpspBuiltinDnsClientEnabled = $.tpspBuiltinDnsClientEnabled;
-        this.tpspChromeRemoteDesktopAppBlocked = $.tpspChromeRemoteDesktopAppBlocked;
-        this.tpspCrowdStrikeAgentId = $.tpspCrowdStrikeAgentId;
-        this.tpspCrowdStrikeCustomerId = $.tpspCrowdStrikeCustomerId;
-        this.tpspDeviceEnrollmentDomain = $.tpspDeviceEnrollmentDomain;
-        this.tpspDiskEncrypted = $.tpspDiskEncrypted;
-        this.tpspKeyTrustLevel = $.tpspKeyTrustLevel;
-        this.tpspOsFirewall = $.tpspOsFirewall;
-        this.tpspOsVersion = $.tpspOsVersion;
-        this.tpspPasswordProctectionWarningTrigger = $.tpspPasswordProctectionWarningTrigger;
-        this.tpspRealtimeUrlCheckMode = $.tpspRealtimeUrlCheckMode;
-        this.tpspSafeBrowsingProtectionLevel = $.tpspSafeBrowsingProtectionLevel;
-        this.tpspScreenLockSecured = $.tpspScreenLockSecured;
-        this.tpspSecureBootEnabled = $.tpspSecureBootEnabled;
-        this.tpspSiteIsolationEnabled = $.tpspSiteIsolationEnabled;
-        this.tpspThirdPartyBlockingEnabled = $.tpspThirdPartyBlockingEnabled;
-        this.tpspWindowsMachineDomain = $.tpspWindowsMachineDomain;
-        this.tpspWindowsUserDomain = $.tpspWindowsUserDomain;
     }
 
     public static Builder builder() {
@@ -441,38 +208,70 @@ public final class DeviceAssuranceWindowsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param diskEncryptionTypes List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
+         * @param diskEncryptionType List of disk encryption type, can be `FULL`, `USER`
          * 
          * @return builder
          * 
          */
-        public Builder diskEncryptionTypes(@Nullable Output<List<String>> diskEncryptionTypes) {
-            $.diskEncryptionTypes = diskEncryptionTypes;
+        public Builder diskEncryptionType(@Nullable Output<DeviceAssuranceWindowsDiskEncryptionTypeArgs> diskEncryptionType) {
+            $.diskEncryptionType = diskEncryptionType;
             return this;
         }
 
         /**
-         * @param diskEncryptionTypes List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
+         * @param diskEncryptionType List of disk encryption type, can be `FULL`, `USER`
          * 
          * @return builder
          * 
          */
-        public Builder diskEncryptionTypes(List<String> diskEncryptionTypes) {
-            return diskEncryptionTypes(Output.of(diskEncryptionTypes));
+        public Builder diskEncryptionType(DeviceAssuranceWindowsDiskEncryptionTypeArgs diskEncryptionType) {
+            return diskEncryptionType(Output.of(diskEncryptionType));
         }
 
         /**
-         * @param diskEncryptionTypes List of disk encryption type, can be `ALL_INTERNAL_VOLUMES`
+         * @param displayRemediationMode Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
          * 
          * @return builder
          * 
          */
-        public Builder diskEncryptionTypes(String... diskEncryptionTypes) {
-            return diskEncryptionTypes(List.of(diskEncryptionTypes));
+        public Builder displayRemediationMode(@Nullable Output<String> displayRemediationMode) {
+            $.displayRemediationMode = displayRemediationMode;
+            return this;
         }
 
         /**
-         * @param name Name of the device assurance policy.
+         * @param displayRemediationMode Represents the remediation mode of this device assurance policy when users are denied access due to device noncompliance
+         * 
+         * @return builder
+         * 
+         */
+        public Builder displayRemediationMode(String displayRemediationMode) {
+            return displayRemediationMode(Output.of(displayRemediationMode));
+        }
+
+        /**
+         * @param gracePeriod Represents the Grace Period configuration for the device assurance policy
+         * 
+         * @return builder
+         * 
+         */
+        public Builder gracePeriod(@Nullable Output<DeviceAssuranceWindowsGracePeriodArgs> gracePeriod) {
+            $.gracePeriod = gracePeriod;
+            return this;
+        }
+
+        /**
+         * @param gracePeriod Represents the Grace Period configuration for the device assurance policy
+         * 
+         * @return builder
+         * 
+         */
+        public Builder gracePeriod(DeviceAssuranceWindowsGracePeriodArgs gracePeriod) {
+            return gracePeriod(Output.of(gracePeriod));
+        }
+
+        /**
+         * @param name Display name of the device assurance policy
          * 
          * @return builder
          * 
@@ -483,7 +282,7 @@ public final class DeviceAssuranceWindowsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param name Name of the device assurance policy.
+         * @param name Display name of the device assurance policy
          * 
          * @return builder
          * 
@@ -493,59 +292,101 @@ public final class DeviceAssuranceWindowsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param osVersion Minimum os version of the device in the device assurance policy.
+         * @param osVersion Current version of the operating system (maximum of four components in the versioning scheme)
          * 
          * @return builder
          * 
          */
-        public Builder osVersion(@Nullable Output<String> osVersion) {
+        public Builder osVersion(@Nullable Output<DeviceAssuranceWindowsOsVersionArgs> osVersion) {
             $.osVersion = osVersion;
             return this;
         }
 
         /**
-         * @param osVersion Minimum os version of the device in the device assurance policy.
+         * @param osVersion Current version of the operating system (maximum of four components in the versioning scheme)
          * 
          * @return builder
          * 
          */
-        public Builder osVersion(String osVersion) {
+        public Builder osVersion(DeviceAssuranceWindowsOsVersionArgs osVersion) {
             return osVersion(Output.of(osVersion));
         }
 
         /**
-         * @param screenlockTypes List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+         * @param osVersionConstraints Specifies the OS version requirements.
          * 
          * @return builder
          * 
          */
-        public Builder screenlockTypes(@Nullable Output<List<String>> screenlockTypes) {
-            $.screenlockTypes = screenlockTypes;
+        public Builder osVersionConstraints(@Nullable Output<List<DeviceAssuranceWindowsOsVersionConstraintArgs>> osVersionConstraints) {
+            $.osVersionConstraints = osVersionConstraints;
             return this;
         }
 
         /**
-         * @param screenlockTypes List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+         * @param osVersionConstraints Specifies the OS version requirements.
          * 
          * @return builder
          * 
          */
-        public Builder screenlockTypes(List<String> screenlockTypes) {
-            return screenlockTypes(Output.of(screenlockTypes));
+        public Builder osVersionConstraints(List<DeviceAssuranceWindowsOsVersionConstraintArgs> osVersionConstraints) {
+            return osVersionConstraints(Output.of(osVersionConstraints));
         }
 
         /**
-         * @param screenlockTypes List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+         * @param osVersionConstraints Specifies the OS version requirements.
          * 
          * @return builder
          * 
          */
-        public Builder screenlockTypes(String... screenlockTypes) {
-            return screenlockTypes(List.of(screenlockTypes));
+        public Builder osVersionConstraints(DeviceAssuranceWindowsOsVersionConstraintArgs... osVersionConstraints) {
+            return osVersionConstraints(List.of(osVersionConstraints));
         }
 
         /**
-         * @param secureHardwarePresent Is the device secure with hardware in the device assurance policy.
+         * @param platform Discriminator field identifying the variant type. Must be set to &#34;WINDOWS&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder platform(Output<String> platform) {
+            $.platform = platform;
+            return this;
+        }
+
+        /**
+         * @param platform Discriminator field identifying the variant type. Must be set to &#34;WINDOWS&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder platform(String platform) {
+            return platform(Output.of(platform));
+        }
+
+        /**
+         * @param screenLockType List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder screenLockType(@Nullable Output<DeviceAssuranceWindowsScreenLockTypeArgs> screenLockType) {
+            $.screenLockType = screenLockType;
+            return this;
+        }
+
+        /**
+         * @param screenLockType List of screenlock type, can be `BIOMETRIC` or `BIOMETRIC, PASSCODE`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder screenLockType(DeviceAssuranceWindowsScreenLockTypeArgs screenLockType) {
+            return screenLockType(Output.of(screenLockType));
+        }
+
+        /**
+         * @param secureHardwarePresent Indicates if the device contains a secure hardware functionality
          * 
          * @return builder
          * 
@@ -556,7 +397,7 @@ public final class DeviceAssuranceWindowsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param secureHardwarePresent Is the device secure with hardware in the device assurance policy.
+         * @param secureHardwarePresent Indicates if the device contains a secure hardware functionality
          * 
          * @return builder
          * 
@@ -566,426 +407,30 @@ public final class DeviceAssuranceWindowsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param thirdPartySignalProviders Check to include third party signal provider
+         * @param thirdPartySignalProviders Settings for third-party signal providers (based on the `WINDOWS` platform)
          * 
          * @return builder
          * 
          */
-        public Builder thirdPartySignalProviders(@Nullable Output<Boolean> thirdPartySignalProviders) {
+        public Builder thirdPartySignalProviders(@Nullable Output<DeviceAssuranceWindowsThirdPartySignalProvidersArgs> thirdPartySignalProviders) {
             $.thirdPartySignalProviders = thirdPartySignalProviders;
             return this;
         }
 
         /**
-         * @param thirdPartySignalProviders Check to include third party signal provider
+         * @param thirdPartySignalProviders Settings for third-party signal providers (based on the `WINDOWS` platform)
          * 
          * @return builder
          * 
          */
-        public Builder thirdPartySignalProviders(Boolean thirdPartySignalProviders) {
+        public Builder thirdPartySignalProviders(DeviceAssuranceWindowsThirdPartySignalProvidersArgs thirdPartySignalProviders) {
             return thirdPartySignalProviders(Output.of(thirdPartySignalProviders));
         }
 
-        /**
-         * @param tpspBrowserVersion Third party signal provider minimum browser version
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspBrowserVersion(@Nullable Output<String> tpspBrowserVersion) {
-            $.tpspBrowserVersion = tpspBrowserVersion;
-            return this;
-        }
-
-        /**
-         * @param tpspBrowserVersion Third party signal provider minimum browser version
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspBrowserVersion(String tpspBrowserVersion) {
-            return tpspBrowserVersion(Output.of(tpspBrowserVersion));
-        }
-
-        /**
-         * @param tpspBuiltinDnsClientEnabled Third party signal provider builtin dns client enable
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspBuiltinDnsClientEnabled(@Nullable Output<Boolean> tpspBuiltinDnsClientEnabled) {
-            $.tpspBuiltinDnsClientEnabled = tpspBuiltinDnsClientEnabled;
-            return this;
-        }
-
-        /**
-         * @param tpspBuiltinDnsClientEnabled Third party signal provider builtin dns client enable
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspBuiltinDnsClientEnabled(Boolean tpspBuiltinDnsClientEnabled) {
-            return tpspBuiltinDnsClientEnabled(Output.of(tpspBuiltinDnsClientEnabled));
-        }
-
-        /**
-         * @param tpspChromeRemoteDesktopAppBlocked Third party signal provider chrome remote desktop app blocked
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspChromeRemoteDesktopAppBlocked(@Nullable Output<Boolean> tpspChromeRemoteDesktopAppBlocked) {
-            $.tpspChromeRemoteDesktopAppBlocked = tpspChromeRemoteDesktopAppBlocked;
-            return this;
-        }
-
-        /**
-         * @param tpspChromeRemoteDesktopAppBlocked Third party signal provider chrome remote desktop app blocked
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspChromeRemoteDesktopAppBlocked(Boolean tpspChromeRemoteDesktopAppBlocked) {
-            return tpspChromeRemoteDesktopAppBlocked(Output.of(tpspChromeRemoteDesktopAppBlocked));
-        }
-
-        /**
-         * @param tpspCrowdStrikeAgentId Third party signal provider crowdstrike agent id
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspCrowdStrikeAgentId(@Nullable Output<String> tpspCrowdStrikeAgentId) {
-            $.tpspCrowdStrikeAgentId = tpspCrowdStrikeAgentId;
-            return this;
-        }
-
-        /**
-         * @param tpspCrowdStrikeAgentId Third party signal provider crowdstrike agent id
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspCrowdStrikeAgentId(String tpspCrowdStrikeAgentId) {
-            return tpspCrowdStrikeAgentId(Output.of(tpspCrowdStrikeAgentId));
-        }
-
-        /**
-         * @param tpspCrowdStrikeCustomerId Third party signal provider crowdstrike user id
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspCrowdStrikeCustomerId(@Nullable Output<String> tpspCrowdStrikeCustomerId) {
-            $.tpspCrowdStrikeCustomerId = tpspCrowdStrikeCustomerId;
-            return this;
-        }
-
-        /**
-         * @param tpspCrowdStrikeCustomerId Third party signal provider crowdstrike user id
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspCrowdStrikeCustomerId(String tpspCrowdStrikeCustomerId) {
-            return tpspCrowdStrikeCustomerId(Output.of(tpspCrowdStrikeCustomerId));
-        }
-
-        /**
-         * @param tpspDeviceEnrollmentDomain Third party signal provider device enrollment domain
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspDeviceEnrollmentDomain(@Nullable Output<String> tpspDeviceEnrollmentDomain) {
-            $.tpspDeviceEnrollmentDomain = tpspDeviceEnrollmentDomain;
-            return this;
-        }
-
-        /**
-         * @param tpspDeviceEnrollmentDomain Third party signal provider device enrollment domain
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspDeviceEnrollmentDomain(String tpspDeviceEnrollmentDomain) {
-            return tpspDeviceEnrollmentDomain(Output.of(tpspDeviceEnrollmentDomain));
-        }
-
-        /**
-         * @param tpspDiskEncrypted Third party signal provider disk encrypted
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspDiskEncrypted(@Nullable Output<Boolean> tpspDiskEncrypted) {
-            $.tpspDiskEncrypted = tpspDiskEncrypted;
-            return this;
-        }
-
-        /**
-         * @param tpspDiskEncrypted Third party signal provider disk encrypted
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspDiskEncrypted(Boolean tpspDiskEncrypted) {
-            return tpspDiskEncrypted(Output.of(tpspDiskEncrypted));
-        }
-
-        /**
-         * @param tpspKeyTrustLevel Third party signal provider key trust level
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspKeyTrustLevel(@Nullable Output<String> tpspKeyTrustLevel) {
-            $.tpspKeyTrustLevel = tpspKeyTrustLevel;
-            return this;
-        }
-
-        /**
-         * @param tpspKeyTrustLevel Third party signal provider key trust level
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspKeyTrustLevel(String tpspKeyTrustLevel) {
-            return tpspKeyTrustLevel(Output.of(tpspKeyTrustLevel));
-        }
-
-        /**
-         * @param tpspOsFirewall Third party signal provider os firewall
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspOsFirewall(@Nullable Output<Boolean> tpspOsFirewall) {
-            $.tpspOsFirewall = tpspOsFirewall;
-            return this;
-        }
-
-        /**
-         * @param tpspOsFirewall Third party signal provider os firewall
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspOsFirewall(Boolean tpspOsFirewall) {
-            return tpspOsFirewall(Output.of(tpspOsFirewall));
-        }
-
-        /**
-         * @param tpspOsVersion Third party signal provider minimum os version
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspOsVersion(@Nullable Output<String> tpspOsVersion) {
-            $.tpspOsVersion = tpspOsVersion;
-            return this;
-        }
-
-        /**
-         * @param tpspOsVersion Third party signal provider minimum os version
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspOsVersion(String tpspOsVersion) {
-            return tpspOsVersion(Output.of(tpspOsVersion));
-        }
-
-        /**
-         * @param tpspPasswordProctectionWarningTrigger Third party signal provider password protection warning trigger
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspPasswordProctectionWarningTrigger(@Nullable Output<String> tpspPasswordProctectionWarningTrigger) {
-            $.tpspPasswordProctectionWarningTrigger = tpspPasswordProctectionWarningTrigger;
-            return this;
-        }
-
-        /**
-         * @param tpspPasswordProctectionWarningTrigger Third party signal provider password protection warning trigger
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspPasswordProctectionWarningTrigger(String tpspPasswordProctectionWarningTrigger) {
-            return tpspPasswordProctectionWarningTrigger(Output.of(tpspPasswordProctectionWarningTrigger));
-        }
-
-        /**
-         * @param tpspRealtimeUrlCheckMode Third party signal provider realtime url check mode
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspRealtimeUrlCheckMode(@Nullable Output<Boolean> tpspRealtimeUrlCheckMode) {
-            $.tpspRealtimeUrlCheckMode = tpspRealtimeUrlCheckMode;
-            return this;
-        }
-
-        /**
-         * @param tpspRealtimeUrlCheckMode Third party signal provider realtime url check mode
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspRealtimeUrlCheckMode(Boolean tpspRealtimeUrlCheckMode) {
-            return tpspRealtimeUrlCheckMode(Output.of(tpspRealtimeUrlCheckMode));
-        }
-
-        /**
-         * @param tpspSafeBrowsingProtectionLevel Third party signal provider safe browsing protection level
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspSafeBrowsingProtectionLevel(@Nullable Output<String> tpspSafeBrowsingProtectionLevel) {
-            $.tpspSafeBrowsingProtectionLevel = tpspSafeBrowsingProtectionLevel;
-            return this;
-        }
-
-        /**
-         * @param tpspSafeBrowsingProtectionLevel Third party signal provider safe browsing protection level
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspSafeBrowsingProtectionLevel(String tpspSafeBrowsingProtectionLevel) {
-            return tpspSafeBrowsingProtectionLevel(Output.of(tpspSafeBrowsingProtectionLevel));
-        }
-
-        /**
-         * @param tpspScreenLockSecured Third party signal provider screen lock secure
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspScreenLockSecured(@Nullable Output<Boolean> tpspScreenLockSecured) {
-            $.tpspScreenLockSecured = tpspScreenLockSecured;
-            return this;
-        }
-
-        /**
-         * @param tpspScreenLockSecured Third party signal provider screen lock secure
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspScreenLockSecured(Boolean tpspScreenLockSecured) {
-            return tpspScreenLockSecured(Output.of(tpspScreenLockSecured));
-        }
-
-        /**
-         * @param tpspSecureBootEnabled Third party signal provider secure boot enabled
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspSecureBootEnabled(@Nullable Output<Boolean> tpspSecureBootEnabled) {
-            $.tpspSecureBootEnabled = tpspSecureBootEnabled;
-            return this;
-        }
-
-        /**
-         * @param tpspSecureBootEnabled Third party signal provider secure boot enabled
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspSecureBootEnabled(Boolean tpspSecureBootEnabled) {
-            return tpspSecureBootEnabled(Output.of(tpspSecureBootEnabled));
-        }
-
-        /**
-         * @param tpspSiteIsolationEnabled Third party signal provider site isolation enabled
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspSiteIsolationEnabled(@Nullable Output<Boolean> tpspSiteIsolationEnabled) {
-            $.tpspSiteIsolationEnabled = tpspSiteIsolationEnabled;
-            return this;
-        }
-
-        /**
-         * @param tpspSiteIsolationEnabled Third party signal provider site isolation enabled
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspSiteIsolationEnabled(Boolean tpspSiteIsolationEnabled) {
-            return tpspSiteIsolationEnabled(Output.of(tpspSiteIsolationEnabled));
-        }
-
-        /**
-         * @param tpspThirdPartyBlockingEnabled Third party signal provider third party blocking enabled
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspThirdPartyBlockingEnabled(@Nullable Output<Boolean> tpspThirdPartyBlockingEnabled) {
-            $.tpspThirdPartyBlockingEnabled = tpspThirdPartyBlockingEnabled;
-            return this;
-        }
-
-        /**
-         * @param tpspThirdPartyBlockingEnabled Third party signal provider third party blocking enabled
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspThirdPartyBlockingEnabled(Boolean tpspThirdPartyBlockingEnabled) {
-            return tpspThirdPartyBlockingEnabled(Output.of(tpspThirdPartyBlockingEnabled));
-        }
-
-        /**
-         * @param tpspWindowsMachineDomain Third party signal provider windows machine domain
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspWindowsMachineDomain(@Nullable Output<String> tpspWindowsMachineDomain) {
-            $.tpspWindowsMachineDomain = tpspWindowsMachineDomain;
-            return this;
-        }
-
-        /**
-         * @param tpspWindowsMachineDomain Third party signal provider windows machine domain
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspWindowsMachineDomain(String tpspWindowsMachineDomain) {
-            return tpspWindowsMachineDomain(Output.of(tpspWindowsMachineDomain));
-        }
-
-        /**
-         * @param tpspWindowsUserDomain Third party signal provider windows user domain
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspWindowsUserDomain(@Nullable Output<String> tpspWindowsUserDomain) {
-            $.tpspWindowsUserDomain = tpspWindowsUserDomain;
-            return this;
-        }
-
-        /**
-         * @param tpspWindowsUserDomain Third party signal provider windows user domain
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tpspWindowsUserDomain(String tpspWindowsUserDomain) {
-            return tpspWindowsUserDomain(Output.of(tpspWindowsUserDomain));
-        }
-
         public DeviceAssuranceWindowsArgs build() {
+            if ($.platform == null) {
+                throw new MissingRequiredPropertyException("DeviceAssuranceWindowsArgs", "platform");
+            }
             return $;
         }
     }

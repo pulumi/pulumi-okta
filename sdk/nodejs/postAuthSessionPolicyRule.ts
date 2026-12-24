@@ -85,6 +85,10 @@ export class PostAuthSessionPolicyRule extends pulumi.CustomResource {
      */
     declare public readonly policyId: pulumi.Output<string>;
     /**
+     * Priority of the rule. If not set, the rule keeps its current priority.
+     */
+    declare public readonly priority: pulumi.Output<number>;
+    /**
      * Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
      */
     declare public readonly status: pulumi.Output<string>;
@@ -118,6 +122,7 @@ export class PostAuthSessionPolicyRule extends pulumi.CustomResource {
             resourceInputs["groupsIncluded"] = state?.groupsIncluded;
             resourceInputs["name"] = state?.name;
             resourceInputs["policyId"] = state?.policyId;
+            resourceInputs["priority"] = state?.priority;
             resourceInputs["status"] = state?.status;
             resourceInputs["terminateSession"] = state?.terminateSession;
             resourceInputs["usersExcluded"] = state?.usersExcluded;
@@ -131,6 +136,7 @@ export class PostAuthSessionPolicyRule extends pulumi.CustomResource {
             resourceInputs["groupsIncluded"] = args?.groupsIncluded;
             resourceInputs["name"] = args?.name;
             resourceInputs["policyId"] = args?.policyId;
+            resourceInputs["priority"] = args?.priority;
             resourceInputs["status"] = args?.status;
             resourceInputs["terminateSession"] = args?.terminateSession;
             resourceInputs["usersExcluded"] = args?.usersExcluded;
@@ -161,6 +167,10 @@ export interface PostAuthSessionPolicyRuleState {
      * ID of the Post Auth Session Policy. Use the `okta.getPostAuthSessionPolicy` data source to get this ID.
      */
     policyId?: pulumi.Input<string | undefined>;
+    /**
+     * Priority of the rule. If not set, the rule keeps its current priority.
+     */
+    priority?: pulumi.Input<number | undefined>;
     /**
      * Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
      */
@@ -199,6 +209,10 @@ export interface PostAuthSessionPolicyRuleArgs {
      * ID of the Post Auth Session Policy. Use the `okta.getPostAuthSessionPolicy` data source to get this ID.
      */
     policyId: pulumi.Input<string>;
+    /**
+     * Priority of the rule. If not set, the rule keeps its current priority.
+     */
+    priority?: pulumi.Input<number | undefined>;
     /**
      * Status of the rule: `ACTIVE` or `INACTIVE`. Default is `ACTIVE`.
      */

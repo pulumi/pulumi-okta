@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-okta/sdk/v7/go/okta/internal"
+	"github.com/pulumi/pulumi-okta/sdk/v8/go/okta/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -127,6 +127,8 @@ type Saml struct {
 	RequestCompressed pulumi.BoolPtrOutput `pulumi:"requestCompressed"`
 	// Determines whether the SAML auth response message is digitally signed
 	ResponseSigned pulumi.BoolPtrOutput `pulumi:"responseSigned"`
+	// Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
+	SamlAssertionLifetimeSeconds pulumi.IntOutput `pulumi:"samlAssertionLifetimeSeconds"`
 	// SAML Signed Request enabled
 	SamlSignedRequestEnabled pulumi.BoolPtrOutput `pulumi:"samlSignedRequestEnabled"`
 	// SAML version for the app's sign-on mode. Valid values are: `2.0` or `1.1`. Default is `2.0`
@@ -294,6 +296,8 @@ type samlState struct {
 	RequestCompressed *bool `pulumi:"requestCompressed"`
 	// Determines whether the SAML auth response message is digitally signed
 	ResponseSigned *bool `pulumi:"responseSigned"`
+	// Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
+	SamlAssertionLifetimeSeconds *int `pulumi:"samlAssertionLifetimeSeconds"`
 	// SAML Signed Request enabled
 	SamlSignedRequestEnabled *bool `pulumi:"samlSignedRequestEnabled"`
 	// SAML version for the app's sign-on mode. Valid values are: `2.0` or `1.1`. Default is `2.0`
@@ -429,6 +433,8 @@ type SamlState struct {
 	RequestCompressed pulumi.BoolPtrInput
 	// Determines whether the SAML auth response message is digitally signed
 	ResponseSigned pulumi.BoolPtrInput
+	// Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
+	SamlAssertionLifetimeSeconds pulumi.IntPtrInput
 	// SAML Signed Request enabled
 	SamlSignedRequestEnabled pulumi.BoolPtrInput
 	// SAML version for the app's sign-on mode. Valid values are: `2.0` or `1.1`. Default is `2.0`
@@ -548,6 +554,8 @@ type samlArgs struct {
 	RequestCompressed *bool `pulumi:"requestCompressed"`
 	// Determines whether the SAML auth response message is digitally signed
 	ResponseSigned *bool `pulumi:"responseSigned"`
+	// Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
+	SamlAssertionLifetimeSeconds *int `pulumi:"samlAssertionLifetimeSeconds"`
 	// SAML Signed Request enabled
 	SamlSignedRequestEnabled *bool `pulumi:"samlSignedRequestEnabled"`
 	// SAML version for the app's sign-on mode. Valid values are: `2.0` or `1.1`. Default is `2.0`
@@ -656,6 +664,8 @@ type SamlArgs struct {
 	RequestCompressed pulumi.BoolPtrInput
 	// Determines whether the SAML auth response message is digitally signed
 	ResponseSigned pulumi.BoolPtrInput
+	// Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
+	SamlAssertionLifetimeSeconds pulumi.IntPtrInput
 	// SAML Signed Request enabled
 	SamlSignedRequestEnabled pulumi.BoolPtrInput
 	// SAML version for the app's sign-on mode. Valid values are: `2.0` or `1.1`. Default is `2.0`
@@ -1008,6 +1018,11 @@ func (o SamlOutput) RequestCompressed() pulumi.BoolPtrOutput {
 // Determines whether the SAML auth response message is digitally signed
 func (o SamlOutput) ResponseSigned() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Saml) pulumi.BoolPtrOutput { return v.ResponseSigned }).(pulumi.BoolPtrOutput)
+}
+
+// Determines the SAML app session lifetime with Okta, in seconds. If not set, Okta's default is used.
+func (o SamlOutput) SamlAssertionLifetimeSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v *Saml) pulumi.IntOutput { return v.SamlAssertionLifetimeSeconds }).(pulumi.IntOutput)
 }
 
 // SAML Signed Request enabled

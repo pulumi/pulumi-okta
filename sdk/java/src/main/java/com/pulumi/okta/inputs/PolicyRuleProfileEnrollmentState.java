@@ -5,10 +5,10 @@ package com.pulumi.okta.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import com.pulumi.okta.inputs.PolicyRuleProfileEnrollmentProfileAttributeArgs;
+import com.pulumi.okta.inputs.PolicyRuleProfileEnrollmentActionsArgs;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -19,74 +19,44 @@ public final class PolicyRuleProfileEnrollmentState extends com.pulumi.resources
     public static final PolicyRuleProfileEnrollmentState Empty = new PolicyRuleProfileEnrollmentState();
 
     /**
-     * Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
+     * Wraps the `profileEnrollment` block, which holds the rule&#39;s profile enrollment settings
      * 
      */
-    @Import(name="access")
-    private @Nullable Output<String> access;
+    @Import(name="actions")
+    private @Nullable Output<PolicyRuleProfileEnrollmentActionsArgs> actions;
 
     /**
-     * @return Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
+     * @return Wraps the `profileEnrollment` block, which holds the rule&#39;s profile enrollment settings
      * 
      */
-    public Optional<Output<String>> access() {
-        return Optional.ofNullable(this.access);
+    public Optional<Output<PolicyRuleProfileEnrollmentActionsArgs>> actions() {
+        return Optional.ofNullable(this.actions);
     }
 
     /**
-     * Indicates whether email verification should occur before access is granted. Default: `true`.
+     * Policy rule conditions aren&#39;t supported for this policy type. Leave it unset.
      * 
      */
-    @Import(name="emailVerification")
-    private @Nullable Output<Boolean> emailVerification;
+    @Import(name="conditions")
+    private @Nullable Output<String> conditions;
 
     /**
-     * @return Indicates whether email verification should occur before access is granted. Default: `true`.
+     * @return Policy rule conditions aren&#39;t supported for this policy type. Leave it unset.
      * 
      */
-    public Optional<Output<Boolean>> emailVerification() {
-        return Optional.ofNullable(this.emailVerification);
+    public Optional<Output<String>> conditions() {
+        return Optional.ofNullable(this.conditions);
     }
 
     /**
-     * Enrolls authenticator types
-     * 
-     */
-    @Import(name="enrollAuthenticatorTypes")
-    private @Nullable Output<List<String>> enrollAuthenticatorTypes;
-
-    /**
-     * @return Enrolls authenticator types
-     * 
-     */
-    public Optional<Output<List<String>>> enrollAuthenticatorTypes() {
-        return Optional.ofNullable(this.enrollAuthenticatorTypes);
-    }
-
-    /**
-     * ID of a Registration Inline Hook
-     * 
-     */
-    @Import(name="inlineHookId")
-    private @Nullable Output<String> inlineHookId;
-
-    /**
-     * @return ID of a Registration Inline Hook
-     * 
-     */
-    public Optional<Output<String>> inlineHookId() {
-        return Optional.ofNullable(this.inlineHookId);
-    }
-
-    /**
-     * Name of the rule
+     * Name of the rule. The default rule is named `Catch-all Rule`.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of the rule
+     * @return Name of the rule. The default rule is named `Catch-all Rule`.
      * 
      */
     public Optional<Output<String>> name() {
@@ -94,14 +64,14 @@ public final class PolicyRuleProfileEnrollmentState extends com.pulumi.resources
     }
 
     /**
-     * ID of the policy
+     * `id` of the policy. Changing this forces a new resource.
      * 
      */
     @Import(name="policyId")
     private @Nullable Output<String> policyId;
 
     /**
-     * @return ID of the policy
+     * @return `id` of the policy. Changing this forces a new resource.
      * 
      */
     public Optional<Output<String>> policyId() {
@@ -109,50 +79,29 @@ public final class PolicyRuleProfileEnrollmentState extends com.pulumi.resources
     }
 
     /**
-     * A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren&#39;t persisted to the User&#39;s profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-     * 	- &#39;label&#39; - (Required) A display-friendly label for this property
-     * 	- &#39;name&#39; - (Required) The name of a User Profile property
-     * 	- &#39;required&#39; - (Required) Indicates if this property is required for enrollment. Default is &#39;false&#39;.
+     * Priority of the rule. The default Catch-all Rule reports `99`.
      * 
      */
-    @Import(name="profileAttributes")
-    private @Nullable Output<List<PolicyRuleProfileEnrollmentProfileAttributeArgs>> profileAttributes;
+    @Import(name="priority")
+    private @Nullable Output<Integer> priority;
 
     /**
-     * @return A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren&#39;t persisted to the User&#39;s profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-     * 	- &#39;label&#39; - (Required) A display-friendly label for this property
-     * 	- &#39;name&#39; - (Required) The name of a User Profile property
-     * 	- &#39;required&#39; - (Required) Indicates if this property is required for enrollment. Default is &#39;false&#39;.
+     * @return Priority of the rule. The default Catch-all Rule reports `99`.
      * 
      */
-    public Optional<Output<List<PolicyRuleProfileEnrollmentProfileAttributeArgs>>> profileAttributes() {
-        return Optional.ofNullable(this.profileAttributes);
+    public Optional<Output<Integer>> priority() {
+        return Optional.ofNullable(this.priority);
     }
 
     /**
-     * Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-     * 
-     */
-    @Import(name="progressiveProfilingAction")
-    private @Nullable Output<String> progressiveProfilingAction;
-
-    /**
-     * @return Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-     * 
-     */
-    public Optional<Output<String>> progressiveProfilingAction() {
-        return Optional.ofNullable(this.progressiveProfilingAction);
-    }
-
-    /**
-     * Status of the rule
+     * Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Status of the rule
+     * @return Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -160,65 +109,46 @@ public final class PolicyRuleProfileEnrollmentState extends com.pulumi.resources
     }
 
     /**
-     * The ID of a Group that this User should be added to
+     * Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
      * 
      */
-    @Import(name="targetGroupId")
-    private @Nullable Output<String> targetGroupId;
+    @Import(name="system")
+    private @Nullable Output<Boolean> system;
 
     /**
-     * @return The ID of a Group that this User should be added to
+     * @return Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
      * 
      */
-    public Optional<Output<String>> targetGroupId() {
-        return Optional.ofNullable(this.targetGroupId);
+    public Optional<Output<Boolean>> system() {
+        return Optional.ofNullable(this.system);
     }
 
     /**
-     * Value created by the backend. If present all policy updates must include this attribute/value.
+     * Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
      * 
      */
-    @Import(name="uiSchemaId")
-    private @Nullable Output<String> uiSchemaId;
+    @Import(name="type")
+    private @Nullable Output<String> type;
 
     /**
-     * @return Value created by the backend. If present all policy updates must include this attribute/value.
+     * @return Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
      * 
      */
-    public Optional<Output<String>> uiSchemaId() {
-        return Optional.ofNullable(this.uiSchemaId);
-    }
-
-    /**
-     * Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-     * 
-     */
-    @Import(name="unknownUserAction")
-    private @Nullable Output<String> unknownUserAction;
-
-    /**
-     * @return Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-     * 
-     */
-    public Optional<Output<String>> unknownUserAction() {
-        return Optional.ofNullable(this.unknownUserAction);
+    public Optional<Output<String>> type() {
+        return Optional.ofNullable(this.type);
     }
 
     private PolicyRuleProfileEnrollmentState() {}
 
     private PolicyRuleProfileEnrollmentState(PolicyRuleProfileEnrollmentState $) {
-        this.access = $.access;
-        this.emailVerification = $.emailVerification;
-        this.enrollAuthenticatorTypes = $.enrollAuthenticatorTypes;
-        this.inlineHookId = $.inlineHookId;
+        this.actions = $.actions;
+        this.conditions = $.conditions;
         this.name = $.name;
         this.policyId = $.policyId;
-        this.profileAttributes = $.profileAttributes;
-        this.progressiveProfilingAction = $.progressiveProfilingAction;
+        this.priority = $.priority;
         this.status = $.status;
-        this.targetGroupId = $.targetGroupId;
-        this.uiSchemaId = $.uiSchemaId;
-        this.unknownUserAction = $.unknownUserAction;
+        this.system = $.system;
+        this.type = $.type;
     }
 
     public static Builder builder() {
@@ -240,101 +170,49 @@ public final class PolicyRuleProfileEnrollmentState extends com.pulumi.resources
         }
 
         /**
-         * @param access Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
+         * @param actions Wraps the `profileEnrollment` block, which holds the rule&#39;s profile enrollment settings
          * 
          * @return builder
          * 
          */
-        public Builder access(@Nullable Output<String> access) {
-            $.access = access;
+        public Builder actions(@Nullable Output<PolicyRuleProfileEnrollmentActionsArgs> actions) {
+            $.actions = actions;
             return this;
         }
 
         /**
-         * @param access Allow or deny access based on the rule conditions. Valid values are: `ALLOW`, `DENY`. Default: `ALLOW`.
+         * @param actions Wraps the `profileEnrollment` block, which holds the rule&#39;s profile enrollment settings
          * 
          * @return builder
          * 
          */
-        public Builder access(String access) {
-            return access(Output.of(access));
+        public Builder actions(PolicyRuleProfileEnrollmentActionsArgs actions) {
+            return actions(Output.of(actions));
         }
 
         /**
-         * @param emailVerification Indicates whether email verification should occur before access is granted. Default: `true`.
+         * @param conditions Policy rule conditions aren&#39;t supported for this policy type. Leave it unset.
          * 
          * @return builder
          * 
          */
-        public Builder emailVerification(@Nullable Output<Boolean> emailVerification) {
-            $.emailVerification = emailVerification;
+        public Builder conditions(@Nullable Output<String> conditions) {
+            $.conditions = conditions;
             return this;
         }
 
         /**
-         * @param emailVerification Indicates whether email verification should occur before access is granted. Default: `true`.
+         * @param conditions Policy rule conditions aren&#39;t supported for this policy type. Leave it unset.
          * 
          * @return builder
          * 
          */
-        public Builder emailVerification(Boolean emailVerification) {
-            return emailVerification(Output.of(emailVerification));
+        public Builder conditions(String conditions) {
+            return conditions(Output.of(conditions));
         }
 
         /**
-         * @param enrollAuthenticatorTypes Enrolls authenticator types
-         * 
-         * @return builder
-         * 
-         */
-        public Builder enrollAuthenticatorTypes(@Nullable Output<List<String>> enrollAuthenticatorTypes) {
-            $.enrollAuthenticatorTypes = enrollAuthenticatorTypes;
-            return this;
-        }
-
-        /**
-         * @param enrollAuthenticatorTypes Enrolls authenticator types
-         * 
-         * @return builder
-         * 
-         */
-        public Builder enrollAuthenticatorTypes(List<String> enrollAuthenticatorTypes) {
-            return enrollAuthenticatorTypes(Output.of(enrollAuthenticatorTypes));
-        }
-
-        /**
-         * @param enrollAuthenticatorTypes Enrolls authenticator types
-         * 
-         * @return builder
-         * 
-         */
-        public Builder enrollAuthenticatorTypes(String... enrollAuthenticatorTypes) {
-            return enrollAuthenticatorTypes(List.of(enrollAuthenticatorTypes));
-        }
-
-        /**
-         * @param inlineHookId ID of a Registration Inline Hook
-         * 
-         * @return builder
-         * 
-         */
-        public Builder inlineHookId(@Nullable Output<String> inlineHookId) {
-            $.inlineHookId = inlineHookId;
-            return this;
-        }
-
-        /**
-         * @param inlineHookId ID of a Registration Inline Hook
-         * 
-         * @return builder
-         * 
-         */
-        public Builder inlineHookId(String inlineHookId) {
-            return inlineHookId(Output.of(inlineHookId));
-        }
-
-        /**
-         * @param name Name of the rule
+         * @param name Name of the rule. The default rule is named `Catch-all Rule`.
          * 
          * @return builder
          * 
@@ -345,7 +223,7 @@ public final class PolicyRuleProfileEnrollmentState extends com.pulumi.resources
         }
 
         /**
-         * @param name Name of the rule
+         * @param name Name of the rule. The default rule is named `Catch-all Rule`.
          * 
          * @return builder
          * 
@@ -355,7 +233,7 @@ public final class PolicyRuleProfileEnrollmentState extends com.pulumi.resources
         }
 
         /**
-         * @param policyId ID of the policy
+         * @param policyId `id` of the policy. Changing this forces a new resource.
          * 
          * @return builder
          * 
@@ -366,7 +244,7 @@ public final class PolicyRuleProfileEnrollmentState extends com.pulumi.resources
         }
 
         /**
-         * @param policyId ID of the policy
+         * @param policyId `id` of the policy. Changing this forces a new resource.
          * 
          * @return builder
          * 
@@ -376,68 +254,28 @@ public final class PolicyRuleProfileEnrollmentState extends com.pulumi.resources
         }
 
         /**
-         * @param profileAttributes A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren&#39;t persisted to the User&#39;s profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-         * 	- &#39;label&#39; - (Required) A display-friendly label for this property
-         * 	- &#39;name&#39; - (Required) The name of a User Profile property
-         * 	- &#39;required&#39; - (Required) Indicates if this property is required for enrollment. Default is &#39;false&#39;.
+         * @param priority Priority of the rule. The default Catch-all Rule reports `99`.
          * 
          * @return builder
          * 
          */
-        public Builder profileAttributes(@Nullable Output<List<PolicyRuleProfileEnrollmentProfileAttributeArgs>> profileAttributes) {
-            $.profileAttributes = profileAttributes;
+        public Builder priority(@Nullable Output<Integer> priority) {
+            $.priority = priority;
             return this;
         }
 
         /**
-         * @param profileAttributes A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren&#39;t persisted to the User&#39;s profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-         * 	- &#39;label&#39; - (Required) A display-friendly label for this property
-         * 	- &#39;name&#39; - (Required) The name of a User Profile property
-         * 	- &#39;required&#39; - (Required) Indicates if this property is required for enrollment. Default is &#39;false&#39;.
+         * @param priority Priority of the rule. The default Catch-all Rule reports `99`.
          * 
          * @return builder
          * 
          */
-        public Builder profileAttributes(List<PolicyRuleProfileEnrollmentProfileAttributeArgs> profileAttributes) {
-            return profileAttributes(Output.of(profileAttributes));
+        public Builder priority(Integer priority) {
+            return priority(Output.of(priority));
         }
 
         /**
-         * @param profileAttributes A list of attributes to prompt the user during registration or progressive profiling. Where defined on the User schema, these attributes are persisted in the User profile. Non-schema attributes may also be added, which aren&#39;t persisted to the User&#39;s profile, but are included in requests to the registration inline hook. A maximum of 10 Profile properties is supported.
-         * 	- &#39;label&#39; - (Required) A display-friendly label for this property
-         * 	- &#39;name&#39; - (Required) The name of a User Profile property
-         * 	- &#39;required&#39; - (Required) Indicates if this property is required for enrollment. Default is &#39;false&#39;.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder profileAttributes(PolicyRuleProfileEnrollmentProfileAttributeArgs... profileAttributes) {
-            return profileAttributes(List.of(profileAttributes));
-        }
-
-        /**
-         * @param progressiveProfilingAction Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-         * 
-         * @return builder
-         * 
-         */
-        public Builder progressiveProfilingAction(@Nullable Output<String> progressiveProfilingAction) {
-            $.progressiveProfilingAction = progressiveProfilingAction;
-            return this;
-        }
-
-        /**
-         * @param progressiveProfilingAction Enabled or disabled progressive profiling action rule conditions: `ENABLED` or `DISABLED`. Default: `DISABLED`
-         * 
-         * @return builder
-         * 
-         */
-        public Builder progressiveProfilingAction(String progressiveProfilingAction) {
-            return progressiveProfilingAction(Output.of(progressiveProfilingAction));
-        }
-
-        /**
-         * @param status Status of the rule
+         * @param status Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
          * 
          * @return builder
          * 
@@ -448,7 +286,7 @@ public final class PolicyRuleProfileEnrollmentState extends com.pulumi.resources
         }
 
         /**
-         * @param status Status of the rule
+         * @param status Whether or not the rule is active. Valid values are: `ACTIVE`, `INACTIVE`.
          * 
          * @return builder
          * 
@@ -458,66 +296,45 @@ public final class PolicyRuleProfileEnrollmentState extends com.pulumi.resources
         }
 
         /**
-         * @param targetGroupId The ID of a Group that this User should be added to
+         * @param system Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
          * 
          * @return builder
          * 
          */
-        public Builder targetGroupId(@Nullable Output<String> targetGroupId) {
-            $.targetGroupId = targetGroupId;
+        public Builder system(@Nullable Output<Boolean> system) {
+            $.system = system;
             return this;
         }
 
         /**
-         * @param targetGroupId The ID of a Group that this User should be added to
+         * @param system Specifies whether Okta created the policy rule (`system=true`). The default Catch-all Rule is `true`.
          * 
          * @return builder
          * 
          */
-        public Builder targetGroupId(String targetGroupId) {
-            return targetGroupId(Output.of(targetGroupId));
+        public Builder system(Boolean system) {
+            return system(Output.of(system));
         }
 
         /**
-         * @param uiSchemaId Value created by the backend. If present all policy updates must include this attribute/value.
+         * @param type Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
          * 
          * @return builder
          * 
          */
-        public Builder uiSchemaId(@Nullable Output<String> uiSchemaId) {
-            $.uiSchemaId = uiSchemaId;
+        public Builder type(@Nullable Output<String> type) {
+            $.type = type;
             return this;
         }
 
         /**
-         * @param uiSchemaId Value created by the backend. If present all policy updates must include this attribute/value.
+         * @param type Policy rule type. Must be set to `PROFILE_ENROLLMENT`. Changing this forces a new resource.
          * 
          * @return builder
          * 
          */
-        public Builder uiSchemaId(String uiSchemaId) {
-            return uiSchemaId(Output.of(uiSchemaId));
-        }
-
-        /**
-         * @param unknownUserAction Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-         * 
-         * @return builder
-         * 
-         */
-        public Builder unknownUserAction(@Nullable Output<String> unknownUserAction) {
-            $.unknownUserAction = unknownUserAction;
-            return this;
-        }
-
-        /**
-         * @param unknownUserAction Which action should be taken if this User is new. Valid values are: `DENY`, `REGISTER`
-         * 
-         * @return builder
-         * 
-         */
-        public Builder unknownUserAction(String unknownUserAction) {
-            return unknownUserAction(Output.of(unknownUserAction));
+        public Builder type(String type) {
+            return type(Output.of(type));
         }
 
         public PolicyRuleProfileEnrollmentState build() {
