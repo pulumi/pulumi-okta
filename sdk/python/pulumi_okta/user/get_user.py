@@ -602,12 +602,12 @@ def get_user(compound_search_operator: Optional[_builtins.str] = None,
         user_id=pulumi.get(__ret__, 'user_id'),
         user_type=pulumi.get(__ret__, 'user_type'),
         zip_code=pulumi.get(__ret__, 'zip_code'))
-def get_user_output(compound_search_operator: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    delay_read_seconds: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    searches: pulumi.Input[Optional[Optional[Sequence[Union['GetUserSearchArgs', 'GetUserSearchArgsDict', 'outputs.GetUserSearchResult']]]]] = None,
-                    skip_groups: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                    skip_roles: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                    user_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_user_output(compound_search_operator: pulumi.Input[Optional[_builtins.str]] = None,
+                    delay_read_seconds: pulumi.Input[Optional[_builtins.str]] = None,
+                    searches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUserSearchArgs', 'GetUserSearchArgsDict', 'outputs.GetUserSearchResult']]]]] = None,
+                    skip_groups: pulumi.Input[Optional[_builtins.bool]] = None,
+                    skip_roles: pulumi.Input[Optional[_builtins.bool]] = None,
+                    user_id: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUserResult]:
     """
     Get a single users from Okta.

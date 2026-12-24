@@ -170,7 +170,7 @@ def get_features(app_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         status=pulumi.get(__ret__, 'status'))
 def get_features_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
-                        capabilities: pulumi.Input[Optional[Optional[Union['GetFeaturesCapabilitiesArgs', 'GetFeaturesCapabilitiesArgsDict', 'outputs.GetFeaturesCapabilitiesResult']]]] = None,
+                        capabilities: pulumi.Input[Optional[Union['GetFeaturesCapabilitiesArgs', 'GetFeaturesCapabilitiesArgsDict', 'outputs.GetFeaturesCapabilitiesResult']]] = None,
                         name: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFeaturesResult]:
     """

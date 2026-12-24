@@ -91,8 +91,8 @@ def get_threat_insight_settings(id: Optional[_builtins.str] = None,
     return AwaitableGetThreatInsightSettingsResult(
         id=pulumi.get(__ret__, 'id'),
         items=pulumi.get(__ret__, 'items'))
-def get_threat_insight_settings_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       items: pulumi.Input[Optional[Optional[Sequence[Union['GetThreatInsightSettingsItemArgs', 'GetThreatInsightSettingsItemArgsDict', 'outputs.GetThreatInsightSettingsItemResult']]]]] = None,
+def get_threat_insight_settings_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       items: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetThreatInsightSettingsItemArgs', 'GetThreatInsightSettingsItemArgsDict', 'outputs.GetThreatInsightSettingsItemResult']]]]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetThreatInsightSettingsResult]:
     """
     Retrieves Okta ThreatInsight Settings.

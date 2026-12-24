@@ -189,9 +189,9 @@ def get_request_v2(id: Optional[_builtins.str] = None,
         requested_for=pulumi.get(__ret__, 'requested_for'),
         status=pulumi.get(__ret__, 'status'))
 def get_request_v2_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                          requested: pulumi.Input[Optional[Optional[Union['GetRequestV2RequestedArgs', 'GetRequestV2RequestedArgsDict', 'outputs.GetRequestV2RequestedResult']]]] = None,
-                          requested_by: pulumi.Input[Optional[Optional[Union['GetRequestV2RequestedByArgs', 'GetRequestV2RequestedByArgsDict', 'outputs.GetRequestV2RequestedByResult']]]] = None,
-                          requested_for: pulumi.Input[Optional[Optional[Union['GetRequestV2RequestedForArgs', 'GetRequestV2RequestedForArgsDict', 'outputs.GetRequestV2RequestedForResult']]]] = None,
+                          requested: pulumi.Input[Optional[Union['GetRequestV2RequestedArgs', 'GetRequestV2RequestedArgsDict', 'outputs.GetRequestV2RequestedResult']]] = None,
+                          requested_by: pulumi.Input[Optional[Union['GetRequestV2RequestedByArgs', 'GetRequestV2RequestedByArgsDict', 'outputs.GetRequestV2RequestedByResult']]] = None,
+                          requested_for: pulumi.Input[Optional[Union['GetRequestV2RequestedForArgs', 'GetRequestV2RequestedForArgsDict', 'outputs.GetRequestV2RequestedForResult']]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRequestV2Result]:
     """
     Retrieves the full representation of a specific request.

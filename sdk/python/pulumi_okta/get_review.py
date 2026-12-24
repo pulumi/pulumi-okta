@@ -318,14 +318,14 @@ def get_review(all_reviewer_levels: Optional[Sequence[Union['GetReviewAllReviewe
         resource_id=pulumi.get(__ret__, 'resource_id'),
         reviewer_profile=pulumi.get(__ret__, 'reviewer_profile'),
         reviewer_type=pulumi.get(__ret__, 'reviewer_type'))
-def get_review_output(all_reviewer_levels: pulumi.Input[Optional[Optional[Sequence[Union['GetReviewAllReviewerLevelArgs', 'GetReviewAllReviewerLevelArgsDict', 'outputs.GetReviewAllReviewerLevelResult']]]]] = None,
-                      entitlement_bundle: pulumi.Input[Optional[Optional[Union['GetReviewEntitlementBundleArgs', 'GetReviewEntitlementBundleArgsDict', 'outputs.GetReviewEntitlementBundleResult']]]] = None,
-                      entitlement_value: pulumi.Input[Optional[Optional[Union['GetReviewEntitlementValueArgs', 'GetReviewEntitlementValueArgsDict', 'outputs.GetReviewEntitlementValueResult']]]] = None,
+def get_review_output(all_reviewer_levels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetReviewAllReviewerLevelArgs', 'GetReviewAllReviewerLevelArgsDict', 'outputs.GetReviewAllReviewerLevelResult']]]]] = None,
+                      entitlement_bundle: pulumi.Input[Optional[Union['GetReviewEntitlementBundleArgs', 'GetReviewEntitlementBundleArgsDict', 'outputs.GetReviewEntitlementBundleResult']]] = None,
+                      entitlement_value: pulumi.Input[Optional[Union['GetReviewEntitlementValueArgs', 'GetReviewEntitlementValueArgsDict', 'outputs.GetReviewEntitlementValueResult']]] = None,
                       id: pulumi.Input[Optional[_builtins.str]] = None,
-                      links: pulumi.Input[Optional[Optional[Union['GetReviewLinksArgs', 'GetReviewLinksArgsDict', 'outputs.GetReviewLinksResult']]]] = None,
-                      note: pulumi.Input[Optional[Optional[Union['GetReviewNoteArgs', 'GetReviewNoteArgsDict', 'outputs.GetReviewNoteResult']]]] = None,
-                      principal_profile: pulumi.Input[Optional[Optional[Union['GetReviewPrincipalProfileArgs', 'GetReviewPrincipalProfileArgsDict', 'outputs.GetReviewPrincipalProfileResult']]]] = None,
-                      reviewer_profile: pulumi.Input[Optional[Optional[Union['GetReviewReviewerProfileArgs', 'GetReviewReviewerProfileArgsDict', 'outputs.GetReviewReviewerProfileResult']]]] = None,
+                      links: pulumi.Input[Optional[Union['GetReviewLinksArgs', 'GetReviewLinksArgsDict', 'outputs.GetReviewLinksResult']]] = None,
+                      note: pulumi.Input[Optional[Union['GetReviewNoteArgs', 'GetReviewNoteArgsDict', 'outputs.GetReviewNoteResult']]] = None,
+                      principal_profile: pulumi.Input[Optional[Union['GetReviewPrincipalProfileArgs', 'GetReviewPrincipalProfileArgsDict', 'outputs.GetReviewPrincipalProfileResult']]] = None,
+                      reviewer_profile: pulumi.Input[Optional[Union['GetReviewReviewerProfileArgs', 'GetReviewReviewerProfileArgsDict', 'outputs.GetReviewReviewerProfileResult']]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReviewResult]:
     """
     Get the reviews belonging to a campaign

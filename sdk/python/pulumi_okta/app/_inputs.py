@@ -2442,7 +2442,7 @@ class SignonPolicyRulesRulePlatformIncludeArgs:
 
 
 class GetConnectionProfileArgsDict(TypedDict):
-    auth_scheme: _builtins.str
+    auth_scheme: pulumi.Input[_builtins.str]
     """
     Defines the method of authentication.
     """
@@ -2450,39 +2450,39 @@ class GetConnectionProfileArgsDict(TypedDict):
 @pulumi.input_type
 class GetConnectionProfileArgs:
     def __init__(__self__, *,
-                 auth_scheme: _builtins.str):
+                 auth_scheme: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str auth_scheme: Defines the method of authentication.
+        :param pulumi.Input[_builtins.str] auth_scheme: Defines the method of authentication.
         """
         pulumi.set(__self__, "auth_scheme", auth_scheme)
 
     @_builtins.property
     @pulumi.getter(name="authScheme")
-    def auth_scheme(self) -> _builtins.str:
+    def auth_scheme(self) -> pulumi.Input[_builtins.str]:
         """
         Defines the method of authentication.
         """
         return pulumi.get(self, "auth_scheme")
 
     @auth_scheme.setter
-    def auth_scheme(self, value: _builtins.str):
+    def auth_scheme(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "auth_scheme", value)
 
 
 class GetFeaturesCapabilitiesArgsDict(TypedDict):
-    create: NotRequired['GetFeaturesCapabilitiesCreateArgsDict']
+    create: NotRequired[pulumi.Input[Optional['GetFeaturesCapabilitiesCreateArgsDict']]]
     """
     Block for create lifecycle settings:
     """
-    import_rules: NotRequired['GetFeaturesCapabilitiesImportRulesArgsDict']
+    import_rules: NotRequired[pulumi.Input[Optional['GetFeaturesCapabilitiesImportRulesArgsDict']]]
     """
     Block for import rules configuration:
     """
-    import_settings: NotRequired['GetFeaturesCapabilitiesImportSettingsArgsDict']
+    import_settings: NotRequired[pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsArgsDict']]]
     """
     Block for import settings configuration:
     """
-    update: NotRequired['GetFeaturesCapabilitiesUpdateArgsDict']
+    update: NotRequired[pulumi.Input[Optional['GetFeaturesCapabilitiesUpdateArgsDict']]]
     """
     Block for update settings:
     """
@@ -2490,15 +2490,15 @@ class GetFeaturesCapabilitiesArgsDict(TypedDict):
 @pulumi.input_type
 class GetFeaturesCapabilitiesArgs:
     def __init__(__self__, *,
-                 create: Optional['GetFeaturesCapabilitiesCreateArgs'] = None,
-                 import_rules: Optional['GetFeaturesCapabilitiesImportRulesArgs'] = None,
-                 import_settings: Optional['GetFeaturesCapabilitiesImportSettingsArgs'] = None,
-                 update: Optional['GetFeaturesCapabilitiesUpdateArgs'] = None):
+                 create: pulumi.Input[Optional['GetFeaturesCapabilitiesCreateArgs']] = None,
+                 import_rules: pulumi.Input[Optional['GetFeaturesCapabilitiesImportRulesArgs']] = None,
+                 import_settings: pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsArgs']] = None,
+                 update: pulumi.Input[Optional['GetFeaturesCapabilitiesUpdateArgs']] = None):
         """
-        :param 'GetFeaturesCapabilitiesCreateArgs' create: Block for create lifecycle settings:
-        :param 'GetFeaturesCapabilitiesImportRulesArgs' import_rules: Block for import rules configuration:
-        :param 'GetFeaturesCapabilitiesImportSettingsArgs' import_settings: Block for import settings configuration:
-        :param 'GetFeaturesCapabilitiesUpdateArgs' update: Block for update settings:
+        :param pulumi.Input['GetFeaturesCapabilitiesCreateArgs'] create: Block for create lifecycle settings:
+        :param pulumi.Input['GetFeaturesCapabilitiesImportRulesArgs'] import_rules: Block for import rules configuration:
+        :param pulumi.Input['GetFeaturesCapabilitiesImportSettingsArgs'] import_settings: Block for import settings configuration:
+        :param pulumi.Input['GetFeaturesCapabilitiesUpdateArgs'] update: Block for update settings:
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
@@ -2511,55 +2511,55 @@ class GetFeaturesCapabilitiesArgs:
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GetFeaturesCapabilitiesCreateArgs']:
+    def create(self) -> pulumi.Input[Optional['GetFeaturesCapabilitiesCreateArgs']]:
         """
         Block for create lifecycle settings:
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GetFeaturesCapabilitiesCreateArgs']):
+    def create(self, value: pulumi.Input[Optional['GetFeaturesCapabilitiesCreateArgs']]):
         pulumi.set(self, "create", value)
 
     @_builtins.property
     @pulumi.getter(name="importRules")
-    def import_rules(self) -> Optional['GetFeaturesCapabilitiesImportRulesArgs']:
+    def import_rules(self) -> pulumi.Input[Optional['GetFeaturesCapabilitiesImportRulesArgs']]:
         """
         Block for import rules configuration:
         """
         return pulumi.get(self, "import_rules")
 
     @import_rules.setter
-    def import_rules(self, value: Optional['GetFeaturesCapabilitiesImportRulesArgs']):
+    def import_rules(self, value: pulumi.Input[Optional['GetFeaturesCapabilitiesImportRulesArgs']]):
         pulumi.set(self, "import_rules", value)
 
     @_builtins.property
     @pulumi.getter(name="importSettings")
-    def import_settings(self) -> Optional['GetFeaturesCapabilitiesImportSettingsArgs']:
+    def import_settings(self) -> pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsArgs']]:
         """
         Block for import settings configuration:
         """
         return pulumi.get(self, "import_settings")
 
     @import_settings.setter
-    def import_settings(self, value: Optional['GetFeaturesCapabilitiesImportSettingsArgs']):
+    def import_settings(self, value: pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsArgs']]):
         pulumi.set(self, "import_settings", value)
 
     @_builtins.property
     @pulumi.getter
-    def update(self) -> Optional['GetFeaturesCapabilitiesUpdateArgs']:
+    def update(self) -> pulumi.Input[Optional['GetFeaturesCapabilitiesUpdateArgs']]:
         """
         Block for update settings:
         """
         return pulumi.get(self, "update")
 
     @update.setter
-    def update(self, value: Optional['GetFeaturesCapabilitiesUpdateArgs']):
+    def update(self, value: pulumi.Input[Optional['GetFeaturesCapabilitiesUpdateArgs']]):
         pulumi.set(self, "update", value)
 
 
 class GetFeaturesCapabilitiesCreateArgsDict(TypedDict):
-    lifecycle_create: NotRequired['GetFeaturesCapabilitiesCreateLifecycleCreateArgsDict']
+    lifecycle_create: NotRequired[pulumi.Input[Optional['GetFeaturesCapabilitiesCreateLifecycleCreateArgsDict']]]
     """
     Block for create lifecycle configuration:
     """
@@ -2567,28 +2567,28 @@ class GetFeaturesCapabilitiesCreateArgsDict(TypedDict):
 @pulumi.input_type
 class GetFeaturesCapabilitiesCreateArgs:
     def __init__(__self__, *,
-                 lifecycle_create: Optional['GetFeaturesCapabilitiesCreateLifecycleCreateArgs'] = None):
+                 lifecycle_create: pulumi.Input[Optional['GetFeaturesCapabilitiesCreateLifecycleCreateArgs']] = None):
         """
-        :param 'GetFeaturesCapabilitiesCreateLifecycleCreateArgs' lifecycle_create: Block for create lifecycle configuration:
+        :param pulumi.Input['GetFeaturesCapabilitiesCreateLifecycleCreateArgs'] lifecycle_create: Block for create lifecycle configuration:
         """
         if lifecycle_create is not None:
             pulumi.set(__self__, "lifecycle_create", lifecycle_create)
 
     @_builtins.property
     @pulumi.getter(name="lifecycleCreate")
-    def lifecycle_create(self) -> Optional['GetFeaturesCapabilitiesCreateLifecycleCreateArgs']:
+    def lifecycle_create(self) -> pulumi.Input[Optional['GetFeaturesCapabilitiesCreateLifecycleCreateArgs']]:
         """
         Block for create lifecycle configuration:
         """
         return pulumi.get(self, "lifecycle_create")
 
     @lifecycle_create.setter
-    def lifecycle_create(self, value: Optional['GetFeaturesCapabilitiesCreateLifecycleCreateArgs']):
+    def lifecycle_create(self, value: pulumi.Input[Optional['GetFeaturesCapabilitiesCreateLifecycleCreateArgs']]):
         pulumi.set(self, "lifecycle_create", value)
 
 
 class GetFeaturesCapabilitiesCreateLifecycleCreateArgsDict(TypedDict):
-    status: _builtins.str
+    status: pulumi.Input[_builtins.str]
     """
     (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
     """
@@ -2596,27 +2596,27 @@ class GetFeaturesCapabilitiesCreateLifecycleCreateArgsDict(TypedDict):
 @pulumi.input_type
 class GetFeaturesCapabilitiesCreateLifecycleCreateArgs:
     def __init__(__self__, *,
-                 status: _builtins.str):
+                 status: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str status: (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
+        :param pulumi.Input[_builtins.str] status: (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
         """
         pulumi.set(__self__, "status", status)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> _builtins.str:
+    def status(self) -> pulumi.Input[_builtins.str]:
         """
         (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: _builtins.str):
+    def status(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "status", value)
 
 
 class GetFeaturesCapabilitiesImportRulesArgsDict(TypedDict):
-    user_create_and_match: NotRequired['GetFeaturesCapabilitiesImportRulesUserCreateAndMatchArgsDict']
+    user_create_and_match: NotRequired[pulumi.Input[Optional['GetFeaturesCapabilitiesImportRulesUserCreateAndMatchArgsDict']]]
     """
     Block for user matching and creation rules:
     """
@@ -2624,48 +2624,48 @@ class GetFeaturesCapabilitiesImportRulesArgsDict(TypedDict):
 @pulumi.input_type
 class GetFeaturesCapabilitiesImportRulesArgs:
     def __init__(__self__, *,
-                 user_create_and_match: Optional['GetFeaturesCapabilitiesImportRulesUserCreateAndMatchArgs'] = None):
+                 user_create_and_match: pulumi.Input[Optional['GetFeaturesCapabilitiesImportRulesUserCreateAndMatchArgs']] = None):
         """
-        :param 'GetFeaturesCapabilitiesImportRulesUserCreateAndMatchArgs' user_create_and_match: Block for user matching and creation rules:
+        :param pulumi.Input['GetFeaturesCapabilitiesImportRulesUserCreateAndMatchArgs'] user_create_and_match: Block for user matching and creation rules:
         """
         if user_create_and_match is not None:
             pulumi.set(__self__, "user_create_and_match", user_create_and_match)
 
     @_builtins.property
     @pulumi.getter(name="userCreateAndMatch")
-    def user_create_and_match(self) -> Optional['GetFeaturesCapabilitiesImportRulesUserCreateAndMatchArgs']:
+    def user_create_and_match(self) -> pulumi.Input[Optional['GetFeaturesCapabilitiesImportRulesUserCreateAndMatchArgs']]:
         """
         Block for user matching and creation rules:
         """
         return pulumi.get(self, "user_create_and_match")
 
     @user_create_and_match.setter
-    def user_create_and_match(self, value: Optional['GetFeaturesCapabilitiesImportRulesUserCreateAndMatchArgs']):
+    def user_create_and_match(self, value: pulumi.Input[Optional['GetFeaturesCapabilitiesImportRulesUserCreateAndMatchArgs']]):
         pulumi.set(self, "user_create_and_match", value)
 
 
 class GetFeaturesCapabilitiesImportRulesUserCreateAndMatchArgsDict(TypedDict):
-    allow_partial_match: _builtins.bool
+    allow_partial_match: pulumi.Input[_builtins.bool]
     """
     (Boolean) Whether to allow partial matching based on first and last names.
     """
-    auto_activate_new_users: _builtins.bool
+    auto_activate_new_users: pulumi.Input[_builtins.bool]
     """
     (Boolean) Whether imported new users are automatically activated.
     """
-    autoconfirm_exact_match: _builtins.bool
+    autoconfirm_exact_match: pulumi.Input[_builtins.bool]
     """
     (Boolean) Whether exact-matched users are automatically confirmed.
     """
-    autoconfirm_new_users: _builtins.bool
+    autoconfirm_new_users: pulumi.Input[_builtins.bool]
     """
     (Boolean) Whether imported new users are automatically confirmed.
     """
-    autoconfirm_partial_match: _builtins.bool
+    autoconfirm_partial_match: pulumi.Input[_builtins.bool]
     """
     (Boolean) Whether partially matched users are automatically confirmed.
     """
-    exact_match_criteria: _builtins.str
+    exact_match_criteria: pulumi.Input[_builtins.str]
     """
     (String) Attribute used for exact matching (e.g., `USERNAME`, `EMAIL`).
     """
@@ -2673,19 +2673,19 @@ class GetFeaturesCapabilitiesImportRulesUserCreateAndMatchArgsDict(TypedDict):
 @pulumi.input_type
 class GetFeaturesCapabilitiesImportRulesUserCreateAndMatchArgs:
     def __init__(__self__, *,
-                 allow_partial_match: _builtins.bool,
-                 auto_activate_new_users: _builtins.bool,
-                 autoconfirm_exact_match: _builtins.bool,
-                 autoconfirm_new_users: _builtins.bool,
-                 autoconfirm_partial_match: _builtins.bool,
-                 exact_match_criteria: _builtins.str):
+                 allow_partial_match: pulumi.Input[_builtins.bool],
+                 auto_activate_new_users: pulumi.Input[_builtins.bool],
+                 autoconfirm_exact_match: pulumi.Input[_builtins.bool],
+                 autoconfirm_new_users: pulumi.Input[_builtins.bool],
+                 autoconfirm_partial_match: pulumi.Input[_builtins.bool],
+                 exact_match_criteria: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.bool allow_partial_match: (Boolean) Whether to allow partial matching based on first and last names.
-        :param _builtins.bool auto_activate_new_users: (Boolean) Whether imported new users are automatically activated.
-        :param _builtins.bool autoconfirm_exact_match: (Boolean) Whether exact-matched users are automatically confirmed.
-        :param _builtins.bool autoconfirm_new_users: (Boolean) Whether imported new users are automatically confirmed.
-        :param _builtins.bool autoconfirm_partial_match: (Boolean) Whether partially matched users are automatically confirmed.
-        :param _builtins.str exact_match_criteria: (String) Attribute used for exact matching (e.g., `USERNAME`, `EMAIL`).
+        :param pulumi.Input[_builtins.bool] allow_partial_match: (Boolean) Whether to allow partial matching based on first and last names.
+        :param pulumi.Input[_builtins.bool] auto_activate_new_users: (Boolean) Whether imported new users are automatically activated.
+        :param pulumi.Input[_builtins.bool] autoconfirm_exact_match: (Boolean) Whether exact-matched users are automatically confirmed.
+        :param pulumi.Input[_builtins.bool] autoconfirm_new_users: (Boolean) Whether imported new users are automatically confirmed.
+        :param pulumi.Input[_builtins.bool] autoconfirm_partial_match: (Boolean) Whether partially matched users are automatically confirmed.
+        :param pulumi.Input[_builtins.str] exact_match_criteria: (String) Attribute used for exact matching (e.g., `USERNAME`, `EMAIL`).
         """
         pulumi.set(__self__, "allow_partial_match", allow_partial_match)
         pulumi.set(__self__, "auto_activate_new_users", auto_activate_new_users)
@@ -2696,83 +2696,83 @@ class GetFeaturesCapabilitiesImportRulesUserCreateAndMatchArgs:
 
     @_builtins.property
     @pulumi.getter(name="allowPartialMatch")
-    def allow_partial_match(self) -> _builtins.bool:
+    def allow_partial_match(self) -> pulumi.Input[_builtins.bool]:
         """
         (Boolean) Whether to allow partial matching based on first and last names.
         """
         return pulumi.get(self, "allow_partial_match")
 
     @allow_partial_match.setter
-    def allow_partial_match(self, value: _builtins.bool):
+    def allow_partial_match(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "allow_partial_match", value)
 
     @_builtins.property
     @pulumi.getter(name="autoActivateNewUsers")
-    def auto_activate_new_users(self) -> _builtins.bool:
+    def auto_activate_new_users(self) -> pulumi.Input[_builtins.bool]:
         """
         (Boolean) Whether imported new users are automatically activated.
         """
         return pulumi.get(self, "auto_activate_new_users")
 
     @auto_activate_new_users.setter
-    def auto_activate_new_users(self, value: _builtins.bool):
+    def auto_activate_new_users(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "auto_activate_new_users", value)
 
     @_builtins.property
     @pulumi.getter(name="autoconfirmExactMatch")
-    def autoconfirm_exact_match(self) -> _builtins.bool:
+    def autoconfirm_exact_match(self) -> pulumi.Input[_builtins.bool]:
         """
         (Boolean) Whether exact-matched users are automatically confirmed.
         """
         return pulumi.get(self, "autoconfirm_exact_match")
 
     @autoconfirm_exact_match.setter
-    def autoconfirm_exact_match(self, value: _builtins.bool):
+    def autoconfirm_exact_match(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "autoconfirm_exact_match", value)
 
     @_builtins.property
     @pulumi.getter(name="autoconfirmNewUsers")
-    def autoconfirm_new_users(self) -> _builtins.bool:
+    def autoconfirm_new_users(self) -> pulumi.Input[_builtins.bool]:
         """
         (Boolean) Whether imported new users are automatically confirmed.
         """
         return pulumi.get(self, "autoconfirm_new_users")
 
     @autoconfirm_new_users.setter
-    def autoconfirm_new_users(self, value: _builtins.bool):
+    def autoconfirm_new_users(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "autoconfirm_new_users", value)
 
     @_builtins.property
     @pulumi.getter(name="autoconfirmPartialMatch")
-    def autoconfirm_partial_match(self) -> _builtins.bool:
+    def autoconfirm_partial_match(self) -> pulumi.Input[_builtins.bool]:
         """
         (Boolean) Whether partially matched users are automatically confirmed.
         """
         return pulumi.get(self, "autoconfirm_partial_match")
 
     @autoconfirm_partial_match.setter
-    def autoconfirm_partial_match(self, value: _builtins.bool):
+    def autoconfirm_partial_match(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "autoconfirm_partial_match", value)
 
     @_builtins.property
     @pulumi.getter(name="exactMatchCriteria")
-    def exact_match_criteria(self) -> _builtins.str:
+    def exact_match_criteria(self) -> pulumi.Input[_builtins.str]:
         """
         (String) Attribute used for exact matching (e.g., `USERNAME`, `EMAIL`).
         """
         return pulumi.get(self, "exact_match_criteria")
 
     @exact_match_criteria.setter
-    def exact_match_criteria(self, value: _builtins.str):
+    def exact_match_criteria(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "exact_match_criteria", value)
 
 
 class GetFeaturesCapabilitiesImportSettingsArgsDict(TypedDict):
-    schedule: NotRequired['GetFeaturesCapabilitiesImportSettingsScheduleArgsDict']
+    schedule: NotRequired[pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsScheduleArgsDict']]]
     """
     Block for import schedule configuration:
     """
-    username: NotRequired['GetFeaturesCapabilitiesImportSettingsUsernameArgsDict']
+    username: NotRequired[pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsUsernameArgsDict']]]
     """
     Block for username configuration:
     """
@@ -2780,11 +2780,11 @@ class GetFeaturesCapabilitiesImportSettingsArgsDict(TypedDict):
 @pulumi.input_type
 class GetFeaturesCapabilitiesImportSettingsArgs:
     def __init__(__self__, *,
-                 schedule: Optional['GetFeaturesCapabilitiesImportSettingsScheduleArgs'] = None,
-                 username: Optional['GetFeaturesCapabilitiesImportSettingsUsernameArgs'] = None):
+                 schedule: pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsScheduleArgs']] = None,
+                 username: pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsUsernameArgs']] = None):
         """
-        :param 'GetFeaturesCapabilitiesImportSettingsScheduleArgs' schedule: Block for import schedule configuration:
-        :param 'GetFeaturesCapabilitiesImportSettingsUsernameArgs' username: Block for username configuration:
+        :param pulumi.Input['GetFeaturesCapabilitiesImportSettingsScheduleArgs'] schedule: Block for import schedule configuration:
+        :param pulumi.Input['GetFeaturesCapabilitiesImportSettingsUsernameArgs'] username: Block for username configuration:
         """
         if schedule is not None:
             pulumi.set(__self__, "schedule", schedule)
@@ -2793,39 +2793,39 @@ class GetFeaturesCapabilitiesImportSettingsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def schedule(self) -> Optional['GetFeaturesCapabilitiesImportSettingsScheduleArgs']:
+    def schedule(self) -> pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsScheduleArgs']]:
         """
         Block for import schedule configuration:
         """
         return pulumi.get(self, "schedule")
 
     @schedule.setter
-    def schedule(self, value: Optional['GetFeaturesCapabilitiesImportSettingsScheduleArgs']):
+    def schedule(self, value: pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsScheduleArgs']]):
         pulumi.set(self, "schedule", value)
 
     @_builtins.property
     @pulumi.getter
-    def username(self) -> Optional['GetFeaturesCapabilitiesImportSettingsUsernameArgs']:
+    def username(self) -> pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsUsernameArgs']]:
         """
         Block for username configuration:
         """
         return pulumi.get(self, "username")
 
     @username.setter
-    def username(self, value: Optional['GetFeaturesCapabilitiesImportSettingsUsernameArgs']):
+    def username(self, value: pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsUsernameArgs']]):
         pulumi.set(self, "username", value)
 
 
 class GetFeaturesCapabilitiesImportSettingsScheduleArgsDict(TypedDict):
-    status: _builtins.str
+    status: pulumi.Input[_builtins.str]
     """
     (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
     """
-    full_import: NotRequired['GetFeaturesCapabilitiesImportSettingsScheduleFullImportArgsDict']
+    full_import: NotRequired[pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsScheduleFullImportArgsDict']]]
     """
     Block for full import schedule:
     """
-    incremental_import: NotRequired['GetFeaturesCapabilitiesImportSettingsScheduleIncrementalImportArgsDict']
+    incremental_import: NotRequired[pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsScheduleIncrementalImportArgsDict']]]
     """
     Block for incremental import schedule:
     """
@@ -2833,13 +2833,13 @@ class GetFeaturesCapabilitiesImportSettingsScheduleArgsDict(TypedDict):
 @pulumi.input_type
 class GetFeaturesCapabilitiesImportSettingsScheduleArgs:
     def __init__(__self__, *,
-                 status: _builtins.str,
-                 full_import: Optional['GetFeaturesCapabilitiesImportSettingsScheduleFullImportArgs'] = None,
-                 incremental_import: Optional['GetFeaturesCapabilitiesImportSettingsScheduleIncrementalImportArgs'] = None):
+                 status: pulumi.Input[_builtins.str],
+                 full_import: pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsScheduleFullImportArgs']] = None,
+                 incremental_import: pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsScheduleIncrementalImportArgs']] = None):
         """
-        :param _builtins.str status: (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
-        :param 'GetFeaturesCapabilitiesImportSettingsScheduleFullImportArgs' full_import: Block for full import schedule:
-        :param 'GetFeaturesCapabilitiesImportSettingsScheduleIncrementalImportArgs' incremental_import: Block for incremental import schedule:
+        :param pulumi.Input[_builtins.str] status: (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
+        :param pulumi.Input['GetFeaturesCapabilitiesImportSettingsScheduleFullImportArgs'] full_import: Block for full import schedule:
+        :param pulumi.Input['GetFeaturesCapabilitiesImportSettingsScheduleIncrementalImportArgs'] incremental_import: Block for incremental import schedule:
         """
         pulumi.set(__self__, "status", status)
         if full_import is not None:
@@ -2849,47 +2849,47 @@ class GetFeaturesCapabilitiesImportSettingsScheduleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> _builtins.str:
+    def status(self) -> pulumi.Input[_builtins.str]:
         """
         (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: _builtins.str):
+    def status(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter(name="fullImport")
-    def full_import(self) -> Optional['GetFeaturesCapabilitiesImportSettingsScheduleFullImportArgs']:
+    def full_import(self) -> pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsScheduleFullImportArgs']]:
         """
         Block for full import schedule:
         """
         return pulumi.get(self, "full_import")
 
     @full_import.setter
-    def full_import(self, value: Optional['GetFeaturesCapabilitiesImportSettingsScheduleFullImportArgs']):
+    def full_import(self, value: pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsScheduleFullImportArgs']]):
         pulumi.set(self, "full_import", value)
 
     @_builtins.property
     @pulumi.getter(name="incrementalImport")
-    def incremental_import(self) -> Optional['GetFeaturesCapabilitiesImportSettingsScheduleIncrementalImportArgs']:
+    def incremental_import(self) -> pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsScheduleIncrementalImportArgs']]:
         """
         Block for incremental import schedule:
         """
         return pulumi.get(self, "incremental_import")
 
     @incremental_import.setter
-    def incremental_import(self, value: Optional['GetFeaturesCapabilitiesImportSettingsScheduleIncrementalImportArgs']):
+    def incremental_import(self, value: pulumi.Input[Optional['GetFeaturesCapabilitiesImportSettingsScheduleIncrementalImportArgs']]):
         pulumi.set(self, "incremental_import", value)
 
 
 class GetFeaturesCapabilitiesImportSettingsScheduleFullImportArgsDict(TypedDict):
-    expression: _builtins.str
+    expression: pulumi.Input[_builtins.str]
     """
     (String) UNIX cron expression for incremental import schedule.
     """
-    timezone: _builtins.str
+    timezone: pulumi.Input[_builtins.str]
     """
     (String) IANA timezone name for the schedule.
     """
@@ -2897,46 +2897,46 @@ class GetFeaturesCapabilitiesImportSettingsScheduleFullImportArgsDict(TypedDict)
 @pulumi.input_type
 class GetFeaturesCapabilitiesImportSettingsScheduleFullImportArgs:
     def __init__(__self__, *,
-                 expression: _builtins.str,
-                 timezone: _builtins.str):
+                 expression: pulumi.Input[_builtins.str],
+                 timezone: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str expression: (String) UNIX cron expression for incremental import schedule.
-        :param _builtins.str timezone: (String) IANA timezone name for the schedule.
+        :param pulumi.Input[_builtins.str] expression: (String) UNIX cron expression for incremental import schedule.
+        :param pulumi.Input[_builtins.str] timezone: (String) IANA timezone name for the schedule.
         """
         pulumi.set(__self__, "expression", expression)
         pulumi.set(__self__, "timezone", timezone)
 
     @_builtins.property
     @pulumi.getter
-    def expression(self) -> _builtins.str:
+    def expression(self) -> pulumi.Input[_builtins.str]:
         """
         (String) UNIX cron expression for incremental import schedule.
         """
         return pulumi.get(self, "expression")
 
     @expression.setter
-    def expression(self, value: _builtins.str):
+    def expression(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "expression", value)
 
     @_builtins.property
     @pulumi.getter
-    def timezone(self) -> _builtins.str:
+    def timezone(self) -> pulumi.Input[_builtins.str]:
         """
         (String) IANA timezone name for the schedule.
         """
         return pulumi.get(self, "timezone")
 
     @timezone.setter
-    def timezone(self, value: _builtins.str):
+    def timezone(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "timezone", value)
 
 
 class GetFeaturesCapabilitiesImportSettingsScheduleIncrementalImportArgsDict(TypedDict):
-    expression: _builtins.str
+    expression: pulumi.Input[_builtins.str]
     """
     (String) UNIX cron expression for incremental import schedule.
     """
-    timezone: _builtins.str
+    timezone: pulumi.Input[_builtins.str]
     """
     (String) IANA timezone name for the schedule.
     """
@@ -2944,46 +2944,46 @@ class GetFeaturesCapabilitiesImportSettingsScheduleIncrementalImportArgsDict(Typ
 @pulumi.input_type
 class GetFeaturesCapabilitiesImportSettingsScheduleIncrementalImportArgs:
     def __init__(__self__, *,
-                 expression: _builtins.str,
-                 timezone: _builtins.str):
+                 expression: pulumi.Input[_builtins.str],
+                 timezone: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str expression: (String) UNIX cron expression for incremental import schedule.
-        :param _builtins.str timezone: (String) IANA timezone name for the schedule.
+        :param pulumi.Input[_builtins.str] expression: (String) UNIX cron expression for incremental import schedule.
+        :param pulumi.Input[_builtins.str] timezone: (String) IANA timezone name for the schedule.
         """
         pulumi.set(__self__, "expression", expression)
         pulumi.set(__self__, "timezone", timezone)
 
     @_builtins.property
     @pulumi.getter
-    def expression(self) -> _builtins.str:
+    def expression(self) -> pulumi.Input[_builtins.str]:
         """
         (String) UNIX cron expression for incremental import schedule.
         """
         return pulumi.get(self, "expression")
 
     @expression.setter
-    def expression(self, value: _builtins.str):
+    def expression(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "expression", value)
 
     @_builtins.property
     @pulumi.getter
-    def timezone(self) -> _builtins.str:
+    def timezone(self) -> pulumi.Input[_builtins.str]:
         """
         (String) IANA timezone name for the schedule.
         """
         return pulumi.get(self, "timezone")
 
     @timezone.setter
-    def timezone(self, value: _builtins.str):
+    def timezone(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "timezone", value)
 
 
 class GetFeaturesCapabilitiesImportSettingsUsernameArgsDict(TypedDict):
-    username_expression: _builtins.str
+    username_expression: pulumi.Input[_builtins.str]
     """
     (String) Okta Expression Language statement for custom username format.
     """
-    username_format: _builtins.str
+    username_format: pulumi.Input[_builtins.str]
     """
     (String) Format for usernames (e.g., `EMAIL`, `CUSTOM`).
     """
@@ -2991,50 +2991,50 @@ class GetFeaturesCapabilitiesImportSettingsUsernameArgsDict(TypedDict):
 @pulumi.input_type
 class GetFeaturesCapabilitiesImportSettingsUsernameArgs:
     def __init__(__self__, *,
-                 username_expression: _builtins.str,
-                 username_format: _builtins.str):
+                 username_expression: pulumi.Input[_builtins.str],
+                 username_format: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str username_expression: (String) Okta Expression Language statement for custom username format.
-        :param _builtins.str username_format: (String) Format for usernames (e.g., `EMAIL`, `CUSTOM`).
+        :param pulumi.Input[_builtins.str] username_expression: (String) Okta Expression Language statement for custom username format.
+        :param pulumi.Input[_builtins.str] username_format: (String) Format for usernames (e.g., `EMAIL`, `CUSTOM`).
         """
         pulumi.set(__self__, "username_expression", username_expression)
         pulumi.set(__self__, "username_format", username_format)
 
     @_builtins.property
     @pulumi.getter(name="usernameExpression")
-    def username_expression(self) -> _builtins.str:
+    def username_expression(self) -> pulumi.Input[_builtins.str]:
         """
         (String) Okta Expression Language statement for custom username format.
         """
         return pulumi.get(self, "username_expression")
 
     @username_expression.setter
-    def username_expression(self, value: _builtins.str):
+    def username_expression(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "username_expression", value)
 
     @_builtins.property
     @pulumi.getter(name="usernameFormat")
-    def username_format(self) -> _builtins.str:
+    def username_format(self) -> pulumi.Input[_builtins.str]:
         """
         (String) Format for usernames (e.g., `EMAIL`, `CUSTOM`).
         """
         return pulumi.get(self, "username_format")
 
     @username_format.setter
-    def username_format(self, value: _builtins.str):
+    def username_format(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "username_format", value)
 
 
 class GetFeaturesCapabilitiesUpdateArgsDict(TypedDict):
-    lifecycle_deactivate: NotRequired['GetFeaturesCapabilitiesUpdateLifecycleDeactivateArgsDict']
+    lifecycle_deactivate: NotRequired[pulumi.Input[Optional['GetFeaturesCapabilitiesUpdateLifecycleDeactivateArgsDict']]]
     """
     Block for deactivation lifecycle configuration:
     """
-    password: NotRequired['GetFeaturesCapabilitiesUpdatePasswordArgsDict']
+    password: NotRequired[pulumi.Input[Optional['GetFeaturesCapabilitiesUpdatePasswordArgsDict']]]
     """
     Block for password synchronization settings:
     """
-    profile: NotRequired['GetFeaturesCapabilitiesUpdateProfileArgsDict']
+    profile: NotRequired[pulumi.Input[Optional['GetFeaturesCapabilitiesUpdateProfileArgsDict']]]
     """
     Block for profile update settings:
     """
@@ -3042,13 +3042,13 @@ class GetFeaturesCapabilitiesUpdateArgsDict(TypedDict):
 @pulumi.input_type
 class GetFeaturesCapabilitiesUpdateArgs:
     def __init__(__self__, *,
-                 lifecycle_deactivate: Optional['GetFeaturesCapabilitiesUpdateLifecycleDeactivateArgs'] = None,
-                 password: Optional['GetFeaturesCapabilitiesUpdatePasswordArgs'] = None,
-                 profile: Optional['GetFeaturesCapabilitiesUpdateProfileArgs'] = None):
+                 lifecycle_deactivate: pulumi.Input[Optional['GetFeaturesCapabilitiesUpdateLifecycleDeactivateArgs']] = None,
+                 password: pulumi.Input[Optional['GetFeaturesCapabilitiesUpdatePasswordArgs']] = None,
+                 profile: pulumi.Input[Optional['GetFeaturesCapabilitiesUpdateProfileArgs']] = None):
         """
-        :param 'GetFeaturesCapabilitiesUpdateLifecycleDeactivateArgs' lifecycle_deactivate: Block for deactivation lifecycle configuration:
-        :param 'GetFeaturesCapabilitiesUpdatePasswordArgs' password: Block for password synchronization settings:
-        :param 'GetFeaturesCapabilitiesUpdateProfileArgs' profile: Block for profile update settings:
+        :param pulumi.Input['GetFeaturesCapabilitiesUpdateLifecycleDeactivateArgs'] lifecycle_deactivate: Block for deactivation lifecycle configuration:
+        :param pulumi.Input['GetFeaturesCapabilitiesUpdatePasswordArgs'] password: Block for password synchronization settings:
+        :param pulumi.Input['GetFeaturesCapabilitiesUpdateProfileArgs'] profile: Block for profile update settings:
         """
         if lifecycle_deactivate is not None:
             pulumi.set(__self__, "lifecycle_deactivate", lifecycle_deactivate)
@@ -3059,43 +3059,43 @@ class GetFeaturesCapabilitiesUpdateArgs:
 
     @_builtins.property
     @pulumi.getter(name="lifecycleDeactivate")
-    def lifecycle_deactivate(self) -> Optional['GetFeaturesCapabilitiesUpdateLifecycleDeactivateArgs']:
+    def lifecycle_deactivate(self) -> pulumi.Input[Optional['GetFeaturesCapabilitiesUpdateLifecycleDeactivateArgs']]:
         """
         Block for deactivation lifecycle configuration:
         """
         return pulumi.get(self, "lifecycle_deactivate")
 
     @lifecycle_deactivate.setter
-    def lifecycle_deactivate(self, value: Optional['GetFeaturesCapabilitiesUpdateLifecycleDeactivateArgs']):
+    def lifecycle_deactivate(self, value: pulumi.Input[Optional['GetFeaturesCapabilitiesUpdateLifecycleDeactivateArgs']]):
         pulumi.set(self, "lifecycle_deactivate", value)
 
     @_builtins.property
     @pulumi.getter
-    def password(self) -> Optional['GetFeaturesCapabilitiesUpdatePasswordArgs']:
+    def password(self) -> pulumi.Input[Optional['GetFeaturesCapabilitiesUpdatePasswordArgs']]:
         """
         Block for password synchronization settings:
         """
         return pulumi.get(self, "password")
 
     @password.setter
-    def password(self, value: Optional['GetFeaturesCapabilitiesUpdatePasswordArgs']):
+    def password(self, value: pulumi.Input[Optional['GetFeaturesCapabilitiesUpdatePasswordArgs']]):
         pulumi.set(self, "password", value)
 
     @_builtins.property
     @pulumi.getter
-    def profile(self) -> Optional['GetFeaturesCapabilitiesUpdateProfileArgs']:
+    def profile(self) -> pulumi.Input[Optional['GetFeaturesCapabilitiesUpdateProfileArgs']]:
         """
         Block for profile update settings:
         """
         return pulumi.get(self, "profile")
 
     @profile.setter
-    def profile(self, value: Optional['GetFeaturesCapabilitiesUpdateProfileArgs']):
+    def profile(self, value: pulumi.Input[Optional['GetFeaturesCapabilitiesUpdateProfileArgs']]):
         pulumi.set(self, "profile", value)
 
 
 class GetFeaturesCapabilitiesUpdateLifecycleDeactivateArgsDict(TypedDict):
-    status: _builtins.str
+    status: pulumi.Input[_builtins.str]
     """
     (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
     """
@@ -3103,35 +3103,35 @@ class GetFeaturesCapabilitiesUpdateLifecycleDeactivateArgsDict(TypedDict):
 @pulumi.input_type
 class GetFeaturesCapabilitiesUpdateLifecycleDeactivateArgs:
     def __init__(__self__, *,
-                 status: _builtins.str):
+                 status: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str status: (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
+        :param pulumi.Input[_builtins.str] status: (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
         """
         pulumi.set(__self__, "status", status)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> _builtins.str:
+    def status(self) -> pulumi.Input[_builtins.str]:
         """
         (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: _builtins.str):
+    def status(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "status", value)
 
 
 class GetFeaturesCapabilitiesUpdatePasswordArgsDict(TypedDict):
-    change: _builtins.str
+    change: pulumi.Input[_builtins.str]
     """
     (String) Determines password change behavior. Valid values are `CHANGE` or `KEEP_EXISTING`.
     """
-    seed: _builtins.str
+    seed: pulumi.Input[_builtins.str]
     """
     (String) Determines password source. Valid values are `OKTA` or `RANDOM`.
     """
-    status: _builtins.str
+    status: pulumi.Input[_builtins.str]
     """
     (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
     """
@@ -3139,13 +3139,13 @@ class GetFeaturesCapabilitiesUpdatePasswordArgsDict(TypedDict):
 @pulumi.input_type
 class GetFeaturesCapabilitiesUpdatePasswordArgs:
     def __init__(__self__, *,
-                 change: _builtins.str,
-                 seed: _builtins.str,
-                 status: _builtins.str):
+                 change: pulumi.Input[_builtins.str],
+                 seed: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str change: (String) Determines password change behavior. Valid values are `CHANGE` or `KEEP_EXISTING`.
-        :param _builtins.str seed: (String) Determines password source. Valid values are `OKTA` or `RANDOM`.
-        :param _builtins.str status: (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
+        :param pulumi.Input[_builtins.str] change: (String) Determines password change behavior. Valid values are `CHANGE` or `KEEP_EXISTING`.
+        :param pulumi.Input[_builtins.str] seed: (String) Determines password source. Valid values are `OKTA` or `RANDOM`.
+        :param pulumi.Input[_builtins.str] status: (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
         """
         pulumi.set(__self__, "change", change)
         pulumi.set(__self__, "seed", seed)
@@ -3153,43 +3153,43 @@ class GetFeaturesCapabilitiesUpdatePasswordArgs:
 
     @_builtins.property
     @pulumi.getter
-    def change(self) -> _builtins.str:
+    def change(self) -> pulumi.Input[_builtins.str]:
         """
         (String) Determines password change behavior. Valid values are `CHANGE` or `KEEP_EXISTING`.
         """
         return pulumi.get(self, "change")
 
     @change.setter
-    def change(self, value: _builtins.str):
+    def change(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "change", value)
 
     @_builtins.property
     @pulumi.getter
-    def seed(self) -> _builtins.str:
+    def seed(self) -> pulumi.Input[_builtins.str]:
         """
         (String) Determines password source. Valid values are `OKTA` or `RANDOM`.
         """
         return pulumi.get(self, "seed")
 
     @seed.setter
-    def seed(self, value: _builtins.str):
+    def seed(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "seed", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> _builtins.str:
+    def status(self) -> pulumi.Input[_builtins.str]:
         """
         (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: _builtins.str):
+    def status(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "status", value)
 
 
 class GetFeaturesCapabilitiesUpdateProfileArgsDict(TypedDict):
-    status: _builtins.str
+    status: pulumi.Input[_builtins.str]
     """
     (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
     """
@@ -3197,27 +3197,27 @@ class GetFeaturesCapabilitiesUpdateProfileArgsDict(TypedDict):
 @pulumi.input_type
 class GetFeaturesCapabilitiesUpdateProfileArgs:
     def __init__(__self__, *,
-                 status: _builtins.str):
+                 status: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str status: (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
+        :param pulumi.Input[_builtins.str] status: (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
         """
         pulumi.set(__self__, "status", status)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> _builtins.str:
+    def status(self) -> pulumi.Input[_builtins.str]:
         """
         (String) Status of the import schedule. Valid values are `ENABLED` or `DISABLED`.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: _builtins.str):
+    def status(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "status", value)
 
 
 class GetSignOnPolicyRuleActionsArgsDict(TypedDict):
-    app_sign_on: NotRequired['GetSignOnPolicyRuleActionsAppSignOnArgsDict']
+    app_sign_on: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleActionsAppSignOnArgsDict']]]
     """
     Specifies the results when a user attempts to sign in
     """
@@ -3225,36 +3225,36 @@ class GetSignOnPolicyRuleActionsArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleActionsArgs:
     def __init__(__self__, *,
-                 app_sign_on: Optional['GetSignOnPolicyRuleActionsAppSignOnArgs'] = None):
+                 app_sign_on: pulumi.Input[Optional['GetSignOnPolicyRuleActionsAppSignOnArgs']] = None):
         """
-        :param 'GetSignOnPolicyRuleActionsAppSignOnArgs' app_sign_on: Specifies the results when a user attempts to sign in
+        :param pulumi.Input['GetSignOnPolicyRuleActionsAppSignOnArgs'] app_sign_on: Specifies the results when a user attempts to sign in
         """
         if app_sign_on is not None:
             pulumi.set(__self__, "app_sign_on", app_sign_on)
 
     @_builtins.property
     @pulumi.getter(name="appSignOn")
-    def app_sign_on(self) -> Optional['GetSignOnPolicyRuleActionsAppSignOnArgs']:
+    def app_sign_on(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleActionsAppSignOnArgs']]:
         """
         Specifies the results when a user attempts to sign in
         """
         return pulumi.get(self, "app_sign_on")
 
     @app_sign_on.setter
-    def app_sign_on(self, value: Optional['GetSignOnPolicyRuleActionsAppSignOnArgs']):
+    def app_sign_on(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleActionsAppSignOnArgs']]):
         pulumi.set(self, "app_sign_on", value)
 
 
 class GetSignOnPolicyRuleActionsAppSignOnArgsDict(TypedDict):
-    access: _builtins.str
+    access: pulumi.Input[_builtins.str]
     """
     Access
     """
-    keep_me_signed_in: NotRequired['GetSignOnPolicyRuleActionsAppSignOnKeepMeSignedInArgsDict']
+    keep_me_signed_in: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleActionsAppSignOnKeepMeSignedInArgsDict']]]
     """
     Controls how often the post-authentication prompt is presented to users
     """
-    verification_method: NotRequired['GetSignOnPolicyRuleActionsAppSignOnVerificationMethodArgsDict']
+    verification_method: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleActionsAppSignOnVerificationMethodArgsDict']]]
     """
     The method used to verify a user
     """
@@ -3262,13 +3262,13 @@ class GetSignOnPolicyRuleActionsAppSignOnArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleActionsAppSignOnArgs:
     def __init__(__self__, *,
-                 access: _builtins.str,
-                 keep_me_signed_in: Optional['GetSignOnPolicyRuleActionsAppSignOnKeepMeSignedInArgs'] = None,
-                 verification_method: Optional['GetSignOnPolicyRuleActionsAppSignOnVerificationMethodArgs'] = None):
+                 access: pulumi.Input[_builtins.str],
+                 keep_me_signed_in: pulumi.Input[Optional['GetSignOnPolicyRuleActionsAppSignOnKeepMeSignedInArgs']] = None,
+                 verification_method: pulumi.Input[Optional['GetSignOnPolicyRuleActionsAppSignOnVerificationMethodArgs']] = None):
         """
-        :param _builtins.str access: Access
-        :param 'GetSignOnPolicyRuleActionsAppSignOnKeepMeSignedInArgs' keep_me_signed_in: Controls how often the post-authentication prompt is presented to users
-        :param 'GetSignOnPolicyRuleActionsAppSignOnVerificationMethodArgs' verification_method: The method used to verify a user
+        :param pulumi.Input[_builtins.str] access: Access
+        :param pulumi.Input['GetSignOnPolicyRuleActionsAppSignOnKeepMeSignedInArgs'] keep_me_signed_in: Controls how often the post-authentication prompt is presented to users
+        :param pulumi.Input['GetSignOnPolicyRuleActionsAppSignOnVerificationMethodArgs'] verification_method: The method used to verify a user
         """
         pulumi.set(__self__, "access", access)
         if keep_me_signed_in is not None:
@@ -3278,47 +3278,47 @@ class GetSignOnPolicyRuleActionsAppSignOnArgs:
 
     @_builtins.property
     @pulumi.getter
-    def access(self) -> _builtins.str:
+    def access(self) -> pulumi.Input[_builtins.str]:
         """
         Access
         """
         return pulumi.get(self, "access")
 
     @access.setter
-    def access(self, value: _builtins.str):
+    def access(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "access", value)
 
     @_builtins.property
     @pulumi.getter(name="keepMeSignedIn")
-    def keep_me_signed_in(self) -> Optional['GetSignOnPolicyRuleActionsAppSignOnKeepMeSignedInArgs']:
+    def keep_me_signed_in(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleActionsAppSignOnKeepMeSignedInArgs']]:
         """
         Controls how often the post-authentication prompt is presented to users
         """
         return pulumi.get(self, "keep_me_signed_in")
 
     @keep_me_signed_in.setter
-    def keep_me_signed_in(self, value: Optional['GetSignOnPolicyRuleActionsAppSignOnKeepMeSignedInArgs']):
+    def keep_me_signed_in(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleActionsAppSignOnKeepMeSignedInArgs']]):
         pulumi.set(self, "keep_me_signed_in", value)
 
     @_builtins.property
     @pulumi.getter(name="verificationMethod")
-    def verification_method(self) -> Optional['GetSignOnPolicyRuleActionsAppSignOnVerificationMethodArgs']:
+    def verification_method(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleActionsAppSignOnVerificationMethodArgs']]:
         """
         The method used to verify a user
         """
         return pulumi.get(self, "verification_method")
 
     @verification_method.setter
-    def verification_method(self, value: Optional['GetSignOnPolicyRuleActionsAppSignOnVerificationMethodArgs']):
+    def verification_method(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleActionsAppSignOnVerificationMethodArgs']]):
         pulumi.set(self, "verification_method", value)
 
 
 class GetSignOnPolicyRuleActionsAppSignOnKeepMeSignedInArgsDict(TypedDict):
-    post_auth: _builtins.str
+    post_auth: pulumi.Input[_builtins.str]
     """
     Whether the post-authentication Keep Me Signed In (KMSI) flow is allowed.
     """
-    post_auth_prompt_frequency: _builtins.str
+    post_auth_prompt_frequency: pulumi.Input[_builtins.str]
     """
     A time duration specified as an ISO 8601 duration
     """
@@ -3326,42 +3326,42 @@ class GetSignOnPolicyRuleActionsAppSignOnKeepMeSignedInArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleActionsAppSignOnKeepMeSignedInArgs:
     def __init__(__self__, *,
-                 post_auth: _builtins.str,
-                 post_auth_prompt_frequency: _builtins.str):
+                 post_auth: pulumi.Input[_builtins.str],
+                 post_auth_prompt_frequency: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str post_auth: Whether the post-authentication Keep Me Signed In (KMSI) flow is allowed.
-        :param _builtins.str post_auth_prompt_frequency: A time duration specified as an ISO 8601 duration
+        :param pulumi.Input[_builtins.str] post_auth: Whether the post-authentication Keep Me Signed In (KMSI) flow is allowed.
+        :param pulumi.Input[_builtins.str] post_auth_prompt_frequency: A time duration specified as an ISO 8601 duration
         """
         pulumi.set(__self__, "post_auth", post_auth)
         pulumi.set(__self__, "post_auth_prompt_frequency", post_auth_prompt_frequency)
 
     @_builtins.property
     @pulumi.getter(name="postAuth")
-    def post_auth(self) -> _builtins.str:
+    def post_auth(self) -> pulumi.Input[_builtins.str]:
         """
         Whether the post-authentication Keep Me Signed In (KMSI) flow is allowed.
         """
         return pulumi.get(self, "post_auth")
 
     @post_auth.setter
-    def post_auth(self, value: _builtins.str):
+    def post_auth(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "post_auth", value)
 
     @_builtins.property
     @pulumi.getter(name="postAuthPromptFrequency")
-    def post_auth_prompt_frequency(self) -> _builtins.str:
+    def post_auth_prompt_frequency(self) -> pulumi.Input[_builtins.str]:
         """
         A time duration specified as an ISO 8601 duration
         """
         return pulumi.get(self, "post_auth_prompt_frequency")
 
     @post_auth_prompt_frequency.setter
-    def post_auth_prompt_frequency(self, value: _builtins.str):
+    def post_auth_prompt_frequency(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "post_auth_prompt_frequency", value)
 
 
 class GetSignOnPolicyRuleActionsAppSignOnVerificationMethodArgsDict(TypedDict):
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Verification method type
     """
@@ -3369,51 +3369,51 @@ class GetSignOnPolicyRuleActionsAppSignOnVerificationMethodArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleActionsAppSignOnVerificationMethodArgs:
     def __init__(__self__, *,
-                 type: _builtins.str):
+                 type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str type: Verification method type
+        :param pulumi.Input[_builtins.str] type: Verification method type
         """
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Verification method type
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
 
 class GetSignOnPolicyRuleConditionsArgsDict(TypedDict):
-    device: NotRequired['GetSignOnPolicyRuleConditionsDeviceArgsDict']
+    device: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleConditionsDeviceArgsDict']]]
     """
     Specifies the device condition to match on
     """
-    el_condition: NotRequired['GetSignOnPolicyRuleConditionsElConditionArgsDict']
+    el_condition: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleConditionsElConditionArgsDict']]]
     """
     Specifies Okta Expression Language expressions
     """
-    network: NotRequired['GetSignOnPolicyRuleConditionsNetworkArgsDict']
+    network: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleConditionsNetworkArgsDict']]]
     """
     Specifies a network selection mode and a set of network zones to be included or excluded.
     """
-    people: NotRequired['GetSignOnPolicyRuleConditionsPeopleArgsDict']
+    people: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPeopleArgsDict']]]
     """
     Specifies the users and groups that are included or excluded by the policy rule
     """
-    platform: NotRequired['GetSignOnPolicyRuleConditionsPlatformArgsDict']
+    platform: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformArgsDict']]]
     """
     Specifies a particular platform or device to match on
     """
-    risk_score: NotRequired['GetSignOnPolicyRuleConditionsRiskScoreArgsDict']
+    risk_score: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleConditionsRiskScoreArgsDict']]]
     """
     Specifies a particular level of risk to match on
     """
-    user_type: NotRequired['GetSignOnPolicyRuleConditionsUserTypeArgsDict']
+    user_type: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleConditionsUserTypeArgsDict']]]
     """
     Specifies which user types to include and/or exclude
     """
@@ -3421,21 +3421,21 @@ class GetSignOnPolicyRuleConditionsArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsArgs:
     def __init__(__self__, *,
-                 device: Optional['GetSignOnPolicyRuleConditionsDeviceArgs'] = None,
-                 el_condition: Optional['GetSignOnPolicyRuleConditionsElConditionArgs'] = None,
-                 network: Optional['GetSignOnPolicyRuleConditionsNetworkArgs'] = None,
-                 people: Optional['GetSignOnPolicyRuleConditionsPeopleArgs'] = None,
-                 platform: Optional['GetSignOnPolicyRuleConditionsPlatformArgs'] = None,
-                 risk_score: Optional['GetSignOnPolicyRuleConditionsRiskScoreArgs'] = None,
-                 user_type: Optional['GetSignOnPolicyRuleConditionsUserTypeArgs'] = None):
+                 device: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsDeviceArgs']] = None,
+                 el_condition: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsElConditionArgs']] = None,
+                 network: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsNetworkArgs']] = None,
+                 people: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPeopleArgs']] = None,
+                 platform: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformArgs']] = None,
+                 risk_score: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsRiskScoreArgs']] = None,
+                 user_type: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsUserTypeArgs']] = None):
         """
-        :param 'GetSignOnPolicyRuleConditionsDeviceArgs' device: Specifies the device condition to match on
-        :param 'GetSignOnPolicyRuleConditionsElConditionArgs' el_condition: Specifies Okta Expression Language expressions
-        :param 'GetSignOnPolicyRuleConditionsNetworkArgs' network: Specifies a network selection mode and a set of network zones to be included or excluded.
-        :param 'GetSignOnPolicyRuleConditionsPeopleArgs' people: Specifies the users and groups that are included or excluded by the policy rule
-        :param 'GetSignOnPolicyRuleConditionsPlatformArgs' platform: Specifies a particular platform or device to match on
-        :param 'GetSignOnPolicyRuleConditionsRiskScoreArgs' risk_score: Specifies a particular level of risk to match on
-        :param 'GetSignOnPolicyRuleConditionsUserTypeArgs' user_type: Specifies which user types to include and/or exclude
+        :param pulumi.Input['GetSignOnPolicyRuleConditionsDeviceArgs'] device: Specifies the device condition to match on
+        :param pulumi.Input['GetSignOnPolicyRuleConditionsElConditionArgs'] el_condition: Specifies Okta Expression Language expressions
+        :param pulumi.Input['GetSignOnPolicyRuleConditionsNetworkArgs'] network: Specifies a network selection mode and a set of network zones to be included or excluded.
+        :param pulumi.Input['GetSignOnPolicyRuleConditionsPeopleArgs'] people: Specifies the users and groups that are included or excluded by the policy rule
+        :param pulumi.Input['GetSignOnPolicyRuleConditionsPlatformArgs'] platform: Specifies a particular platform or device to match on
+        :param pulumi.Input['GetSignOnPolicyRuleConditionsRiskScoreArgs'] risk_score: Specifies a particular level of risk to match on
+        :param pulumi.Input['GetSignOnPolicyRuleConditionsUserTypeArgs'] user_type: Specifies which user types to include and/or exclude
         """
         if device is not None:
             pulumi.set(__self__, "device", device)
@@ -3454,99 +3454,99 @@ class GetSignOnPolicyRuleConditionsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def device(self) -> Optional['GetSignOnPolicyRuleConditionsDeviceArgs']:
+    def device(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleConditionsDeviceArgs']]:
         """
         Specifies the device condition to match on
         """
         return pulumi.get(self, "device")
 
     @device.setter
-    def device(self, value: Optional['GetSignOnPolicyRuleConditionsDeviceArgs']):
+    def device(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsDeviceArgs']]):
         pulumi.set(self, "device", value)
 
     @_builtins.property
     @pulumi.getter(name="elCondition")
-    def el_condition(self) -> Optional['GetSignOnPolicyRuleConditionsElConditionArgs']:
+    def el_condition(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleConditionsElConditionArgs']]:
         """
         Specifies Okta Expression Language expressions
         """
         return pulumi.get(self, "el_condition")
 
     @el_condition.setter
-    def el_condition(self, value: Optional['GetSignOnPolicyRuleConditionsElConditionArgs']):
+    def el_condition(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsElConditionArgs']]):
         pulumi.set(self, "el_condition", value)
 
     @_builtins.property
     @pulumi.getter
-    def network(self) -> Optional['GetSignOnPolicyRuleConditionsNetworkArgs']:
+    def network(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleConditionsNetworkArgs']]:
         """
         Specifies a network selection mode and a set of network zones to be included or excluded.
         """
         return pulumi.get(self, "network")
 
     @network.setter
-    def network(self, value: Optional['GetSignOnPolicyRuleConditionsNetworkArgs']):
+    def network(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsNetworkArgs']]):
         pulumi.set(self, "network", value)
 
     @_builtins.property
     @pulumi.getter
-    def people(self) -> Optional['GetSignOnPolicyRuleConditionsPeopleArgs']:
+    def people(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPeopleArgs']]:
         """
         Specifies the users and groups that are included or excluded by the policy rule
         """
         return pulumi.get(self, "people")
 
     @people.setter
-    def people(self, value: Optional['GetSignOnPolicyRuleConditionsPeopleArgs']):
+    def people(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPeopleArgs']]):
         pulumi.set(self, "people", value)
 
     @_builtins.property
     @pulumi.getter
-    def platform(self) -> Optional['GetSignOnPolicyRuleConditionsPlatformArgs']:
+    def platform(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformArgs']]:
         """
         Specifies a particular platform or device to match on
         """
         return pulumi.get(self, "platform")
 
     @platform.setter
-    def platform(self, value: Optional['GetSignOnPolicyRuleConditionsPlatformArgs']):
+    def platform(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformArgs']]):
         pulumi.set(self, "platform", value)
 
     @_builtins.property
     @pulumi.getter(name="riskScore")
-    def risk_score(self) -> Optional['GetSignOnPolicyRuleConditionsRiskScoreArgs']:
+    def risk_score(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleConditionsRiskScoreArgs']]:
         """
         Specifies a particular level of risk to match on
         """
         return pulumi.get(self, "risk_score")
 
     @risk_score.setter
-    def risk_score(self, value: Optional['GetSignOnPolicyRuleConditionsRiskScoreArgs']):
+    def risk_score(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsRiskScoreArgs']]):
         pulumi.set(self, "risk_score", value)
 
     @_builtins.property
     @pulumi.getter(name="userType")
-    def user_type(self) -> Optional['GetSignOnPolicyRuleConditionsUserTypeArgs']:
+    def user_type(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleConditionsUserTypeArgs']]:
         """
         Specifies which user types to include and/or exclude
         """
         return pulumi.get(self, "user_type")
 
     @user_type.setter
-    def user_type(self, value: Optional['GetSignOnPolicyRuleConditionsUserTypeArgs']):
+    def user_type(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsUserTypeArgs']]):
         pulumi.set(self, "user_type", value)
 
 
 class GetSignOnPolicyRuleConditionsDeviceArgsDict(TypedDict):
-    managed: _builtins.bool
+    managed: pulumi.Input[_builtins.bool]
     """
     Indicates if the device is managed.
     """
-    registered: _builtins.bool
+    registered: pulumi.Input[_builtins.bool]
     """
     Indicates if the device is registered.
     """
-    assurance: NotRequired['GetSignOnPolicyRuleConditionsDeviceAssuranceArgsDict']
+    assurance: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleConditionsDeviceAssuranceArgsDict']]]
     """
     Specifies device assurance policies in the policy rule.
     """
@@ -3554,13 +3554,13 @@ class GetSignOnPolicyRuleConditionsDeviceArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsDeviceArgs:
     def __init__(__self__, *,
-                 managed: _builtins.bool,
-                 registered: _builtins.bool,
-                 assurance: Optional['GetSignOnPolicyRuleConditionsDeviceAssuranceArgs'] = None):
+                 managed: pulumi.Input[_builtins.bool],
+                 registered: pulumi.Input[_builtins.bool],
+                 assurance: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsDeviceAssuranceArgs']] = None):
         """
-        :param _builtins.bool managed: Indicates if the device is managed.
-        :param _builtins.bool registered: Indicates if the device is registered.
-        :param 'GetSignOnPolicyRuleConditionsDeviceAssuranceArgs' assurance: Specifies device assurance policies in the policy rule.
+        :param pulumi.Input[_builtins.bool] managed: Indicates if the device is managed.
+        :param pulumi.Input[_builtins.bool] registered: Indicates if the device is registered.
+        :param pulumi.Input['GetSignOnPolicyRuleConditionsDeviceAssuranceArgs'] assurance: Specifies device assurance policies in the policy rule.
         """
         pulumi.set(__self__, "managed", managed)
         pulumi.set(__self__, "registered", registered)
@@ -3569,43 +3569,43 @@ class GetSignOnPolicyRuleConditionsDeviceArgs:
 
     @_builtins.property
     @pulumi.getter
-    def managed(self) -> _builtins.bool:
+    def managed(self) -> pulumi.Input[_builtins.bool]:
         """
         Indicates if the device is managed.
         """
         return pulumi.get(self, "managed")
 
     @managed.setter
-    def managed(self, value: _builtins.bool):
+    def managed(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "managed", value)
 
     @_builtins.property
     @pulumi.getter
-    def registered(self) -> _builtins.bool:
+    def registered(self) -> pulumi.Input[_builtins.bool]:
         """
         Indicates if the device is registered.
         """
         return pulumi.get(self, "registered")
 
     @registered.setter
-    def registered(self, value: _builtins.bool):
+    def registered(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "registered", value)
 
     @_builtins.property
     @pulumi.getter
-    def assurance(self) -> Optional['GetSignOnPolicyRuleConditionsDeviceAssuranceArgs']:
+    def assurance(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleConditionsDeviceAssuranceArgs']]:
         """
         Specifies device assurance policies in the policy rule.
         """
         return pulumi.get(self, "assurance")
 
     @assurance.setter
-    def assurance(self, value: Optional['GetSignOnPolicyRuleConditionsDeviceAssuranceArgs']):
+    def assurance(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsDeviceAssuranceArgs']]):
         pulumi.set(self, "assurance", value)
 
 
 class GetSignOnPolicyRuleConditionsDeviceAssuranceArgsDict(TypedDict):
-    includes: Sequence[_builtins.str]
+    includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Specifies the device assurance policy ID
     """
@@ -3613,27 +3613,27 @@ class GetSignOnPolicyRuleConditionsDeviceAssuranceArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsDeviceAssuranceArgs:
     def __init__(__self__, *,
-                 includes: Sequence[_builtins.str]):
+                 includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param Sequence[_builtins.str] includes: Specifies the device assurance policy ID
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] includes: Specifies the device assurance policy ID
         """
         pulumi.set(__self__, "includes", includes)
 
     @_builtins.property
     @pulumi.getter
-    def includes(self) -> Sequence[_builtins.str]:
+    def includes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Specifies the device assurance policy ID
         """
         return pulumi.get(self, "includes")
 
     @includes.setter
-    def includes(self, value: Sequence[_builtins.str]):
+    def includes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "includes", value)
 
 
 class GetSignOnPolicyRuleConditionsElConditionArgsDict(TypedDict):
-    condition: _builtins.str
+    condition: pulumi.Input[_builtins.str]
     """
     expression to match
     """
@@ -3641,35 +3641,35 @@ class GetSignOnPolicyRuleConditionsElConditionArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsElConditionArgs:
     def __init__(__self__, *,
-                 condition: _builtins.str):
+                 condition: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str condition: expression to match
+        :param pulumi.Input[_builtins.str] condition: expression to match
         """
         pulumi.set(__self__, "condition", condition)
 
     @_builtins.property
     @pulumi.getter
-    def condition(self) -> _builtins.str:
+    def condition(self) -> pulumi.Input[_builtins.str]:
         """
         expression to match
         """
         return pulumi.get(self, "condition")
 
     @condition.setter
-    def condition(self, value: _builtins.str):
+    def condition(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "condition", value)
 
 
 class GetSignOnPolicyRuleConditionsNetworkArgsDict(TypedDict):
-    connection: _builtins.str
+    connection: pulumi.Input[_builtins.str]
     """
     Network selection mode
     """
-    excludes: Sequence[_builtins.str]
+    excludes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The zones to exclude.
     """
-    includes: Sequence[_builtins.str]
+    includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The zones to include.
     """
@@ -3677,13 +3677,13 @@ class GetSignOnPolicyRuleConditionsNetworkArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsNetworkArgs:
     def __init__(__self__, *,
-                 connection: _builtins.str,
-                 excludes: Sequence[_builtins.str],
-                 includes: Sequence[_builtins.str]):
+                 connection: pulumi.Input[_builtins.str],
+                 excludes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str connection: Network selection mode
-        :param Sequence[_builtins.str] excludes: The zones to exclude.
-        :param Sequence[_builtins.str] includes: The zones to include.
+        :param pulumi.Input[_builtins.str] connection: Network selection mode
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excludes: The zones to exclude.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] includes: The zones to include.
         """
         pulumi.set(__self__, "connection", connection)
         pulumi.set(__self__, "excludes", excludes)
@@ -3691,47 +3691,47 @@ class GetSignOnPolicyRuleConditionsNetworkArgs:
 
     @_builtins.property
     @pulumi.getter
-    def connection(self) -> _builtins.str:
+    def connection(self) -> pulumi.Input[_builtins.str]:
         """
         Network selection mode
         """
         return pulumi.get(self, "connection")
 
     @connection.setter
-    def connection(self, value: _builtins.str):
+    def connection(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "connection", value)
 
     @_builtins.property
     @pulumi.getter
-    def excludes(self) -> Sequence[_builtins.str]:
+    def excludes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The zones to exclude.
         """
         return pulumi.get(self, "excludes")
 
     @excludes.setter
-    def excludes(self, value: Sequence[_builtins.str]):
+    def excludes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "excludes", value)
 
     @_builtins.property
     @pulumi.getter
-    def includes(self) -> Sequence[_builtins.str]:
+    def includes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The zones to include.
         """
         return pulumi.get(self, "includes")
 
     @includes.setter
-    def includes(self, value: Sequence[_builtins.str]):
+    def includes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "includes", value)
 
 
 class GetSignOnPolicyRuleConditionsPeopleArgsDict(TypedDict):
-    groups: NotRequired['GetSignOnPolicyRuleConditionsPeopleGroupsArgsDict']
+    groups: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPeopleGroupsArgsDict']]]
     """
     Specifies a set of groups whose users are to be included or excluded
     """
-    users: NotRequired['GetSignOnPolicyRuleConditionsPeopleUsersArgsDict']
+    users: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPeopleUsersArgsDict']]]
     """
     Specifies a set of users to be included or excluded
     """
@@ -3739,11 +3739,11 @@ class GetSignOnPolicyRuleConditionsPeopleArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsPeopleArgs:
     def __init__(__self__, *,
-                 groups: Optional['GetSignOnPolicyRuleConditionsPeopleGroupsArgs'] = None,
-                 users: Optional['GetSignOnPolicyRuleConditionsPeopleUsersArgs'] = None):
+                 groups: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPeopleGroupsArgs']] = None,
+                 users: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPeopleUsersArgs']] = None):
         """
-        :param 'GetSignOnPolicyRuleConditionsPeopleGroupsArgs' groups: Specifies a set of groups whose users are to be included or excluded
-        :param 'GetSignOnPolicyRuleConditionsPeopleUsersArgs' users: Specifies a set of users to be included or excluded
+        :param pulumi.Input['GetSignOnPolicyRuleConditionsPeopleGroupsArgs'] groups: Specifies a set of groups whose users are to be included or excluded
+        :param pulumi.Input['GetSignOnPolicyRuleConditionsPeopleUsersArgs'] users: Specifies a set of users to be included or excluded
         """
         if groups is not None:
             pulumi.set(__self__, "groups", groups)
@@ -3752,35 +3752,35 @@ class GetSignOnPolicyRuleConditionsPeopleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def groups(self) -> Optional['GetSignOnPolicyRuleConditionsPeopleGroupsArgs']:
+    def groups(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPeopleGroupsArgs']]:
         """
         Specifies a set of groups whose users are to be included or excluded
         """
         return pulumi.get(self, "groups")
 
     @groups.setter
-    def groups(self, value: Optional['GetSignOnPolicyRuleConditionsPeopleGroupsArgs']):
+    def groups(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPeopleGroupsArgs']]):
         pulumi.set(self, "groups", value)
 
     @_builtins.property
     @pulumi.getter
-    def users(self) -> Optional['GetSignOnPolicyRuleConditionsPeopleUsersArgs']:
+    def users(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPeopleUsersArgs']]:
         """
         Specifies a set of users to be included or excluded
         """
         return pulumi.get(self, "users")
 
     @users.setter
-    def users(self, value: Optional['GetSignOnPolicyRuleConditionsPeopleUsersArgs']):
+    def users(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPeopleUsersArgs']]):
         pulumi.set(self, "users", value)
 
 
 class GetSignOnPolicyRuleConditionsPeopleGroupsArgsDict(TypedDict):
-    excludes: Sequence[_builtins.str]
+    excludes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Groups to be excluded
     """
-    includes: Sequence[_builtins.str]
+    includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Groups to be included
     """
@@ -3788,46 +3788,46 @@ class GetSignOnPolicyRuleConditionsPeopleGroupsArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsPeopleGroupsArgs:
     def __init__(__self__, *,
-                 excludes: Sequence[_builtins.str],
-                 includes: Sequence[_builtins.str]):
+                 excludes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param Sequence[_builtins.str] excludes: Groups to be excluded
-        :param Sequence[_builtins.str] includes: Groups to be included
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excludes: Groups to be excluded
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] includes: Groups to be included
         """
         pulumi.set(__self__, "excludes", excludes)
         pulumi.set(__self__, "includes", includes)
 
     @_builtins.property
     @pulumi.getter
-    def excludes(self) -> Sequence[_builtins.str]:
+    def excludes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Groups to be excluded
         """
         return pulumi.get(self, "excludes")
 
     @excludes.setter
-    def excludes(self, value: Sequence[_builtins.str]):
+    def excludes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "excludes", value)
 
     @_builtins.property
     @pulumi.getter
-    def includes(self) -> Sequence[_builtins.str]:
+    def includes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Groups to be included
         """
         return pulumi.get(self, "includes")
 
     @includes.setter
-    def includes(self, value: Sequence[_builtins.str]):
+    def includes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "includes", value)
 
 
 class GetSignOnPolicyRuleConditionsPeopleUsersArgsDict(TypedDict):
-    excludes: Sequence[_builtins.str]
+    excludes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Users to be excluded
     """
-    includes: Sequence[_builtins.str]
+    includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Users to be included
     """
@@ -3835,46 +3835,46 @@ class GetSignOnPolicyRuleConditionsPeopleUsersArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsPeopleUsersArgs:
     def __init__(__self__, *,
-                 excludes: Sequence[_builtins.str],
-                 includes: Sequence[_builtins.str]):
+                 excludes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param Sequence[_builtins.str] excludes: Users to be excluded
-        :param Sequence[_builtins.str] includes: Users to be included
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excludes: Users to be excluded
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] includes: Users to be included
         """
         pulumi.set(__self__, "excludes", excludes)
         pulumi.set(__self__, "includes", includes)
 
     @_builtins.property
     @pulumi.getter
-    def excludes(self) -> Sequence[_builtins.str]:
+    def excludes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Users to be excluded
         """
         return pulumi.get(self, "excludes")
 
     @excludes.setter
-    def excludes(self, value: Sequence[_builtins.str]):
+    def excludes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "excludes", value)
 
     @_builtins.property
     @pulumi.getter
-    def includes(self) -> Sequence[_builtins.str]:
+    def includes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Users to be included
         """
         return pulumi.get(self, "includes")
 
     @includes.setter
-    def includes(self, value: Sequence[_builtins.str]):
+    def includes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "includes", value)
 
 
 class GetSignOnPolicyRuleConditionsPlatformArgsDict(TypedDict):
-    excludes: NotRequired[Sequence['GetSignOnPolicyRuleConditionsPlatformExcludeArgsDict']]
+    excludes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetSignOnPolicyRuleConditionsPlatformExcludeArgsDict']]]]]
     """
     Exclude
     """
-    includes: NotRequired[Sequence['GetSignOnPolicyRuleConditionsPlatformIncludeArgsDict']]
+    includes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetSignOnPolicyRuleConditionsPlatformIncludeArgsDict']]]]]
     """
     Include
     """
@@ -3882,11 +3882,11 @@ class GetSignOnPolicyRuleConditionsPlatformArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsPlatformArgs:
     def __init__(__self__, *,
-                 excludes: Optional[Sequence['GetSignOnPolicyRuleConditionsPlatformExcludeArgs']] = None,
-                 includes: Optional[Sequence['GetSignOnPolicyRuleConditionsPlatformIncludeArgs']] = None):
+                 excludes: pulumi.Input[Optional[Sequence[pulumi.Input['GetSignOnPolicyRuleConditionsPlatformExcludeArgs']]]] = None,
+                 includes: pulumi.Input[Optional[Sequence[pulumi.Input['GetSignOnPolicyRuleConditionsPlatformIncludeArgs']]]] = None):
         """
-        :param Sequence['GetSignOnPolicyRuleConditionsPlatformExcludeArgs'] excludes: Exclude
-        :param Sequence['GetSignOnPolicyRuleConditionsPlatformIncludeArgs'] includes: Include
+        :param pulumi.Input[Sequence[pulumi.Input['GetSignOnPolicyRuleConditionsPlatformExcludeArgs']]] excludes: Exclude
+        :param pulumi.Input[Sequence[pulumi.Input['GetSignOnPolicyRuleConditionsPlatformIncludeArgs']]] includes: Include
         """
         if excludes is not None:
             pulumi.set(__self__, "excludes", excludes)
@@ -3895,35 +3895,35 @@ class GetSignOnPolicyRuleConditionsPlatformArgs:
 
     @_builtins.property
     @pulumi.getter
-    def excludes(self) -> Optional[Sequence['GetSignOnPolicyRuleConditionsPlatformExcludeArgs']]:
+    def excludes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetSignOnPolicyRuleConditionsPlatformExcludeArgs']]]]:
         """
         Exclude
         """
         return pulumi.get(self, "excludes")
 
     @excludes.setter
-    def excludes(self, value: Optional[Sequence['GetSignOnPolicyRuleConditionsPlatformExcludeArgs']]):
+    def excludes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetSignOnPolicyRuleConditionsPlatformExcludeArgs']]]]):
         pulumi.set(self, "excludes", value)
 
     @_builtins.property
     @pulumi.getter
-    def includes(self) -> Optional[Sequence['GetSignOnPolicyRuleConditionsPlatformIncludeArgs']]:
+    def includes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetSignOnPolicyRuleConditionsPlatformIncludeArgs']]]]:
         """
         Include
         """
         return pulumi.get(self, "includes")
 
     @includes.setter
-    def includes(self, value: Optional[Sequence['GetSignOnPolicyRuleConditionsPlatformIncludeArgs']]):
+    def includes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetSignOnPolicyRuleConditionsPlatformIncludeArgs']]]]):
         pulumi.set(self, "includes", value)
 
 
 class GetSignOnPolicyRuleConditionsPlatformExcludeArgsDict(TypedDict):
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     The type of platform
     """
-    os: NotRequired['GetSignOnPolicyRuleConditionsPlatformExcludeOsArgsDict']
+    os: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformExcludeOsArgsDict']]]
     """
     Os
     """
@@ -3931,11 +3931,11 @@ class GetSignOnPolicyRuleConditionsPlatformExcludeArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsPlatformExcludeArgs:
     def __init__(__self__, *,
-                 type: _builtins.str,
-                 os: Optional['GetSignOnPolicyRuleConditionsPlatformExcludeOsArgs'] = None):
+                 type: pulumi.Input[_builtins.str],
+                 os: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformExcludeOsArgs']] = None):
         """
-        :param _builtins.str type: The type of platform
-        :param 'GetSignOnPolicyRuleConditionsPlatformExcludeOsArgs' os: Os
+        :param pulumi.Input[_builtins.str] type: The type of platform
+        :param pulumi.Input['GetSignOnPolicyRuleConditionsPlatformExcludeOsArgs'] os: Os
         """
         pulumi.set(__self__, "type", type)
         if os is not None:
@@ -3943,39 +3943,39 @@ class GetSignOnPolicyRuleConditionsPlatformExcludeArgs:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of platform
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def os(self) -> Optional['GetSignOnPolicyRuleConditionsPlatformExcludeOsArgs']:
+    def os(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformExcludeOsArgs']]:
         """
         Os
         """
         return pulumi.get(self, "os")
 
     @os.setter
-    def os(self, value: Optional['GetSignOnPolicyRuleConditionsPlatformExcludeOsArgs']):
+    def os(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformExcludeOsArgs']]):
         pulumi.set(self, "os", value)
 
 
 class GetSignOnPolicyRuleConditionsPlatformExcludeOsArgsDict(TypedDict):
-    expression: _builtins.str
+    expression: pulumi.Input[_builtins.str]
     """
     Expression
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     The type of operating system
     """
-    version: NotRequired['GetSignOnPolicyRuleConditionsPlatformExcludeOsVersionArgsDict']
+    version: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformExcludeOsVersionArgsDict']]]
     """
     Version
     """
@@ -3983,13 +3983,13 @@ class GetSignOnPolicyRuleConditionsPlatformExcludeOsArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsPlatformExcludeOsArgs:
     def __init__(__self__, *,
-                 expression: _builtins.str,
-                 type: _builtins.str,
-                 version: Optional['GetSignOnPolicyRuleConditionsPlatformExcludeOsVersionArgs'] = None):
+                 expression: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 version: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformExcludeOsVersionArgs']] = None):
         """
-        :param _builtins.str expression: Expression
-        :param _builtins.str type: The type of operating system
-        :param 'GetSignOnPolicyRuleConditionsPlatformExcludeOsVersionArgs' version: Version
+        :param pulumi.Input[_builtins.str] expression: Expression
+        :param pulumi.Input[_builtins.str] type: The type of operating system
+        :param pulumi.Input['GetSignOnPolicyRuleConditionsPlatformExcludeOsVersionArgs'] version: Version
         """
         pulumi.set(__self__, "expression", expression)
         pulumi.set(__self__, "type", type)
@@ -3998,47 +3998,47 @@ class GetSignOnPolicyRuleConditionsPlatformExcludeOsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def expression(self) -> _builtins.str:
+    def expression(self) -> pulumi.Input[_builtins.str]:
         """
         Expression
         """
         return pulumi.get(self, "expression")
 
     @expression.setter
-    def expression(self, value: _builtins.str):
+    def expression(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "expression", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of operating system
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional['GetSignOnPolicyRuleConditionsPlatformExcludeOsVersionArgs']:
+    def version(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformExcludeOsVersionArgs']]:
         """
         Version
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional['GetSignOnPolicyRuleConditionsPlatformExcludeOsVersionArgs']):
+    def version(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformExcludeOsVersionArgs']]):
         pulumi.set(self, "version", value)
 
 
 class GetSignOnPolicyRuleConditionsPlatformExcludeOsVersionArgsDict(TypedDict):
-    match_type: _builtins.str
+    match_type: pulumi.Input[_builtins.str]
     """
     MatchType
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Value
     """
@@ -4046,46 +4046,46 @@ class GetSignOnPolicyRuleConditionsPlatformExcludeOsVersionArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsPlatformExcludeOsVersionArgs:
     def __init__(__self__, *,
-                 match_type: _builtins.str,
-                 value: _builtins.str):
+                 match_type: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str match_type: MatchType
-        :param _builtins.str value: Value
+        :param pulumi.Input[_builtins.str] match_type: MatchType
+        :param pulumi.Input[_builtins.str] value: Value
         """
         pulumi.set(__self__, "match_type", match_type)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter(name="matchType")
-    def match_type(self) -> _builtins.str:
+    def match_type(self) -> pulumi.Input[_builtins.str]:
         """
         MatchType
         """
         return pulumi.get(self, "match_type")
 
     @match_type.setter
-    def match_type(self, value: _builtins.str):
+    def match_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "match_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Value
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetSignOnPolicyRuleConditionsPlatformIncludeArgsDict(TypedDict):
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     The type of platform
     """
-    os: NotRequired['GetSignOnPolicyRuleConditionsPlatformIncludeOsArgsDict']
+    os: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformIncludeOsArgsDict']]]
     """
     Os
     """
@@ -4093,11 +4093,11 @@ class GetSignOnPolicyRuleConditionsPlatformIncludeArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsPlatformIncludeArgs:
     def __init__(__self__, *,
-                 type: _builtins.str,
-                 os: Optional['GetSignOnPolicyRuleConditionsPlatformIncludeOsArgs'] = None):
+                 type: pulumi.Input[_builtins.str],
+                 os: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformIncludeOsArgs']] = None):
         """
-        :param _builtins.str type: The type of platform
-        :param 'GetSignOnPolicyRuleConditionsPlatformIncludeOsArgs' os: Os
+        :param pulumi.Input[_builtins.str] type: The type of platform
+        :param pulumi.Input['GetSignOnPolicyRuleConditionsPlatformIncludeOsArgs'] os: Os
         """
         pulumi.set(__self__, "type", type)
         if os is not None:
@@ -4105,39 +4105,39 @@ class GetSignOnPolicyRuleConditionsPlatformIncludeArgs:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of platform
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def os(self) -> Optional['GetSignOnPolicyRuleConditionsPlatformIncludeOsArgs']:
+    def os(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformIncludeOsArgs']]:
         """
         Os
         """
         return pulumi.get(self, "os")
 
     @os.setter
-    def os(self, value: Optional['GetSignOnPolicyRuleConditionsPlatformIncludeOsArgs']):
+    def os(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformIncludeOsArgs']]):
         pulumi.set(self, "os", value)
 
 
 class GetSignOnPolicyRuleConditionsPlatformIncludeOsArgsDict(TypedDict):
-    expression: _builtins.str
+    expression: pulumi.Input[_builtins.str]
     """
     Expression
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     The type of operating system
     """
-    version: NotRequired['GetSignOnPolicyRuleConditionsPlatformIncludeOsVersionArgsDict']
+    version: NotRequired[pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformIncludeOsVersionArgsDict']]]
     """
     Version
     """
@@ -4145,13 +4145,13 @@ class GetSignOnPolicyRuleConditionsPlatformIncludeOsArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsPlatformIncludeOsArgs:
     def __init__(__self__, *,
-                 expression: _builtins.str,
-                 type: _builtins.str,
-                 version: Optional['GetSignOnPolicyRuleConditionsPlatformIncludeOsVersionArgs'] = None):
+                 expression: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 version: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformIncludeOsVersionArgs']] = None):
         """
-        :param _builtins.str expression: Expression
-        :param _builtins.str type: The type of operating system
-        :param 'GetSignOnPolicyRuleConditionsPlatformIncludeOsVersionArgs' version: Version
+        :param pulumi.Input[_builtins.str] expression: Expression
+        :param pulumi.Input[_builtins.str] type: The type of operating system
+        :param pulumi.Input['GetSignOnPolicyRuleConditionsPlatformIncludeOsVersionArgs'] version: Version
         """
         pulumi.set(__self__, "expression", expression)
         pulumi.set(__self__, "type", type)
@@ -4160,47 +4160,47 @@ class GetSignOnPolicyRuleConditionsPlatformIncludeOsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def expression(self) -> _builtins.str:
+    def expression(self) -> pulumi.Input[_builtins.str]:
         """
         Expression
         """
         return pulumi.get(self, "expression")
 
     @expression.setter
-    def expression(self, value: _builtins.str):
+    def expression(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "expression", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of operating system
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional['GetSignOnPolicyRuleConditionsPlatformIncludeOsVersionArgs']:
+    def version(self) -> pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformIncludeOsVersionArgs']]:
         """
         Version
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional['GetSignOnPolicyRuleConditionsPlatformIncludeOsVersionArgs']):
+    def version(self, value: pulumi.Input[Optional['GetSignOnPolicyRuleConditionsPlatformIncludeOsVersionArgs']]):
         pulumi.set(self, "version", value)
 
 
 class GetSignOnPolicyRuleConditionsPlatformIncludeOsVersionArgsDict(TypedDict):
-    match_type: _builtins.str
+    match_type: pulumi.Input[_builtins.str]
     """
     MatchType
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Value
     """
@@ -4208,46 +4208,46 @@ class GetSignOnPolicyRuleConditionsPlatformIncludeOsVersionArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsPlatformIncludeOsVersionArgs:
     def __init__(__self__, *,
-                 match_type: _builtins.str,
-                 value: _builtins.str):
+                 match_type: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str match_type: MatchType
-        :param _builtins.str value: Value
+        :param pulumi.Input[_builtins.str] match_type: MatchType
+        :param pulumi.Input[_builtins.str] value: Value
         """
         pulumi.set(__self__, "match_type", match_type)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter(name="matchType")
-    def match_type(self) -> _builtins.str:
+    def match_type(self) -> pulumi.Input[_builtins.str]:
         """
         MatchType
         """
         return pulumi.get(self, "match_type")
 
     @match_type.setter
-    def match_type(self, value: _builtins.str):
+    def match_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "match_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Value
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetSignOnPolicyRuleConditionsRiskScoreArgsDict(TypedDict):
-    level: _builtins.str
+    level: pulumi.Input[_builtins.str]
     """
     The level to match
     """
-    min_risk_level: _builtins.str
+    min_risk_level: pulumi.Input[_builtins.str]
     """
     The minimum risk level to match.
     """
@@ -4255,46 +4255,46 @@ class GetSignOnPolicyRuleConditionsRiskScoreArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsRiskScoreArgs:
     def __init__(__self__, *,
-                 level: _builtins.str,
-                 min_risk_level: _builtins.str):
+                 level: pulumi.Input[_builtins.str],
+                 min_risk_level: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str level: The level to match
-        :param _builtins.str min_risk_level: The minimum risk level to match.
+        :param pulumi.Input[_builtins.str] level: The level to match
+        :param pulumi.Input[_builtins.str] min_risk_level: The minimum risk level to match.
         """
         pulumi.set(__self__, "level", level)
         pulumi.set(__self__, "min_risk_level", min_risk_level)
 
     @_builtins.property
     @pulumi.getter
-    def level(self) -> _builtins.str:
+    def level(self) -> pulumi.Input[_builtins.str]:
         """
         The level to match
         """
         return pulumi.get(self, "level")
 
     @level.setter
-    def level(self, value: _builtins.str):
+    def level(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "level", value)
 
     @_builtins.property
     @pulumi.getter(name="minRiskLevel")
-    def min_risk_level(self) -> _builtins.str:
+    def min_risk_level(self) -> pulumi.Input[_builtins.str]:
         """
         The minimum risk level to match.
         """
         return pulumi.get(self, "min_risk_level")
 
     @min_risk_level.setter
-    def min_risk_level(self, value: _builtins.str):
+    def min_risk_level(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "min_risk_level", value)
 
 
 class GetSignOnPolicyRuleConditionsUserTypeArgsDict(TypedDict):
-    excludes: Sequence[_builtins.str]
+    excludes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The user types to exclude
     """
-    includes: Sequence[_builtins.str]
+    includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The user types to include
     """
@@ -4302,37 +4302,37 @@ class GetSignOnPolicyRuleConditionsUserTypeArgsDict(TypedDict):
 @pulumi.input_type
 class GetSignOnPolicyRuleConditionsUserTypeArgs:
     def __init__(__self__, *,
-                 excludes: Sequence[_builtins.str],
-                 includes: Sequence[_builtins.str]):
+                 excludes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 includes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param Sequence[_builtins.str] excludes: The user types to exclude
-        :param Sequence[_builtins.str] includes: The user types to include
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excludes: The user types to exclude
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] includes: The user types to include
         """
         pulumi.set(__self__, "excludes", excludes)
         pulumi.set(__self__, "includes", includes)
 
     @_builtins.property
     @pulumi.getter
-    def excludes(self) -> Sequence[_builtins.str]:
+    def excludes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The user types to exclude
         """
         return pulumi.get(self, "excludes")
 
     @excludes.setter
-    def excludes(self, value: Sequence[_builtins.str]):
+    def excludes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "excludes", value)
 
     @_builtins.property
     @pulumi.getter
-    def includes(self) -> Sequence[_builtins.str]:
+    def includes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The user types to include
         """
         return pulumi.get(self, "includes")
 
     @includes.setter
-    def includes(self, value: Sequence[_builtins.str]):
+    def includes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "includes", value)
 
 

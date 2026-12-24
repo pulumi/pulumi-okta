@@ -167,9 +167,9 @@ def get_principal_entitlements(datas: Optional[Sequence[Union['GetPrincipalEntit
         id=pulumi.get(__ret__, 'id'),
         parent=pulumi.get(__ret__, 'parent'),
         target_principal=pulumi.get(__ret__, 'target_principal'))
-def get_principal_entitlements_output(datas: pulumi.Input[Optional[Optional[Sequence[Union['GetPrincipalEntitlementsDataArgs', 'GetPrincipalEntitlementsDataArgsDict', 'outputs.GetPrincipalEntitlementsDataResult']]]]] = None,
-                                      parent: pulumi.Input[Optional[Optional[Union['GetPrincipalEntitlementsParentArgs', 'GetPrincipalEntitlementsParentArgsDict', 'outputs.GetPrincipalEntitlementsParentResult']]]] = None,
-                                      target_principal: pulumi.Input[Optional[Optional[Union['GetPrincipalEntitlementsTargetPrincipalArgs', 'GetPrincipalEntitlementsTargetPrincipalArgsDict', 'outputs.GetPrincipalEntitlementsTargetPrincipalResult']]]] = None,
+def get_principal_entitlements_output(datas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPrincipalEntitlementsDataArgs', 'GetPrincipalEntitlementsDataArgsDict', 'outputs.GetPrincipalEntitlementsDataResult']]]]] = None,
+                                      parent: pulumi.Input[Optional[Union['GetPrincipalEntitlementsParentArgs', 'GetPrincipalEntitlementsParentArgsDict', 'outputs.GetPrincipalEntitlementsParentResult']]] = None,
+                                      target_principal: pulumi.Input[Optional[Union['GetPrincipalEntitlementsTargetPrincipalArgs', 'GetPrincipalEntitlementsTargetPrincipalArgsDict', 'outputs.GetPrincipalEntitlementsTargetPrincipalResult']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPrincipalEntitlementsResult]:
     """
     Get the entitlements for a user and resource after evaluating all grants.

@@ -102,7 +102,7 @@ def get_authenticator_webauthn_custom_aaguids(authenticator_id: Optional[_builti
         custom_aaguids=pulumi.get(__ret__, 'custom_aaguids'),
         id=pulumi.get(__ret__, 'id'))
 def get_authenticator_webauthn_custom_aaguids_output(authenticator_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     custom_aaguids: pulumi.Input[Optional[Optional[Sequence[Union['GetAuthenticatorWebauthnCustomAaguidsCustomAaguidArgs', 'GetAuthenticatorWebauthnCustomAaguidsCustomAaguidArgsDict', 'outputs.GetAuthenticatorWebauthnCustomAaguidsCustomAaguidResult']]]]] = None,
+                                                     custom_aaguids: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAuthenticatorWebauthnCustomAaguidsCustomAaguidArgs', 'GetAuthenticatorWebauthnCustomAaguidsCustomAaguidArgsDict', 'outputs.GetAuthenticatorWebauthnCustomAaguidsCustomAaguidResult']]]]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAuthenticatorWebauthnCustomAaguidsResult]:
     """
     > **WARNING:** This feature is only available as a part of the Identity Engine. Contact support for further information.

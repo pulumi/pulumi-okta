@@ -150,8 +150,8 @@ def get_entitlement(id: Optional[_builtins.str] = None,
         parent_resource_orn=pulumi.get(__ret__, 'parent_resource_orn'),
         values=pulumi.get(__ret__, 'values'))
 def get_entitlement_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                           parent: pulumi.Input[Optional[Optional[Union['GetEntitlementParentArgs', 'GetEntitlementParentArgsDict', 'outputs.GetEntitlementParentResult']]]] = None,
-                           values: pulumi.Input[Optional[Optional[Sequence[Union['GetEntitlementValueArgs', 'GetEntitlementValueArgsDict', 'outputs.GetEntitlementValueResult']]]]] = None,
+                           parent: pulumi.Input[Optional[Union['GetEntitlementParentArgs', 'GetEntitlementParentArgsDict', 'outputs.GetEntitlementParentResult']]] = None,
+                           values: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetEntitlementValueArgs', 'GetEntitlementValueArgsDict', 'outputs.GetEntitlementValueResult']]]]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEntitlementResult]:
     """
     Get the entitlement belonging to an Okta organization.
