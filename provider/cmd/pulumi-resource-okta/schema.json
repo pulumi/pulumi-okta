@@ -25907,7 +25907,8 @@
                 },
                 "clientSecret": {
                     "type": "string",
-                    "description": "The client secret. Leave unset to have Okta generate one.\n"
+                    "description": "The client secret. Leave unset to have Okta generate one.\n",
+                    "secret": true
                 },
                 "secretHash": {
                     "type": "string",
@@ -25931,7 +25932,8 @@
                 },
                 "clientSecret": {
                     "type": "string",
-                    "description": "The client secret. Leave unset to have Okta generate one.\n"
+                    "description": "The client secret. Leave unset to have Okta generate one.\n",
+                    "secret": true
                 },
                 "status": {
                     "type": "string",
@@ -25950,7 +25952,8 @@
                     },
                     "clientSecret": {
                         "type": "string",
-                        "description": "The client secret. Leave unset to have Okta generate one.\n"
+                        "description": "The client secret. Leave unset to have Okta generate one.\n",
+                        "secret": true
                     },
                     "secretHash": {
                         "type": "string",

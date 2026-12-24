@@ -90,6 +90,13 @@ func NewAiAgentsCredentialsSecret(ctx *pulumi.Context,
 	if args.AgentId == nil {
 		return nil, errors.New("invalid value for required argument 'AgentId'")
 	}
+	if args.ClientSecret != nil {
+		args.ClientSecret = pulumi.ToSecret(args.ClientSecret).(pulumi.StringPtrInput)
+	}
+	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"clientSecret",
+	})
+	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource AiAgentsCredentialsSecret
 	err := ctx.RegisterResource("okta:index/aiAgentsCredentialsSecret:AiAgentsCredentialsSecret", name, args, &resource, opts...)

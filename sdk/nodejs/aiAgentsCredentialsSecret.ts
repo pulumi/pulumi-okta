@@ -122,11 +122,13 @@ export class AiAgentsCredentialsSecret extends pulumi.CustomResource {
                 throw new Error("Missing required property 'agentId'");
             }
             resourceInputs["agentId"] = args?.agentId;
-            resourceInputs["clientSecret"] = args?.clientSecret;
+            resourceInputs["clientSecret"] = args?.clientSecret ? pulumi.secret(args.clientSecret) : undefined;
             resourceInputs["status"] = args?.status;
             resourceInputs["secretHash"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const secretOpts = { additionalSecretOutputs: ["clientSecret"] };
+        opts = pulumi.mergeOptions(opts, secretOpts);
         super(AiAgentsCredentialsSecret.__pulumiType, name, resourceInputs, opts);
     }
 }

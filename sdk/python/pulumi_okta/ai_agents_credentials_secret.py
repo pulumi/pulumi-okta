@@ -273,9 +273,11 @@ class AiAgentsCredentialsSecret(pulumi.CustomResource):
             if agent_id is None and not opts.urn:
                 raise TypeError("Missing required property 'agent_id'")
             __props__.__dict__["agent_id"] = agent_id
-            __props__.__dict__["client_secret"] = client_secret
+            __props__.__dict__["client_secret"] = None if client_secret is None else pulumi.Output.secret(client_secret)
             __props__.__dict__["status"] = status
             __props__.__dict__["secret_hash"] = None
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["clientSecret"])
+        opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(AiAgentsCredentialsSecret, __self__).__init__(
             'okta:index/aiAgentsCredentialsSecret:AiAgentsCredentialsSecret',
             resource_name,

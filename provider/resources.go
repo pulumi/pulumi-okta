@@ -136,6 +136,12 @@ func Provider() tfbridge.ProviderInfo {
 			EditRules: editRules,
 		},
 		Resources: map[string]*tfbridge.ResourceInfo{
+			// Okta returns a plaintext secret even when the caller omits it.
+			"okta_ai_agents_credentials_secret": {
+				Fields: map[string]*info.Schema{
+					"client_secret": {Secret: tfbridge.True()},
+				},
+			},
 			// Drop the trailing "s" the bridge's pluralizer adds to names that
 			// already read as plural.
 			"okta_app_signon_policy_rules": {

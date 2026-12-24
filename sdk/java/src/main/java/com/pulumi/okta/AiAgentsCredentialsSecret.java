@@ -11,6 +11,7 @@ import com.pulumi.okta.AiAgentsCredentialsSecretArgs;
 import com.pulumi.okta.Utilities;
 import com.pulumi.okta.inputs.AiAgentsCredentialsSecretState;
 import java.lang.String;
+import java.util.List;
 import javax.annotation.Nullable;
 
 /**
@@ -178,6 +179,9 @@ public class AiAgentsCredentialsSecret extends com.pulumi.resources.CustomResour
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .additionalSecretOutputs(List.of(
+                "clientSecret"
+            ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }
